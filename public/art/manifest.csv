@@ -1,0 +1,17 @@
+文件名,尺寸,用途,锚点,来源,作者,许可证,状态
+level1-bg-clean.jpg,2560x1440,第一关场景背景（干净无角色）,无（整图；坐标见 level1-props.csv）,seedream 文生图,AI 生成（seedream）,AI 生成素材，商用前需确认平台条款,已交付
+level1-bg-marked.jpg,2560x1440,场景背景标注版（道具框与可行走区域）,同原图,seedream 原图 + ffmpeg 标注,AI 生成 + 本地标注,同上,已交付（派生）
+character-sheet-4dir.jpg,2560x1440,主角四方向设定图原图,无,seedream 文生图,AI 生成（seedream）,同上,已交付
+character-dir-front.png,720x1040,主角方向图-前,(360,1000),character-sheet-4dir.jpg 裁切 + 补边,AI 生成 + 本地裁切,同上,已交付（派生）
+character-dir-back.png,720x1040,主角方向图-后,(360,1000),character-sheet-4dir.jpg 裁切 + 补边,AI 生成 + 本地裁切,同上,已交付（派生）
+character-dir-left.png,720x1040,主角方向图-左,(360,1000),character-sheet-4dir.jpg 裁切 + 补边,AI 生成 + 本地裁切,同上,已交付（派生）
+character-dir-right.png,720x1040,主角方向图-右,(360,1000),character-sheet-4dir.jpg 裁切 + 补边,AI 生成 + 本地裁切,同上,已交付（派生）
+character-4dir-sheet.png,2880x1040,主角四方向精灵表（4 个 720x1040 cell）,各 cell 的 (360,1000),4 张方向图横向拼接,AI 生成 + 本地拼接,同上,已交付（派生）
+style-guide-palette.png,1280x640,色板图（32 格，顺序见 style-guide.md）,无,ffmpeg 按取样色值生成,本地生成,不适用,已交付
+style-guide.md,不适用,style guide 一页,不适用,手写,不适用,不适用,已交付
+level1-props.csv,不适用,道具与可行走区域坐标（估算，需前端校准）,不适用,按 level1-bg-marked.jpg 手写,不适用,不适用,已交付
+style-a-flat-isometric.jpg,2560x1440,风格对比图：扁平等距,无,seedream 文生图,AI 生成（seedream）,AI 生成素材，商用前需确认平台条款,风格探索（未采用）
+style-b-storybook-isometric.jpg,2560x1440,风格对比图：绘本厚涂等距,无,seedream 文生图,AI 生成（seedream）,同上,风格探索（未采用）
+style-c-cg-elevator.jpg,2560x1440,风格对比图：CG 叙事图,无,seedream 文生图,AI 生成（seedream）,同上,风格探索（未采用）
+style-d-cartoon-isometric.jpg,2560x1440,风格对比图：卡通等距（已锁定）,无,seedream 文生图,AI 生成（seedream）,同上,风格锁定
+style-e-cartoon-cg-elevator.jpg,2560x1440,风格对比图：卡通 CG（已锁定）,无,seedream 文生图,AI 生成（seedream）,同上,风格锁定
