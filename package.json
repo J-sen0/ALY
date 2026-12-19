@@ -2,7 +2,7 @@
   "name": "yipingfangmi",
   "private": true,
   "version": "0.1.0",
-  "description": "《一平方米》浏览器游戏工程骨架（TypeScript + Vite + Phaser 3）",
+  "description": "《一平方米》第一关数字原型：TypeScript + Vite + Phaser 3",
   "type": "module",
   "scripts": {
     "dev": "vite",

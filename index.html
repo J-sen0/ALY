@@ -4,15 +4,367 @@
     <meta charset="UTF-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#101820" />
-    <meta name="description" content="《一平方米》—— 浏览器游戏" />
-    <title>一平方米</title>
+    <meta name="theme-color" content="#0b141d" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b141d'/%3E%3Crect x='16' y='16' width='32' height='32' rx='6' fill='%236fd6c4'/%3E%3Ccircle cx='27' cy='39' r='6' fill='none' stroke='%23082028' stroke-width='3'/%3E%3Ccircle cx='35' cy='23' r='3' fill='%23082028'/%3E%3Cpath d='M34 28v9h7' fill='none' stroke='%23082028' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="《一平方米》第一关数字原型：从家到地铁站，看见城市里的无障碍摩擦点。"
+    />
+    <title>一平方米 · 第一关：家 → 地铁站</title>
   </head>
   <body>
-    <!-- Phaser 画布挂载点 -->
-    <div id="game"></div>
+    <div id="app">
+      <div id="stage">
+        <div id="game" aria-hidden="true"></div>
+        <div id="ui">
+          <div id="ui-layer">
+            <!-- 顶部 HUD：四个计数器 + 操作按钮 -->
+            <header id="hud" class="hud hidden" aria-label="行程状态">
+              <div class="hud-title">
+                <div class="hud-kicker">
+                  第一关 · 数字原型
+                  <span id="route-chip" class="route-chip route-a">A 路线</span>
+                </div>
+                <div class="hud-name">家 <span aria-hidden="true">→</span> 地铁站</div>
+              </div>
+
+              <div class="hud-counters" role="group" aria-label="四个计数器">
+                <div class="counter" id="counter-time" data-counter="time">
+                  <div class="counter-head">
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="8.5" />
+                      <path d="M12 7.5v5l3.2 2" />
+                    </svg>
+                    <span>行程时间</span>
+                  </div>
+                  <div class="counter-value">
+                    <span id="c-time">9</span><span class="counter-unit">分钟</span>
+                  </div>
+                  <div class="counter-sub" id="c-time-sub">参考 9 分钟</div>
+                </div>
+
+                <div class="counter" id="counter-detour" data-counter="detour">
+                  <div class="counter-head">
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 18c0-4 4-4 4-8s6-2 6 2 4 2 4 6" />
+                      <circle cx="5" cy="18" r="1.8" />
+                      <circle cx="19" cy="18" r="1.8" />
+                    </svg>
+                    <span>绕路里程</span>
+                  </div>
+                  <div class="counter-value">
+                    <span id="c-detour">0</span><span class="counter-unit">米</span>
+                  </div>
+                  <div class="counter-sub" id="c-detour-sub">本趟累计</div>
+                </div>
+
+                <div class="counter" id="counter-wait" data-counter="wait">
+                  <div class="counter-head">
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M7 4h10M7 20h10M8 4c0 4 8 4 8 8s-8 4-8 8M16 4c0 4-8 4-8 8s8 4 8 8" />
+                    </svg>
+                    <span>等待时间</span>
+                  </div>
+                  <div class="counter-value">
+                    <span id="c-wait">0</span><span class="counter-unit">分钟</span>
+                  </div>
+                  <div class="counter-sub" id="c-wait-sub">等待卡计入</div>
+                </div>
+
+                <div class="counter" id="counter-help" data-counter="help">
+                  <div class="counter-head">
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11" />
+                      <path d="M11 10.5V4.5a1.5 1.5 0 0 1 3 0V11" />
+                      <path d="M14 10.5V6a1.5 1.5 0 0 1 3 0v7" />
+                      <path d="M17 11.5V8.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-2.5a6 6 0 0 1-4.8-2.4L4 15.2a1.6 1.6 0 0 1 2.6-1.9L8 15" />
+                    </svg>
+                    <span>求助次数</span>
+                  </div>
+                  <div class="counter-value">
+                    <span id="c-help">0</span><span class="counter-unit">次</span>
+                  </div>
+                  <div class="counter-sub" id="c-help-sub">向他人求助</div>
+                </div>
+              </div>
+
+              <div class="hud-actions">
+                <button
+                  id="btn-sound"
+                  type="button"
+                  class="hud-btn"
+                  aria-pressed="false"
+                  title="原型暂无音频，保留静音开关状态"
+                >
+                  <span id="sound-icon" aria-hidden="true"></span>
+                  <span id="sound-label">声音：开</span>
+                </button>
+                <button id="btn-pause" type="button" class="hud-btn" title="暂停（Esc）">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="7" y="5" width="3.5" height="14" rx="1" />
+                    <rect x="13.5" y="5" width="3.5" height="14" rx="1" />
+                  </svg>
+                  <span>暂停</span>
+                </button>
+                <button id="btn-sources" type="button" class="hud-btn" title="查看资料来源">
+                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8.5" />
+                    <path d="M12 11v5M12 7.6v.4" />
+                  </svg>
+                  <span>资料</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- 摩擦点选择面板 -->
+            <section
+              id="choice-panel"
+              class="choice-panel hidden"
+              aria-label="摩擦点选择"
+            >
+              <div class="choice-head">
+                <div class="choice-head-left">
+                  <span id="choice-code" class="code-chip">F1</span>
+                  <span id="choice-title" class="choice-title"></span>
+                  <span id="choice-location" class="choice-location"></span>
+                </div>
+                <div class="choice-head-right" id="choice-progress">Tab / Enter 选择</div>
+              </div>
+              <p id="choice-narrative" class="choice-narrative"></p>
+              <div
+                id="choice-options"
+                class="choice-options"
+                role="group"
+                aria-label="两个选项，代价在按钮上可见"
+              ></div>
+            </section>
+
+            <!-- 移动状态条 -->
+            <button
+              id="moving-bar"
+              type="button"
+              class="moving-bar hidden"
+              aria-label="正在前往下一处，点击或按空格跳过移动"
+            >
+              <span class="moving-dot" aria-hidden="true"></span>
+              <span id="moving-text">正在前往下一处…</span>
+              <span class="moving-hint">点击 / 空格 跳过移动</span>
+            </button>
+
+            <!-- 等待跳切卡 -->
+            <div
+              id="wait-overlay"
+              class="overlay hidden"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="wait-title"
+            >
+              <div class="wait-card" id="wait-card">
+                <div class="wait-kicker">等待跳切卡 · 不进行真实等待</div>
+                <svg class="wait-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 4h10M7 20h10M8 4c0 4 8 4 8 8s-8 4-8 8M16 4c0 4-8 4-8 8s8 4 8 8" />
+                </svg>
+                <h2 id="wait-title" class="wait-title">等待 12 分钟</h2>
+                <div id="wait-action" class="wait-action"></div>
+                <div id="wait-note" class="wait-note"></div>
+                <div class="wait-progress" aria-hidden="true">
+                  <i id="wait-progress-fill"></i>
+                </div>
+                <button id="btn-skip-wait" type="button" class="btn btn-amber">
+                  跳过等待（空格 / 点击）
+                </button>
+                <div class="wait-foot">约 1.2 秒后自动继续</div>
+              </div>
+            </div>
+
+            <!-- 开场 / 继续 -->
+            <div
+              id="intro-overlay"
+              class="overlay overlay-solid hidden"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="intro-title"
+            >
+              <div class="intro-shell">
+                <div class="intro-left">
+                  <div class="intro-kicker">《一平方米》· 第一关数字原型（垂直切片）</div>
+                  <h1 id="intro-title" class="intro-title">一平方米</h1>
+                  <div class="intro-sub">第一关 · 家 <span aria-hidden="true">→</span> 地铁站</div>
+                  <p class="intro-lead">
+                    你坐轮椅从家出发去地铁站。一路有 6 个摩擦点，每个点只有两个选择，代价都写在按钮上。
+                  </p>
+                  <ul class="intro-points">
+                    <li>没有体力、没有失败、没有倒计时——只看这趟路要付出多少时间、绕多少路、等待多久、向人求助几次。</li>
+                    <li>四个计数器实时累计：行程时间（基础 9 分钟）、绕路里程、等待时间、求助次数。</li>
+                    <li>等待用 1–2 秒跳切卡表现，点击或空格可跳过；进度自动保存在本机。</li>
+                  </ul>
+                  <div class="intro-keys" aria-label="操作提示">
+                    <span><kbd>Tab</kbd> / <kbd>Enter</kbd> 选择</span>
+                    <span><kbd>1</kbd> / <kbd>2</kbd> 快捷选择</span>
+                    <span><kbd>空格</kbd> 跳过等待卡</span>
+                    <span><kbd>Esc</kbd> 暂停</span>
+                  </div>
+                </div>
+                <div class="intro-right">
+                  <div id="intro-save-box" class="save-box hidden">
+                    <div class="save-box-title">检测到本地存档</div>
+                    <div class="save-box-text" id="intro-save-text"></div>
+                  </div>
+                  <button id="btn-start" type="button" class="btn btn-primary btn-lg">
+                    开始行程
+                  </button>
+                  <button id="btn-restart-intro" type="button" class="btn btn-ghost hidden">
+                    重新开始
+                  </button>
+                  <button id="btn-sources-intro" type="button" class="btn btn-ghost">
+                    资料来源
+                  </button>
+                  <div class="intro-note">占位美术 · 桌面 Chrome / Safari 原型 · 自动存档</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 暂停 -->
+            <div
+              id="pause-overlay"
+              class="overlay hidden"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="pause-title"
+            >
+              <div class="modal-card">
+                <div class="modal-kicker">已冻结画面与等待计时</div>
+                <h2 id="pause-title" class="modal-title">已暂停</h2>
+                <p class="modal-desc">
+                  行程进度已自动保存。可继续行程、重新开始，或查看资料来源。
+                </p>
+                <div class="modal-actions">
+                  <button id="btn-resume" type="button" class="btn btn-primary">继续行程</button>
+                  <button id="btn-restart-pause" type="button" class="btn btn-ghost">重新开始</button>
+                  <button id="btn-sources-pause" type="button" class="btn btn-ghost">资料来源</button>
+                </div>
+                <div class="modal-hint"><kbd>Esc</kbd> 继续</div>
+              </div>
+            </div>
+
+            <!-- 资料来源 -->
+            <div
+              id="sources-overlay"
+              class="overlay hidden"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="sources-title"
+            >
+              <div class="sources-shell">
+                <div class="sources-head">
+                  <div>
+                    <div class="modal-kicker">静态资料页 · 出处编号与标题</div>
+                    <h2 id="sources-title" class="modal-title">资料来源</h2>
+                  </div>
+                  <button id="btn-close-sources" type="button" class="btn btn-ghost">
+                    关闭（Esc）
+                  </button>
+                </div>
+                <p class="sources-lead">
+                  第一关 F1–F6 六个摩擦点均对应一条出处锚点，可在本页查阅编号与标题。
+                </p>
+                <ol id="sources-list" class="sources-list"></ol>
+                <p class="sources-note" id="sources-note"></p>
+              </div>
+            </div>
+
+            <!-- 终点结算 -->
+            <div
+              id="settlement-overlay"
+              class="overlay overlay-solid hidden"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="settle-title"
+            >
+              <div class="settle-shell">
+                <div class="settle-head">
+                  <div class="settle-head-left">
+                    <div class="modal-kicker">第一关 · 家 → 地铁站</div>
+                    <h2 id="settle-title" class="settle-title" tabindex="-1">抵达地铁站台</h2>
+                  </div>
+                  <div id="settle-route" class="settle-route">A 路线</div>
+                </div>
+
+                <div class="settle-body">
+                  <div class="settle-left">
+                    <div class="stat-grid" id="settle-stats"></div>
+                    <div class="main-friction" id="settle-main"></div>
+                    <div class="review-head">
+                      <span>摩擦点回顾</span>
+                      <span class="review-tip">点选一项生成建议卡</span>
+                    </div>
+                    <div
+                      id="review-list"
+                      class="review-list"
+                      role="group"
+                      aria-label="选择要生成建议卡的摩擦点"
+                    ></div>
+                  </div>
+
+                  <div class="settle-right">
+                    <div class="advice-preview" id="advice-preview">
+                      <div class="advice-head">
+                        <div>
+                          <div class="advice-kicker">模板化生成 · 基于本次行程数据</div>
+                          <div class="advice-title">无障碍建议卡</div>
+                        </div>
+                        <span class="advice-code" id="advice-code">F1</span>
+                      </div>
+                      <div class="advice-point" id="advice-point"></div>
+                      <div class="advice-fields">
+                        <div class="advice-field">
+                          <div class="field-label">现状</div>
+                          <div class="field-text" id="advice-status"></div>
+                        </div>
+                        <div class="advice-field">
+                          <div class="field-label">依据</div>
+                          <div class="field-text" id="advice-basis"></div>
+                        </div>
+                        <div class="advice-field">
+                          <div class="field-label">建议</div>
+                          <div class="field-text" id="advice-suggestion"></div>
+                        </div>
+                        <div class="advice-field">
+                          <div class="field-label">责任方</div>
+                          <div class="field-text" id="advice-owner"></div>
+                        </div>
+                      </div>
+                      <div class="advice-foot" id="advice-foot"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="settle-foot">
+                  <button id="btn-restart-settle" type="button" class="btn btn-ghost">
+                    再走一遍
+                  </button>
+                  <div class="settle-foot-right">
+                    <button id="btn-sources-settle" type="button" class="btn btn-ghost">
+                      资料来源
+                    </button>
+                    <button id="btn-export-png" type="button" class="btn btn-primary">
+                      导出建议卡 PNG
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
