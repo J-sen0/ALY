@@ -1,5 +1,5 @@
 // 「可操控等距切片」Phaser 场景：
-// 背景整图 + 多边形可行走区域 + 角色（4 方向静态图 + 2px 描边 + 起伏/轮辐占位）
+// 背景整图 + 多边形可行走区域 + 角色（4 方向 2 帧精灵图：左右 A/B 行走，正面/背面 A 帧 + 起伏）
 // + 轻微跟随镜头 + F1 标记 / 地铁口触发区 / 引导线。
 import Phaser from 'phaser';
 import type { Facing, WalkHost, WalkSceneApi, ScreenPoint } from './types';
@@ -28,15 +28,16 @@ const FONT_FAMILY =
 
 const DIRECTIONS: readonly Facing[] = ['front', 'back', 'left', 'right'];
 
-// 角色方向图：cell 720×1040，锚点 (360,1000)，缩到约 170px 高（0.18）
-const CHAR_SCALE = 0.18;
-const PAD = 2;
-const TEX_W = Math.ceil(720 * CHAR_SCALE) + PAD * 2; // 134
-const TEX_H = Math.ceil(1040 * CHAR_SCALE) + PAD * 2; // 192
-const ANCHOR_X = PAD + 360 * CHAR_SCALE;
-const ANCHOR_Y = PAD + 1000 * CHAR_SCALE;
+// 角色精灵图：1680×1040，横向 2 帧（各 840×1040）。
+// 锚点：A 帧 (420,1000)、B 帧 (1260,1000) → 两帧的帧内局部锚点均为 (420,1000)。
+// 成品 PNG 已是透明底并烘焙约 10px 轮廓（缩放 0.18 后约 2px），无需运行时去底/描边。
+const CHAR_FRAME_W = 840;
+const CHAR_FRAME_H = 1040;
+const CHAR_ANCHOR_X = 420;
+const CHAR_ANCHOR_Y = 1000;
+const CHAR_SCALE = 0.18; // 约 960px 角色高 → 场景内约 170px
+const CHAR_WALK_FPS = 9; // 左右行走 A/B 帧交替（约 8–10fps）
 
-const OUTLINE_COLOR = { r: 0x21, g: 0x2f, b: 0x3b } as const; // #212F3B
 const AMBER = 0xffc42f;
 const GUIDE_ORANGE = 0xfaa41a;
 const DEST_TEAL = 0x57aeb3;
@@ -50,23 +51,23 @@ interface Hub {
   ry: number;
 }
 
-/** 各方向车轮毂位置（相对锚点，缩放后像素）：用于占位轮辐旋转 */
+/** 各方向车轮毂位置（840 宽 A 帧内源坐标 → 相对锚点、缩放后像素）：用于轮辐旋转占位 */
 const SPOKE_HUBS: Record<Facing, readonly Hub[]> = {
   front: [
-    { x: (162 - 360) * CHAR_SCALE, y: (770 - 1000) * CHAR_SCALE, rx: 9, ry: 36 },
-    { x: (558 - 360) * CHAR_SCALE, y: (775 - 1000) * CHAR_SCALE, rx: 9, ry: 36 },
+    { x: (263 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (787 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 35, ry: 35 },
+    { x: (507 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (903 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 10, ry: 10 },
   ],
   back: [
-    { x: (152 - 360) * CHAR_SCALE, y: (785 - 1000) * CHAR_SCALE, rx: 9, ry: 36 },
-    { x: (578 - 360) * CHAR_SCALE, y: (785 - 1000) * CHAR_SCALE, rx: 9, ry: 36 },
+    { x: (263 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (787 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 34, ry: 34 },
+    { x: (648 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (787 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 34, ry: 34 },
   ],
   left: [
-    { x: (452 - 360) * CHAR_SCALE, y: (800 - 1000) * CHAR_SCALE, rx: 33, ry: 33 },
-    { x: (268 - 360) * CHAR_SCALE, y: (942 - 1000) * CHAR_SCALE, rx: 8, ry: 8 },
+    { x: (620 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (787 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 35, ry: 35 },
+    { x: (309 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (923 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 9, ry: 9 },
   ],
   right: [
-    { x: (270 - 360) * CHAR_SCALE, y: (800 - 1000) * CHAR_SCALE, rx: 33, ry: 33 },
-    { x: (472 - 360) * CHAR_SCALE, y: (946 - 1000) * CHAR_SCALE, rx: 8, ry: 8 },
+    { x: (220 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (787 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 35, ry: 35 },
+    { x: (531 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (923 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 9, ry: 9 },
   ],
 };
 
@@ -84,6 +85,9 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   private camCenter: Point = { x: SPAWN.x, y: SPAWN.y };
   private t = 0;
   private wheelAngle = 0;
+  private walkFrameTime = 0;
+  private charDir: Facing = 'front';
+  private charFrame = 0;
 
   private charRoot!: Phaser.GameObjects.Container;
   private charSprite!: Phaser.GameObjects.Image;
@@ -100,8 +104,12 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
 
   preload(): void {
     this.load.image('walk-bg', `${ART_BASE}level1-bg-clean.jpg`);
+    // 1680×1040 精灵图：按 840×1040 切 2 帧（索引 0 = A 帧，1 = B 帧）
     for (const dir of DIRECTIONS) {
-      this.load.image(`char-src-${dir}`, `${ART_BASE}character-dir-${dir}.png`);
+      this.load.spritesheet(`hero-${dir}`, `${ART_BASE}hero-${dir}-2f.png`, {
+        frameWidth: CHAR_FRAME_W,
+        frameHeight: CHAR_FRAME_H,
+      });
     }
   }
 
@@ -209,156 +217,25 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   }
 
   private createCharacter(): void {
-    for (const dir of DIRECTIONS) {
-      this.buildCharTexture(`char-${dir}`, `char-src-${dir}`);
-    }
-
     this.charRoot = this.add.container(this.player.x, this.player.y).setDepth(20);
     // 硬边椭圆投影（不烘进精灵）
     const shadow = this.add.ellipse(0, 2, 78, 20, INK, 0.2);
-    this.charSprite = this.add.image(0, 0, 'char-front');
-    this.charSprite.setOrigin(ANCHOR_X / TEX_W, ANCHOR_Y / TEX_H);
+    this.charSprite = this.add.image(0, 0, 'hero-front', 0);
+    // 锚点：A 帧 (420,1000)、B 帧 (1260,1000) → 帧内局部锚点均为 (420,1000)
+    this.charSprite.setOrigin(CHAR_ANCHOR_X / CHAR_FRAME_W, CHAR_ANCHOR_Y / CHAR_FRAME_H);
+    this.charSprite.setScale(CHAR_SCALE);
+    this.charDir = 'front';
+    this.charFrame = 0;
     this.spokes = this.add.graphics();
     this.charRoot.add([shadow, this.charSprite, this.spokes]);
   }
 
-  /** 运行时处理：去米白底、清毛边、加 2px 深色描边 */
-  private buildCharTexture(targetKey: string, sourceKey: string): void {
-    if (this.textures.exists(targetKey)) this.textures.remove(targetKey);
-    const srcImg = this.textures.get(sourceKey).getSourceImage() as HTMLImageElement;
-    const srcCanvas = document.createElement('canvas');
-    srcCanvas.width = TEX_W;
-    srcCanvas.height = TEX_H;
-    const sctx = srcCanvas.getContext('2d', { willReadFrequently: true });
-    if (!sctx) return;
-    sctx.imageSmoothingEnabled = true;
-    sctx.imageSmoothingQuality = 'high';
-    sctx.drawImage(srcImg, PAD, PAD, 720 * CHAR_SCALE, 1040 * CHAR_SCALE);
-
-    const imgData = sctx.getImageData(0, 0, TEX_W, TEX_H);
-    const d = imgData.data;
-
-    // 背景色取样（绘制区域四角平均；避开 2px 透明描边留白）
-    const pad = PAD + 2;
-    const corners: Array<[number, number]> = [
-      [pad, pad],
-      [TEX_W - 1 - pad, pad],
-      [pad, TEX_H - 1 - pad],
-      [TEX_W - 1 - pad, TEX_H - 1 - pad],
-    ];
-    let br = 0;
-    let bg = 0;
-    let bb = 0;
-    for (const [cx, cy] of corners) {
-      const i = (cy * TEX_W + cx) * 4;
-      br += d[i];
-      bg += d[i + 1];
-      bb += d[i + 2];
-    }
-    br /= corners.length;
-    bg /= corners.length;
-    bb /= corners.length;
-    const isCream = (i: number): boolean =>
-      Math.max(Math.abs(d[i] - br), Math.abs(d[i + 1] - bg), Math.abs(d[i + 2] - bb)) < 36;
-
-    // 从边界向内泛洪去底（保留角色内部白色/肤色）
-    const visited = new Uint8Array(TEX_W * TEX_H);
-    const stack: number[] = [];
-    const tryPush = (x: number, y: number): void => {
-      if (x < 0 || y < 0 || x >= TEX_W || y >= TEX_H) return;
-      const p = y * TEX_W + x;
-      if (visited[p]) return;
-      const i = p * 4;
-      if (d[i + 3] === 0 || isCream(i)) {
-        visited[p] = 1;
-        stack.push(p);
-      }
-    };
-    for (let x = 0; x < TEX_W; x++) {
-      tryPush(x, 0);
-      tryPush(x, TEX_H - 1);
-    }
-    for (let y = 0; y < TEX_H; y++) {
-      tryPush(0, y);
-      tryPush(TEX_W - 1, y);
-    }
-    while (stack.length > 0) {
-      const p = stack.pop() as number;
-      d[p * 4 + 3] = 0;
-      const x = p % TEX_W;
-      const y = (p / TEX_W) | 0;
-      tryPush(x + 1, y);
-      tryPush(x - 1, y);
-      tryPush(x, y + 1);
-      tryPush(x, y - 1);
-    }
-
-    // 清掉紧贴透明区的亮色毛边（两轮）
-    for (let pass = 0; pass < 2; pass++) {
-      const remove: number[] = [];
-      for (let y = 1; y < TEX_H - 1; y++) {
-        for (let x = 1; x < TEX_W - 1; x++) {
-          const i = (y * TEX_W + x) * 4;
-          if (d[i + 3] === 0) continue;
-          const avg = (d[i] + d[i + 1] + d[i + 2]) / 3;
-          if (avg < 120) continue;
-          const neighbors = [
-            (y * TEX_W + x + 1) * 4,
-            (y * TEX_W + x - 1) * 4,
-            ((y + 1) * TEX_W + x) * 4,
-            ((y - 1) * TEX_W + x) * 4,
-          ];
-          if (neighbors.some((q) => d[q + 3] === 0)) remove.push(i);
-        }
-      }
-      for (const i of remove) d[i + 3] = 0;
-    }
-
-    // 2px 描边层：非实心像素半径 2px 内存在角色像素则填 #212F3B
-    const outData = new Uint8ClampedArray(TEX_W * TEX_H * 4);
-    const R = 2;
-    for (let y = 0; y < TEX_H; y++) {
-      for (let x = 0; x < TEX_W; x++) {
-        const i = (y * TEX_W + x) * 4;
-        if (d[i + 3] >= 128) continue;
-        let hit = false;
-        for (let oy = -R; oy <= R && !hit; oy++) {
-          for (let ox = -R; ox <= R; ox++) {
-            if (ox * ox + oy * oy > 4.3) continue;
-            const nx = x + ox;
-            const ny = y + oy;
-            if (nx < 0 || ny < 0 || nx >= TEX_W || ny >= TEX_H) continue;
-            if (d[(ny * TEX_W + nx) * 4 + 3] >= 128) {
-              hit = true;
-              break;
-            }
-          }
-        }
-        if (hit) {
-          outData[i] = OUTLINE_COLOR.r;
-          outData[i + 1] = OUTLINE_COLOR.g;
-          outData[i + 2] = OUTLINE_COLOR.b;
-          outData[i + 3] = 255;
-        }
-      }
-    }
-
-    const charCanvas = document.createElement('canvas');
-    charCanvas.width = TEX_W;
-    charCanvas.height = TEX_H;
-    const cctx = charCanvas.getContext('2d');
-    if (!cctx) return;
-    cctx.putImageData(imgData, 0, 0);
-
-    const outCanvas = document.createElement('canvas');
-    outCanvas.width = TEX_W;
-    outCanvas.height = TEX_H;
-    const octx = outCanvas.getContext('2d');
-    if (!octx) return;
-    octx.putImageData(new ImageData(outData, TEX_W, TEX_H), 0, 0);
-    octx.drawImage(charCanvas, 0, 0);
-
-    this.textures.addCanvas(targetKey, outCanvas);
+  /** 切换方向/帧纹理（仅变化时重设） */
+  private applyCharVisual(facing: Facing, frame: number): void {
+    if (this.charDir === facing && this.charFrame === frame) return;
+    this.charSprite.setTexture(`hero-${facing}`, frame);
+    this.charDir = facing;
+    this.charFrame = frame;
   }
 
   private drawDashedPolyline(
@@ -426,10 +303,11 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     this.player.x = x;
     this.player.y = y;
     this.facing = facing;
+    this.walkFrameTime = 0;
     this.vx = 0;
     this.vy = 0;
     this.charRoot.setPosition(x, y);
-    this.charSprite.setTexture(`char-${facing}`);
+    this.applyCharVisual(facing, 0);
     this.reportedProx = false;
     if (snapCamera) this.snapCamera();
   }
@@ -517,7 +395,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     }
     if (next !== this.facing) {
       this.facing = next;
-      this.charSprite.setTexture(`char-${next}`);
+      this.walkFrameTime = 0;
     }
   }
 
@@ -552,28 +430,41 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     const reduced = this.host.isReducedMotion();
     const speed = Math.hypot(this.vx, this.vy);
     const ratio = Math.min(1, speed / MOVE_SPEED);
+    const moving = ratio > 0.06 && allowed;
+    const side = this.facing === 'left' || this.facing === 'right';
 
     let bob = 0;
+    let frame = 0;
     if (!reduced) {
-      if (ratio > 0.06) {
-        // 行走：约 2.4 次/秒起伏，幅度 2px
-        bob = -Math.abs(Math.sin(this.t * Math.PI * 2 * 2.4)) * 2 * ratio;
+      if (moving) {
+        if (side) {
+          // 左右：A/B 两帧交替（约 9fps）
+          this.walkFrameTime += dt;
+          frame = Math.floor(this.walkFrameTime * CHAR_WALK_FPS) % 2;
+        } else {
+          // 正面/背面：B 帧为占位（朝向错误），只用 A 帧 + 引擎起伏
+          bob = -Math.abs(Math.sin(this.t * Math.PI * 2 * 2.4)) * 2 * ratio;
+        }
         this.wheelAngle += dt * Math.max(0.6, speed) * 0.065;
       } else {
         // 待机：轻微呼吸
+        this.walkFrameTime = 0;
         bob = Math.sin(this.t * Math.PI * 2 * 1.1) * 0.8;
       }
+    } else {
+      this.walkFrameTime = 0;
     }
+    this.applyCharVisual(this.facing, frame);
     this.charSprite.y = bob;
     this.spokes.y = bob * 0.6;
     this.spokes.clear();
-    if (reduced || ratio <= 0.06 || !allowed) return;
+    if (reduced || !moving) return;
 
-    const alpha = 0.24 + 0.36 * ratio;
-    this.spokes.lineStyle(1.15, 0x212f3b, alpha);
+    const alpha = 0.16 + 0.26 * ratio;
+    this.spokes.lineStyle(1.1, 0x212f3b, alpha);
     for (const hub of SPOKE_HUBS[this.facing]) {
-      for (let k = 0; k < 6; k++) {
-        const ang = this.wheelAngle + (k * Math.PI) / 6;
+      for (let k = 0; k < 4; k++) {
+        const ang = this.wheelAngle + (k * Math.PI) / 4;
         const ex = Math.cos(ang) * hub.rx;
         const ey = Math.sin(ang) * hub.ry;
         this.spokes.lineBetween(hub.x - ex, hub.y - ey, hub.x + ex, hub.y + ey);
