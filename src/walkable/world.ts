@@ -7,6 +7,9 @@ export interface Point {
   y: number;
 }
 
+export type FrictionId = 'F1' | 'F2' | 'F3' | 'F4' | 'F5' | 'F6';
+export type ChoiceKey = 'A' | 'B';
+
 export const VIEW_W = 1280;
 export const VIEW_H = 720;
 export const WORLD_W = 2560;
@@ -41,6 +44,85 @@ export const F1_FRONT_COS = Math.cos((80 * Math.PI) / 180); // 160° 扇形半�
 export const STEP_BOTTOM: Point = { x: 1130, y: 700 };
 /** B 选项结束后：楼侧通道出口（接回小区路） */
 export const SIDE_EXIT: Point = { x: 960, y: 835 };
+
+// F2–F6 锚点与正面朝向（沿用背景上的既有道具/区域，不新增地图）
+/** F2 小区正门缘石坡道：台阶下方左侧、路缘石上方地砖窄带 */
+export const F2_ANCHOR: Point = { x: 1035, y: 659 };
+export const F2_FRONT: Point = normalize({ x: 95, y: 41 });
+/** F3 B 口共享单车堵坡道：盲道坡口下方的路面上 */
+export const F3_ANCHOR: Point = { x: 1490, y: 1045 };
+export const F3_FRONT: Point = normalize({ x: -100, y: -30 });
+/** F4 A 口直梯停运：电梯亭门前 */
+export const F4_ANCHOR: Point = { x: 1712, y: 900 };
+export const F4_FRONT: Point = normalize({ x: -75, y: 25 });
+/** F4-B 换路后落点：站前 B 口 / 站厅入口侧 */
+export const F4B_LANDING: Point = { x: 1680, y: 940 };
+/** F5 站厅→站台升降平台停运：电梯亭右侧地砖（矢量占位设施） */
+export const F5_ANCHOR: Point = { x: 1810, y: 965 };
+export const F5_FRONT: Point = normalize({ x: -1, y: -0.08 });
+/** F6 侧门→B 口天桥/地下通道无坡道：楼侧出口旁的小区路（矢量占位设施） */
+export const F6_ANCHOR: Point = { x: 880, y: 925 };
+export const F6_FRONT: Point = normalize({ x: 80, y: -90 });
+
+/** F3 未清障前：盲道坡口（菱形，含与路缘的接缝）被占道单车堵住 */
+export const F3_RAMP_BLOCKER: readonly Point[] = [
+  { x: 1350, y: 905 },
+  { x: 1485, y: 830 },
+  { x: 1670, y: 915 },
+  { x: 1640, y: 970 },
+  { x: 1570, y: 985 },
+  { x: 1540, y: 1020 },
+  { x: 1420, y: 975 },
+];
+
+/** 动态路径提示（每个目标一段，玩家移动 120px 后淡出） */
+export const GUIDE_TO_F2: readonly Point[] = [
+  { x: 1130, y: 700 },
+  { x: 1080, y: 684 },
+  { x: 1035, y: 659 },
+];
+export const GUIDE_TO_F4: readonly Point[] = [
+  { x: 1035, y: 659 },
+  { x: 1150, y: 690 },
+  { x: 1324, y: 708 },
+  { x: 1428, y: 736 },
+  { x: 1588, y: 812 },
+  { x: 1626, y: 830 },
+  { x: 1712, y: 900 },
+];
+export const GUIDE_TO_F5_FROM_F4: readonly Point[] = [
+  { x: 1712, y: 900 },
+  { x: 1744, y: 905 },
+  { x: 1790, y: 935 },
+  { x: 1810, y: 965 },
+];
+export const GUIDE_TO_F5_FROM_F4B: readonly Point[] = [
+  { x: 1680, y: 940 },
+  { x: 1750, y: 946 },
+  { x: 1810, y: 965 },
+];
+export const GUIDE_TO_F5_FROM_F3: readonly Point[] = [
+  { x: 1490, y: 1045 },
+  { x: 1512, y: 985 },
+  { x: 1545, y: 930 },
+  { x: 1600, y: 902 },
+  { x: 1680, y: 920 },
+  { x: 1755, y: 945 },
+  { x: 1810, y: 965 },
+];
+export const GUIDE_TO_F6: readonly Point[] = [
+  { x: 960, y: 835 },
+  { x: 956, y: 858 },
+  { x: 918, y: 895 },
+  { x: 880, y: 925 },
+];
+export const GUIDE_TO_F3: readonly Point[] = [
+  { x: 880, y: 925 },
+  { x: 1100, y: 940 },
+  { x: 1300, y: 955 },
+  { x: 1400, y: 1010 },
+  { x: 1490, y: 1045 },
+];
 
 /** 终点触发区：地铁口电梯门前地砖上 96×64（门中心约 x=1712） */
 export const TRIGGER_RECT = { x: 1664, y: 868, w: 96, h: 64 } as const;
@@ -86,9 +168,9 @@ export const ROAD_POLY: readonly Point[] = [
   { x: 1493, y: 846 },
   { x: 1654, y: 925 },
   { x: 1525, y: 1004 },
-  { x: 1578, y: 954 },
-  { x: 1680, y: 982 },
-  { x: 1830, y: 1022 },
+  // 路缘右段留出路缘石厚度：仅在盲道坡口（菱形）处与人行道连通，防止从右侧路缘绕过 F3
+  { x: 1555, y: 1032 },
+  { x: 1700, y: 1050 },
   { x: 1250, y: 1285 },
   { x: 282, y: 800 },
 ];
@@ -204,12 +286,13 @@ export function pointInPoly(px: number, py: number, poly: readonly Point[]): boo
   return inside;
 }
 
-/** 单点是否位于可行走区域（stepsOpen 表示 F1 已解决、台阶可通行） */
-export function isWalkablePoint(px: number, py: number, stepsOpen: boolean): boolean {
+/** 单点是否位于可行走区域（stepsOpen：F1 已解决台阶可通行；rampOpen：F3 已清障坡口可通行） */
+export function isWalkablePoint(px: number, py: number, stepsOpen: boolean, rampOpen = true): boolean {
   if (px < 0 || py < 0 || px > WORLD_W || py > WORLD_H) return false;
   for (const blocker of BLOCKERS) {
     if (pointInPoly(px, py, blocker)) return false;
   }
+  if (!rampOpen && pointInPoly(px, py, F3_RAMP_BLOCKER)) return false;
   if (pointInPoly(px, py, PLATFORM_POLY)) return true;
   if (pointInPoly(px, py, ROAD_POLY)) return true;
   if (pointInPoly(px, py, SIDEWALK_POLY)) return true;
@@ -230,31 +313,51 @@ const FOOT_SAMPLES: readonly (readonly [number, number])[] = [
 ];
 
 /** 脚底碰撞盒（24×16）是否完全落在可行走区域内 */
-export function canStand(x: number, y: number, stepsOpen: boolean): boolean {
+export function canStand(x: number, y: number, stepsOpen: boolean, rampOpen = true): boolean {
   for (const [ox, oy] of FOOT_SAMPLES) {
-    if (!isWalkablePoint(x + ox, y + oy, stepsOpen)) return false;
+    if (!isWalkablePoint(x + ox, y + oy, stepsOpen, rampOpen)) return false;
   }
   return true;
 }
 
 export interface Proximity {
+  pointId: FrictionId | null;
   dist: number;
   near80: boolean;
   front56: boolean;
 }
 
-export function getF1Proximity(x: number, y: number): Proximity {
-  const dx = x - F1_ANCHOR.x;
-  const dy = y - F1_ANCHOR.y;
+export const EMPTY_PROXIMITY: Proximity = {
+  pointId: null,
+  dist: Infinity,
+  near80: false,
+  front56: false,
+};
+
+/** 统一触发：距锚点 80px 提示；56px 且位于正面 160° 扇形内自动打开 */
+export function getPointProximity(
+  pointId: FrictionId,
+  anchor: Point,
+  front: Point,
+  x: number,
+  y: number,
+): Proximity {
+  const dx = x - anchor.x;
+  const dy = y - anchor.y;
   const dist = Math.hypot(dx, dy);
   const len = dist || 1;
-  const dot = (dx / len) * F1_FRONT.x + (dy / len) * F1_FRONT.y;
+  const dot = (dx / len) * front.x + (dy / len) * front.y;
   const inFront = dist < 1 || dot >= F1_FRONT_COS;
   return {
+    pointId,
     dist,
     near80: dist <= F1_HINT_RADIUS,
     front56: dist <= F1_AUTO_RADIUS && inFront,
   };
+}
+
+export function getF1Proximity(x: number, y: number): Proximity {
+  return getPointProximity('F1', F1_ANCHOR, F1_FRONT, x, y);
 }
 
 export function inTriggerRect(x: number, y: number): boolean {

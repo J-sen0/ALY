@@ -1,23 +1,23 @@
 // 「可操控等距切片」Phaser 场景：
 // 背景整图 + 多边形可行走区域 + 角色（4 方向 2 帧精灵图：全部 A/B 行走帧交替）
-// + 加减速与滑动碰撞 + 轻微跟随镜头 + F1 标记 / 地铁口脉冲环 / 低调路径提示。
+// + 加减速与滑动碰撞 + 轻微跟随镜头 + F1–F6 锚点/路径提示/道具视觉状态。
 import Phaser from 'phaser';
-import type { Facing, WalkHost, WalkSceneApi, ScreenPoint } from './types';
+import type { Facing, MarkerState, WalkHost, WalkSceneApi, ScreenPoint } from './types';
+import { POINT_GEO } from './frictions';
 import {
   CAM_DEAD_W,
   CAM_DEAD_H,
   CAM_FOLLOW_RATE,
-  F1_ANCHOR,
-  GUIDE_PATH,
+  EMPTY_PROXIMITY,
   MOVE_SPEED,
   SPAWN,
-  TRIGGER_CENTER,
   WORLD_H,
   WORLD_W,
   canStand,
   clampCameraCenter,
-  getF1Proximity,
-  inTriggerRect,
+  getPointProximity,
+  type ChoiceKey,
+  type FrictionId,
   type Point,
 } from './world';
 
@@ -49,8 +49,8 @@ const SLIDE_ANGLES_DEG = [15, 30, 45, 60, 75, 85] as const; // 斜向撞墙时�
 const AMBER = 0xffc42f;
 const GUIDE_ORANGE = 0xfaa41a;
 const DEST_TEAL = 0x57aeb3;
-const DEST_BLUE = 0x1685c8;
 const INK = 0x182c47;
+const PAPER = 0xfff8ea;
 
 interface Hub {
   x: number;
@@ -137,6 +137,26 @@ const OCCLUDERS: readonly Occluder[] = [
   },
 ];
 
+/** 各摩擦点标签相对锚点的位置（避开角色与遮挡） */
+const MARKER_LABEL_OFFSET: Record<FrictionId, Point> = {
+  F1: { x: 0, y: 40 },
+  F2: { x: 6, y: 46 },
+  F3: { x: 0, y: 46 },
+  F4: { x: 0, y: 46 },
+  F5: { x: 0, y: 46 },
+  F6: { x: -6, y: 46 },
+};
+
+interface MarkerView {
+  ringRoot: Phaser.GameObjects.Container;
+  ring: Phaser.GameObjects.Ellipse;
+  chipRoot: Phaser.GameObjects.Container;
+  chip: Phaser.GameObjects.Graphics;
+  label: Phaser.GameObjects.Text;
+  tween?: Phaser.Tweens.Tween;
+  state: MarkerState;
+}
+
 export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   private readonly host: WalkHost;
 
@@ -144,8 +164,9 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   private facing: Facing = 'front';
   private vx = 0;
   private vy = 0;
-  private f1Resolved = false;
-  private destinationNotified = false;
+  private stepsOpen = false;
+  private rampOpen = false;
+  private activeTarget: { pointId: FrictionId; anchor: Point; front: Point } | null = null;
   private reportedProx = false;
 
   private camCenter: Point = { x: SPAWN.x, y: SPAWN.y };
@@ -158,14 +179,18 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   private loadFailed: string[] = [];
   private guideFadeDist = 0;
   private guideFading = false;
+  private guideActive = false;
 
   private charRoot!: Phaser.GameObjects.Container;
   private charSprite!: Phaser.GameObjects.Image;
   private spokes!: Phaser.GameObjects.Graphics;
-  private f1Marker!: Phaser.GameObjects.Container;
-  private f1Pulse?: Phaser.Tweens.Tween;
-  private triggerRing!: Phaser.GameObjects.Ellipse;
   private guideGfx!: Phaser.GameObjects.Graphics;
+  private decalGfx!: Phaser.GameObjects.Graphics;
+  private markers = new Map<FrictionId, MarkerView>();
+  private f3Bikes?: Phaser.GameObjects.Container;
+  private f3Parked?: Phaser.GameObjects.Container;
+  private f4SideDoorGfx?: Phaser.GameObjects.Graphics;
+  private npcCue?: Phaser.GameObjects.Container;
 
   constructor(host: WalkHost) {
     super('WalkScene');
@@ -204,9 +229,10 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       .setDepth(0);
 
     this.createOccluders();
+    this.decalGfx = this.add.graphics().setDepth(1);
     this.createGuide();
-    this.createTrigger();
-    this.createF1Marker();
+    this.createPointProps();
+    this.createMarkers();
     this.createCharacter();
 
     this.placePlayer(SPAWN.x, SPAWN.y, 'front', true);
@@ -341,23 +367,19 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       ctx.beginPath();
       ctx.ellipse(420, 1000, 230, 52, 0, 0, Math.PI * 2);
       ctx.fill();
-      // 大轮
       ctx.strokeStyle = '#212F3B';
       ctx.lineWidth = 38;
       ctx.beginPath();
       ctx.arc(420, 770, 165, 0, Math.PI * 2);
       ctx.stroke();
-      // 小轮
       ctx.fillStyle = '#223440';
       ctx.beginPath();
       ctx.arc(268, 938, 48, 0, Math.PI * 2);
       ctx.fill();
-      // 身体
       ctx.fillStyle = '#759EBB';
       ctx.beginPath();
       ctx.roundRect(335, 500, 170, 250, 46);
       ctx.fill();
-      // 头
       ctx.fillStyle = '#FDD7C2';
       ctx.beginPath();
       ctx.arc(420, 410, 72, 0, Math.PI * 2);
@@ -415,89 +437,225 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   }
 
   // ---------------------------------------------------------------------------
-  // 场景对象
+  // 场景对象：引导线 / 点位标记 / 道具视觉状态
   // ---------------------------------------------------------------------------
   private createGuide(): void {
     this.guideGfx = this.add.graphics().setDepth(1);
-    this.guideGfx.setAlpha(0);
-    // 低调路径提示：短虚线、偏细、半透明；解决 F1 后出现，玩家移动一段距离后淡出
-    this.drawDashedPolyline(this.guideGfx, GUIDE_PATH, 4, GUIDE_ORANGE, 0.75, 10, 12);
+    this.guideGfx.setVisible(false);
   }
 
-  private createTrigger(): void {
-    // 地面脉冲环在角色/道具之下，文字标签在遮挡层之上，避免被电梯亭遮挡层盖住
-    const ringRoot = this.add.container(TRIGGER_CENTER.x, TRIGGER_CENTER.y).setDepth(3);
-    this.triggerRing = this.add.ellipse(0, 0, 96, 64, DEST_TEAL, 0.22);
-    this.triggerRing.setStrokeStyle(3, DEST_BLUE, 0.95);
-    const inner = this.add.ellipse(0, 0, 62, 40, 0, 0);
-    inner.setStrokeStyle(2, DEST_TEAL, 0.85);
-    ringRoot.add([this.triggerRing, inner]);
+  private createMarkers(): void {
+    const ids: FrictionId[] = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6'];
+    for (const id of ids) {
+      const geo = POINT_GEO[id];
+      const ringRoot = this.add.container(geo.anchor.x, geo.anchor.y).setDepth(3);
+      const ring = this.add.ellipse(0, 6, 80, 44, GUIDE_ORANGE, 0.2);
+      ring.setStrokeStyle(3, GUIDE_ORANGE, 0.95);
+      ringRoot.add(ring);
 
-    const chipRoot = this.add.container(TRIGGER_CENTER.x, TRIGGER_CENTER.y).setDepth(1400);
-    const chipBg = this.add.graphics();
-    chipBg.fillStyle(DEST_BLUE, 0.96);
-    chipBg.fillRoundedRect(-42, -78, 84, 28, 8);
-    chipBg.lineStyle(2, 0xffffff, 0.92);
-    chipBg.strokeRoundedRect(-42, -78, 84, 28, 8);
-    const chipText = this.add
-      .text(0, -64, '地铁口', {
-        fontFamily: FONT_FAMILY,
-        fontSize: '15px',
-        fontStyle: 'bold',
-        color: '#ffffff',
-      })
-      .setOrigin(0.5, 0.5);
-    chipRoot.add([chipBg, chipText]);
+      const off = MARKER_LABEL_OFFSET[id];
+      const chipRoot = this.add.container(geo.anchor.x + off.x, geo.anchor.y + off.y).setDepth(1400);
+      const chip = this.add.graphics();
+      const label = this.add
+        .text(0, 0, '', {
+          fontFamily: FONT_FAMILY,
+          fontSize: '14px',
+          fontStyle: 'bold',
+          color: '#182c47',
+        })
+        .setOrigin(0.5, 0.5);
+      chipRoot.add([chip, label]);
 
-    if (!this.host.isReducedMotion()) {
-      this.tweens.add({
-        targets: this.triggerRing,
-        scaleX: { from: 0.9, to: 1.14 },
-        scaleY: { from: 0.9, to: 1.14 },
-        alpha: { from: 0.9, to: 0.35 },
-        duration: 1100,
-        yoyo: true,
-        repeat: -1,
-        ease: 'Sine.easeInOut',
-      });
+      ringRoot.setVisible(false);
+      chipRoot.setVisible(false);
+      this.markers.set(id, { ringRoot, ring, chipRoot, chip, label, state: 'hidden' });
     }
   }
 
-  private createF1Marker(): void {
-    const root = this.add.container(F1_ANCHOR.x, F1_ANCHOR.y).setDepth(5);
-    const pulse = this.add.ellipse(0, 6, 80, 44, GUIDE_ORANGE, 0.2);
-    pulse.setStrokeStyle(3, GUIDE_ORANGE, 0.95);
+  private reshapeMarkerChip(view: MarkerView, active: boolean): void {
+    const w = Math.max(84, Math.ceil(view.label.width) + 24);
+    const h = 30;
+    view.chip.clear();
+    view.chip.fillStyle(active ? AMBER : PAPER, active ? 1 : 0.97);
+    view.chip.fillRoundedRect(-w / 2, -h / 2, w, h, 9);
+    view.chip.lineStyle(2.5, active ? INK : DEST_TEAL, 1);
+    view.chip.strokeRoundedRect(-w / 2, -h / 2, w, h, 9);
+    view.label.setColor(active ? '#182c47' : '#1d4455');
+  }
 
-    // 标签放在台阶面下方，避开从平台靠近的角色
-    const chip = this.add.graphics();
-    chip.fillStyle(AMBER, 1);
-    chip.fillRoundedRect(-47, 24, 94, 32, 9);
-    chip.lineStyle(2.5, INK, 1);
-    chip.strokeRoundedRect(-47, 24, 94, 32, 9);
-    const label = this.add
-      .text(0, 40, 'F1 · 台阶', {
-        fontFamily: FONT_FAMILY,
-        fontSize: '15px',
-        fontStyle: 'bold',
-        color: '#182c47',
-      })
-      .setOrigin(0.5, 0.5);
+  private createPointProps(): void {
+    // F3：坡口上 3 辆占道矢量单车（与背景 3 辆合计 6 辆，堵住坡道与盲道）
+    const bikes = this.add.container(0, 0).setDepth(966);
+    const bikeSpecs: Array<[number, number, number, number]> = [
+      [1455, 930, 0xffb832, 1.05],
+      [1512, 902, 0x4fb2ee, 0.98],
+      [1568, 938, 0xff8a1f, 1.02],
+    ];
+    for (const [x, y, color, scale] of bikeSpecs) {
+      this.drawBike(bikes, x, y, color, scale);
+    }
+    this.f3Bikes = bikes;
 
-    root.add([pulse, chip, label]);
-    this.f1Marker = root;
+    // F3 清障后：2 辆停在路侧不挡道的位置
+    const parked = this.add.container(0, 0).setDepth(920).setVisible(false);
+    this.drawBike(parked, 1228, 906, 0xffb832, 0.82, 0.8);
+    this.drawBike(parked, 1272, 922, 0x4fb2ee, 0.8, 0.8);
+    this.f3Parked = parked;
 
+    // F4：A 口直梯停运——门底斜纹维护带 + 琥珀灯（持续存在，不因解决而撤掉）
+    const outage = this.add.graphics().setDepth(805);
+    // 斜纹带
+    outage.fillStyle(INK, 0.92);
+    outage.fillPoints(
+      [
+        new Phaser.Geom.Point(1668, 812),
+        new Phaser.Geom.Point(1768, 852),
+        new Phaser.Geom.Point(1760, 876),
+        new Phaser.Geom.Point(1660, 836),
+      ],
+      true,
+    );
+    outage.fillStyle(AMBER, 0.95);
+    for (let i = 0; i < 6; i++) {
+      const t = i / 6;
+      const x1 = 1672 + t * 88;
+      const y1 = 818 + t * 35;
+      outage.fillPoints(
+        [
+          new Phaser.Geom.Point(x1, y1),
+          new Phaser.Geom.Point(x1 + 7, y1 + 2.8),
+          new Phaser.Geom.Point(x1 - 5, y1 + 27),
+          new Phaser.Geom.Point(x1 - 12, y1 + 24),
+        ],
+        true,
+      );
+    }
+    // 琥珀灯
+    const glow = this.add.ellipse(1772, 772, 34, 34, AMBER, 0.32).setDepth(804);
+    const lamp = this.add.ellipse(1772, 772, 15, 15, 0xffe08a, 1).setDepth(805);
+    lamp.setStrokeStyle(2.5, INK, 1);
     if (!this.host.isReducedMotion()) {
-      this.f1Pulse = this.tweens.add({
-        targets: pulse,
-        scaleX: { from: 0.86, to: 1.22 },
-        scaleY: { from: 0.86, to: 1.22 },
-        alpha: { from: 0.95, to: 0.3 },
+      this.tweens.add({
+        targets: glow,
+        alpha: { from: 0.18, to: 0.55 },
+        scaleX: { from: 0.9, to: 1.16 },
+        scaleY: { from: 0.9, to: 1.16 },
         duration: 950,
         yoyo: true,
         repeat: -1,
         ease: 'Sine.easeInOut',
       });
     }
+
+    // F4-A：侧门通道打开后的小提示（解决后显示）
+    const sideDoor = this.add.graphics().setDepth(806).setVisible(false);
+    sideDoor.lineStyle(4, DEST_TEAL, 0.85);
+    sideDoor.lineBetween(1648, 878, 1612, 908);
+    sideDoor.lineBetween(1612, 908, 1584, 942);
+    this.f4SideDoorGfx = sideDoor;
+
+    // F5：站厅升降平台（矢量占位：停用标识 + 关闭的双门 + 轮椅图标）
+    const lift = this.add.container(1862, 936).setDepth(945);
+    const liftG = this.add.graphics();
+    liftG.fillStyle(INK, 0.16);
+    liftG.fillEllipse(0, 22, 56, 16);
+    liftG.fillStyle(0x7fb7bd, 1);
+    liftG.fillRoundedRect(-25, -32, 50, 56, 8);
+    liftG.lineStyle(2.5, INK, 1);
+    liftG.strokeRoundedRect(-25, -32, 50, 56, 8);
+    liftG.fillStyle(0x3c7077, 1);
+    liftG.fillRect(-17, -21, 15, 36);
+    liftG.fillRect(2, -21, 15, 36);
+    liftG.fillStyle(AMBER, 1);
+    liftG.fillCircle(0, -26, 4.5);
+    // 虚线占位边框
+    liftG.lineStyle(1.5, INK, 0.45);
+    for (let k = 0; k < 12; k++) {
+      const a1 = (k / 12) * Math.PI * 2;
+      const a2 = ((k + 0.55) / 12) * Math.PI * 2;
+      liftG.beginPath();
+      liftG.arc(0, -2, 37, a1, a2);
+      liftG.strokePath();
+    }
+    const liftLabel = this.add
+      .text(0, 36, '升降平台', {
+        fontFamily: FONT_FAMILY,
+        fontSize: '12px',
+        fontStyle: 'bold',
+        color: '#182c47',
+        backgroundColor: '#FFF8EA',
+        padding: { x: 5, y: 2 },
+      })
+      .setOrigin(0.5, 0.5);
+    lift.add([liftG, liftLabel]);
+
+    // F6：侧门天桥/地下通道台阶（矢量占位：三级台阶 + 扶手，无坡道）
+    const bridge = this.add.container(806, 886).setDepth(884);
+    const bg = this.add.graphics();
+    bg.fillStyle(INK, 0.16);
+    bg.fillEllipse(0, 22, 78, 20);
+    for (let i = 0; i < 3; i++) {
+      bg.fillStyle(0xe9d6ba, 1);
+      bg.fillRoundedRect(-30 + i * 11, 2 - i * 11, 42, 16, 3);
+      bg.lineStyle(2, INK, 0.95);
+      bg.strokeRoundedRect(-30 + i * 11, 2 - i * 11, 42, 16, 3);
+    }
+    bg.lineStyle(3, INK, 0.9);
+    bg.lineBetween(26, -24, 26, 8);
+    bg.lineBetween(26, -24, 0, -34);
+    bg.lineBetween(0, -34, -26, -24);
+    bg.lineBetween(-26, -24, -26, -8);
+    // 虚线占位边框
+    bg.lineStyle(1.5, INK, 0.45);
+    for (let k = 0; k < 14; k++) {
+      const a1 = (k / 14) * Math.PI * 2;
+      const a2 = ((k + 0.55) / 14) * Math.PI * 2;
+      bg.beginPath();
+      bg.arc(0, -8, 42, a1, a2);
+      bg.strokePath();
+    }
+    const bridgeLabel = this.add
+      .text(0, 37, '天桥台阶', {
+        fontFamily: FONT_FAMILY,
+        fontSize: '12px',
+        fontStyle: 'bold',
+        color: '#182c47',
+        backgroundColor: '#FFF8EA',
+        padding: { x: 5, y: 2 },
+      })
+      .setOrigin(0.5, 0.5);
+    bridge.add([bg, bridgeLabel]);
+  }
+
+  private drawBike(
+    parent: Phaser.GameObjects.Container,
+    x: number,
+    y: number,
+    color: number,
+    scale: number,
+    alpha = 1,
+  ): void {
+    const g = this.add.graphics().setAlpha(alpha);
+    g.fillStyle(INK, 0.14);
+    g.fillEllipse(x, y + 18 * scale, 62 * scale, 12 * scale);
+    g.lineStyle(3.2, INK, 0.95);
+    const r = 14 * scale;
+    g.strokeCircle(x - 18 * scale, y, r);
+    g.strokeCircle(x + 18 * scale, y, r);
+    g.lineStyle(3, color, 0.98);
+    g.lineBetween(x - 18 * scale, y, x - 2 * scale, y - 16 * scale);
+    g.lineBetween(x - 2 * scale, y - 16 * scale, x + 14 * scale, y - 2 * scale);
+    g.lineBetween(x - 18 * scale, y, x + 2 * scale, y);
+    g.lineBetween(x + 2 * scale, y, x + 18 * scale, y);
+    g.lineBetween(x + 14 * scale, y - 2 * scale, x + 18 * scale, y);
+    g.lineBetween(x - 2 * scale, y - 16 * scale, x + 4 * scale, y - 22 * scale);
+    g.lineBetween(x + 4 * scale, y - 22 * scale, x + 11 * scale, y - 22 * scale);
+    // 车筐
+    g.fillStyle(color, 0.95);
+    g.fillRoundedRect(x + 12 * scale, y - 24 * scale, 15 * scale, 11 * scale, 3);
+    g.lineStyle(2, INK, 0.95);
+    g.strokeRoundedRect(x + 12 * scale, y - 24 * scale, 15 * scale, 11 * scale, 3);
+    parent.add(g);
   }
 
   private createCharacter(): void {
@@ -548,12 +706,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       while (dist < len && guard++ < 400) {
         const step = Math.min(remain, len - dist);
         if (drawing) {
-          g.lineBetween(
-            a.x + ux * dist,
-            a.y + uy * dist,
-            a.x + ux * (dist + step),
-            a.y + uy * (dist + step),
-          );
+          g.lineBetween(a.x + ux * dist, a.y + uy * dist, a.x + ux * (dist + step), a.y + uy * (dist + step));
         }
         dist += step;
         remain -= step;
@@ -565,28 +718,236 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     }
   }
 
+  /** 短暂出现的协助 NPC（路人 / 保安店员 / 工作人员），1.6s 后淡出离开 */
+  private showNpcCue(label: string, x: number, y: number, color = 0x759ebb): void {
+    this.npcCue?.destroy();
+    const root = this.add.container(x, y).setDepth(y + 60);
+    const shadow = this.add.ellipse(0, 2, 40, 12, INK, 0.2);
+    const body = this.add.ellipse(0, -22, 26, 40, color, 1);
+    body.setStrokeStyle(2.5, INK, 1);
+    const head = this.add.ellipse(0, -52, 22, 22, 0xfdd7c2, 1);
+    head.setStrokeStyle(2.5, INK, 1);
+    const text = this.add
+      .text(0, -78, label, {
+        fontFamily: FONT_FAMILY,
+        fontSize: '13px',
+        fontStyle: 'bold',
+        color: '#182c47',
+        backgroundColor: '#FFF8EA',
+        padding: { x: 6, y: 3 },
+      })
+      .setOrigin(0.5, 0.5);
+    root.add([shadow, body, head, text]);
+    root.setAlpha(0);
+    this.npcCue = root;
+    const dur = this.host.isReducedMotion() ? 900 : 1500;
+    this.tweens.add({
+      targets: root,
+      alpha: { from: 0, to: 1 },
+      y: { from: y + 4, to: y },
+      duration: this.host.isReducedMotion() ? 1 : 180,
+      ease: 'Sine.easeOut',
+      onComplete: () => {
+        this.tweens.add({
+          targets: root,
+          alpha: 0,
+          duration: this.host.isReducedMotion() ? 1 : 320,
+          delay: Math.max(0, dur - 500),
+          onComplete: () => {
+            if (this.npcCue === root) this.npcCue = undefined;
+            root.destroy();
+          },
+        });
+      },
+    });
+  }
+
   // ---------------------------------------------------------------------------
   // 对外 API（WalkApp 调用）
   // ---------------------------------------------------------------------------
-  setF1Resolved(resolved: boolean): void {
-    if (this.f1Resolved === resolved) return;
-    this.f1Resolved = resolved;
-    this.f1Marker.setVisible(!resolved);
-    if (resolved) {
-      this.f1Pulse?.stop();
-      this.guideFadeDist = 0;
-      this.guideFading = false;
-      this.guideGfx.setVisible(true);
-      this.tweens.killTweensOf(this.guideGfx);
-      if (this.host.isReducedMotion()) {
-        this.guideGfx.setAlpha(0.65);
-      } else {
-        this.guideGfx.setAlpha(0);
-        this.tweens.add({ targets: this.guideGfx, alpha: 0.68, duration: 420, ease: 'Sine.easeOut' });
-      }
+  setStepsOpen(open: boolean): void {
+    this.stepsOpen = open;
+  }
+
+  setActiveTarget(pointId: FrictionId | null, anchor?: Point, front?: Point): void {
+    if (pointId && anchor && front) {
+      this.activeTarget = { pointId, anchor, front };
+    } else {
+      this.activeTarget = null;
     }
     this.reportedProx = false;
-    this.host.onProximity({ dist: Infinity, near80: false, front56: false });
+  }
+
+  setGuide(points: readonly Point[]): void {
+    this.tweens.killTweensOf(this.guideGfx);
+    this.guideGfx.clear();
+    this.guideFadeDist = 0;
+    this.guideFading = false;
+    if (points.length < 2) {
+      this.guideActive = false;
+      this.guideGfx.setVisible(false);
+      return;
+    }
+    this.drawDashedPolyline(this.guideGfx, points, 4, GUIDE_ORANGE, 0.75, 10, 12);
+    this.guideGfx.setVisible(true);
+    this.guideActive = true;
+    if (this.host.isReducedMotion()) {
+      this.guideGfx.setAlpha(0.65);
+    } else {
+      this.guideGfx.setAlpha(0);
+      this.tweens.add({ targets: this.guideGfx, alpha: 0.68, duration: 420, ease: 'Sine.easeOut' });
+    }
+  }
+
+  setMarker(pointId: FrictionId, state: MarkerState, label: string): void {
+    const view = this.markers.get(pointId);
+    if (!view) return;
+    view.tween?.stop();
+    view.tween = undefined;
+    view.state = state;
+    if (state === 'hidden') {
+      view.ringRoot.setVisible(false);
+      view.chipRoot.setVisible(false);
+      return;
+    }
+    view.ringRoot.setVisible(true);
+    view.chipRoot.setVisible(true);
+    const active = state === 'active';
+    view.label.setText(active ? label : `✓ ${label}`);
+    this.reshapeMarkerChip(view, active);
+    view.ring.setFillStyle(active ? GUIDE_ORANGE : DEST_TEAL, active ? 0.2 : 0.12);
+    view.ring.setStrokeStyle(3, active ? GUIDE_ORANGE : DEST_TEAL, active ? 0.95 : 0.85);
+    view.ring.setScale(1);
+    view.ring.setAlpha(active ? 0.95 : 0.85);
+    if (active && !this.host.isReducedMotion()) {
+      view.tween = this.tweens.add({
+        targets: view.ring,
+        scaleX: { from: 0.86, to: 1.22 },
+        scaleY: { from: 0.86, to: 1.22 },
+        alpha: { from: 0.95, to: 0.3 },
+        duration: 950,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.easeInOut',
+      });
+    }
+  }
+
+  resolvePointVisual(pointId: FrictionId, _choice: ChoiceKey, resolvedBy: string): void {
+    if (pointId === 'F2') {
+      if (resolvedBy === 'detour') {
+        // 沿人行道绕到下一个路口（路缘保持原样，不画"修好"效果）
+        this.drawDashedPolyline(
+          this.decalGfx,
+          [
+            { x: 1035, y: 659 },
+            { x: 1100, y: 686 },
+            { x: 1180, y: 706 },
+          ],
+          3,
+          DEST_TEAL,
+          0.5,
+          8,
+          9,
+        );
+      } else {
+        this.showNpcCue('路人', 1082, 632, 0x759ebb);
+      }
+    } else if (pointId === 'F3') {
+      this.rampOpen = true;
+      this.f3Bikes?.setVisible(false);
+      this.f3Parked?.setVisible(true);
+      if (resolvedBy === 'staff') {
+        this.showNpcCue('保安 / 店员', 1432, 992, 0x5b8fb9);
+      } else {
+        // 自己挪车：用虚线标出清出的坡道与盲道，不生成路人
+        this.drawDashedPolyline(
+          this.decalGfx,
+          [
+            { x: 1490, y: 1045 },
+            { x: 1512, y: 985 },
+            { x: 1545, y: 930 },
+            { x: 1600, y: 902 },
+          ],
+          3,
+          DEST_TEAL,
+          0.55,
+          8,
+          9,
+        );
+      }
+    } else if (pointId === 'F4') {
+      if (resolvedBy === 'wait_staff') {
+        this.f4SideDoorGfx?.setVisible(true);
+        this.showNpcCue('工作人员', 1658, 886, 0x57aeb3);
+      }
+    } else if (pointId === 'F5') {
+      if (resolvedBy === 'wait_staff') {
+        this.showNpcCue('工作人员', 1752, 932, 0x57aeb3);
+      } else {
+        // 走到站台另一端：地面虚线提示绕行方向
+        this.drawDashedPolyline(
+          this.decalGfx,
+          [
+            { x: 1810, y: 965 },
+            { x: 1868, y: 986 },
+            { x: 1902, y: 976 },
+          ],
+          3,
+          DEST_TEAL,
+          0.55,
+          8,
+          9,
+        );
+      }
+    } else if (pointId === 'F6') {
+      if (resolvedBy === 'zebra') {
+        // 地面斑马线高亮 + 绕行虚线（天桥保持原样）
+        for (let i = 0; i < 5; i++) {
+          this.drawRotRect(this.decalGfx, 1012 + i * 20, 1008 + i * 9, 12, 58, -0.42, 0xffffff, 0.82);
+        }
+        this.drawDashedPolyline(
+          this.decalGfx,
+          [
+            { x: 880, y: 925 },
+            { x: 1010, y: 1040 },
+            { x: 1140, y: 1010 },
+            { x: 1300, y: 990 },
+          ],
+          3,
+          DEST_TEAL,
+          0.55,
+          8,
+          9,
+        );
+      } else {
+        this.showNpcCue('路人', 958, 898, 0x759ebb);
+      }
+    }
+  }
+
+  private drawRotRect(
+    g: Phaser.GameObjects.Graphics,
+    cx: number,
+    cy: number,
+    w: number,
+    h: number,
+    angle: number,
+    color: number,
+    alpha: number,
+  ): void {
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    const pts = [
+      [-w / 2, -h / 2],
+      [w / 2, -h / 2],
+      [w / 2, h / 2],
+      [-w / 2, h / 2],
+    ].map(([x, y]) => new Phaser.Geom.Point(cx + x * cos - y * sin, cy + x * sin + y * cos));
+    g.fillStyle(color, alpha);
+    g.fillPoints(pts, true);
+    g.lineStyle(1.5, INK, 0.35);
+    g.strokePoints(pts, true);
   }
 
   placePlayer(x: number, y: number, facing: Facing, snapCamera = true): void {
@@ -618,7 +979,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   }
 
   // ---------------------------------------------------------------------------
-  // 帧更新：移动、碰撞、朝向、角色帧/轮辐动画、镜头、区域判定
+  // 帧更新：移动、碰撞、朝向、角色帧/轮辐动画、镜头、目标邻近判定
   // ---------------------------------------------------------------------------
   update(_time: number, delta: number): void {
     const dt = Math.min(delta / 1000, MAX_FRAME_DT);
@@ -649,7 +1010,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
 
       const dx = this.vx * dt;
       const dy = this.vy * dt;
-      const moved = this.moveWithSlide(dx, dy, this.f1Resolved);
+      const moved = this.moveWithSlide(dx, dy);
       if (moved > 0) {
         this.charRoot.setPosition(this.player.x, this.player.y);
         this.charRoot.setDepth(this.player.y + 0.01);
@@ -658,22 +1019,18 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     }
 
     this.updateCharacterAnim(dt, allowed);
+    // 即使处于面板 / 等待卡 / CG 锁定状态也继续收敛镜头，避免解锁后角色停在画面边缘或面板后方
+    this.updateCamera(dt, allowed);
 
     if (allowed) {
-      this.updateCamera(dt);
-
-      if (!this.f1Resolved) {
-        const prox = getF1Proximity(this.player.x, this.player.y);
+      if (this.activeTarget) {
+        const tgt = this.activeTarget;
+        const prox = getPointProximity(tgt.pointId, tgt.anchor, tgt.front, this.player.x, this.player.y);
         this.host.onProximity(prox);
         this.reportedProx = true;
       } else if (this.reportedProx) {
         this.reportedProx = false;
-        this.host.onProximity({ dist: Infinity, near80: false, front56: false });
-      }
-
-      if (!this.destinationNotified && inTriggerRect(this.player.x, this.player.y)) {
-        this.destinationNotified = true;
-        this.host.onReachDestination();
+        this.host.onProximity(EMPTY_PROXIMITY);
       }
     }
   }
@@ -685,7 +1042,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
    *   并按投影长度（×cos 夹角）前进，斜向撞任意角度的墙都能顺墙滑动、不粘住
    * - 所有方向都被挡住（角落）时保持原位，不强行推入
    */
-  private moveWithSlide(dx: number, dy: number, stepsOpen: boolean): number {
+  private moveWithSlide(dx: number, dy: number): number {
     const total = Math.hypot(dx, dy);
     if (total < 1e-4) return 0;
     const startX = this.player.x;
@@ -708,13 +1065,13 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     for (let i = 0; i < steps; i++) {
       const x = this.player.x;
       const y = this.player.y;
-      if (canStand(x + sx, y + sy, stepsOpen)) {
+      if (canStand(x + sx, y + sy, this.stepsOpen, this.rampOpen)) {
         this.player.x = x + sx;
         this.player.y = y + sy;
         continue;
       }
       for (const [cx, cy] of candidates) {
-        if (canStand(x + cx, y + cy, stepsOpen)) {
+        if (canStand(x + cx, y + cy, this.stepsOpen, this.rampOpen)) {
           this.player.x = x + cx;
           this.player.y = y + cy;
           break;
@@ -725,13 +1082,14 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   }
 
   private updateGuideFade(moved: number): void {
-    if (!this.f1Resolved || !this.guideGfx.visible || this.guideFading) return;
+    if (!this.guideActive || !this.guideGfx.visible || this.guideFading) return;
     this.guideFadeDist += moved;
     if (this.guideFadeDist < GUIDE_FADE_MOVE) return;
     this.guideFading = true;
     if (this.host.isReducedMotion()) {
       this.guideGfx.setAlpha(0);
       this.guideGfx.setVisible(false);
+      this.guideActive = false;
     } else {
       this.tweens.add({
         targets: this.guideGfx,
@@ -740,6 +1098,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
         ease: 'Sine.easeInOut',
         onComplete: () => {
           this.guideGfx.setVisible(false);
+          this.guideActive = false;
         },
       });
     }
@@ -758,17 +1117,25 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     }
   }
 
-  private updateCamera(dt: number): void {
+  private updateCamera(dt: number, allowed: boolean): void {
     const px = this.player.x;
     const py = this.player.y;
-    const halfW = CAM_DEAD_W / 2;
-    const halfH = CAM_DEAD_H / 2;
-    let tx = this.camCenter.x;
-    let ty = this.camCenter.y;
-    if (px > this.camCenter.x + halfW) tx = px - halfW;
-    else if (px < this.camCenter.x - halfW) tx = px + halfW;
-    if (py > this.camCenter.y + halfH) ty = py - halfH;
-    else if (py < this.camCenter.y - halfH) ty = py + halfH;
+    let tx: number;
+    let ty: number;
+    if (!allowed) {
+      // 面板 / 等待卡 / CG 期间把角色平滑收回到画面中央，避免被右侧面板或目标标签遮挡
+      tx = px;
+      ty = py;
+    } else {
+      const halfW = CAM_DEAD_W / 2;
+      const halfH = CAM_DEAD_H / 2;
+      tx = this.camCenter.x;
+      ty = this.camCenter.y;
+      if (px > this.camCenter.x + halfW) tx = px - halfW;
+      else if (px < this.camCenter.x - halfW) tx = px + halfW;
+      if (py > this.camCenter.y + halfH) ty = py - halfH;
+      else if (py < this.camCenter.y - halfH) ty = py + halfH;
+    }
 
     const clampedTarget = clampCameraCenter(tx, ty);
     if (this.host.isReducedMotion()) {
@@ -776,7 +1143,8 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       this.camCenter.x = clampedTarget.x;
       this.camCenter.y = clampedTarget.y;
     } else {
-      const k = 1 - Math.exp(-CAM_FOLLOW_RATE * dt);
+      const rate = allowed ? CAM_FOLLOW_RATE : 14;
+      const k = 1 - Math.exp(-rate * dt);
       this.camCenter.x += (clampedTarget.x - this.camCenter.x) * k;
       this.camCenter.y += (clampedTarget.y - this.camCenter.y) * k;
     }
