@@ -22,6 +22,8 @@ export interface WalkHost {
   isReducedMotion(): boolean;
   getMoveVector(): Point;
   isMovementAllowed(): boolean;
+  onLoadProgress(progress: number): void;
+  onLoadDegraded(failedKeys: readonly string[]): void;
   onSceneReady(scene: WalkSceneApi): void;
   onProximity(proximity: Proximity): void;
   onReachDestination(): void;

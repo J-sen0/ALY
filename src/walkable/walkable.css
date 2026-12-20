@@ -1,17 +1,28 @@
-/* 《一平方米》可操控等距切片：DOM 叠层样式（1280×720 逻辑画布，JS 等比缩放 #walk-ui） */
+/* 《一平方米》可操控等距切片：DOM 叠层样式（1280×720 逻辑画布，JS 等比缩放 #walk-ui）
+   色板 / 字体 / 圆角对齐 public/art/style-guide.md（D + E 风格） */
 
 #walk-root {
   --w-paper: #faf5e3;
   --w-paper-2: #fffdf6;
+  --w-paper-3: #efe6cf;
+  --w-select: #fff3cf;
   --w-ink: #182c47;
   --w-ink-2: #334155;
   --w-ink-3: #475569;
   --w-amber: #ffc42f;
   --w-teal: #57aeb3;
   --w-blue: #1685c8;
+  --w-guide: #faa41a;
+  --w-road: #c5b097;
+  --w-tile: #fbe9d1;
   --w-focus: #0b5fa5;
-  --wfont: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+  --w-r-sm: 8px;
+  --w-r-md: 12px;
+  --w-r-lg: 16px;
+  --w-r-pill: 999px;
+  --wfont: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
     "Noto Sans CJK SC", system-ui, sans-serif;
+  --wserif: "Noto Serif SC", "Songti SC", "STSong", "LXGW WenKai", "PingFang SC", serif;
   position: fixed;
   inset: 0;
   display: flex;
@@ -54,6 +65,7 @@
   height: 720px;
   transform-origin: top left;
   pointer-events: none;
+  font-family: var(--wfont);
   font-size: 14px;
   line-height: 1.4;
   color: var(--w-ink);
@@ -79,28 +91,43 @@
 }
 
 /* ---------------------------------------------------------------------------
-   顶部 HUD：左上紧凑横条（高约 36px），纸色半透明底 + 深色字
+   左上 HUD：四项计数器 + 当前目标 + 可折叠操作图例
 --------------------------------------------------------------------------- */
-.whud {
+.wleft {
   position: absolute;
   top: 14px;
   left: 14px;
   z-index: 60;
   display: flex;
-  align-items: center;
-  gap: 9px;
-  height: 36px;
-  padding: 0 13px;
-  background: rgba(250, 245, 227, 0.94);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.whud {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 520px;
+  padding: 8px 12px 9px;
+  background: rgba(250, 245, 227, 0.95);
   border: 2px solid var(--w-ink);
-  border-radius: 10px;
+  border-radius: var(--w-r-md);
   box-shadow: 0 2px 0 rgba(24, 44, 71, 0.28);
   color: var(--w-ink);
+  pointer-events: auto;
   transition: opacity 0.18s ease;
 }
 
 .whud.is-paused {
   opacity: 0.35;
+}
+
+.whud-counters {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 22px;
 }
 
 .whud-item {
@@ -113,7 +140,7 @@
 .whud-k {
   font-size: 12px;
   font-weight: 600;
-  color: #4a5568;
+  color: var(--w-ink-3);
 }
 
 .whud-v {
@@ -125,25 +152,142 @@
 
 .whud-sep {
   width: 1px;
-  height: 16px;
+  height: 15px;
   background: rgba(24, 44, 71, 0.25);
 }
 
+.wgoal-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  padding-top: 6px;
+  border-top: 1.5px solid rgba(24, 44, 71, 0.16);
+}
+
+.wgoal-label {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--w-ink);
+  color: var(--w-paper);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.wgoal-text {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--w-ink);
+  white-space: nowrap;
+}
+
+.wlegend-toggle {
+  margin-left: auto;
+  flex: none;
+  min-height: 24px;
+  padding: 2px 8px;
+  border: 1.5px solid var(--w-ink);
+  border-radius: var(--w-r-sm);
+  background: var(--w-paper-2);
+  color: var(--w-ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.wlegend-toggle:hover {
+  background: var(--w-select);
+}
+
+.wlegend-toggle:focus-visible {
+  outline: 3px solid var(--w-focus);
+  outline-offset: 2px;
+}
+
+.wlegend {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 4px 14px;
+  padding-top: 6px;
+  border-top: 1.5px dashed rgba(24, 44, 71, 0.18);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--w-ink-2);
+}
+
+.wlegend[hidden] {
+  display: none;
+}
+
+.wlegend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.wlegend kbd {
+  display: inline-block;
+  padding: 0 5px;
+  border: 1.5px solid rgba(24, 44, 71, 0.55);
+  border-radius: 5px;
+  background: var(--w-paper-2);
+  color: var(--w-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.wdot {
+  display: inline-block;
+  flex: none;
+  margin-right: 2px;
+}
+
+.wdot-guide {
+  width: 18px;
+  height: 0;
+  border-top: 3px dashed var(--w-guide);
+}
+
+.wdot-ring {
+  width: 12px;
+  height: 9px;
+  border: 2px solid var(--w-teal);
+  border-radius: 50%;
+}
+
+.wleft-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .whud-deltas {
-  position: absolute;
-  top: 57px;
-  left: 14px;
-  z-index: 62;
   display: flex;
   gap: 6px;
   pointer-events: none;
+}
+
+.whud-deltas:empty {
+  display: none;
 }
 
 .wdelta {
   display: inline-flex;
   align-items: center;
   padding: 3px 9px;
-  border-radius: 999px;
+  border-radius: var(--w-r-pill);
   border: 1.5px solid var(--w-ink);
   background: var(--w-amber);
   color: var(--w-ink);
@@ -173,14 +317,10 @@
 }
 
 .wpause {
-  position: absolute;
-  top: 57px;
-  left: 14px;
-  z-index: 63;
   display: inline-flex;
   align-items: center;
   padding: 3px 10px;
-  border-radius: 8px;
+  border-radius: var(--w-r-sm);
   border: 2px solid var(--w-ink);
   background: var(--w-amber);
   color: var(--w-ink);
@@ -190,7 +330,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   台阶提示 / 操作提示 / 轻提示 / 加载
+   场景内提示（F1 查看台阶 / 进入地铁口）、轻提示
 --------------------------------------------------------------------------- */
 .wprompt {
   position: absolute;
@@ -202,7 +342,8 @@
   align-items: center;
   gap: 4px;
   padding: 7px 12px;
-  border-radius: 10px;
+  border-radius: var(--w-r-md);
+  border: 2px solid var(--w-ink);
   background: var(--w-ink);
   color: var(--w-paper);
   font-size: 14px;
@@ -210,6 +351,11 @@
   white-space: nowrap;
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
   pointer-events: none;
+}
+
+.wprompt.wprompt-dest {
+  border-color: var(--w-blue);
+  background: var(--w-ink);
 }
 
 .wprompt kbd {
@@ -224,33 +370,19 @@
   line-height: 1.35;
 }
 
-.whint {
-  position: absolute;
-  left: 16px;
-  bottom: 14px;
-  z-index: 25;
-  padding: 6px 12px;
-  border-radius: 8px;
-  background: rgba(24, 44, 71, 0.84);
-  color: var(--w-paper);
-  font-size: 13px;
-  font-weight: 600;
-  pointer-events: none;
-  transition: opacity 0.6s ease;
-}
-
-.whint.is-faded {
-  opacity: 0;
+.wprompt-icon {
+  color: var(--w-amber);
+  font-weight: 900;
 }
 
 .wtoast {
   position: absolute;
   left: 50%;
-  bottom: 56px;
+  bottom: 30px;
   z-index: 42;
   transform: translateX(-50%);
   padding: 8px 16px;
-  border-radius: 999px;
+  border-radius: var(--w-r-pill);
   border: 1.5px solid rgba(250, 245, 227, 0.55);
   background: rgba(24, 44, 71, 0.94);
   color: var(--w-paper);
@@ -260,6 +392,9 @@
   pointer-events: none;
 }
 
+/* ---------------------------------------------------------------------------
+   加载进度 / 资源失败降级提示
+--------------------------------------------------------------------------- */
 .wloading {
   position: absolute;
   inset: 0;
@@ -269,8 +404,157 @@
   justify-content: center;
   background: var(--w-paper);
   color: var(--w-ink);
-  font-size: 18px;
+}
+
+.wloading-box {
+  width: 360px;
+  padding: 20px 24px;
+  border: 3px solid var(--w-ink);
+  border-radius: var(--w-r-lg);
+  background: var(--w-paper);
+  box-shadow: 0 10px 0 rgba(24, 44, 71, 0.2);
+  text-align: center;
+}
+
+.wloading-title {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.wloading-bar {
+  height: 10px;
+  margin-top: 12px;
+  border: 2px solid var(--w-ink);
+  border-radius: var(--w-r-pill);
+  background: var(--w-paper-3);
+  overflow: hidden;
+}
+
+.wloading-bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--w-amber);
+  transition: width 0.18s ease;
+}
+
+.wloading-pct {
+  margin-top: 8px;
+  font-size: 13px;
   font-weight: 700;
+  color: var(--w-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.wdegrade {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 420px;
+  padding: 8px 10px 8px 12px;
+  border: 2px solid var(--w-ink);
+  border-radius: var(--w-r-md);
+  background: var(--w-amber);
+  color: var(--w-ink);
+  box-shadow: 0 2px 0 rgba(24, 44, 71, 0.25);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  pointer-events: auto;
+}
+
+.wdegrade-btn {
+  flex: none;
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 2px solid var(--w-ink);
+  border-radius: var(--w-r-sm);
+  background: var(--w-paper);
+  color: var(--w-ink);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.wdegrade-btn:hover {
+  background: var(--w-select);
+}
+
+.wdegrade-btn:focus-visible {
+  outline: 3px solid var(--w-focus);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+   通用按钮 / 统一层级入场动画
+--------------------------------------------------------------------------- */
+@keyframes wlayer-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes wcard-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wcg-in {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.wbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 18px;
+  border: 2px solid var(--w-ink);
+  border-radius: var(--w-r-md);
+  background: var(--w-paper);
+  color: var(--w-ink);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 0.12s ease, transform 0.06s ease;
+}
+
+.wbtn:hover {
+  background: var(--w-select);
+}
+
+.wbtn:active {
+  transform: translateY(1px);
+}
+
+.wbtn-primary {
+  background: var(--w-amber);
+}
+
+.wbtn:focus-visible {
+  outline: 3px solid var(--w-focus);
+  outline-offset: 2px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -284,11 +568,16 @@
   width: 440px;
   padding: 18px 18px 13px;
   border: 3px solid var(--w-ink);
-  border-radius: 16px;
+  border-radius: var(--w-r-lg);
   background: var(--w-paper);
   color: var(--w-ink);
   box-shadow: 0 10px 0 rgba(24, 44, 71, 0.28);
+  transform-origin: bottom right;
   pointer-events: auto;
+}
+
+.wpanel:not(.w-hidden) {
+  animation: wcard-in 0.22s ease-out both;
 }
 
 .wpanel-head {
@@ -312,7 +601,7 @@
 }
 
 .wpanel-lead {
-  margin: 10px 0 10px;
+  margin: 10px 0;
   font-size: 13.5px;
   font-weight: 600;
   color: var(--w-ink-2);
@@ -330,8 +619,8 @@
   gap: 12px;
   width: 100%;
   padding: 11px 12px;
-  border: 2.5px solid #8b99ab;
-  border-radius: 12px;
+  border: 2px solid #8b99ab;
+  border-radius: var(--w-r-md);
   background: var(--w-paper-2);
   color: var(--w-ink);
   text-align: left;
@@ -342,19 +631,20 @@
 
 .wopt:hover {
   border-color: var(--w-ink);
-  background: #fff8e6;
+  background: var(--w-select);
 }
 
 .wopt.is-selected {
   border-color: var(--w-ink);
-  background: #fff3cf;
+  background: var(--w-select);
+  box-shadow: inset 4px 0 0 var(--w-ink);
 }
 
 .wopt:focus-visible {
   outline: 3px solid var(--w-focus);
   outline-offset: 2px;
   border-color: var(--w-ink);
-  background: #fff3cf;
+  background: var(--w-select);
 }
 
 .wopt-badge {
@@ -364,7 +654,7 @@
   justify-content: center;
   width: 34px;
   height: 34px;
-  border-radius: 9px;
+  border-radius: var(--w-r-sm);
   border: 2px solid var(--w-ink);
   background: var(--w-amber);
   color: var(--w-ink);
@@ -374,7 +664,7 @@
 }
 
 .wopt-badge-b {
-  background: #e9e0c8;
+  background: var(--w-paper-3);
 }
 
 .wopt-main {
@@ -408,7 +698,7 @@
   display: inline-flex;
   align-items: center;
   padding: 3px 8px;
-  border-radius: 6px;
+  border-radius: var(--w-r-sm);
   background: var(--w-ink);
   color: var(--w-paper);
   font-size: 12.5px;
@@ -426,7 +716,7 @@
   margin-top: 10px;
   font-size: 12px;
   font-weight: 600;
-  color: #4a5568;
+  color: var(--w-ink-3);
   text-align: right;
 }
 
@@ -444,22 +734,29 @@
   pointer-events: auto;
 }
 
+.woverlay:not(.w-hidden),
+.wsettle:not(.w-hidden),
+.wcg:not(.w-hidden) {
+  animation: wlayer-in 0.2s ease-out both;
+}
+
 .wwait-card {
   width: 440px;
   padding: 26px 28px 20px;
   border: 3px solid var(--w-ink);
-  border-radius: 18px;
+  border-radius: var(--w-r-lg);
   background: var(--w-paper);
   color: var(--w-ink);
   text-align: center;
   box-shadow: 0 12px 0 rgba(0, 0, 0, 0.25);
+  animation: wcard-in 0.22s ease-out both;
 }
 
 .wwait-kicker {
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #4a5568;
+  color: var(--w-ink-3);
 }
 
 .wwait-title {
@@ -479,8 +776,8 @@
 .wwait-bar {
   height: 10px;
   border: 2px solid var(--w-ink);
-  border-radius: 999px;
-  background: #e6dcc4;
+  border-radius: var(--w-r-pill);
+  background: var(--w-paper-3);
   overflow: hidden;
 }
 
@@ -509,42 +806,7 @@
   margin-top: 8px;
   font-size: 12px;
   font-weight: 600;
-  color: #4a5568;
-}
-
-/* 通用按钮 */
-.wbtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 42px;
-  padding: 8px 18px;
-  border: 2.5px solid var(--w-ink);
-  border-radius: 10px;
-  background: var(--w-paper);
-  color: var(--w-ink);
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-  pointer-events: auto;
-  transition: background 0.12s ease, transform 0.06s ease;
-}
-
-.wbtn:hover {
-  background: #fff3cf;
-}
-
-.wbtn:active {
-  transform: translateY(1px);
-}
-
-.wbtn-primary {
-  background: var(--w-amber);
-}
-
-.wbtn:focus-visible {
-  outline: 3px solid var(--w-focus);
-  outline-offset: 2px;
+  color: var(--w-ink-3);
 }
 
 /* ---------------------------------------------------------------------------
@@ -558,6 +820,10 @@
   background: #101a26;
   cursor: pointer;
   pointer-events: auto;
+}
+
+.wcg:not(.w-hidden) .wcg-img {
+  animation: wcg-in 0.35s ease-out both;
 }
 
 .wcg-img {
@@ -598,7 +864,7 @@
   align-items: center;
   padding: 4px 10px;
   border: 2px solid var(--w-ink);
-  border-radius: 8px;
+  border-radius: var(--w-r-sm);
   background: var(--w-amber);
   color: var(--w-ink);
   font-size: 12.5px;
@@ -609,7 +875,7 @@
   min-height: 38px;
   padding: 8px 14px;
   border: 2px solid rgba(250, 245, 227, 0.8);
-  border-radius: 10px;
+  border-radius: var(--w-r-md);
   background: rgba(10, 18, 28, 0.74);
   color: var(--w-paper);
   font-size: 13.5px;
@@ -642,7 +908,7 @@
 .wcg-line {
   max-width: 1020px;
   margin: 0;
-  font-family: "Noto Serif SC", "Songti SC", "STSong", "LXGW WenKai", "PingFang SC", serif;
+  font-family: var(--wserif);
   font-size: 28px;
   font-weight: 700;
   line-height: 1.5;
@@ -693,16 +959,17 @@
   max-width: 100%;
   padding: 26px 32px 22px;
   border: 3px solid var(--w-ink);
-  border-radius: 20px;
+  border-radius: var(--w-r-lg);
   background: var(--w-paper);
   box-shadow: 0 12px 0 rgba(24, 44, 71, 0.22);
+  animation: wcard-in 0.22s ease-out both;
 }
 
 .wsettle-kicker {
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #4a5568;
+  color: var(--w-ink-3);
 }
 
 .wsettle-title {
@@ -723,14 +990,14 @@
 .wstat {
   padding: 12px 14px;
   border: 2px solid #c9bfa6;
-  border-radius: 12px;
+  border-radius: var(--w-r-md);
   background: var(--w-paper-2);
 }
 
 .wstat dt {
   font-size: 13px;
   font-weight: 700;
-  color: #4a5568;
+  color: var(--w-ink-3);
 }
 
 .wstat dd {
@@ -771,17 +1038,20 @@
 .wsettle-end {
   font-size: 13px;
   font-weight: 700;
-  color: #4a5568;
+  color: var(--w-ink-3);
 }
 
 /* ---------------------------------------------------------------------------
    减少动态效果
 --------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .whint,
   .wopt,
   .wbtn,
-  .wcg-line {
+  .wcg-line,
+  .wlegend-toggle,
+  .wdegrade-btn,
+  .whud,
+  .wloading-bar i {
     transition: none;
   }
   .wcg-line {
@@ -790,6 +1060,17 @@
   .wfade {
     transition-duration: 0.1s;
   }
+}
+
+.w-reduced .wpanel,
+.w-reduced .woverlay,
+.w-reduced .wwait-card,
+.w-reduced .wcg,
+.w-reduced .wcg-img,
+.w-reduced .wsettle,
+.w-reduced .wsettle-card,
+.w-reduced .wloading-box {
+  animation: none !important;
 }
 
 .w-reduced .wdelta {
@@ -802,5 +1083,14 @@
 }
 
 .w-reduced .wbtn:active {
+  transform: none;
+}
+
+.w-reduced .wloading-bar i {
+  transition: none;
+}
+
+.w-reduced .wcg-line {
+  transition: none;
   transform: none;
 }

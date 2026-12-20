@@ -7,8 +7,10 @@ import {
   F1_ANCHOR,
   SIDE_EXIT,
   STEP_BOTTOM,
+  TRIGGER_CENTER,
   VIEW_H,
   VIEW_W,
+  inTriggerRect,
   type Point,
   type Proximity,
 } from './world';
@@ -28,6 +30,9 @@ const WAIT_MS = 1500; // 等待跳切卡自动停留 1.2–1.8s
 const CG_MS = 5200; // CG 自动播放 4–6s
 const CG_LINE1_DELAY = 260;
 const CG_LINE2_DELAY = 2000;
+const DEST_PROMPT_RADIUS = 120; // 距离地铁口触发区中心 120px 内提示「进入地铁口」
+
+type PromptMode = 'f1' | 'dest' | null;
 
 const MOVEMENT_CODES = new Set([
   'KeyW',
@@ -82,6 +87,10 @@ export class WalkApp implements WalkHost {
 
   private pressed = new Set<string>();
   private prox: Proximity = { dist: Infinity, near80: false, front56: false };
+  private destinationNear = false;
+  private promptMode: PromptMode = null;
+  private goalText = '';
+  private legendOpen = true;
 
   private waitTimer: number | null = null;
   private cgTimer: number | null = null;
@@ -98,12 +107,21 @@ export class WalkApp implements WalkHost {
     hudDetour: HTMLElement;
     hudWait: HTMLElement;
     hudHelp: HTMLElement;
+    goal: HTMLElement;
+    legend: HTMLElement;
+    legendToggle: HTMLButtonElement;
     deltas: HTMLElement;
     pauseBadge: HTMLElement;
     prompt: HTMLElement;
-    hint: HTMLElement;
     toast: HTMLElement;
     loading: HTMLElement;
+    loadingTitle: HTMLElement;
+    loadingBar: HTMLElement;
+    loadingFill: HTMLElement;
+    loadingPct: HTMLElement;
+    degrade: HTMLElement;
+    degradeText: HTMLElement;
+    degradeRetry: HTMLButtonElement;
     panel: HTMLElement;
     optA: HTMLButtonElement;
     optB: HTMLButtonElement;
@@ -173,23 +191,52 @@ export class WalkApp implements WalkHost {
       <div id="walk-stage" tabindex="-1">
         <div id="walk-game" aria-hidden="true"></div>
         <div id="walk-ui">
-          <header id="walk-hud" class="whud" aria-label="行程状态">
-            <div class="whud-item"><span class="whud-k">行程</span><span class="whud-v" id="whud-time">9′</span></div>
-            <span class="whud-sep" aria-hidden="true"></span>
-            <div class="whud-item"><span class="whud-k">绕路</span><span class="whud-v" id="whud-detour">0m</span></div>
-            <span class="whud-sep" aria-hidden="true"></span>
-            <div class="whud-item"><span class="whud-k">等待</span><span class="whud-v" id="whud-wait">0′</span></div>
-            <span class="whud-sep" aria-hidden="true"></span>
-            <div class="whud-item"><span class="whud-k">求助</span><span class="whud-v" id="whud-help">0 次</span></div>
-          </header>
-          <div id="whud-deltas" class="whud-deltas" aria-hidden="true"></div>
-          <div id="walk-pause-badge" class="wpause w-hidden" role="status">计数器暂停</div>
+          <div class="wleft">
+            <header id="walk-hud" class="whud" aria-label="行程状态">
+              <div class="whud-counters">
+                <div class="whud-item"><span class="whud-k">行程</span><span class="whud-v" id="whud-time">9′</span></div>
+                <span class="whud-sep" aria-hidden="true"></span>
+                <div class="whud-item"><span class="whud-k">绕路</span><span class="whud-v" id="whud-detour">0m</span></div>
+                <span class="whud-sep" aria-hidden="true"></span>
+                <div class="whud-item"><span class="whud-k">等待</span><span class="whud-v" id="whud-wait">0′</span></div>
+                <span class="whud-sep" aria-hidden="true"></span>
+                <div class="whud-item"><span class="whud-k">求助</span><span class="whud-v" id="whud-help">0 次</span></div>
+              </div>
+              <div class="wgoal-row">
+                <span class="wgoal-label">目标</span>
+                <span id="walk-goal" class="wgoal-text" aria-live="polite">前往单元门台阶</span>
+                <button id="walk-legend-toggle" type="button" class="wlegend-toggle" aria-expanded="true" aria-controls="walk-legend">收起图例 ▴</button>
+              </div>
+              <div id="walk-legend" class="wlegend" role="region" aria-label="操作图例">
+                <div class="wlegend-item"><kbd>WASD</kbd> / <kbd>方向键</kbd> 移动</div>
+                <div class="wlegend-item"><kbd>E</kbd> / <kbd>空格</kbd> / <kbd>Enter</kbd> 交互 · <kbd>Esc</kbd> 关闭</div>
+                <div class="wlegend-item"><span class="wdot wdot-guide" aria-hidden="true"></span>橙黄虚线＝路径提示（移动后淡出）</div>
+                <div class="wlegend-item"><span class="wdot wdot-ring" aria-hidden="true"></span>脉冲圆环＝目标点</div>
+              </div>
+            </header>
+            <div class="wleft-meta">
+              <div id="whud-deltas" class="whud-deltas" aria-hidden="true"></div>
+              <div id="walk-pause-badge" class="wpause w-hidden" role="status">计数器暂停</div>
+            </div>
+          </div>
 
-          <div id="walk-prompt" class="wprompt w-hidden" role="status"><kbd>E</kbd> / <kbd>空格</kbd>：查看台阶</div>
-
-          <div id="walk-hint" class="whint">WASD / 方向键移动 · E / 空格交互</div>
+          <div id="walk-prompt" class="wprompt w-hidden" role="status"></div>
           <div id="walk-toast" class="wtoast w-hidden" role="status" aria-live="polite"></div>
-          <div id="walk-loading" class="wloading">加载场景…</div>
+
+          <div id="walk-degrade" class="wdegrade w-hidden" role="alert">
+            <span id="walk-degrade-text" class="wdegrade-text">部分素材加载失败，已切换为简化画面</span>
+            <button id="walk-degrade-retry" type="button" class="wdegrade-btn">重试</button>
+          </div>
+
+          <div id="walk-loading" class="wloading" role="status" aria-live="polite">
+            <div class="wloading-box">
+              <div id="walk-load-title" class="wloading-title">正在加载场景…</div>
+              <div id="walk-load-bar" class="wloading-bar" role="progressbar" aria-label="场景加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <i id="walk-load-fill"></i>
+              </div>
+              <div id="walk-load-pct" class="wloading-pct">0%</div>
+            </div>
+          </div>
 
           <section id="walk-panel" class="wpanel w-hidden" role="dialog" aria-modal="true" aria-labelledby="wpanel-title" aria-describedby="wpanel-sub">
             <div class="wpanel-head">
@@ -272,12 +319,21 @@ export class WalkApp implements WalkHost {
       hudDetour: byId('whud-detour'),
       hudWait: byId('whud-wait'),
       hudHelp: byId('whud-help'),
+      goal: byId('walk-goal'),
+      legend: byId('walk-legend'),
+      legendToggle: byId<HTMLButtonElement>('walk-legend-toggle'),
       deltas: byId('whud-deltas'),
       pauseBadge: byId('walk-pause-badge'),
       prompt: byId('walk-prompt'),
-      hint: byId('walk-hint'),
       toast: byId('walk-toast'),
       loading: byId('walk-loading'),
+      loadingTitle: byId('walk-load-title'),
+      loadingBar: byId('walk-load-bar'),
+      loadingFill: byId('walk-load-fill'),
+      loadingPct: byId('walk-load-pct'),
+      degrade: byId('walk-degrade'),
+      degradeText: byId('walk-degrade-text'),
+      degradeRetry: byId<HTMLButtonElement>('walk-degrade-retry'),
       panel: byId('walk-panel'),
       optA: byId<HTMLButtonElement>('walk-opt-a'),
       optB: byId<HTMLButtonElement>('walk-opt-b'),
@@ -315,9 +371,18 @@ export class WalkApp implements WalkHost {
     this.el.optA.addEventListener('focus', () => this.setOptionIndex(0));
     this.el.optB.addEventListener('focus', () => this.setOptionIndex(1));
 
+    this.el.legendToggle.addEventListener('click', () => this.toggleLegend());
+    this.el.degradeRetry.addEventListener('click', () => window.location.reload());
     this.el.waitSkip.addEventListener('click', () => this.skipWait());
     this.el.cg.addEventListener('click', () => this.skipCg());
     this.el.settleEndBtn.addEventListener('click', () => this.exitToTitle());
+  }
+
+  private toggleLegend(): void {
+    this.legendOpen = !this.legendOpen;
+    this.el.legend.hidden = !this.legendOpen;
+    this.el.legendToggle.setAttribute('aria-expanded', this.legendOpen ? 'true' : 'false');
+    this.el.legendToggle.textContent = this.legendOpen ? '收起图例 ▴' : '展开图例 ▾';
   }
 
   private scaleUi(): void {
@@ -358,23 +423,46 @@ export class WalkApp implements WalkHost {
     return this.phase === 'playing' && this.sceneReady;
   }
 
+  onLoadProgress(progress: number): void {
+    const pct = Math.max(0, Math.min(100, Math.round(progress * 100)));
+    this.el.loadingFill.style.width = `${pct}%`;
+    this.el.loadingPct.textContent = `${pct}%`;
+    this.el.loadingBar.setAttribute('aria-valuenow', String(pct));
+  }
+
+  onLoadDegraded(failedKeys: readonly string[]): void {
+    const labels = [
+      ...new Set(
+        failedKeys.map((k) => {
+          if (k === 'walk-bg') return '背景';
+          if (k.startsWith('hero-')) return '角色';
+          return k;
+        }),
+      ),
+    ];
+    const text = `部分素材加载失败（${labels.join('、')}），已切换为简化画面`;
+    this.el.degradeText.textContent = text;
+    this.el.degrade.classList.remove('w-hidden');
+    this.el.loadingTitle.textContent = '素材加载异常，已切换简化画面';
+    this.announce(text);
+  }
+
   onSceneReady(scene: WalkSceneApi): void {
     this.scene = scene;
     this.sceneReady = true;
+    this.onLoadProgress(1);
     this.el.loading.classList.add('w-hidden');
     this.phase = 'playing';
     this.renderHud();
-    this.el.stage.focus({ preventScroll: true });
-    window.setTimeout(() => {
-      this.el.hint.classList.add('is-faded');
-    }, 10000);
+    this.syncPromptAndGoal();
+    this.focusStage();
   }
 
   onProximity(proximity: Proximity): void {
     const prev = this.prox;
     this.prox = proximity;
     if (prev.near80 !== proximity.near80) {
-      this.syncPromptVisibility();
+      this.syncPromptAndGoal();
     }
     if (
       this.phase === 'playing' &&
@@ -392,7 +480,7 @@ export class WalkApp implements WalkHost {
     this.destinationReached = true;
     this.phase = 'finishing';
     this.pressed.clear();
-    this.syncPromptVisibility();
+    this.syncPromptAndGoal();
 
     this.el.fade.classList.remove('w-hidden', 'is-on');
     void this.el.fade.offsetWidth;
@@ -480,6 +568,17 @@ export class WalkApp implements WalkHost {
         if (code.startsWith('Arrow') || code === 'Space') e.preventDefault();
         return;
       }
+      if (code === 'Space' || code === 'Enter') {
+        const active = document.activeElement;
+        // HUD 内的键盘控件（折叠图例 / 降级重试）：显式触发点击，保证各浏览器 Enter 与空格都生效
+        if (active === this.el.legendToggle || active === this.el.degradeRetry) {
+          e.preventDefault();
+          if (!e.repeat) (active as HTMLButtonElement).click();
+          return;
+        }
+        // 其他可交互控件让 Enter/Space 走原生点击，不误触场景交互
+        if (active instanceof HTMLButtonElement || active instanceof HTMLAnchorElement) return;
+      }
       if (code === 'KeyE' || code === 'Space' || code === 'Enter') {
         if (e.metaKey || e.ctrlKey || e.altKey) return;
         e.preventDefault();
@@ -528,7 +627,7 @@ export class WalkApp implements WalkHost {
     this.pendingDeltas = [];
     this.el.fade.classList.remove('is-on');
     this.el.panel.classList.remove('w-hidden');
-    this.syncPromptVisibility();
+    this.syncPromptAndGoal();
     this.setOptionIndex(0);
     this.announce('F1 单元门台阶，三级台阶无坡道。A 等物业送临时坡道：等待 12 分钟，求助 1 次。B 绕楼后无障碍入口：加 600 米，加 10 分钟。');
   }
@@ -538,7 +637,7 @@ export class WalkApp implements WalkHost {
     this.el.panel.classList.add('w-hidden');
     this.phase = 'playing';
     this.focusStage();
-    this.syncPromptVisibility();
+    this.syncPromptAndGoal();
     this.announce('已关闭面板，台阶仍未解决');
   }
 
@@ -569,6 +668,7 @@ export class WalkApp implements WalkHost {
   private startWaitSequence(): void {
     this.phase = 'wait';
     this.pressed.clear();
+    this.syncPromptAndGoal();
     this.el.hud.classList.add('is-paused');
     this.el.pauseBadge.classList.remove('w-hidden');
     this.el.wait.classList.remove('w-hidden', 'is-running');
@@ -611,6 +711,7 @@ export class WalkApp implements WalkHost {
   private startCg(): void {
     this.phase = 'cg';
     this.pressed.clear();
+    this.syncPromptAndGoal();
     this.el.cg.classList.remove('w-hidden');
     this.el.cgLine1.classList.remove('is-in');
     this.el.cgLine2.classList.remove('is-in');
@@ -667,8 +768,10 @@ export class WalkApp implements WalkHost {
     this.scene?.setF1Resolved(true);
     this.scene?.placePlayer(STEP_BOTTOM.x, STEP_BOTTOM.y, 'front', true);
     this.phase = 'playing';
+    this.destinationNear = false;
     this.focusStage();
     this.renderHud();
+    this.syncPromptAndGoal();
     if (this.pendingDeltas.length > 0) {
       this.popDeltas(this.pendingDeltas);
       this.pendingDeltas = [];
@@ -683,6 +786,8 @@ export class WalkApp implements WalkHost {
   private startDetourSequence(): void {
     this.phase = 'transition';
     this.pressed.clear();
+    this.focusStage();
+    this.syncPromptAndGoal();
     this.counters = applyF1Choice(this.counters, 'B');
     this.renderHud();
     this.popDeltas(['绕路 +600m', '行程 +10′']);
@@ -702,7 +807,9 @@ export class WalkApp implements WalkHost {
       window.setTimeout(() => {
         this.el.fade.classList.add('w-hidden');
         this.phase = 'playing';
+        this.destinationNear = false;
         this.focusStage();
+        this.syncPromptAndGoal();
         this.showToast('从楼侧通道出来 · 接回小区路');
         this.announce('已从楼侧通道出来，接回小区路。行程 19 分钟，绕路 600 米，等待 0 分钟，求助 0 次。');
       }, inMs);
@@ -716,7 +823,7 @@ export class WalkApp implements WalkHost {
     if (this.phase === 'settlement') return;
     this.phase = 'settlement';
     this.pressed.clear();
-    this.syncPromptVisibility();
+    this.syncPromptAndGoal();
     this.el.panel.classList.add('w-hidden');
     this.el.prompt.classList.add('w-hidden');
     const choice: F1Choice = this.f1Choice ?? 'A';
@@ -786,9 +893,49 @@ export class WalkApp implements WalkHost {
     }
   }
 
-  private syncPromptVisibility(): void {
-    const show = this.phase === 'playing' && !this.f1Resolved && this.prox.near80;
-    this.el.prompt.classList.toggle('w-hidden', !show);
+  private isNearDestination(): boolean {
+    if (!this.scene) return false;
+    const p = this.scene.getPlayerPosition();
+    if (inTriggerRect(p.x, p.y)) return true;
+    return Math.hypot(p.x - TRIGGER_CENTER.x, p.y - TRIGGER_CENTER.y) <= DEST_PROMPT_RADIUS;
+  }
+
+  /** 同步当前目标文字与场景内提示（F1 台阶 / 地铁口） */
+  private syncPromptAndGoal(): void {
+    const playing = this.phase === 'playing';
+    const nearDest = playing && this.f1Resolved && this.isNearDestination();
+    this.destinationNear = nearDest;
+
+    let mode: PromptMode = null;
+    if (playing && !this.f1Resolved && this.prox.near80) mode = 'f1';
+    else if (nearDest) mode = 'dest';
+
+    if (mode !== this.promptMode) {
+      this.promptMode = mode;
+      if (mode === 'f1') {
+        this.el.prompt.innerHTML = '<kbd>E</kbd> / <kbd>空格</kbd>：查看台阶';
+        this.el.prompt.classList.remove('wprompt-dest');
+      } else if (mode === 'dest') {
+        this.el.prompt.innerHTML = '<span class="wprompt-icon" aria-hidden="true">◎</span> 进入地铁口';
+        this.el.prompt.classList.add('wprompt-dest');
+      } else {
+        this.el.prompt.innerHTML = '';
+        this.el.prompt.classList.remove('wprompt-dest');
+      }
+    }
+    this.el.prompt.classList.toggle('w-hidden', mode === null);
+
+    let goal: string;
+    if (this.phase === 'settlement') goal = '到达地铁口';
+    else if (this.phase === 'finishing') goal = '进入地铁口';
+    else if (this.f1Resolved) goal = nearDest ? '进入地铁口' : '前往地铁口';
+    else if (this.phase === 'panel' || this.phase === 'wait' || this.phase === 'cg') goal = '查看台阶';
+    else if (this.phase === 'transition') goal = '前往地铁口';
+    else goal = this.prox.near80 ? '查看台阶' : '前往单元门台阶';
+    if (goal !== this.goalText) {
+      this.goalText = goal;
+      this.el.goal.textContent = goal;
+    }
   }
 
   private showToast(text: string): void {
@@ -817,12 +964,27 @@ export class WalkApp implements WalkHost {
   private tick = (): void => {
     requestAnimationFrame(this.tick);
     if (!this.scene) return;
-    if (this.el.prompt.classList.contains('w-hidden')) return;
-    const sp = this.scene.worldToScreen(F1_ANCHOR.x, F1_ANCHOR.y);
-    const x = Math.min(VIEW_W - 120, Math.max(120, sp.x));
-    // 放在 F1 标签下方，避开角色
-    const y = Math.min(VIEW_H - 60, Math.max(60, sp.y + 64));
-    this.el.prompt.style.left = `${x}px`;
-    this.el.prompt.style.top = `${y}px`;
+
+    // 解决 F1 后：进入/离开地铁口提示范围时切换“前往地铁口 / 进入地铁口”
+    if (this.phase === 'playing' && this.f1Resolved) {
+      const near = this.isNearDestination();
+      if (near !== this.destinationNear) this.syncPromptAndGoal();
+    }
+
+    if (this.promptMode === null || this.el.prompt.classList.contains('w-hidden')) return;
+    if (this.promptMode === 'f1') {
+      const sp = this.scene.worldToScreen(F1_ANCHOR.x, F1_ANCHOR.y);
+      const x = Math.min(VIEW_W - 130, Math.max(130, sp.x));
+      // 放在 F1 标签下方，避开角色
+      const y = Math.min(VIEW_H - 64, Math.max(64, sp.y + 64));
+      this.el.prompt.style.left = `${x}px`;
+      this.el.prompt.style.top = `${y}px`;
+    } else {
+      const sp = this.scene.worldToScreen(TRIGGER_CENTER.x, TRIGGER_CENTER.y);
+      const x = Math.min(VIEW_W - 110, Math.max(110, sp.x));
+      const y = Math.min(VIEW_H - 64, Math.max(64, sp.y + 76));
+      this.el.prompt.style.left = `${x}px`;
+      this.el.prompt.style.top = `${y}px`;
+    }
   };
 }
