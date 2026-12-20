@@ -9,12 +9,12 @@
 ## 风格
 
 - 游戏内 D 卡通等距；关键节点 E 卡通 CG；现实复杂度（杂物、临时修补、磨损、矛盾标识），主障碍可读。
-- 参考：`public/art/style-guide.md`、`public/art/level1-bg-2x1.jpg`（最终 D 风格主画面，单元门 231px）、`public/art/style-e-cartoon-cg-elevator.jpg`（E 风格 CG）。
+- 参考：`public/art/style-guide.md`、`public/art/level1-bg-2x1.jpg`（最终 D 风格主画面，单元门 231px）、`public/art/cg-f2-unit-door.jpg`（F1-A 单元门 CG）。
 
 ## 可走切片
 
 - 入口 `?mode=walkable`；旧 DOM 原型保留。
-- F1（保持不变）：等物业 12′/求助+1（权重 14）；绕楼 +600m/+10′（权重 22）；A 等待卡 1.5s → E 风格 CG 5.2s；B 0.8s 淡出转场；F1 阶段闭合 A 21′/0m/12′/1、B 19′/600m/0/0。
+- F1（流程与数值保持不变）：等物业 12′/求助+1（权重 14）；绕楼 +600m/+10′（权重 22）；A 等待卡 1.5s → 单元门 CG 5.2s（`cg-f2-unit-door.jpg`，底部对话框）；B 0.8s 淡出转场；F1 阶段闭合 A 21′/0m/12′/1、B 19′/600m/0/0。
 - F2–F6（按 `walkable-level1-full-design-v1.md` 接入，背景仅一张，F2–F4 用现有背景锚点，F5/F6 为 `placeholder:true` 矢量占位）：
   - 路线：A（F1→F2→F4→F5→站台）、B（F1→F6→F3→F5→站台）、A→B 换路（F4-B 直接进站厅，不经过也不补算 F3 → F5）；回头不重复计费；无死路。
   - F2 缘石：A 绕下一个路口 +350m/+6′（权重 13）；B 请路人抬轮 等待 3′/求助 +1（权重 5）；`curbState` 始终 `missing`。
@@ -37,7 +37,7 @@
 
 - 共享目录 `/trae/shared/agv2_396e7d138dd8e9eeacb9758ac90861735c998c9e/art-assets/`，13 个文件。
 - 负责人已生成 v1 背景/角色；v2 背景单、v4 CG 单；F1 CG 用 E。
-- 可走切片已使用：`level1-bg-2x1.jpg`（最终背景，2560×1440）、`hero-front/back/left/right-2f.png`、`style-e-cartoon-cg-elevator.jpg`、`cg-f4-curb-closeup.jpg`、`cg-f5-bikes-closeup.jpg`、`cg-f6-subway-stairs.jpg`、`style-guide.md`、`manifest.csv`（均已复制到 `public/art/`）。
+- 可走切片已使用：`level1-bg-2x1.jpg`（最终背景，2560×1440）、`hero-front/back/left/right-2f.png`、`cg-f2-unit-door.jpg`（F1-A 底部对话框 CG）、`cg-f4-curb-closeup.jpg`、`cg-f5-bikes-closeup.jpg`、`cg-f6-subway-stairs.jpg`（F4/F5 电梯地铁 CG）、`style-guide.md`、`manifest.csv`（均已复制到 `public/art/`；原 `style-e-cartoon-cg-elevator.jpg` 不再使用，已移出）。
 - 设计单：`/trae/shared/agv2_5420d497d53d21992b2af344f15d385e8bacdb8e/level1-design/walkable-level1-full-design-v1.md`（F1–F6）；CG 旧文件名编号与 v1.2 点位编号错位，前端按 `cgAsset` 字段读取，不按编号拼路径。
 - 角色精灵图为 1680×1040（两帧各 840×1040），锚点 A (420,1000) / B (1260,1000)，四方向统一缩放 0.154（场景内约 152px 高）；PNG 透明底并烘焙约 2px 轮廓，未生成新图。四个方向行走均用 A/B 帧交替（约 9fps，背面 A 960px / B 860px，B 帧已修正），轮辐旋转为引擎叠加。
 - 许可证提示：素材为 seedream AI 生成，商用前需确认平台条款（详见 `public/art/manifest.csv`）。
@@ -46,6 +46,7 @@
 
 - P0=0；P1 路线口径冲突、F4-B 严格占优；P2 重点：README 摩擦点、PNG 尺寸、toast 遮挡、F6 挡 F5、连按空格误选、元语言、说教感、对比度/移动端。
 - 可走切片复验（F1–F6）：A 路线（F1-A/F2-A/F4-A/F5-A）、B 路线（F1-B/F6-A/F3-A/F5-B）、F4-B 换路（F1-A/F2-A/F4-B/F5-A）与 F2–F6 每个选项（A/B 共 10 个选项，含 F2-B/F3-B/F6-B 等待求助组合）均通过；计数器、HUD、结算四项与主要摩擦点权重一致，并列规则验证通过；F3 未清障前坡口碰撞封锁（右侧路缘接缝已封住，无法绕过），清障后放行；回头走上台阶到 F1 不重复触发、计数器不变；F4-B 后 `f3Skipped: true`、`chosen` 不含 F3；F2–F6 CG 均在首次开面板前触发、可跳过、计数器暂停，跳过/结束后进入面板且关闭重开不重播；等待卡 1.5s 可跳过；F3-A 额外点击 1 次并计操作摩擦不计权重；`curbState/aElevatorState/platformLiftState/bridgeState` 始终不变，仅 `resolvedBy/bikesMovedBy` 变化。
+- P1/P2 修复复验：F1-A CG 已改 `cg-f2-unit-door.jpg`（底部对话框，页面未加载 style-e；F4 CG 仍 `cg-f6-subway-stairs.jpg`）；F3-A 结算显示「操作摩擦：… 额外点击 1 次（不计入权重）」；1024×768 最小 computed 字号 12px；世界标签在视口边缘夹取不裁切；结算页仅在「结束试玩」按钮聚焦时空格/回车退出；图例聚焦时 Enter/空格只折叠图例、`E` 仍交互。F6 占位错位与占位 CG 复用按负责人要求暂不动。
 - 原有手感与适配复验保持通过：直行与对角约 140px/s、起步 0.12s / 停步 0.14s；斜向撞路缘沿墙滑动不粘住；失焦后清键停步；10× CPU 降速下撞单车不穿透；80px 提示、56px 正面自动打开、`Esc` 关闭后重开；图例可折叠且 Enter/空格可操作；路径提示移动后淡出；角色与单车/电梯亭 y 遮挡生效；1024×768、1280×800、1920×1080 无重叠不截断；加载进度与背景/角色失败降级生效；CG 图失败占位；`prefers-reduced-motion` 下关闭镜头平滑、起伏与动画，F2–F6 CG 独白即时显示；移动时 rAF 约 60fps；控制台无报错。
 
 ## 下一步

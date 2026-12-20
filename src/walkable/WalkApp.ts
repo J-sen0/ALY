@@ -53,7 +53,8 @@ const WAIT_MS = 1500; // 等待跳切卡自动停留 1.2–1.8s
 const CG_MS = 5200; // CG 自动播放 4–6s
 const CG_LINE1_DELAY = 260;
 const CG_LINE2_DELAY = 2000;
-const F1_CG_ASSET = 'style-e-cartoon-cg-elevator.jpg';
+// F1-A 使用单元门 CG（与三级台阶独白一致），不再使用 style-e 电梯图；F4 继续使用地铁电梯 CG
+const F1_CG_ASSET = 'cg-f2-unit-door.jpg';
 
 const MOVEMENT_CODES = new Set([
   'KeyW',
@@ -806,9 +807,12 @@ export class WalkApp implements WalkHost {
     }
 
     if (this.phase === 'settlement') {
+      // 只有焦点在「结束试玩」按钮上时，空格 / 回车才退出
       if (code === 'Enter' || code === 'Space') {
-        e.preventDefault();
-        this.exitToTitle();
+        if (document.activeElement === this.el.settleEndBtn) {
+          e.preventDefault();
+          this.exitToTitle();
+        }
       }
       return;
     }
@@ -964,11 +968,12 @@ export class WalkApp implements WalkHost {
     this.syncPromptAndGoal();
     this.setupCgDom({
       asset: F1_CG_ASSET,
-      ariaLabel: '在单元门口等待物业',
+      ariaLabel: '单元门口的三级台阶与窄坡道',
       lines: [
         '“门就在眼前。三级台阶，十二分钟，等一块临时坡道。”',
         '“不是轮椅过不去，是这里还没有坡道。”',
       ],
+      dialog: true,
     });
     this.el.cgSkip.focus({ preventScroll: true });
     this.announce('在台阶前等待物业。可随时按空格、Esc 或点击跳过。');
@@ -1289,7 +1294,13 @@ export class WalkApp implements WalkHost {
   // ---------------------------------------------------------------------------
   // CG（F1 等待后 / F2–F6 首次开面板前）：4–6s、可跳过、计数器暂停
   // ---------------------------------------------------------------------------
-  private setupCgDom(cfg: { asset: string; ariaLabel: string; lines: readonly [string, string] }): void {
+  private setupCgDom(cfg: {
+    asset: string;
+    ariaLabel: string;
+    lines: readonly [string, string];
+    dialog?: boolean;
+  }): void {
+    this.el.cg.classList.toggle('is-dialog', cfg.dialog === true);
     this.el.cg.setAttribute('aria-label', cfg.ariaLabel);
     this.el.cgImg.classList.remove('is-broken');
     this.el.cgFallback.classList.add('w-hidden');
@@ -1330,6 +1341,7 @@ export class WalkApp implements WalkHost {
       asset: def.cgAsset,
       ariaLabel: def.cgAriaLabel,
       lines: def.cgLines,
+      dialog: false,
     });
     this.el.cgSkip.focus({ preventScroll: true });
     this.announce(`${def.cgAriaLabel}。可随时按空格、Esc 或点击跳过。`);
@@ -1470,7 +1482,8 @@ export class WalkApp implements WalkHost {
 
     const topRows = top
       .map((x, i) => {
-        const breakdown = `步行 +${x.extraMin}′ · 等待 +${x.waitMin}′ · 绕路 ${x.detourM}m × 0.02 · 求助 ${x.help} × 2`;
+        const extraClickNote = x.extraClicks > 0 ? ` · 额外点击 ${x.extraClicks} 次（不计权重）` : '';
+        const breakdown = `步行 +${x.extraMin}′ · 等待 +${x.waitMin}′ · 绕路 ${x.detourM}m × 0.02 · 求助 ${x.help} × 2${extraClickNote}`;
         return `
           <li class="wfr-item">
             <span class="wfr-rank" aria-hidden="true">${i + 1}</span>
@@ -1483,12 +1496,19 @@ export class WalkApp implements WalkHost {
           </li>`;
       })
       .join('');
+    // 操作摩擦（如 F3-A 自己挪车）不计入权重，但在结算中必须显示
+    const opsParts = list
+      .filter((x) => x.extraClicks > 0)
+      .map((x) => `${x.pointId} ${x.title} · 额外点击 ${x.extraClicks} 次（不计入权重）`);
+    const opsHtml =
+      opsParts.length > 0 ? `<p class="wfr-ops">操作摩擦：${escapeHtml(opsParts.join('；'))}</p>` : '';
     this.el.settleFrictions.innerHTML = `
       <div class="wfr-head">
         <span class="wfr-title">主要摩擦点（权重前 ${top.length}）</span>
         <span class="wfr-formula">权重 = 步行额外分钟 + 等待 + 0.02 × 绕路米数 + 2 × 求助次数</span>
       </div>
       <ol class="wfr-list">${topRows}</ol>
+      ${opsHtml}
     `;
     this.el.settleTitle.textContent = '到达站台';
     this.el.settleNote.textContent = '站台之后的路，这里还没做到。';

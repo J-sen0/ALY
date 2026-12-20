@@ -942,6 +942,26 @@
   transform: translateY(0);
 }
 
+/* F1-A：单元门 CG 采用底部对话框（独白仍为 DOM 叠加，不烘进图） */
+.wcg.is-dialog .wcg-lines {
+  left: 56px;
+  right: 56px;
+  bottom: 34px;
+  gap: 8px;
+  padding: 14px 22px 16px;
+  border: 2px solid rgba(250, 245, 227, 0.62);
+  border-radius: var(--w-r-lg);
+  background: rgba(10, 18, 28, 0.82);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.28);
+}
+
+.wcg.is-dialog .wcg-line {
+  max-width: none;
+  font-size: 24px;
+  line-height: 1.45;
+  text-shadow: 0 1px 0 rgba(10, 16, 24, 0.7);
+}
+
 /* ---------------------------------------------------------------------------
    转场淡出 / 终点结算
 --------------------------------------------------------------------------- */
@@ -1064,9 +1084,19 @@
 }
 
 .wfr-formula {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--w-ink-3);
+}
+
+.wfr-ops {
+  margin: 8px 0 0;
+  padding-top: 6px;
+  border-top: 1.5px dashed rgba(24, 44, 71, 0.18);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--w-ink-2);
 }
 
 .wfr-list {
@@ -1129,7 +1159,7 @@
 }
 
 .wfr-break {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--w-ink-3);
 }

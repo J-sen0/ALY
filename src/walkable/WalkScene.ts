@@ -11,6 +11,8 @@ import {
   EMPTY_PROXIMITY,
   MOVE_SPEED,
   SPAWN,
+  VIEW_H,
+  VIEW_W,
   WORLD_H,
   WORLD_W,
   canStand,
@@ -155,6 +157,10 @@ interface MarkerView {
   label: Phaser.GameObjects.Text;
   tween?: Phaser.Tweens.Tween;
   state: MarkerState;
+  /** 标签未夹取前的世界坐标（每帧从基准位置重新夹到视口内，避免漂移） */
+  baseX: number;
+  baseY: number;
+  shown: boolean;
 }
 
 export class WalkScene extends Phaser.Scene implements WalkSceneApi {
@@ -191,6 +197,12 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   private f3Parked?: Phaser.GameObjects.Container;
   private f4SideDoorGfx?: Phaser.GameObjects.Graphics;
   private npcCue?: Phaser.GameObjects.Container;
+  private npcLabel?: Phaser.GameObjects.Text;
+  private f5Lift?: Phaser.GameObjects.Container;
+  private f6Bridge?: Phaser.GameObjects.Container;
+  private f5Label?: Phaser.GameObjects.Text;
+  private f6Label?: Phaser.GameObjects.Text;
+  private labelBases = new WeakMap<Phaser.GameObjects.Text, Point>();
 
   constructor(host: WalkHost) {
     super('WalkScene');
@@ -454,7 +466,9 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       ringRoot.add(ring);
 
       const off = MARKER_LABEL_OFFSET[id];
-      const chipRoot = this.add.container(geo.anchor.x + off.x, geo.anchor.y + off.y).setDepth(1400);
+      const baseX = geo.anchor.x + off.x;
+      const baseY = geo.anchor.y + off.y;
+      const chipRoot = this.add.container(baseX, baseY).setDepth(1400);
       const chip = this.add.graphics();
       const label = this.add
         .text(0, 0, '', {
@@ -468,7 +482,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
 
       ringRoot.setVisible(false);
       chipRoot.setVisible(false);
-      this.markers.set(id, { ringRoot, ring, chipRoot, chip, label, state: 'hidden' });
+      this.markers.set(id, { ringRoot, ring, chipRoot, chip, label, state: 'hidden', baseX, baseY, shown: false });
     }
   }
 
@@ -588,6 +602,9 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       })
       .setOrigin(0.5, 0.5);
     lift.add([liftG, liftLabel]);
+    this.f5Lift = lift;
+    this.f5Label = liftLabel;
+    this.labelBases.set(liftLabel, { x: 0, y: 36 });
 
     // F6：侧门天桥/地下通道台阶（矢量占位：三级台阶 + 扶手，无坡道）
     const bridge = this.add.container(806, 886).setDepth(884);
@@ -625,6 +642,9 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       })
       .setOrigin(0.5, 0.5);
     bridge.add([bg, bridgeLabel]);
+    this.f6Bridge = bridge;
+    this.f6Label = bridgeLabel;
+    this.labelBases.set(bridgeLabel, { x: 0, y: 37 });
   }
 
   private drawBike(
@@ -740,6 +760,8 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     root.add([shadow, body, head, text]);
     root.setAlpha(0);
     this.npcCue = root;
+    this.npcLabel = text;
+    this.labelBases.set(text, { x: 0, y: -78 });
     const dur = this.host.isReducedMotion() ? 900 : 1500;
     this.tweens.add({
       targets: root,
@@ -754,7 +776,10 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
           duration: this.host.isReducedMotion() ? 1 : 320,
           delay: Math.max(0, dur - 500),
           onComplete: () => {
-            if (this.npcCue === root) this.npcCue = undefined;
+            if (this.npcCue === root) {
+              this.npcCue = undefined;
+              this.npcLabel = undefined;
+            }
             root.destroy();
           },
         });
@@ -805,6 +830,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     view.tween?.stop();
     view.tween = undefined;
     view.state = state;
+    view.shown = state !== 'hidden';
     if (state === 'hidden') {
       view.ringRoot.setVisible(false);
       view.chipRoot.setVisible(false);
@@ -1021,6 +1047,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     this.updateCharacterAnim(dt, allowed);
     // 即使处于面板 / 等待卡 / CG 锁定状态也继续收敛镜头，避免解锁后角色停在画面边缘或面板后方
     this.updateCamera(dt, allowed);
+    this.updateLabelClamps();
 
     if (allowed) {
       if (this.activeTarget) {
@@ -1157,6 +1184,72 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       Math.round(this.camCenter.x - this.cameras.main.width / 2),
       Math.round(this.camCenter.y - this.cameras.main.height / 2),
     );
+  }
+
+  /** 把世界标签中心夹在视口内（留 8px 边距），避免标签在屏幕边缘被裁切 */
+  private clampCenterToView(worldX: number, worldY: number, w: number, h: number): Point {
+    const cam = this.cameras.main;
+    const margin = 8;
+    const halfW = w / 2 + margin;
+    const halfH = h / 2 + margin;
+    const minX = cam.scrollX + halfW;
+    const maxX = cam.scrollX + VIEW_W - halfW;
+    const minY = cam.scrollY + halfH;
+    const maxY = cam.scrollY + VIEW_H - halfH;
+    return {
+      x: maxX >= minX ? Math.min(maxX, Math.max(minX, worldX)) : cam.scrollX + VIEW_W / 2,
+      y: maxY >= minY ? Math.min(maxY, Math.max(minY, worldY)) : cam.scrollY + VIEW_H / 2,
+    };
+  }
+
+  private updateLabelClamps(): void {
+    const cam = this.cameras.main;
+    for (const [id, view] of this.markers) {
+      if (!view.shown) continue;
+      const anchor = POINT_GEO[id].anchor;
+      const sx = anchor.x - cam.scrollX;
+      const sy = anchor.y - cam.scrollY;
+      const nearView = sx >= -20 && sx <= VIEW_W + 20 && sy >= -20 && sy <= VIEW_H + 20;
+      view.chipRoot.setVisible(nearView);
+      if (!nearView) continue;
+      const w = Math.max(84, Math.ceil(view.label.width) + 24);
+      const p = this.clampCenterToView(view.baseX, view.baseY, w, 30);
+      view.chipRoot.setPosition(p.x, p.y);
+    }
+
+    const clampChild = (
+      container: Phaser.GameObjects.Container | undefined,
+      text: Phaser.GameObjects.Text | undefined,
+    ): void => {
+      if (!container || !text) return;
+      const base = this.labelBases.get(text);
+      if (!base) return;
+      const sx = container.x - cam.scrollX;
+      const sy = container.y - cam.scrollY;
+      if (sx < -80 || sx > VIEW_W + 80 || sy < -80 || sy > VIEW_H + 80) return;
+      const p = this.clampCenterToView(
+        container.x + base.x,
+        container.y + base.y,
+        text.width,
+        text.height,
+      );
+      text.setPosition(p.x - container.x, p.y - container.y);
+    };
+    clampChild(this.f5Lift, this.f5Label);
+    clampChild(this.f6Bridge, this.f6Label);
+
+    if (this.npcCue && this.npcLabel) {
+      const base = this.labelBases.get(this.npcLabel);
+      if (base) {
+        const p = this.clampCenterToView(
+          this.npcCue.x + base.x,
+          this.npcCue.y + base.y,
+          this.npcLabel.width,
+          this.npcLabel.height,
+        );
+        this.npcLabel.setPosition(p.x - this.npcCue.x, p.y - this.npcCue.y);
+      }
+    }
   }
 
   private updateCharacterAnim(dt: number, allowed: boolean): void {
