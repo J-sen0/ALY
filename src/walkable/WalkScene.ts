@@ -1,5 +1,5 @@
 // 「可操控等距切片」Phaser 场景：
-// 背景整图 + 多边形可行走区域 + 角色（4 方向 2 帧精灵图：左右 A/B 行走，正面/背面 A 帧 + 起伏）
+// 背景整图 + 多边形可行走区域 + 角色（4 方向 2 帧精灵图：正面/左右 A/B 行走，背面 A 帧 + 起伏）
 // + 轻微跟随镜头 + F1 标记 / 地铁口触发区 / 引导线。
 import Phaser from 'phaser';
 import type { Facing, WalkHost, WalkSceneApi, ScreenPoint } from './types';
@@ -54,8 +54,8 @@ interface Hub {
 /** 各方向车轮毂位置（840 宽 A 帧内源坐标 → 相对锚点、缩放后像素）：用于轮辐旋转占位 */
 const SPOKE_HUBS: Record<Facing, readonly Hub[]> = {
   front: [
-    { x: (263 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (787 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 35, ry: 35 },
-    { x: (507 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (903 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 10, ry: 10 },
+    { x: (255 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (770 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 35, ry: 35 },
+    { x: (622 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (770 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 35, ry: 35 },
   ],
   back: [
     { x: (263 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (787 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 34, ry: 34 },
@@ -431,18 +431,17 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     const speed = Math.hypot(this.vx, this.vy);
     const ratio = Math.min(1, speed / MOVE_SPEED);
     const moving = ratio > 0.06 && allowed;
-    const side = this.facing === 'left' || this.facing === 'right';
+    // 正面/左右 B 帧已可用：A/B 两帧交替；背面 B 帧仍为占位，只用 A 帧 + 引擎起伏
+    const hasTwoFrames = this.facing !== 'back';
 
     let bob = 0;
     let frame = 0;
     if (!reduced) {
       if (moving) {
-        if (side) {
-          // 左右：A/B 两帧交替（约 9fps）
+        if (hasTwoFrames) {
           this.walkFrameTime += dt;
           frame = Math.floor(this.walkFrameTime * CHAR_WALK_FPS) % 2;
         } else {
-          // 正面/背面：B 帧为占位（朝向错误），只用 A 帧 + 引擎起伏
           bob = -Math.abs(Math.sin(this.t * Math.PI * 2 * 2.4)) * 2 * ratio;
         }
         this.wheelAngle += dt * Math.max(0.6, speed) * 0.065;
