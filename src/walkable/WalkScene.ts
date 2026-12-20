@@ -40,6 +40,24 @@ const CHAR_ANCHOR_Y = 1000;
 const CHAR_SCALE = 0.154; // 约 960px 角色高 → 场景内约 152px（四方向统一）
 const CHAR_WALK_FPS = 9; // 行走 A/B 帧交替（约 8–10fps）
 
+// F5 升降平台道具（2560×1440 透明底，已处理状态：平台降下、入口敞开、指示灯熄灭）。
+// 锚点 = 平台板前角 (1282,1144)，缩放 0.24（平台板约 226px ≈ 2.0m）；
+// 未处理状态的围栏/琥珀灯/维护带由引擎矢量叠加，处理后隐藏叠加露出底图。
+const F5_PROP_KEY = 'prop-f5-lift';
+const F5_PROP_SCALE = 0.24;
+const F5_PROP_ANCHOR_X = 1282;
+const F5_PROP_ANCHOR_Y = 1144;
+/** 落位沿用原 F5 升降平台（电梯亭右侧地砖），以平台板前角为锚点 */
+const F5_PROP_WORLD = { x: 1862, y: 936 } as const;
+
+/** 道具原图 2560×1440 像素坐标 → 容器局部坐标（世界像素，已含 0.24 缩放） */
+function f5PropLocal(sx: number, sy: number): Point {
+  return {
+    x: (sx - F5_PROP_ANCHOR_X) * F5_PROP_SCALE,
+    y: (sy - F5_PROP_ANCHOR_Y) * F5_PROP_SCALE,
+  };
+}
+
 // 移动手感
 const ACCEL_TIME = 0.12; // 起步加速 0.12s（要求 0.1–0.15s）
 const DECEL_TIME = 0.14; // 停步减速 0.14s（要求 0.1–0.15s）
@@ -199,6 +217,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   private npcCue?: Phaser.GameObjects.Container;
   private npcLabel?: Phaser.GameObjects.Text;
   private f5Lift?: Phaser.GameObjects.Container;
+  private f5Outage?: Phaser.GameObjects.Container;
   private f6Bridge?: Phaser.GameObjects.Container;
   private f5Label?: Phaser.GameObjects.Text;
   private f6Label?: Phaser.GameObjects.Text;
@@ -218,6 +237,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     });
 
     this.load.image('walk-bg', `${ART_BASE}level1-bg-2x1.jpg`);
+    this.load.image(F5_PROP_KEY, `${ART_BASE}prop-f5-lift-platform.png`);
     // 1680×1040 精灵图：按 840×1040 切 2 帧（索引 0 = A 帧，1 = B 帧）
     for (const dir of DIRECTIONS) {
       this.load.spritesheet(`hero-${dir}`, `${ART_BASE}hero-${dir}-2f.png`, {
@@ -568,43 +588,8 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     sideDoor.lineBetween(1612, 908, 1584, 942);
     this.f4SideDoorGfx = sideDoor;
 
-    // F5：站厅升降平台（矢量占位：停用标识 + 关闭的双门 + 轮椅图标）
-    const lift = this.add.container(1862, 936).setDepth(945);
-    const liftG = this.add.graphics();
-    liftG.fillStyle(INK, 0.16);
-    liftG.fillEllipse(0, 22, 56, 16);
-    liftG.fillStyle(0x7fb7bd, 1);
-    liftG.fillRoundedRect(-25, -32, 50, 56, 8);
-    liftG.lineStyle(2.5, INK, 1);
-    liftG.strokeRoundedRect(-25, -32, 50, 56, 8);
-    liftG.fillStyle(0x3c7077, 1);
-    liftG.fillRect(-17, -21, 15, 36);
-    liftG.fillRect(2, -21, 15, 36);
-    liftG.fillStyle(AMBER, 1);
-    liftG.fillCircle(0, -26, 4.5);
-    // 虚线占位边框
-    liftG.lineStyle(1.5, INK, 0.45);
-    for (let k = 0; k < 12; k++) {
-      const a1 = (k / 12) * Math.PI * 2;
-      const a2 = ((k + 0.55) / 12) * Math.PI * 2;
-      liftG.beginPath();
-      liftG.arc(0, -2, 37, a1, a2);
-      liftG.strokePath();
-    }
-    const liftLabel = this.add
-      .text(0, 36, '升降平台', {
-        fontFamily: FONT_FAMILY,
-        fontSize: '12px',
-        fontStyle: 'bold',
-        color: '#182c47',
-        backgroundColor: '#FFF8EA',
-        padding: { x: 5, y: 2 },
-      })
-      .setOrigin(0.5, 0.5);
-    lift.add([liftG, liftLabel]);
-    this.f5Lift = lift;
-    this.f5Label = liftLabel;
-    this.labelBases.set(liftLabel, { x: 0, y: 36 });
+    // F5：站厅升降平台（场景道具图 + 未处理状态矢量叠加）
+    this.createF5Lift();
 
     // F6：侧门天桥/地下通道台阶（矢量占位：三级台阶 + 扶手，无坡道）
     const bridge = this.add.container(806, 886).setDepth(884);
@@ -645,6 +630,143 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     this.f6Bridge = bridge;
     this.f6Label = bridgeLabel;
     this.labelBases.set(bridgeLabel, { x: 0, y: 37 });
+  }
+
+  private createF5Lift(): void {
+    // 深度取锚点（平台板前角）y，参与角色 y 遮挡：角色在平台前方（y 更大）时盖住平台
+    const lift = this.add.container(F5_PROP_WORLD.x, F5_PROP_WORLD.y).setDepth(F5_PROP_WORLD.y);
+    if (this.textures.exists(F5_PROP_KEY)) {
+      const prop = this.add.image(0, 0, F5_PROP_KEY);
+      prop.setOrigin(F5_PROP_ANCHOR_X / prop.width, F5_PROP_ANCHOR_Y / prop.height);
+      prop.setScale(F5_PROP_SCALE);
+      lift.add(prop);
+      const outage = this.createF5Outage();
+      lift.add(outage);
+      this.f5Outage = outage;
+    } else {
+      // 道具图加载失败：保留简化矢量升降平台，保证可玩
+      const liftG = this.add.graphics();
+      liftG.fillStyle(INK, 0.16);
+      liftG.fillEllipse(0, 22, 56, 16);
+      liftG.fillStyle(0x7fb7bd, 1);
+      liftG.fillRoundedRect(-25, -32, 50, 56, 8);
+      liftG.lineStyle(2.5, INK, 1);
+      liftG.strokeRoundedRect(-25, -32, 50, 56, 8);
+      liftG.fillStyle(0x3c7077, 1);
+      liftG.fillRect(-17, -21, 15, 36);
+      liftG.fillRect(2, -21, 15, 36);
+      liftG.fillStyle(AMBER, 1);
+      liftG.fillCircle(0, -26, 4.5);
+      liftG.lineStyle(1.5, INK, 0.45);
+      for (let k = 0; k < 12; k++) {
+        const a1 = (k / 12) * Math.PI * 2;
+        const a2 = ((k + 0.55) / 12) * Math.PI * 2;
+        liftG.beginPath();
+        liftG.arc(0, -2, 37, a1, a2);
+        liftG.strokePath();
+      }
+      lift.add(liftG);
+    }
+
+    const liftLabel = this.add
+      .text(0, 36, '升降平台', {
+        fontFamily: FONT_FAMILY,
+        fontSize: '12px',
+        fontStyle: 'bold',
+        color: '#182c47',
+        backgroundColor: '#FFF8EA',
+        padding: { x: 5, y: 2 },
+      })
+      .setOrigin(0.5, 0.5);
+    lift.add(liftLabel);
+    this.f5Lift = lift;
+    this.f5Label = liftLabel;
+    this.labelBases.set(liftLabel, { x: 0, y: 36 });
+  }
+
+  /** 未处理状态的引擎矢量叠加：入口围栏 + 维护带 + 琥珀灯（处理后隐藏，露出已处理状态底图） */
+  private createF5Outage(): Phaser.GameObjects.Container {
+    const outage = this.add.container(0, 0);
+    const g = this.add.graphics();
+
+    // 入口两端（栏杆立柱底部）：原图 (808,885)、(1296,1112)
+    const a = f5PropLocal(808, 885);
+    const b = f5PropLocal(1296, 1112);
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len;
+    const uy = dy / len;
+    const nx = uy;
+    const ny = -ux;
+    const bandHalf = 5;
+    const corner = (t: number, n: number): Point => ({
+      x: a.x + dx * t + nx * n,
+      y: a.y + dy * t + ny * n,
+    });
+
+    // 维护带：沿入口地面铺一条黑底琥珀斜纹带
+    g.fillStyle(INK, 0.9);
+    g.fillPoints(
+      [corner(0, -bandHalf), corner(1, -bandHalf), corner(1, bandHalf), corner(0, bandHalf)].map(
+        (p) => new Phaser.Geom.Point(p.x, p.y),
+      ),
+      true,
+    );
+    g.lineStyle(3.6, AMBER, 0.95);
+    const stripes = 6;
+    for (let i = 0; i < stripes; i++) {
+      const t0 = (i + 0.15) / stripes;
+      const t1 = Math.min(1, t0 + 0.08);
+      const p0 = corner(t0, -bandHalf);
+      const p1 = corner(t1, bandHalf);
+      g.lineBetween(p0.x, p0.y, p1.x, p1.y);
+    }
+
+    // 围栏：入口两端与中点立柱 + 上下两道横杆 + 细竖杆
+    const fenceH = 62;
+    const posts = [0, 0.5, 1].map((t) => {
+      const base = corner(t, 0);
+      return { base, top: { x: base.x, y: base.y - fenceH } };
+    });
+    g.lineStyle(2.5, INK, 0.95);
+    for (const p of posts) g.lineBetween(p.base.x, p.base.y, p.top.x, p.top.y);
+    for (const ratio of [1, 0.56]) {
+      const h = fenceH * ratio;
+      g.lineBetween(posts[0].base.x, posts[0].base.y - h, posts[2].base.x, posts[2].base.y - h);
+    }
+    g.lineStyle(1.5, 0xb9c9ce, 1);
+    for (const p of posts) g.lineBetween(p.base.x, p.base.y - 4, p.top.x, p.top.y + 4);
+    for (const ratio of [1, 0.56]) {
+      const h = fenceH * ratio;
+      g.lineBetween(posts[0].base.x, posts[0].base.y - h, posts[2].base.x, posts[2].base.y - h);
+    }
+    g.lineStyle(1.8, INK, 0.85);
+    for (const t of [0.25, 0.75]) {
+      const btm = corner(t, 0);
+      g.lineBetween(btm.x, btm.y, btm.x, btm.y - fenceH * 0.9);
+    }
+
+    // 琥珀灯：原图指示灯圆心 (1657,290)
+    const lampPos = f5PropLocal(1657, 290);
+    const glow = this.add.ellipse(lampPos.x, lampPos.y, 30, 30, AMBER, 0.32);
+    const lamp = this.add.ellipse(lampPos.x, lampPos.y, 11, 11, 0xffe08a, 1);
+    lamp.setStrokeStyle(1.5, INK, 1);
+
+    outage.add([g, glow, lamp]);
+    if (!this.host.isReducedMotion()) {
+      this.tweens.add({
+        targets: glow,
+        alpha: { from: 0.18, to: 0.55 },
+        scaleX: { from: 0.9, to: 1.16 },
+        scaleY: { from: 0.9, to: 1.16 },
+        duration: 950,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.easeInOut',
+      });
+    }
+    return outage;
   }
 
   private drawBike(
@@ -908,6 +1030,8 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
         this.showNpcCue('工作人员', 1658, 886, 0x57aeb3);
       }
     } else if (pointId === 'F5') {
+      // 处理后撤掉围栏/琥珀灯/维护带，露出已处理状态底图（平台降下、入口敞开、指示灯熄灭）
+      this.f5Outage?.setVisible(false);
       if (resolvedBy === 'wait_staff') {
         this.showNpcCue('工作人员', 1752, 932, 0x57aeb3);
       } else {
