@@ -9,7 +9,7 @@
 ## 风格
 
 - 游戏内 D 卡通等距；关键节点 E 卡通 CG；现实复杂度（杂物、临时修补、磨损、矛盾标识），主障碍可读。
-- 参考：`public/art/style-guide.md`、`public/art/level1-bg-clean.jpg`（D 风格主画面）、`public/art/style-e-cartoon-cg-elevator.jpg`（E 风格 CG）。
+- 参考：`public/art/style-guide.md`、`public/art/level1-bg-2x1.jpg`（最终 D 风格主画面，单元门 231px）、`public/art/style-e-cartoon-cg-elevator.jpg`（E 风格 CG）。
 
 ## 可走切片
 
@@ -28,8 +28,8 @@
 
 - 共享目录 `/trae/shared/agv2_396e7d138dd8e9eeacb9758ac90861735c998c9e/art-assets/`，13 个文件。
 - 负责人已生成 v1 背景/角色；v2 背景单、v4 CG 单；F1 CG 用 E。
-- 可走切片已使用：`level1-bg-clean.jpg`、`hero-front/back/left/right-2f.png`、`style-e-cartoon-cg-elevator.jpg`、`style-guide.md`、`level1-props.csv`、`manifest.csv`（均已复制到 `public/art/`）。
-- 角色精灵图为 1680×1040（两帧各 840×1040），锚点 A (420,1000) / B (1260,1000)，缩放 0.18（场景内约 170px 高）；PNG 透明底并烘焙约 2px 轮廓，未生成新图。正面与左右行走用 A/B 帧交替（约 9fps，正面 B 帧已修正）；背面 B 帧仍为占位（朝向错误），只用 A 帧 + 引擎起伏 + 轮辐旋转。
+- 可走切片已使用：`level1-bg-2x1.jpg`（最终背景，2560×1440）、`hero-front/back/left/right-2f.png`、`style-e-cartoon-cg-elevator.jpg`、`style-guide.md`、`manifest.csv`（均已复制到 `public/art/`）。
+- 角色精灵图为 1680×1040（两帧各 840×1040），锚点 A (420,1000) / B (1260,1000)，四方向统一缩放 0.154（场景内约 152px 高）；PNG 透明底并烘焙约 2px 轮廓，未生成新图。四个方向行走均用 A/B 帧交替（约 9fps，背面 A 960px / B 860px，B 帧已修正），轮辐旋转为引擎叠加。
 - 许可证提示：素材为 seedream AI 生成，商用前需确认平台条款（详见 `public/art/manifest.csv`）。
 
 ## 测试
@@ -43,5 +43,5 @@
 
 ## 已知缺口
 
-- 背面 B 帧仍为占位（正面与左右已用 A/B 行走帧）；Safari/移动端未测；正式音频未做；背景非严格 2:1，按多边形可走区域处理。
+- 角色为 2 帧 A/B 行走精灵（非逐帧完整步态，轮辐旋转为引擎叠加占位）；Safari/移动端未测；正式音频未做；可走区域按整图 + 多边形定义（未启用 0.88 纵向压缩兜底）。
 - 可走切片暂无暂停/存档/重玩流程，不生成完整建议卡；由于按整图 + 屏幕空间多边形处理、未做 2:1 网格对齐，未启用 0.88 纵向压缩兜底。

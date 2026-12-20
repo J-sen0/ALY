@@ -1,5 +1,5 @@
 // 「可操控等距切片」Phaser 场景：
-// 背景整图 + 多边形可行走区域 + 角色（4 方向 2 帧精灵图：正面/左右 A/B 行走，背面 A 帧 + 起伏）
+// 背景整图 + 多边形可行走区域 + 角色（4 方向 2 帧精灵图：全部 A/B 行走帧交替）
 // + 轻微跟随镜头 + F1 标记 / 地铁口触发区 / 引导线。
 import Phaser from 'phaser';
 import type { Facing, WalkHost, WalkSceneApi, ScreenPoint } from './types';
@@ -30,12 +30,12 @@ const DIRECTIONS: readonly Facing[] = ['front', 'back', 'left', 'right'];
 
 // 角色精灵图：1680×1040，横向 2 帧（各 840×1040）。
 // 锚点：A 帧 (420,1000)、B 帧 (1260,1000) → 两帧的帧内局部锚点均为 (420,1000)。
-// 成品 PNG 已是透明底并烘焙约 10px 轮廓（缩放 0.18 后约 2px），无需运行时去底/描边。
+// 成品 PNG 已是透明底并烘焙约 10–12px 轮廓（缩放 0.154 后约 2px），无需运行时去底/描边。
 const CHAR_FRAME_W = 840;
 const CHAR_FRAME_H = 1040;
 const CHAR_ANCHOR_X = 420;
 const CHAR_ANCHOR_Y = 1000;
-const CHAR_SCALE = 0.18; // 约 960px 角色高 → 场景内约 170px
+const CHAR_SCALE = 0.154; // 约 960px 角色高 → 场景内约 152px（四方向统一）
 const CHAR_WALK_FPS = 9; // 左右行走 A/B 帧交替（约 8–10fps）
 
 const AMBER = 0xffc42f;
@@ -51,15 +51,15 @@ interface Hub {
   ry: number;
 }
 
-/** 各方向车轮毂位置（840 宽 A 帧内源坐标 → 相对锚点、缩放后像素）：用于轮辐旋转占位 */
+/** 各方向车轮毂位置（840 宽 A 帧内源坐标 → 相对锚点、缩放后像素）：用于引擎轮辐旋转叠加 */
 const SPOKE_HUBS: Record<Facing, readonly Hub[]> = {
   front: [
     { x: (255 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (770 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 35, ry: 35 },
     { x: (622 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (770 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 35, ry: 35 },
   ],
   back: [
-    { x: (263 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (787 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 34, ry: 34 },
-    { x: (648 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (787 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 34, ry: 34 },
+    { x: (227 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (787 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 8, ry: 33 },
+    { x: (633 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (787 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 8, ry: 33 },
   ],
   left: [
     { x: (620 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (787 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 35, ry: 35 },
@@ -103,7 +103,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   }
 
   preload(): void {
-    this.load.image('walk-bg', `${ART_BASE}level1-bg-clean.jpg`);
+    this.load.image('walk-bg', `${ART_BASE}level1-bg-2x1.jpg`);
     // 1680×1040 精灵图：按 840×1040 切 2 帧（索引 0 = A 帧，1 = B 帧）
     for (const dir of DIRECTIONS) {
       this.load.spritesheet(`hero-${dir}`, `${ART_BASE}hero-${dir}-2f.png`, {
@@ -139,7 +139,8 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   private createGuide(): void {
     this.guideGfx = this.add.graphics().setDepth(2);
     this.guideGfx.setAlpha(0);
-    this.drawDashedPolyline(this.guideGfx, GUIDE_PATH, 5, GUIDE_ORANGE, 0.55, 16, 14);
+    // 最终背景地砖偏暖，适当加粗/提高不透明度保证引导线可读
+    this.drawDashedPolyline(this.guideGfx, GUIDE_PATH, 6, GUIDE_ORANGE, 0.9, 16, 14);
   }
 
   private createTrigger(): void {
@@ -290,9 +291,9 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       this.f1Pulse?.stop();
       this.guideGfx.setVisible(true);
       if (this.host.isReducedMotion()) {
-        this.guideGfx.setAlpha(0.55);
+        this.guideGfx.setAlpha(0.9);
       } else {
-        this.tweens.add({ targets: this.guideGfx, alpha: 0.55, duration: 450, ease: 'Sine.easeOut' });
+        this.tweens.add({ targets: this.guideGfx, alpha: 0.9, duration: 450, ease: 'Sine.easeOut' });
       }
     }
     this.reportedProx = false;
@@ -327,7 +328,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   }
 
   // ---------------------------------------------------------------------------
-  // 帧更新：移动、碰撞、朝向、占位动画、镜头、区域判定
+  // 帧更新：移动、碰撞、朝向、角色帧/轮辐动画、镜头、区域判定
   // ---------------------------------------------------------------------------
   update(_time: number, delta: number): void {
     const dt = Math.min(delta / 1000, 0.05);
@@ -431,19 +432,14 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     const speed = Math.hypot(this.vx, this.vy);
     const ratio = Math.min(1, speed / MOVE_SPEED);
     const moving = ratio > 0.06 && allowed;
-    // 正面/左右 B 帧已可用：A/B 两帧交替；背面 B 帧仍为占位，只用 A 帧 + 引擎起伏
-    const hasTwoFrames = this.facing !== 'back';
 
     let bob = 0;
     let frame = 0;
     if (!reduced) {
       if (moving) {
-        if (hasTwoFrames) {
-          this.walkFrameTime += dt;
-          frame = Math.floor(this.walkFrameTime * CHAR_WALK_FPS) % 2;
-        } else {
-          bob = -Math.abs(Math.sin(this.t * Math.PI * 2 * 2.4)) * 2 * ratio;
-        }
+        // 四个方向均使用 A/B 行走帧交替（约 9fps）
+        this.walkFrameTime += dt;
+        frame = Math.floor(this.walkFrameTime * CHAR_WALK_FPS) % 2;
         this.wheelAngle += dt * Math.max(0.6, speed) * 0.065;
       } else {
         // 待机：轻微呼吸
