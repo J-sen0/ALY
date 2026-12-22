@@ -1,6 +1,6 @@
 # 一平方米
 
-> 交接请先读：[docs/handoff.md](docs/handoff.md)（项目与参赛背景、已定基调、当前实现、玩法数值、美术资产、测试结论、未决与下一步）。仓库外原始设计单与美术单已归档到 [docs/design/](docs/design/) 与 [docs/art/](docs/art/)。
+> 交接请先读：[docs/handoff.md](docs/handoff.md)（项目与参赛背景、已定基调、当前实现、玩法数值、美术资产、测试结论、未决与下一步）。仓库外原始设计单与美术单已归档到 [docs/design/](docs/design/) 与 [docs/art/](docs/art/)。主对话的需求、决策、验收与卡点纪要见 [docs/conversation-handoff.md](docs/conversation-handoff.md)。
 
 《一平方米》第一关「家 → 地铁站」的数字原型（垂直切片）：你坐轮椅从家出发去地铁站，沿途遇到 6 个无障碍摩擦点，每个点有两个选择，代价在选择前可见。原型用于验证核心循环与计数器闭合，不追求最终美术。
 
