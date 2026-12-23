@@ -646,6 +646,7 @@ export class WalkApp implements WalkHost {
         failedKeys.map((k) => {
           if (k === 'walk-bg') return '背景';
           if (k.startsWith('hero-')) return '角色';
+          if (k === 'prop-f5-lift') return '升降平台';
           return k;
         }),
       ),
