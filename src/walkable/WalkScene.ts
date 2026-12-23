@@ -89,7 +89,11 @@ const F6_PROP_ANCHOR_X = 1034;
 const F6_PROP_ANCHOR_Y = 1168;
 const F6_PROP_SCALE = 0.28;
 const F6_PROP_POS = { x: 806, y: 886 } as const;
-const F6_PROP_DEPTH = 884;
+// B 路线落点 SIDE_EXIT(960,835) 在道具右墙图像范围内，depth 需低于 835 才能让角色在落点/进近段完整可见；
+// 角色走到 y<828 的道具后方时仍会被道具遮挡。
+const F6_PROP_DEPTH = 828;
+// 接近道具到该距离内才懒加载两张 2560×1440 道具底图，避免首屏预加载约 3MB。
+const PROP_LAZY_RADIUS = 300;
 // 未处理态引擎矢量叠加（源图 2560×1440 像素坐标，按锚点 / 缩放换算到道具局部坐标）
 const F6_ENTRANCE_L = { x: 847, y: 1091 } as const; // 最下一级台阶前缘左端
 const F6_ENTRANCE_R = { x: 1222, y: 1244 } as const; // 最下一级台阶前缘右端
@@ -249,10 +253,16 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   private npcLabel?: Phaser.GameObjects.Text;
   private f5Lift?: Phaser.GameObjects.Container;
   private f5Overlay?: Phaser.GameObjects.Container;
+  private f5FallbackGfx?: Phaser.GameObjects.Graphics;
   private f6Bridge?: Phaser.GameObjects.Container;
   private f6Overlay?: Phaser.GameObjects.Container;
+  private f6FallbackGfx?: Phaser.GameObjects.Graphics;
   private f5Label?: Phaser.GameObjects.Text;
   private f6Label?: Phaser.GameObjects.Text;
+  private f5Resolved = false;
+  private f6Resolved = false;
+  private requestedPropKeys = new Set<string>();
+  private sceneReady = false;
   private labelBases = new WeakMap<Phaser.GameObjects.Text, Point>();
 
   constructor(host: WalkHost) {
@@ -266,11 +276,15 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     });
     this.load.on('loaderror', (file: Phaser.Loader.File) => {
       this.loadFailed.push(file.key);
+      if (this.sceneReady) this.host.onLoadDegraded([...new Set(this.loadFailed)]);
+    });
+    this.load.on('filecomplete', (key: string) => {
+      if (key === F5_PROP_KEY) this.attachF5Prop();
+      else if (key === F6_PROP_KEY) this.attachF6Prop();
     });
 
     this.load.image('walk-bg', `${ART_BASE}level1-bg-2x1.jpg`);
-    this.load.image(F5_PROP_KEY, `${ART_BASE}prop-f5-lift-platform.png`);
-    this.load.image(F6_PROP_KEY, `${ART_BASE}prop-f6-overpass-stairs.png`);
+    // F5/F6 两张 2560×1440 道具底图改为运行时接近再加载（见 updateLazyProps），不走首屏预加载
     // 1680×1040 精灵图：按 840×1040 切 2 帧（索引 0 = A 帧，1 = B 帧）
     for (const dir of DIRECTIONS) {
       this.load.spritesheet(`hero-${dir}`, `${ART_BASE}hero-${dir}-2f.png`, {
@@ -301,6 +315,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     this.createCharacter();
 
     this.placePlayer(SPAWN.x, SPAWN.y, 'front', true);
+    this.sceneReady = true;
     if (this.loadFailed.length > 0) {
       this.host.onLoadDegraded([...new Set(this.loadFailed)]);
     }
@@ -621,41 +636,31 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     sideDoor.lineBetween(1612, 908, 1584, 942);
     this.f4SideDoorGfx = sideDoor;
 
-    // F5：站厅升降平台（已处理态透明底图 + 未处理态引擎矢量叠加；底图加载失败回退矢量占位）
+    // F5：站厅升降平台（先显示矢量回退；接近道具时懒加载底图并叠加未处理态矢量层）
     const lift = this.add.container(F5_PROP_POS.x, F5_PROP_POS.y).setDepth(F5_PROP_DEPTH);
-    if (this.textures.exists(F5_PROP_KEY)) {
-      const base = this.add
-        .image(0, 0, F5_PROP_KEY)
-        .setOrigin(F5_PROP_ANCHOR_X / F5_PROP_SRC_W, F5_PROP_ANCHOR_Y / F5_PROP_SRC_H)
-        .setScale(F5_PROP_SCALE);
-      const overlay = this.createF5LiftOverlay();
-      lift.add([base, overlay]);
-      this.f5Overlay = overlay;
-    } else {
-      // 矢量回退：停用标识 + 关闭的双门 + 轮椅图标 + 虚线占位边框
-      const liftG = this.add.graphics();
-      liftG.fillStyle(INK, 0.16);
-      liftG.fillEllipse(0, 22, 56, 16);
-      liftG.fillStyle(0x7fb7bd, 1);
-      liftG.fillRoundedRect(-25, -32, 50, 56, 8);
-      liftG.lineStyle(2.5, INK, 1);
-      liftG.strokeRoundedRect(-25, -32, 50, 56, 8);
-      liftG.fillStyle(0x3c7077, 1);
-      liftG.fillRect(-17, -21, 15, 36);
-      liftG.fillRect(2, -21, 15, 36);
-      liftG.fillStyle(AMBER, 1);
-      liftG.fillCircle(0, -26, 4.5);
-      // 虚线占位边框
-      liftG.lineStyle(1.5, INK, 0.45);
-      for (let k = 0; k < 12; k++) {
-        const a1 = (k / 12) * Math.PI * 2;
-        const a2 = ((k + 0.55) / 12) * Math.PI * 2;
-        liftG.beginPath();
-        liftG.arc(0, -2, 37, a1, a2);
-        liftG.strokePath();
-      }
-      lift.add(liftG);
+    const liftG = this.add.graphics();
+    liftG.fillStyle(INK, 0.16);
+    liftG.fillEllipse(0, 22, 56, 16);
+    liftG.fillStyle(0x7fb7bd, 1);
+    liftG.fillRoundedRect(-25, -32, 50, 56, 8);
+    liftG.lineStyle(2.5, INK, 1);
+    liftG.strokeRoundedRect(-25, -32, 50, 56, 8);
+    liftG.fillStyle(0x3c7077, 1);
+    liftG.fillRect(-17, -21, 15, 36);
+    liftG.fillRect(2, -21, 15, 36);
+    liftG.fillStyle(AMBER, 1);
+    liftG.fillCircle(0, -26, 4.5);
+    // 虚线占位边框
+    liftG.lineStyle(1.5, INK, 0.45);
+    for (let k = 0; k < 12; k++) {
+      const a1 = (k / 12) * Math.PI * 2;
+      const a2 = ((k + 0.55) / 12) * Math.PI * 2;
+      liftG.beginPath();
+      liftG.arc(0, -2, 37, a1, a2);
+      liftG.strokePath();
     }
+    lift.add(liftG);
+    this.f5FallbackGfx = liftG;
     const liftLabel = this.add
       .text(0, 36, '升降平台', {
         fontFamily: FONT_FAMILY,
@@ -670,44 +675,35 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     this.f5Lift = lift;
     this.f5Label = liftLabel;
     this.labelBases.set(liftLabel, { x: 0, y: 36 });
+    if (this.textures.exists(F5_PROP_KEY)) this.attachF5Prop();
 
-    // F6：侧门天桥/地下通道台阶（已处理态透明底图 + 未处理态引擎矢量叠加；底图加载失败回退矢量占位）
+    // F6：侧门天桥/地下通道台阶（先显示矢量回退；接近道具时懒加载底图并叠加未处理态矢量层）
     const bridge = this.add.container(F6_PROP_POS.x, F6_PROP_POS.y).setDepth(F6_PROP_DEPTH);
-    if (this.textures.exists(F6_PROP_KEY)) {
-      const base = this.add
-        .image(0, 0, F6_PROP_KEY)
-        .setOrigin(F6_PROP_ANCHOR_X / F6_PROP_SRC_W, F6_PROP_ANCHOR_Y / F6_PROP_SRC_H)
-        .setScale(F6_PROP_SCALE);
-      const overlay = this.createF6BridgeOverlay();
-      bridge.add([base, overlay]);
-      this.f6Overlay = overlay;
-    } else {
-      // 矢量回退：三级台阶 + 扶手 + 虚线占位边框
-      const bg = this.add.graphics();
-      bg.fillStyle(INK, 0.16);
-      bg.fillEllipse(0, 22, 78, 20);
-      for (let i = 0; i < 3; i++) {
-        bg.fillStyle(0xe9d6ba, 1);
-        bg.fillRoundedRect(-30 + i * 11, 2 - i * 11, 42, 16, 3);
-        bg.lineStyle(2, INK, 0.95);
-        bg.strokeRoundedRect(-30 + i * 11, 2 - i * 11, 42, 16, 3);
-      }
-      bg.lineStyle(3, INK, 0.9);
-      bg.lineBetween(26, -24, 26, 8);
-      bg.lineBetween(26, -24, 0, -34);
-      bg.lineBetween(0, -34, -26, -24);
-      bg.lineBetween(-26, -24, -26, -8);
-      // 虚线占位边框
-      bg.lineStyle(1.5, INK, 0.45);
-      for (let k = 0; k < 14; k++) {
-        const a1 = (k / 14) * Math.PI * 2;
-        const a2 = ((k + 0.55) / 14) * Math.PI * 2;
-        bg.beginPath();
-        bg.arc(0, -8, 42, a1, a2);
-        bg.strokePath();
-      }
-      bridge.add(bg);
+    const bg = this.add.graphics();
+    bg.fillStyle(INK, 0.16);
+    bg.fillEllipse(0, 22, 78, 20);
+    for (let i = 0; i < 3; i++) {
+      bg.fillStyle(0xe9d6ba, 1);
+      bg.fillRoundedRect(-30 + i * 11, 2 - i * 11, 42, 16, 3);
+      bg.lineStyle(2, INK, 0.95);
+      bg.strokeRoundedRect(-30 + i * 11, 2 - i * 11, 42, 16, 3);
     }
+    bg.lineStyle(3, INK, 0.9);
+    bg.lineBetween(26, -24, 26, 8);
+    bg.lineBetween(26, -24, 0, -34);
+    bg.lineBetween(0, -34, -26, -24);
+    bg.lineBetween(-26, -24, -26, -8);
+    // 虚线占位边框
+    bg.lineStyle(1.5, INK, 0.45);
+    for (let k = 0; k < 14; k++) {
+      const a1 = (k / 14) * Math.PI * 2;
+      const a2 = ((k + 0.55) / 14) * Math.PI * 2;
+      bg.beginPath();
+      bg.arc(0, -8, 42, a1, a2);
+      bg.strokePath();
+    }
+    bridge.add(bg);
+    this.f6FallbackGfx = bg;
     const bridgeLabel = this.add
       .text(0, 46, '天桥台阶', {
         fontFamily: FONT_FAMILY,
@@ -722,6 +718,60 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     this.f6Bridge = bridge;
     this.f6Label = bridgeLabel;
     this.labelBases.set(bridgeLabel, { x: 0, y: 46 });
+    if (this.textures.exists(F6_PROP_KEY)) this.attachF6Prop();
+  }
+
+  /** 接近道具 300px 内才请求对应底图，避免首屏预加载两张 2560×1440 PNG */
+  private updateLazyProps(): void {
+    const r2 = PROP_LAZY_RADIUS * PROP_LAZY_RADIUS;
+    const dx5 = this.player.x - F5_PROP_POS.x;
+    const dy5 = this.player.y - F5_PROP_POS.y;
+    if (dx5 * dx5 + dy5 * dy5 <= r2) {
+      this.requestPropLoad(F5_PROP_KEY, 'prop-f5-lift-platform.png');
+    }
+    const dx6 = this.player.x - F6_PROP_POS.x;
+    const dy6 = this.player.y - F6_PROP_POS.y;
+    if (dx6 * dx6 + dy6 * dy6 <= r2) {
+      this.requestPropLoad(F6_PROP_KEY, 'prop-f6-overpass-stairs.png');
+    }
+  }
+
+  private requestPropLoad(key: string, filename: string): void {
+    if (this.requestedPropKeys.has(key) || this.textures.exists(key)) return;
+    this.requestedPropKeys.add(key);
+    this.load.image(key, `${ART_BASE}${filename}`);
+    if (!this.load.isLoading()) this.load.start();
+  }
+
+  /** 底图加载完成后替换矢量回退，并恢复未处理态矢量叠加（若已处理则保持隐藏） */
+  private attachF5Prop(): void {
+    if (!this.f5Lift || this.f5Overlay || !this.textures.exists(F5_PROP_KEY)) return;
+    this.f5FallbackGfx?.destroy();
+    this.f5FallbackGfx = undefined;
+    const base = this.add
+      .image(0, 0, F5_PROP_KEY)
+      .setOrigin(F5_PROP_ANCHOR_X / F5_PROP_SRC_W, F5_PROP_ANCHOR_Y / F5_PROP_SRC_H)
+      .setScale(F5_PROP_SCALE);
+    const overlay = this.createF5LiftOverlay();
+    if (this.f5Resolved) overlay.setVisible(false);
+    this.f5Lift.addAt(base, 0);
+    this.f5Lift.addAt(overlay, 1);
+    this.f5Overlay = overlay;
+  }
+
+  private attachF6Prop(): void {
+    if (!this.f6Bridge || this.f6Overlay || !this.textures.exists(F6_PROP_KEY)) return;
+    this.f6FallbackGfx?.destroy();
+    this.f6FallbackGfx = undefined;
+    const base = this.add
+      .image(0, 0, F6_PROP_KEY)
+      .setOrigin(F6_PROP_ANCHOR_X / F6_PROP_SRC_W, F6_PROP_ANCHOR_Y / F6_PROP_SRC_H)
+      .setScale(F6_PROP_SCALE);
+    const overlay = this.createF6BridgeOverlay();
+    if (this.f6Resolved) overlay.setVisible(false);
+    this.f6Bridge.addAt(base, 0);
+    this.f6Bridge.addAt(overlay, 1);
+    this.f6Overlay = overlay;
   }
 
   /** F6 未处理态矢量叠加：台阶口两侧黄黑斜纹围挡 + 中间维护带 + 檐口琥珀灯（处理完成后整体隐藏） */
@@ -1183,6 +1233,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       }
     } else if (pointId === 'F5') {
       // 处理完成：隐藏未处理态矢量叠加（围栏 / 琥珀灯 / 维护带），露出已处理态底图
+      this.f5Resolved = true;
       this.f5Overlay?.setVisible(false);
       if (resolvedBy === 'wait_staff') {
         this.showNpcCue('工作人员', 1752, 932, 0x57aeb3);
@@ -1204,6 +1255,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       }
     } else if (pointId === 'F6') {
       // 处理完成：隐藏未处理态矢量叠加（围挡 / 维护带 / 琥珀灯），露出已处理态底图
+      this.f6Resolved = true;
       this.f6Overlay?.setVisible(false);
       if (resolvedBy === 'zebra') {
         // 地面斑马线高亮 + 绕行虚线（天桥保持原样）
@@ -1288,6 +1340,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   update(_time: number, delta: number): void {
     const dt = Math.min(delta / 1000, MAX_FRAME_DT);
     this.t += dt;
+    this.updateLazyProps();
 
     const allowed = this.host.isMovementAllowed();
     const move = allowed ? this.host.getMoveVector() : { x: 0, y: 0 };
