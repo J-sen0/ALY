@@ -1,5 +1,5 @@
 // 第一关 F1–F6 摩擦点数据（F2–F6 规格见 walkable-level1-full-design-v1.md）。
-// CG 一律读取 cgAsset 字段，不按 F${id} 自动拼路径；F5/F6 为 placeholder 占位。
+// CG 一律读取 cgAsset 字段，不按 F${id} 自动拼路径；F5/F6 的专用 CG 仍为 placeholder 占位。
 import type { ChoiceKey, FrictionId, Point } from './world';
 import {
   F1_ANCHOR,

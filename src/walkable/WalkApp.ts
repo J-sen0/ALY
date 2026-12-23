@@ -647,6 +647,7 @@ export class WalkApp implements WalkHost {
           if (k === 'walk-bg') return '背景';
           if (k.startsWith('hero-')) return '角色';
           if (k === 'prop-f5-lift') return '升降平台';
+          if (k === 'prop-f6-overpass') return '天桥台阶';
           return k;
         }),
       ),
