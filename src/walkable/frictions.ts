@@ -1,5 +1,5 @@
 // 第一关 F1–F6 摩擦点数据（F2–F6 规格见 walkable-level1-full-design-v1.md）。
-// CG 一律读取 cgAsset 字段，不按 F${id} 自动拼路径；F5/F6 的专用 CG 仍为 placeholder 占位。
+// CG 一律读取 cgAsset 字段，不按 F${id} 自动拼路径；F6 的专用 CG 仍为 placeholder 占位。
 import type { ChoiceKey, FrictionId, Point } from './world';
 import {
   F1_ANCHOR,
@@ -174,9 +174,9 @@ export const FRICTION_DEFS: Record<Exclude<FrictionId, 'F1'>, FrictionDef> = {
     lead: '升降平台停着。你可以：',
     promptVerb: '查看升降平台',
     goalLabel: '站厅升降平台',
-    cgAsset: 'cg-f6-subway-stairs.jpg',
-    cgPlaceholder: true,
-    cgAriaLabel: '站厅升降平台停运（占位画面）',
+    cgAsset: 'cg-f7-lift-stopped.jpg',
+    cgPlaceholder: false,
+    cgAriaLabel: '站厅升降平台停运',
     cgLines: [
       '“站厅到站台的升降平台停着。”',
       '“等工作人员启动备用平台，或走到站台另一端。”',

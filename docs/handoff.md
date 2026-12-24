@@ -82,7 +82,7 @@ npm run preview    # 预览生产构建，默认 http://localhost:4173/
 - **结算**：四项计数器与 HUD 一致；展示权重公式与主要摩擦点前 1–2；F3-A 显示「操作摩擦：额外点击 1 次（不计入权重）」；「结束试玩」返回标题页；不生成完整建议卡。
 - **无障碍与降级**：全键盘可达、焦点可见、状态不依赖颜色；加载进度条；背景/角色素材失败时切简化画面并可「重试」；CG 加载失败纯色底 + 文字占位；`prefers-reduced-motion` 适配。
 - **画面/资源**：HUD 小字不小于 12px；面板、等待卡、CG、结算统一淡入 + 上浮转场；1024×768 与 1920×1080 无重叠截断（仓库记录）。
-- **占位**：F5 升降平台与 F6 天桥场景道具已接入透明底「已处理态」底图（`prop-f5-lift-platform.png` / `prop-f6-overpass-stairs.png`），未处理态叠加引擎矢量围栏/琥珀灯/维护带（加载失败回退旧矢量占位）；F5/F6 专用 CG 仍复用现有图并标 `cgPlaceholder: true`；无正式音频。
+- **占位**：F5 升降平台与 F6 天桥场景道具已接入透明底「已处理态」底图（`prop-f5-lift-platform.png` / `prop-f6-overpass-stairs.png`），未处理态叠加引擎矢量围栏/琥珀灯/维护带（加载失败回退旧矢量占位）；F5 专用 CG 已接入 `cg-f7-lift-stopped.jpg`（`cgPlaceholder: false`）；F6 专用 CG 仍复用 `cg-f4-curb-closeup.jpg` 占位（`cgPlaceholder: true`）；无正式音频。
 
 ### 3.4 目录与关键文件职责
 
@@ -175,7 +175,7 @@ npm run preview    # 预览生产构建，默认 http://localhost:4173/
 
 ### 5.2 资产清单与状态
 
-**资产总账**：1 张背景（`level1-bg-2x1.jpg`）+ 4 张四向角色（`hero-front/back/left/right-2f.png`）+ 6 张 CG 文件（`cg-f2-unit-door.jpg`、`cg-f3-ramp-closeup.jpg`、`cg-f4-curb-closeup.jpg`、`cg-f5-bikes-closeup.jpg`、`cg-f6-subway-stairs.jpg`、`style-e-cartoon-cg-elevator.jpg`）+ 2 个场景道具（`prop-f5-lift-platform.png`、`prop-f6-overpass-stairs.png`，均已接入）；F6 道具实测 9 级台阶，负责人已决定接受（此前误记约 12 级）。
+**资产总账**：1 张背景（`level1-bg-2x1.jpg`）+ 4 张四向角色（`hero-front/back/left/right-2f.png`）+ 6 张 CG 文件（`cg-f2-unit-door.jpg`、`cg-f3-ramp-closeup.jpg`、`cg-f4-curb-closeup.jpg`、`cg-f5-bikes-closeup.jpg`、`cg-f6-subway-stairs.jpg`、`cg-f7-lift-stopped.jpg`、`style-e-cartoon-cg-elevator.jpg`）+ 2 个场景道具（`prop-f5-lift-platform.png`、`prop-f6-overpass-stairs.png`，均已接入）；F6 道具实测 9 级台阶，负责人已决定接受（此前误记约 12 级）。
 
 **A. 已接入（代码实际加载，位于 `public/art/`）**
 
@@ -186,7 +186,8 @@ npm run preview    # 预览生产构建，默认 http://localhost:4173/
 | `cg-f2-unit-door.jpg` | 2560×1440 | F1-A 等待后单元门 CG（底部对话框独白） |
 | `cg-f4-curb-closeup.jpg` | 2560×1440 | F2 CG；同时是 F6 的占位 CG（`cgPlaceholder: true`） |
 | `cg-f5-bikes-closeup.jpg` | 2560×1440 | F3 CG（已后期处理版：落叶堆 + 贴纸） |
-| `cg-f6-subway-stairs.jpg` | 2560×1440 | F4 CG；同时是 F5 的占位 CG（`cgPlaceholder: true`） |
+| `cg-f6-subway-stairs.jpg` | 2560×1440 | F4 CG（室外电梯停运/台阶） |
+| `cg-f7-lift-stopped.jpg` | 2560×1440（JPEG，yuvj444p） | F5 专用 CG（站厅升降平台停运；`cgPlaceholder: false`） |
 | `prop-f5-lift-platform.png` | 2560×1440 透明底，锚点 (1282,1144)，缩放 0.24 | F5 升降平台底图（已处理态）；未处理态矢量围栏/琥珀灯/维护带由引擎叠加，处理后隐藏叠加 |
 | `prop-f6-overpass-stairs.png` | 2560×1440 透明底，锚点 (1034,1168)，缩放 0.28；实测 9 级 | F6 天桥台阶底图（已处理态）；未处理态矢量围挡/维护带/琥珀灯由引擎叠加，处理后隐藏叠加 |
 
@@ -214,7 +215,7 @@ npm run preview    # 预览生产构建，默认 http://localhost:4173/
 | F2 | `cg-f4-curb-closeup.jpg` | 首次打开面板前 | 已接入 |
 | F3 | `cg-f5-bikes-closeup.jpg` | 首次打开面板前 | 已接入（后期处理版） |
 | F4 | `cg-f6-subway-stairs.jpg` | 首次打开面板前 | 已接入 |
-| F5 | `cg-f6-subway-stairs.jpg` | 首次打开面板前 | 占位（`cgPlaceholder: true`，待补专用 CG） |
+| F5 | `cg-f7-lift-stopped.jpg` | 首次打开面板前 | 已接入（专用 CG，`cgPlaceholder: false`） |
 | F6 | `cg-f4-curb-closeup.jpg` | 首次打开面板前 | 占位（`cgPlaceholder: true`，待补专用 CG） |
 | — | `cg-f3-ramp-closeup.jpg` | — | 已验收但未接入（旧文件名编号与 v1.2 点位错位） |
 | — | `style-e-cartoon-cg-elevator.jpg` | — | 已弃用，不再加载 |
@@ -257,10 +258,11 @@ npm run preview    # 预览生产构建，默认 http://localhost:4173/
 - **可走切片复验（仓库记录）**：A 路线 / B 路线 / F4-B 换路及 F2–F6 共 10 个选项均实测通过；计数器、HUD、结算四项与主要摩擦点权重一致；并列规则验证通过；F3 清障前坡口碰撞封锁、清障后放行；回头到 F1 不重复触发、计数器不变；F4-B 后 `f3Skipped: true`、`chosen` 不含 F3；F2–F6 CG 首次开面板前触发、可跳过、计数器暂停，关闭重开不重播；等待卡 1.5s 可跳过；F3-A 额外点击 1 次且不入权重；`curbState / aElevatorState / platformLiftState / bridgeState` 始终不变，仅 `resolvedBy / bikesMovedBy` 变化。
 - **F5 / F6 道具复验（仓库记录）**：F5/F6 未处理态叠加可见、A/B 选项处理后隐藏叠加露出底图，拦截底图请求时回退矢量占位并提示对应素材加载失败；F6-A（B 路线默认 41′/1500m/0′/0）、F6-B（求助组合 47′/600m/28′/3）与 A 路线默认 62′/350m/47′/3 结算、标签与碰撞无回归，控制台无报错。
 - **P2 复验（F6 深度 + 懒加载）**：F6 道具 depth 改 828 后，B 路线落点 `SIDE_EXIT(960,835)` 与进近段角色完整可见，走到道具后方（y<828）仍被遮挡；F5/F6 底图改为接近道具 300px 内懒加载（首屏资源不含两张 PNG、锚点/缩放不变），加载前显示矢量回退、失败仍回退并提示；B 路线落点与 F6-A/F6-B 已复测通过。
+- **F5 专用 CG 复验**：F5-A / F5-B 首次打开面板前均先播 `cg-f7-lift-stopped.jpg`（4–6s、可跳过、期间计数器暂停），跳过/结束后正常进入面板或流程；`cgAsset` 已切换、`cgPlaceholder: false`，控制台无报错。
 - **旧原型自动化（README 记录）**：纯逻辑引擎 60/60 通过；浏览器端流程 88/88 通过（A/B/F4-B、等待卡约 1.2s、暂停冻结、存档继续、键盘焦点、资料来源、建议卡切换与 PNG 导出、1024×768 缩放）；浏览器控制台无报错。
 - **P1 / P2 已复验修复项**：F1-A CG 已改 `cg-f2-unit-door.jpg`（底部对话框，页面不再加载 `style-e`）；F3-A 结算显示「操作摩擦：… 额外点击 1 次（不计入权重）」；1024×768 最小 computed 字号 12px；世界标签在视口边缘夹取不裁切；结算页仅「结束试玩」聚焦时空格/回车退出；图例聚焦时 `Enter`/空格只折叠图例、`E` 仍触发交互。
 - **P2 遗留项（照实写）**：
-  - 按负责人要求**暂不动**：F5/F6 占位 CG 复用现有 CG（F6 已知偏差「扶手在左墙、主体偏大」已记录并接受）。
+  - 按负责人要求**暂不动**：F6 占位 CG 复用现有 CG `cg-f4-curb-closeup.jpg`（F6 已知偏差「扶手在左墙、主体偏大」已记录并接受）；F5 已换专用 CG `cg-f7-lift-stopped.jpg`。
   - 仓库内**未见关闭记录**、仍需跟进的 P2 方向：README 摩擦点口径（旧原型表与可走切片口径并存）、建议卡 PNG 尺寸、toast 遮挡、F6 挡 F5、连按空格误选、元语言、说教感、对比度 / 移动端。
   - **详细测试报告与截图不在仓库内**；以上仅依据 `docs/project-state.md` 与 README 的自测记录，复验请找独立测试报告或重新实测。
 - **未验证**：Safari 真机、iOS Safari / Android Chrome、移动端触屏与性能未实测；可走切片 60fps 仅有仓库记录，未在本轮重新实测。
@@ -270,12 +272,12 @@ npm run preview    # 预览生产构建，默认 http://localhost:4173/
 ## 8. 未决与风险
 
 1. **F6 已知偏差**：实测 9 级已由负责人接受；扶手在左侧侧墙（原单要求右侧）、主体偏大（结构约 1096px 宽）已记录为已知偏差，不再重出，后续若换图需同步 manifest 与叠加坐标。
-2. **F5 / F6 已接入**：两件场景道具均已完成底图 + 未处理态矢量叠加 + 加载失败矢量回退；后续只需补 F5/F6 专用 CG。
+2. **F5 / F6 已接入**：两件场景道具均已完成底图 + 未处理态矢量叠加 + 加载失败矢量回退；F5 专用 CG `cg-f7-lift-stopped.jpg` 已接入，后续只需补 F6 专用 CG。
 3. **第二关未开始**：「校门 → 教学楼」仅有范围定义，无设计单、无资产、无代码。
 4. **正式音频未做**：旧原型静音按钮只维护开关状态；可走切片无音频。
 5. **移动端适配未做**：当前桌面优先；触屏操作、移动端布局与性能均未验证。
 6. **Safari 真机未做**：仅在桌面 Chrome（含 Headless/CDP）验证过。
-7. **F5/F6 专用 CG 仍占位**：复用现有 CG，`cgPlaceholder: true`，后续只需替换 `cgAsset` 与占位标记，但文案/画面匹配度未达最终态。
+7. **F6 专用 CG 仍占位**：F5 已接入 `cg-f7-lift-stopped.jpg`（`cgPlaceholder: false`）；F6 复用 `cg-f4-curb-closeup.jpg`，`cgPlaceholder: true`，后续只需替换 `cgAsset` 与占位标记。
 8. **可走切片缺流程功能**：无暂停、无存档、无重玩、无完整建议卡/分享；旧原型有这些功能，但两套入口状态不共享。
 9. **单背景锚点耦合**：F2–F4 复用 `level1-bg-2x1.jpg` 既有锚点/道具，若换背景或做 2:1 网格对齐，需重校 `world.ts` 多边形与锚点。
 10. **素材授权与赛事规则**：美术为 seedream AI 生成，商用前确认平台条款；TRAE 大学生创造力大赛的官方全称、赛道、截止时间与提交要求未入库，待负责人确认。
@@ -287,7 +289,7 @@ npm run preview    # 预览生产构建，默认 http://localhost:4173/
 
 1. **F6 已收口**：负责人已拍板接受实测 9 级台阶；设计单/handoff/project-state 已统一为 9 级，已知偏差「扶手在左墙、主体偏大」已记录；后续不再重出。
 2. **F5 / F6 道具已接通**：两件底图均接入 `WalkScene.ts` 并保留未处理态矢量叠加与加载失败回退；回归 F6-A / F6-B 与 A/B 路线结算通过，后续如改动需同步 manifest 坐标与叠加层。
-3. **补 F5/F6 专用 CG**：先写/改生图单，由负责人生图；前端仅替换 `cgAsset` 与 `cgPlaceholder`，不改流程。
+3. **补 F6 专用 CG**：F5 已接入 `cg-f7-lift-stopped.jpg`；F6 按 `f5-f6-cg-brief.md` 重出后由前端替换 `cgAsset` 与 `cgPlaceholder`，不改流程。
 4. **清理 P2 并留痕**：统一 README 摩擦点口径；逐项处理 toast 遮挡、连按空格误选、元语言/说教感、对比度与移动端；把测试报告与截图纳入仓库或写明外部位置。
 5. **第二关启动前对齐**：按团队规则补齐八项需求（类型参考、核心循环、平台操作、目标玩家与时长、美术音频、单机/联机、变现与上线标准、时间预算），先出一页需求说明与风险/更小成本替代方案，负责人点头再动工。
 6. **平台化补齐**：正式音频、移动端触屏适配与性能验证、Safari 真机验证；最后再评估完整建议卡/分享、部署上线与留存打磨。
