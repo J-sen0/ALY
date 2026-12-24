@@ -57,10 +57,10 @@ export const F4_ANCHOR: Point = { x: 1712, y: 900 };
 export const F4_FRONT: Point = normalize({ x: -75, y: 25 });
 /** F4-B 换路后落点：站前 B 口 / 站厅入口侧 */
 export const F4B_LANDING: Point = { x: 1680, y: 940 };
-/** F5 站厅→站台升降平台停运：电梯亭右侧地砖（矢量占位设施） */
+/** F5 站厅→站台升降平台停运：电梯亭右侧地砖（道具底图 + 未处理态矢量叠加设施） */
 export const F5_ANCHOR: Point = { x: 1810, y: 965 };
 export const F5_FRONT: Point = normalize({ x: -1, y: -0.08 });
-/** F6 侧门→B 口天桥/地下通道无坡道：楼侧出口旁的小区路（矢量占位设施） */
+/** F6 侧门→B 口天桥/地下通道无坡道：楼侧出口旁的小区路（道具底图 + 未处理态矢量叠加设施） */
 export const F6_ANCHOR: Point = { x: 880, y: 925 };
 export const F6_FRONT: Point = normalize({ x: 80, y: -90 });
 

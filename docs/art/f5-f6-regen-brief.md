@@ -92,14 +92,14 @@ isometric game prop, strict 2:1 dimetric projection, 26.57 degree edge angle, wh
 
 - **锚点**：最下面一级台阶前缘的中点。
 - **坐标**：台阶口两侧端点、台阶前缘中点、琥珀灯位置由美术 Agent 出图后量出，写进 manifest。
-- **缩放**：台阶通道在图里宽约 850px，对应场景约 3.0m（340px，1m ≈ 113px），引擎缩放约 40%。
+- **缩放**：原单按台阶通道宽约 850px、对应场景约 3.0m（340px，1m ≈ 113px）估约 40%；实际素材主体宽约 1096px（偏大），引擎采用缩放 **0.28**（结构宽约 307px）。
 
 ### 中文 seedream 提示词
 
 ```text
 【用途】浏览器游戏《一平方米》第一关的场景道具：带顶棚的天桥台阶通道（已处理状态底图），风格锁定卡通等距。
 
-一张 2D 等距道具插画，严格 2:1 等距投影：斜 45° 俯视，所有边线与水平线的夹角都是 26.6°。一座人行天桥的台阶通道：台阶从人行道向上升起，一共八级，每级台阶的边缘贴着黄黑相间的斜纹警示带；台阶两侧是米灰色混凝土侧墙，右侧侧墙上有一根金属扶手；台阶上方是一座米白色的轻型顶棚，顶棚由四根细柱支撑；台阶口敞开，没有围挡。
+一张 2D 等距道具插画，严格 2:1 等距投影：斜 45° 俯视，所有边线与水平线的夹角都是 26.6°。一座人行天桥的台阶通道：台阶从人行道向上升起，一共九级，每级台阶的边缘贴着黄黑相间的斜纹警示带；台阶两侧是米灰色混凝土侧墙，右侧侧墙上有一根金属扶手；台阶上方是一座米白色的轻型顶棚，顶棚由四根细柱支撑；台阶口敞开，没有围挡。
 
 风格：粗而干净的深蓝灰轮廓线（#1C2B3D，线宽约 4px）、简化圆润的形体、赛璐璐式干净阴影（硬边、色块分明）、暖色调；米白与暖灰为主，只有轮椅图标牌用蓝色、警示带用黄黑；不要低幼、不要像素风、不要写实。
 
@@ -117,7 +117,7 @@ isometric game prop, strict 2:1 dimetric projection, 26.57 degree edge angle, wh
 ### 英文关键词
 
 ```text
-isometric game prop, strict 2:1 dimetric projection, 26.57 degree edge angle, pedestrian overpass stairway with light canopy, eight steps going up, yellow-black hazard stripes on step edges, warm gray concrete side walls, metal handrail, cream canopy on four thin posts, entrance open, worn steps with cracks and stains, rust and fading on canopy, fallen leaves on steps, small puddle at the entrance, blue wheelchair pictogram plate, small sign with a single red cross, tape and bricks repair, thick dark navy outline 4px, simplified rounded shapes, flat cel shading, hard-edged shadows, single key light from upper left, shadows to lower right, cream and warm gray palette, pure magenta background #FF00FF, no ground shadow, no barrier, no text, no brand logos
+isometric game prop, strict 2:1 dimetric projection, 26.57 degree edge angle, pedestrian overpass stairway with light canopy, nine steps going up, yellow-black hazard stripes on step edges, warm gray concrete side walls, metal handrail, cream canopy on four thin posts, entrance open, worn steps with cracks and stains, rust and fading on canopy, fallen leaves on steps, small puddle at the entrance, blue wheelchair pictogram plate, small sign with a single red cross, tape and bricks repair, thick dark navy outline 4px, simplified rounded shapes, flat cel shading, hard-edged shadows, single key light from upper left, shadows to lower right, cream and warm gray palette, pure magenta background #FF00FF, no ground shadow, no barrier, no text, no brand logos
 ```
 
 ### 负面串
@@ -127,7 +127,7 @@ isometric game prop, strict 2:1 dimetric projection, 26.57 degree edge angle, pe
 ### 验收点
 
 1. 尺寸 2560×1440，JPEG，原图留档；纯品红底，无地面、无投影。
-2. 台阶是八级、向上升起，台阶边缘有黄黑斜纹；顶棚和四根细柱完整；台阶口敞开。
+2. 台阶是九级、向上升起，台阶边缘有黄黑斜纹；顶棚和四根细柱完整；台阶口敞开。
 3. 侧墙上有轮椅图标牌，旁边有只画红叉的小牌子，两块牌子互相矛盾。
 4. 轮廓线约 4px、深蓝灰；左上主光，投影朝右下。
 5. 现实复杂度：磨损、裂纹、水渍、锈迹、落叶、胶带或砖头至少各一处。
@@ -136,6 +136,13 @@ isometric game prop, strict 2:1 dimetric projection, 26.57 degree edge angle, pe
 8. 量出台阶口两侧端点、台阶前缘中点、琥珀灯位置的像素坐标，写进 manifest。
 9. 缩到场景尺寸（约 340px 宽）后，台阶、顶棚、图标牌仍能分辨。
 10. 兜底：最多重试 3 次；台阶级数不对或出现自动扶梯时不接入。
+
+### 实际产出与已知偏差（负责人已接受）
+
+- 成品：`public/art/prop-f6-overpass-stairs.png`（2560×1440 透明底 PNG，主体约 1096×1209px：x 734–1829 / y 117–1325）。负责人已决定接受该版，不再重出。
+- 台阶级数：实测 **9 级**（此前记录「约 12 级」有误），本单口径由 8 级改为 9 级。
+- 已知偏差：**扶手在左侧侧墙**（原单要求右侧）；**主体偏大**（结构宽约 1096px，原单目标约 850px，引擎缩放 0.28 后约 307px）。
+- 引擎锚点：最下一级台阶前缘中点 **(1034,1168)**；台阶前缘两端（台阶口两侧）(847,1091)、(1222,1244)；檐口琥珀灯位 (1038,476) 半径 26；具体以 `public/art/manifest.csv` 登记为准。
 
 ---
 
