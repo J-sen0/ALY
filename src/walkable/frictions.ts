@@ -1,5 +1,5 @@
 // 第一关 F1–F6 摩擦点数据（F2–F6 规格见 walkable-level1-full-design-v1.md）。
-// CG 一律读取 cgAsset 字段，不按 F${id} 自动拼路径；F6 的专用 CG 仍为 placeholder 占位。
+// CG 一律读取 cgAsset 字段，不按 F${id} 自动拼路径。
 import type { ChoiceKey, FrictionId, Point } from './world';
 import {
   F1_ANCHOR,
@@ -206,9 +206,9 @@ export const FRICTION_DEFS: Record<Exclude<FrictionId, 'F1'>, FrictionDef> = {
     lead: '天桥只有台阶。你可以：',
     promptVerb: '查看天桥',
     goalLabel: '侧门天桥',
-    cgAsset: 'cg-f4-curb-closeup.jpg',
-    cgPlaceholder: true,
-    cgAriaLabel: '侧门天桥无坡道（占位画面）',
+    cgAsset: 'cg-f8-overpass-stairs.jpg',
+    cgPlaceholder: false,
+    cgAriaLabel: '侧门天桥台阶无坡道',
     cgLines: [
       '“侧门外的天桥只有台阶，没有坡道。”',
       '“绕地面斑马线，或者请路人抬一把。”',
