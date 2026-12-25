@@ -1,331 +1,501 @@
 {
   "meta": {
-    "name": "《一平方米》第二关背景几何建议（基于成图 level2-bg-2x1.jpg 实测）",
-    "baselineCommit": "904e2b9",
-    "briefRef": "docs/art/level2-art-brief.md @ c1fec6b (docs/level2-art-brief)",
-    "canvas": [
+    "name": "《一平方米》第二关 r1 重出背景实测几何（参考配置，未写入 src）",
+    "status": "REFERENCE_ONLY_BACKGROUND_R1_REJECTED",
+    "baseCommit": "7d9c5da",
+    "sourceImage": "/home/trae/aly-art-raw/level2-regen-r1/level2-bg-2x1-regen-r1-original.png",
+    "imageSize": [
       2560,
       1440
     ],
     "footBox": {
       "width": 24,
       "height": 16,
-      "rule": "与 src/walkable/world.ts canStand 一致的九采样（中心、四角、四边中点）"
+      "samples": 9
     },
-    "status": "需重出结论下的可站原型几何；若负责人特批背景临时接入可直接给前端使用",
-    "coordinateSystem": "背景原图像素坐标 = Phaser 世界坐标（2560×1440）"
+    "legacyCoordinatesDiscarded": true
   },
+  "worldMap": {
+    "platformPoly": "LOBBY",
+    "stepsPoly": null,
+    "roadPoly": "MAIN_A",
+    "sidewalkPoly": "OUT_FRONT"
+  },
+  "extraWalkNames": [
+    "OUT_RIGHT",
+    "F1_GATE",
+    "F3_RAMP",
+    "SIDE_INNER",
+    "F6_CORRIDOR",
+    "MAIN_B",
+    "F4_RAMP",
+    "MAIN_ENTRY",
+    "SIDE_ENTRY",
+    "CLASS_CORRIDOR",
+    "F1_INNER_AREA"
+  ],
   "spawn": {
-    "x": 300,
-    "y": 770
+    "x": 210,
+    "y": 834
   },
   "points": {
     "F1": {
-      "x": 700,
-      "y": 988
+      "x": 366,
+      "y": 908
     },
     "F2": {
-      "x": 1025,
-      "y": 873
+      "x": 855,
+      "y": 745
     },
     "F4": {
-      "x": 1145,
-      "y": 605
+      "x": 1238,
+      "y": 602
     },
     "F5": {
-      "x": 1685,
-      "y": 670
+      "x": 1380,
+      "y": 504
     },
     "F3": {
-      "x": 1520,
-      "y": 1155
+      "x": 1540,
+      "y": 1182
     },
     "F6": {
-      "x": 1820,
-      "y": 1010
+      "x": 1595,
+      "y": 795
     }
   },
   "front": {
     "F1": {
-      "x": 0.68,
-      "y": -0.733
+      "x": 0.9473,
+      "y": 0.3203
     },
     "F2": {
-      "x": 0.894,
-      "y": -0.447
+      "x": 0.9959,
+      "y": -0.0905
     },
     "F4": {
-      "x": 0.679,
-      "y": -0.734
+      "x": -0.9271,
+      "y": -0.3747
     },
     "F5": {
-      "x": -0.447,
-      "y": -0.894
+      "x": -0.9923,
+      "y": 0.124
     },
     "F3": {
-      "x": 0.232,
-      "y": -0.973
+      "x": 0.6191,
+      "y": -0.7853
     },
     "F6": {
-      "x": -0.843,
-      "y": -0.538
+      "x": 0.678,
+      "y": -0.7351
     }
   },
   "obstacleRef": {
     "F1": {
-      "x": 765,
-      "y": 918
+      "x": 505,
+      "y": 955
     },
     "F2": {
-      "x": 1097,
-      "y": 837
+      "x": 965,
+      "y": 735
     },
     "F4": {
-      "x": 1270,
-      "y": 470
+      "x": 998,
+      "y": 505
     },
     "F5": {
-      "x": 1658,
-      "y": 616
+      "x": 1372,
+      "y": 505
     },
     "F3": {
-      "x": 1545,
-      "y": 1050
+      "x": 1715,
+      "y": 960
     },
     "F6": {
-      "x": 1640,
-      "y": 895
+      "x": 1690,
+      "y": 692
     }
   },
   "landings": {
     "F1_INNER": {
-      "x": 1095,
-      "y": 930
-    },
-    "F4_LOBBY_LANDING": {
-      "x": 1758,
-      "y": 704
+      "x": 685,
+      "y": 805
     },
     "F2_DETOUR_LANDING": {
-      "x": 1135,
-      "y": 612
+      "x": 935,
+      "y": 525
+    },
+    "F4_LOBBY_LANDING": {
+      "x": 1314,
+      "y": 498
+    },
+    "F5_CLASS_LANDING": {
+      "x": 1930,
+      "y": 724
     }
   },
   "thresholds": {
+    "mainEntranceDoorMid": {
+      "x": 998,
+      "y": 500
+    },
+    "sideDoorThresholdMid": {
+      "x": 1572,
+      "y": 594
+    },
     "elevatorDoorThresholdMid": {
-      "x": 1695,
-      "y": 599
+      "x": 1372,
+      "y": 505
     },
-    "mainEntranceGlassDoorMid": {
-      "x": 1478,
-      "y": 375
+    "goalClassDoorMid": {
+      "x": 2034,
+      "y": 675
+    }
+  },
+  "triggerRect": {
+    "x": 1882,
+    "y": 692,
+    "w": 96,
+    "h": 64
+  },
+  "triggerZones": {
+    "goal": {
+      "x": 1882,
+      "y": 692,
+      "w": 96,
+      "h": 64,
+      "cx": 1930,
+      "cy": 724,
+      "anchorRef": null
     },
-    "mainEntranceLeftGrayDoorMid": {
-      "x": 1245,
-      "y": 342
+    "mainEntrance": {
+      "center": {
+        "x": 1238,
+        "y": 602
+      },
+      "anchorRef": "F4",
+      "radius": 56,
+      "mode": "anchorFront56"
     },
-    "mainEntranceStairsFoot": {
-      "x": 1085,
-      "y": 530
+    "sideDoor": {
+      "center": {
+        "x": 1595,
+        "y": 795
+      },
+      "anchorRef": "F6",
+      "radius": 56,
+      "mode": "anchorFront56",
+      "doorThreshold": {
+        "x": 1572,
+        "y": 594
+      }
     },
-    "sideDoorTealThresholdMid": {
-      "x": 1960,
-      "y": 818
+    "elevatorHall": {
+      "center": {
+        "x": 1380,
+        "y": 504
+      },
+      "anchorRef": "F5",
+      "radius": 56,
+      "mode": "anchorFront56"
     }
   },
   "walkPolys": {
     "OUT_FRONT": [
       {
-        "x": 292,
-        "y": 734.0
+        "x": 115,
+        "y": 765
       },
       {
-        "x": 812,
-        "y": 994.0
+        "x": 1215,
+        "y": 1268
       },
       {
-        "x": 744,
-        "y": 1028.0
+        "x": 1225,
+        "y": 1345
       },
       {
-        "x": 224,
-        "y": 768.0
+        "x": 70,
+        "y": 795
       }
     ],
-    "OUT_RIGHT": [],
-    "F1_GATE": [],
+    "OUT_RIGHT": [
+      {
+        "x": 1185,
+        "y": 1295
+      },
+      {
+        "x": 1490,
+        "y": 1142
+      },
+      {
+        "x": 1550,
+        "y": 1190
+      },
+      {
+        "x": 1228,
+        "y": 1352
+      }
+    ],
+    "F1_GATE": [
+      {
+        "x": 350,
+        "y": 865
+      },
+      {
+        "x": 720,
+        "y": 1052
+      },
+      {
+        "x": 680,
+        "y": 1095
+      },
+      {
+        "x": 315,
+        "y": 908
+      }
+    ],
     "F3_RAMP": [
       {
-        "x": 1388,
-        "y": 1138
+        "x": 1475,
+        "y": 1175
       },
       {
-        "x": 1575,
-        "y": 1118
+        "x": 1645,
+        "y": 1088
       },
       {
-        "x": 1612,
-        "y": 1192
+        "x": 1688,
+        "y": 1135
       },
       {
-        "x": 1396,
-        "y": 1210
+        "x": 1515,
+        "y": 1228
       }
     ],
-    "SIDE_INNER": [],
+    "SIDE_INNER": [
+      {
+        "x": 1285,
+        "y": 875
+      },
+      {
+        "x": 1585,
+        "y": 730
+      },
+      {
+        "x": 1705,
+        "y": 792
+      },
+      {
+        "x": 1390,
+        "y": 948
+      }
+    ],
     "F6_CORRIDOR": [
       {
-        "x": 1860,
-        "y": 970.0
+        "x": 1520,
+        "y": 805
       },
       {
-        "x": 1918,
-        "y": 999.0
+        "x": 1650,
+        "y": 738
       },
       {
-        "x": 1798,
-        "y": 1059.0
+        "x": 1730,
+        "y": 772
       },
       {
-        "x": 1740,
-        "y": 1030.0
+        "x": 1600,
+        "y": 842
       }
     ],
     "MAIN_A": [
       {
-        "x": 818,
-        "y": 725.0
+        "x": 665,
+        "y": 792
       },
       {
-        "x": 1274,
-        "y": 953.0
+        "x": 865,
+        "y": 692
       },
       {
-        "x": 1158,
-        "y": 1011.0
+        "x": 968,
+        "y": 744
       },
       {
-        "x": 702,
-        "y": 783.0
+        "x": 768,
+        "y": 848
       }
     ],
     "MAIN_B": [
       {
-        "x": 1207,
-        "y": 538.5
+        "x": 1145,
+        "y": 892
       },
       {
-        "x": 1650,
-        "y": 760.0
+        "x": 1495,
+        "y": 715
       },
       {
-        "x": 1450,
-        "y": 860.0
+        "x": 1660,
+        "y": 790
       },
       {
-        "x": 1007,
-        "y": 638.5
+        "x": 1310,
+        "y": 968
       }
     ],
     "F4_RAMP": [
       {
-        "x": 1165,
-        "y": 567.5
+        "x": 1010,
+        "y": 668
       },
       {
-        "x": 1345,
-        "y": 657.5
+        "x": 1116,
+        "y": 722
       },
       {
-        "x": 1238,
-        "y": 711.0
+        "x": 1328,
+        "y": 602
       },
       {
-        "x": 1058,
-        "y": 621.0
+        "x": 1222,
+        "y": 548
       }
     ],
     "LOBBY": [
       {
-        "x": 1692,
-        "y": 632.0
+        "x": 1290,
+        "y": 438
       },
       {
-        "x": 1814,
-        "y": 693.0
+        "x": 1452,
+        "y": 512
       },
       {
-        "x": 1742,
-        "y": 729.0
+        "x": 1432,
+        "y": 572
       },
       {
-        "x": 1620,
-        "y": 668.0
+        "x": 1302,
+        "y": 510
       }
     ],
-    "MAIN_ENTRY": [],
-    "SIDE_ENTRY": [],
+    "MAIN_ENTRY": [
+      {
+        "x": 1145,
+        "y": 570
+      },
+      {
+        "x": 1305,
+        "y": 645
+      },
+      {
+        "x": 1255,
+        "y": 685
+      },
+      {
+        "x": 1095,
+        "y": 610
+      }
+    ],
+    "SIDE_ENTRY": [
+      {
+        "x": 965,
+        "y": 552
+      },
+      {
+        "x": 1125,
+        "y": 632
+      },
+      {
+        "x": 1085,
+        "y": 672
+      },
+      {
+        "x": 925,
+        "y": 592
+      }
+    ],
     "CLASS_CORRIDOR": [
       {
-        "x": 2044,
-        "y": 826.0
+        "x": 1828,
+        "y": 678
       },
       {
-        "x": 2128,
-        "y": 868.0
+        "x": 1990,
+        "y": 678
       },
       {
-        "x": 2036,
-        "y": 914.0
+        "x": 1990,
+        "y": 800
       },
       {
-        "x": 1952,
-        "y": 872.0
+        "x": 1828,
+        "y": 800
+      }
+    ],
+    "F1_INNER_AREA": [
+      {
+        "x": 675,
+        "y": 782
+      },
+      {
+        "x": 865,
+        "y": 878
+      },
+      {
+        "x": 815,
+        "y": 915
+      },
+      {
+        "x": 635,
+        "y": 822
       }
     ]
   },
   "gatedWalkPolys": [
     {
       "gate": "f2DetourOpen",
-      "name": "DETOUR_CROSS_WEST",
+      "name": "DETOUR_WEST",
       "points": [
         {
-          "x": 654,
-          "y": 653.0
+          "x": 754,
+          "y": 588
         },
         {
-          "x": 1089,
-          "y": 870.5
+          "x": 1072,
+          "y": 432
         },
         {
-          "x": 1031,
-          "y": 899.5
+          "x": 1094,
+          "y": 462
         },
         {
-          "x": 596,
-          "y": 682.0
+          "x": 776,
+          "y": 618
         }
       ]
     },
     {
       "gate": "f2DetourOpen",
-      "name": "DETOUR_WEST",
+      "name": "DETOUR_CROSS_WEST",
       "points": [
         {
-          "x": 882,
-          "y": 461.0
+          "x": 766,
+          "y": 568
         },
         {
-          "x": 1006,
-          "y": 523.0
+          "x": 814,
+          "y": 564
         },
         {
-          "x": 654,
-          "y": 699.0
+          "x": 748,
+          "y": 790
         },
         {
-          "x": 530,
-          "y": 637.0
+          "x": 712,
+          "y": 776
         }
       ]
     },
@@ -334,20 +504,20 @@
       "name": "DETOUR_CROSS_BACK",
       "points": [
         {
-          "x": 919,
-          "y": 485.5
+          "x": 1015,
+          "y": 472
         },
         {
-          "x": 1189,
-          "y": 620.5
+          "x": 1072,
+          "y": 444
         },
         {
-          "x": 1127,
-          "y": 651.5
+          "x": 1085,
+          "y": 698
         },
         {
-          "x": 857,
-          "y": 516.5
+          "x": 1035,
+          "y": 670
         }
       ]
     }
@@ -355,371 +525,726 @@
   "blockers": {
     "F1_GATE_BLOCK": [
       {
-        "x": 660,
-        "y": 780.0
+        "x": 428,
+        "y": 862
       },
       {
-        "x": 1072,
-        "y": 986.0
+        "x": 706,
+        "y": 1004
       },
       {
-        "x": 916,
-        "y": 1064.0
+        "x": 690,
+        "y": 1048
       },
       {
-        "x": 504,
-        "y": 858.0
+        "x": 412,
+        "y": 906
       }
     ],
     "F2_HOARD_BLOCK": [
       {
-        "x": 882,
-        "y": 669.0
+        "x": 812,
+        "y": 624
       },
       {
-        "x": 1422,
-        "y": 939.0
+        "x": 1188,
+        "y": 812
       },
       {
-        "x": 1340,
-        "y": 980.0
+        "x": 1172,
+        "y": 854
       },
       {
-        "x": 800,
-        "y": 710.0
+        "x": 796,
+        "y": 666
       }
     ],
     "F3_BIKES_BLOCK": [
       {
-        "x": 1358,
-        "y": 910
+        "x": 1615,
+        "y": 858
       },
       {
-        "x": 1748,
-        "y": 925
+        "x": 1888,
+        "y": 992
       },
       {
-        "x": 1728,
-        "y": 1095
+        "x": 1825,
+        "y": 1072
       },
       {
-        "x": 1640,
-        "y": 1108
-      },
-      {
-        "x": 1450,
-        "y": 1090
-      },
-      {
-        "x": 1362,
-        "y": 1080
+        "x": 1598,
+        "y": 938
       }
     ],
     "F6_STAIRS_BLOCK": [
       {
-        "x": 1355,
-        "y": 900
+        "x": 1638,
+        "y": 644
       },
       {
-        "x": 1558,
-        "y": 806
+        "x": 1782,
+        "y": 716
       },
       {
-        "x": 1618,
-        "y": 850
+        "x": 1722,
+        "y": 752
       },
       {
-        "x": 1418,
-        "y": 952
+        "x": 1605,
+        "y": 682
+      }
+    ],
+    "F4_LOBBY_RAIL_BLOCK": [
+      {
+        "x": 1318,
+        "y": 517
+      },
+      {
+        "x": 1450,
+        "y": 580
+      },
+      {
+        "x": 1444,
+        "y": 594
+      },
+      {
+        "x": 1326,
+        "y": 529
+      }
+    ],
+    "F4_LOBBY_RAIL_L_BLOCK": [
+      {
+        "x": 1248,
+        "y": 558
+      },
+      {
+        "x": 1318,
+        "y": 517
+      },
+      {
+        "x": 1326,
+        "y": 529
+      },
+      {
+        "x": 1256,
+        "y": 570
       }
     ],
     "F4_DOOR_BLOCK": [
       {
-        "x": 1385,
-        "y": 222
+        "x": 944,
+        "y": 476
       },
       {
-        "x": 1575,
-        "y": 312
+        "x": 1048,
+        "y": 426
       },
       {
-        "x": 1575,
-        "y": 408
+        "x": 1052,
+        "y": 444
       },
       {
-        "x": 1385,
-        "y": 350
+        "x": 948,
+        "y": 494
       }
     ],
     "SIDE_DOOR_BLOCK": [
       {
-        "x": 1908,
-        "y": 694
+        "x": 1526,
+        "y": 586
       },
       {
-        "x": 2006,
-        "y": 650
+        "x": 1618,
+        "y": 632
       },
       {
-        "x": 2012,
-        "y": 818
+        "x": 1608,
+        "y": 648
       },
       {
-        "x": 1922,
-        "y": 852
+        "x": 1516,
+        "y": 602
       }
     ],
     "F5_ELEV_BLOCK": [
       {
-        "x": 1646,
-        "y": 585.0
+        "x": 1300,
+        "y": 442
       },
       {
-        "x": 1712,
-        "y": 618.0
+        "x": 1440,
+        "y": 505
       },
       {
-        "x": 1592,
-        "y": 678.0
+        "x": 1442,
+        "y": 518
       },
       {
-        "x": 1526,
-        "y": 645.0
+        "x": 1302,
+        "y": 455
       }
     ],
     "CORE_WALL_BLOCK": [
       {
-        "x": 1835,
-        "y": 445
+        "x": 1462,
+        "y": 372
       },
       {
-        "x": 1985,
-        "y": 425
+        "x": 1552,
+        "y": 418
       },
       {
-        "x": 1985,
-        "y": 610
+        "x": 1515,
+        "y": 515
       },
       {
-        "x": 1840,
-        "y": 650
+        "x": 1432,
+        "y": 468
       }
     ],
     "CLASS_DOOR_BLOCK": [
       {
-        "x": 1930,
-        "y": 706
+        "x": 2008,
+        "y": 648
       },
       {
-        "x": 1996,
-        "y": 666
+        "x": 2070,
+        "y": 680
       },
       {
-        "x": 2000,
-        "y": 816
+        "x": 2066,
+        "y": 692
       },
       {
-        "x": 1932,
-        "y": 846
-      }
-    ]
-  },
-  "extraBlockers": {
-    "F4_STAIRS_BLOCK": [
-      {
-        "x": 1052,
-        "y": 505
-      },
-      {
-        "x": 1232,
-        "y": 365
-      },
-      {
-        "x": 1330,
-        "y": 405
-      },
-      {
-        "x": 1168,
-        "y": 562
-      },
-      {
-        "x": 1052,
-        "y": 548
+        "x": 2004,
+        "y": 660
       }
     ],
-    "HALL_ABOARD_BLOCK": [
+    "GATEHOUSE_BLOCK": [
       {
-        "x": 1784,
-        "y": 616
+        "x": 300,
+        "y": 655
       },
       {
-        "x": 1846,
-        "y": 592
+        "x": 492,
+        "y": 752
       },
       {
-        "x": 1856,
-        "y": 728
+        "x": 468,
+        "y": 858
       },
       {
-        "x": 1782,
-        "y": 722
+        "x": 285,
+        "y": 762
       }
     ],
-    "HALL_POST_BLOCK": [
+    "PERIM_FENCE_WEST": [
       {
-        "x": 1822,
-        "y": 552
+        "x": 782,
+        "y": 1012
       },
       {
-        "x": 1848,
-        "y": 545
+        "x": 1238,
+        "y": 1242
       },
       {
-        "x": 1848,
-        "y": 652
+        "x": 1230,
+        "y": 1258
       },
       {
-        "x": 1822,
-        "y": 652
+        "x": 774,
+        "y": 1028
       }
     ],
-    "GATEPOST_F3_BLOCK": [
+    "PERIM_FENCE_EAST": [
       {
-        "x": 1268,
-        "y": 1035
+        "x": 1948,
+        "y": 1008
       },
       {
-        "x": 1335,
-        "y": 1035
+        "x": 2375,
+        "y": 805
       },
       {
-        "x": 1342,
-        "y": 1150
-      },
-      {
-        "x": 1268,
-        "y": 1165
-      }
-    ],
-    "GATEPOST_RIGHT_BLOCK": [
-      {
-        "x": 2036,
-        "y": 765
-      },
-      {
-        "x": 2074,
-        "y": 750
-      },
-      {
-        "x": 2076,
+        "x": 2388,
         "y": 830
       },
       {
-        "x": 2038,
-        "y": 846
+        "x": 1960,
+        "y": 1034
       }
     ],
-    "OUTER_WALL_BLOCK": [
+    "F2_TRENCH_BLOCK": [
       {
-        "x": 2065,
-        "y": 810
+        "x": 1182,
+        "y": 842
       },
       {
-        "x": 2180,
-        "y": 742
+        "x": 1382,
+        "y": 944
       },
       {
-        "x": 2195,
-        "y": 765
+        "x": 1340,
+        "y": 976
       },
       {
-        "x": 2075,
-        "y": 835
+        "x": 1168,
+        "y": 872
       }
     ]
   },
-  "triggerRect": {
-    "x": 2040,
-    "y": 855,
-    "w": 32,
-    "h": 26
-  },
   "guidePaths": {
-    "SPAWN_TO_F1": [
+    "GUIDE_TO_F1": [
       {
-        "x": 300,
-        "y": 770
+        "x": 210,
+        "y": 834
       },
       {
-        "x": 700,
-        "y": 988
+        "x": 366,
+        "y": 908
       }
     ],
     "GUIDE_TO_F2": [
       {
-        "x": 1095,
-        "y": 930
+        "x": 685,
+        "y": 805
       },
       {
-        "x": 1025,
-        "y": 873
+        "x": 855,
+        "y": 745
       }
     ],
     "GUIDE_TO_F4": [
       {
-        "x": 1025,
-        "y": 873
+        "x": 855,
+        "y": 745
       },
       {
-        "x": 656,
-        "y": 677.0
+        "x": 756,
+        "y": 753
       },
       {
-        "x": 933,
-        "y": 523.5
+        "x": 750,
+        "y": 753
       },
       {
-        "x": 1118,
-        "y": 616.0
+        "x": 747,
+        "y": 744
       },
       {
-        "x": 1145,
-        "y": 605
+        "x": 789,
+        "y": 594
+      },
+      {
+        "x": 1008,
+        "y": 489
+      },
+      {
+        "x": 1032,
+        "y": 489
+      },
+      {
+        "x": 1068,
+        "y": 621
+      },
+      {
+        "x": 1086,
+        "y": 627
+      },
+      {
+        "x": 1218,
+        "y": 624
+      },
+      {
+        "x": 1238,
+        "y": 602
       }
     ],
     "GUIDE_TO_F5_FROM_F4": [
       {
-        "x": 1758,
-        "y": 704
+        "x": 1314,
+        "y": 498
       },
       {
-        "x": 1685,
-        "y": 670
+        "x": 1380,
+        "y": 504
       }
     ],
     "GUIDE_TO_F5_FROM_F4B": [
       {
-        "x": 1758,
-        "y": 704
+        "x": 1314,
+        "y": 498
       },
       {
-        "x": 1685,
-        "y": 670
+        "x": 1380,
+        "y": 504
       }
     ]
   },
+  "landingGateNotes": {
+    "F1_INNER": "closed gates canStand（F1 fade 落点）",
+    "F4_LOBBY_LANDING": "closed gates canStand（F4 fade 落点，现有 level2.ts 使用）",
+    "F2_DETOUR_LANDING": "仅在 f2DetourOpen 开启时 canStand（备用，当前 level2.ts 未引用）",
+    "F5_CLASS_LANDING": "closed gates canStand（备用，置于 goal triggerRect 中心；当前 level2.ts F5 为 finish）"
+  },
+  "integrationNotes": [
+    "r1 背景在 B1/B2/B3/B6/B7/B8/B9/B10 与 G2/G5 等多项未通过第9节区间，按生图单不得直接入库启用。本次 public/art 与两份 manifest.csv 均不改动（F2 CG 也未改动）。",
+    "本文件完整替换 docs/art/level2-geometry.json，旧几何坐标作废且不再保留；但 src/walkable/levels/level2.ts 本轮按美术分支边界未改（其 backgroundPlaceholder 与旧占位坐标保持仓库原状），需待背景通过/负责人签认后由前端将本 JSON/TS 片段合入。",
+    "F2_DETOUR_LANDING 仅在 gate=f2DetourOpen 开启时可站（当前 level2.ts F1 落点为 F1_INNER，未引用 F2_DETOUR_LANDING）；F5_CLASS_LANDING 备用，当前 level2.ts F5 转场为 finish。"
+  ],
+  "visualCompromises": [
+    "成图门扇普遍偏小（正门净高约130px、电梯门约119px、侧门约116px，仅约0.08–0.09H），且背景本身未通过验收；本几何按视觉门槛/地面位置标定，不按通过图正式接入流程。",
+    "F4 链锁正门位于坡道左上侧墙面而非坡道正前方：F4_ANCHOR 放在坡道本体上部中段平地 (1238,602)，front 指向链锁（-0.85,-0.53），交互靠引擎 proximity（front56 扇形或锚点）触发，角色不贴在门把手上。",
+    "电梯门槛下沿与 V 形转角前护栏之间的室内净地狭窄（扣除门挡/栏挡后脚底可站带约 25–35px 垂直宽）：F4_LOBBY_LANDING(1314,498) 与 F5_ANCHOR(1380,504) 均站在真实米色前坪上，但两点步行距离仅约 66px，F5 锚点 80px 圆盘可站比例实测约 17%。",
+    "H 区青蓝框门正前方被矮墙/门体夹窄（x=2025 处门槛 y≈688 至矮墙内缘 y≈705 仅约 18px），且成图核心筒未落地贯通、电梯厅与教室门前存在院内视觉绕行地面：96×64 终点 triggerRect 放在门前偏左下平地 (1882,692)（100% 整数点可站），F5_CLASS_LANDING 置于其中心；核心隔离在碰撞层通过 CLASS_CORRIDOR 与其他可走多边形不接壤保证（BFS 已验证 lobby→goal 为 false），属于明确的碰撞层视觉妥协。",
+    "坡顶平台与电梯厅前坪在画面上地面相近，本几何将 LOBBY 与 MAIN_ENTRY/F4_RAMP 保持多边形间隙，正式流程仍按现有 level2.ts 的 F4 fade 落位 F4_LOBBY_LANDING 衔接。",
+    "F1_INNER_AREA 并入了 MAIN_A 的多边形描述或作为 extraWalk 保留，门控开启后的绕行提示线 GUIDE_TO_F4 由 BFS 真实可站路径生成（经过 f2DetourOpen 三组门控多边形），未手画穿围挡直线。",
+    "F1/F3/F4 等位于人行道、车堆前或坡道本体的锚点，80px 半径圆盘可站比例受真实地面宽度限制低于 80%（详见 anchors 实测表），已如实记录为几何妥协而非标通过。",
+    "F3_ANCHOR 为校外坡道下口锚点（可在处理 F1 前沿校外人行道走到），F6_ANCHOR 位于校内 F6 台阶前坪分量；当前 Phase 1 BFS 从 F1_INNER 到 F6_ANCHOR 不连通（F6/F3 属二期，应由二期脚本落位后使用）。"
+  ],
   "verification": {
-    "allAnchorsLandingsSpawnStandWith24x16": true,
-    "allGuidesContinuousStandAt0_5px": true,
-    "f2DisconnectedBeforeGateAndConnectedAfter": true,
-    "lobbyToF5Connected": true,
-    "goalTriggerIsolatedFromElevatorHallByWalls": true,
-    "triggerRectEveryIntegerPlayerPositionStandable": true,
-    "caveats": [
-      "F2 保持 kind:advance 时，门控西绕跨路带会短暂经过门卫房屋顶投影上方（角色绘制在背景上层，不藏屋顶但会压屋顶角）；若不接受，建议 F2 A/B 改用 kind:fade 并落 F2_DETOUR_LANDING",
-      "F4 锚点放在主入口台阶脚平地，角色不爬台阶；门/台阶由 F4_DOOR_BLOCK 与 F4_STAIRS_BLOCK 阻挡",
-      "triggerRect 因青蓝门在室外贴墙窄带只能给出 32×26（不是标准 96×64）；当前 phase 1 F5 finish 不走 triggerRect",
-      "F6 可选点为右侧外墙走道临时落点，成图没有独立有顶侧门连廊"
-    ]
+    "method": "直接加载 src/walkable/world.ts 的 canStand（24×16 九采样、禁斜穿角）与 pointInPoly/getPointProximity 在 Node 中执行；BFS 为 4px 网格 8 邻域、禁止切角；引导线逐段 0.5px 步长调用真实 canStand 验证。",
+    "spawn": {
+      "name": "SPAWN",
+      "x": 210,
+      "y": 834,
+      "canStand": true,
+      "ring56StandFrac": 0.125,
+      "disk80StandFrac": 0.187
+    },
+    "standPoints": {
+      "F1": {
+        "name": "F1",
+        "x": 366,
+        "y": 908,
+        "canStand": true,
+        "ring56StandFrac": 0.125,
+        "disk80StandFrac": 0.213
+      },
+      "F2": {
+        "name": "F2",
+        "x": 855,
+        "y": 745,
+        "canStand": true,
+        "ring56StandFrac": 0.281,
+        "disk80StandFrac": 0.415
+      },
+      "F4": {
+        "name": "F4",
+        "x": 1238,
+        "y": 602,
+        "canStand": true,
+        "ring56StandFrac": 0.438,
+        "disk80StandFrac": 0.476
+      },
+      "F5": {
+        "name": "F5",
+        "x": 1380,
+        "y": 504,
+        "canStand": true,
+        "ring56StandFrac": 0.172,
+        "disk80StandFrac": 0.17
+      },
+      "F3": {
+        "name": "F3",
+        "x": 1540,
+        "y": 1182,
+        "canStand": true,
+        "ring56StandFrac": 0.25,
+        "disk80StandFrac": 0.326
+      },
+      "F6": {
+        "name": "F6",
+        "x": 1595,
+        "y": 795,
+        "canStand": true,
+        "ring56StandFrac": 0.469,
+        "disk80StandFrac": 0.584
+      },
+      "LANDING_F1_INNER": {
+        "name": "LANDING_F1_INNER",
+        "x": 685,
+        "y": 805,
+        "canStand": true,
+        "ring56StandFrac": 0.25,
+        "disk80StandFrac": 0.303,
+        "gateSet": "closed"
+      },
+      "LANDING_F2_DETOUR_LANDING": {
+        "name": "LANDING_F2_DETOUR_LANDING",
+        "x": 935,
+        "y": 525,
+        "canStand": true,
+        "ring56StandFrac": 0.078,
+        "disk80StandFrac": 0.128,
+        "gateSet": "f2DetourOpen"
+      },
+      "LANDING_F4_LOBBY_LANDING": {
+        "name": "LANDING_F4_LOBBY_LANDING",
+        "x": 1314,
+        "y": 498,
+        "canStand": true,
+        "ring56StandFrac": 0.078,
+        "disk80StandFrac": 0.111,
+        "gateSet": "closed"
+      },
+      "LANDING_F5_CLASS_LANDING": {
+        "name": "LANDING_F5_CLASS_LANDING",
+        "x": 1930,
+        "y": 724,
+        "canStand": true,
+        "ring56StandFrac": 0.563,
+        "disk80StandFrac": 0.646,
+        "gateSet": "closed"
+      }
+    },
+    "sectorChecks": {
+      "F1": {
+        "front": {
+          "x": 0.9473,
+          "y": 0.3203
+        },
+        "standFront": {
+          "x": 396.3,
+          "y": 918.2
+        },
+        "standFrontCanStand": true,
+        "autoAtFront32": true,
+        "autoAtAnchor": true
+      },
+      "F2": {
+        "front": {
+          "x": 0.9959,
+          "y": -0.0905
+        },
+        "standFront": {
+          "x": 886.9,
+          "y": 742.1
+        },
+        "standFrontCanStand": true,
+        "autoAtFront32": true,
+        "autoAtAnchor": true
+      },
+      "F4": {
+        "front": {
+          "x": -0.9271,
+          "y": -0.3747
+        },
+        "standFront": {
+          "x": 1208.3,
+          "y": 590
+        },
+        "standFrontCanStand": true,
+        "autoAtFront32": true,
+        "autoAtAnchor": true
+      },
+      "F5": {
+        "front": {
+          "x": -0.9923,
+          "y": 0.124
+        },
+        "standFront": {
+          "x": 1348.2,
+          "y": 508
+        },
+        "standFrontCanStand": true,
+        "autoAtFront32": true,
+        "autoAtAnchor": true
+      },
+      "F3": {
+        "front": {
+          "x": 0.6191,
+          "y": -0.7853
+        },
+        "standFront": {
+          "x": 1559.8,
+          "y": 1156.9
+        },
+        "standFrontCanStand": true,
+        "autoAtFront32": true,
+        "autoAtAnchor": true
+      },
+      "F6": {
+        "front": {
+          "x": 0.678,
+          "y": -0.7351
+        },
+        "standFront": {
+          "x": 1616.7,
+          "y": 771.5
+        },
+        "standFrontCanStand": true,
+        "autoAtFront32": true,
+        "autoAtAnchor": true
+      }
+    },
+    "triggerChecks": {
+      "goalRect": {
+        "rect": {
+          "x": 1882,
+          "y": 692,
+          "w": 96,
+          "h": 64
+        },
+        "total": 6305,
+        "ok": 6305,
+        "frac": 1
+      },
+      "goal": {
+        "rect": {
+          "x": 1882,
+          "y": 692,
+          "w": 96,
+          "h": 64,
+          "cx": 1930,
+          "cy": 724,
+          "anchorRef": null
+        },
+        "total": 6305,
+        "ok": 6305,
+        "frac": 1
+      },
+      "mainEntrance": {
+        "center": {
+          "x": 1238,
+          "y": 602
+        },
+        "mode": "anchorFront56",
+        "anchorCanStand": true,
+        "frac": 1
+      },
+      "sideDoor": {
+        "center": {
+          "x": 1595,
+          "y": 795
+        },
+        "mode": "anchorFront56",
+        "anchorCanStand": true,
+        "frac": 1
+      },
+      "elevatorHall": {
+        "center": {
+          "x": 1380,
+          "y": 504
+        },
+        "mode": "anchorFront56",
+        "anchorCanStand": true,
+        "frac": 1
+      }
+    },
+    "bfsChecks": {
+      "spawn_to_F1_anchor_closed": {
+        "reachable": true,
+        "expected": true,
+        "pass": true,
+        "visitedCount": 435
+      },
+      "spawn_to_F1_INNER_before_F1_closed": {
+        "reachable": false,
+        "expected": false,
+        "pass": true,
+        "visitedCount": 3548
+      },
+      "F1_INNER_to_F2_anchor_closed": {
+        "reachable": true,
+        "expected": true,
+        "pass": true,
+        "visitedCount": 989
+      },
+      "F1_INNER_to_F4_anchor_before_F2_gate_closed": {
+        "reachable": false,
+        "expected": false,
+        "pass": true,
+        "visitedCount": 1190
+      },
+      "F2_anchor_to_F4_anchor_gate_closed": {
+        "reachable": false,
+        "expected": false,
+        "pass": true,
+        "visitedCount": 1190
+      },
+      "F2_anchor_to_F4_anchor_after_F2_gate_open": {
+        "reachable": true,
+        "expected": true,
+        "pass": true,
+        "visitedCount": 3087
+      },
+      "LOBBY_landing_to_F5_anchor_closed": {
+        "reachable": true,
+        "expected": true,
+        "pass": true,
+        "visitedCount": 109
+      },
+      "LOBBY_landing_to_F5_anchor_open": {
+        "reachable": true,
+        "expected": true,
+        "pass": true,
+        "visitedCount": 109
+      },
+      "LOBBY_to_goal_trigger_center_closed": {
+        "reachable": false,
+        "expected": false,
+        "pass": true,
+        "visitedCount": 0
+      },
+      "LOBBY_to_goal_trigger_center_open": {
+        "reachable": false,
+        "expected": false,
+        "pass": true,
+        "visitedCount": 0
+      },
+      "spawn_outer_to_F3_optional_anchor_closed": {
+        "reachable": true,
+        "expected": true,
+        "pass": true,
+        "visitedCount": 3229
+      }
+    },
+    "guideChecks": {
+      "GUIDE_TO_F1": {
+        "ok": true,
+        "lengthPx": 172.7,
+        "waypointCount": 2
+      },
+      "GUIDE_TO_F2": {
+        "ok": true,
+        "lengthPx": 180.3,
+        "waypointCount": 2
+      },
+      "GUIDE_TO_F4": {
+        "ok": true,
+        "lengthPx": 855,
+        "waypointCount": 11
+      },
+      "GUIDE_TO_F5_FROM_F4": {
+        "ok": true,
+        "lengthPx": 66.3,
+        "waypointCount": 2
+      },
+      "GUIDE_TO_F5_FROM_F4B": {
+        "ok": true,
+        "lengthPx": 66.3,
+        "waypointCount": 2
+      }
+    },
+    "passSummary": {
+      "allKeyCanStand": true,
+      "allGoalTriggerRectIntegerPoints100": true,
+      "allRequiredBfsBehaviorPass": true,
+      "allGuidePathsCanStandAt0_5px": true,
+      "allFrontSectorApproachStandable": true
+    },
+    "nonPassMetrics": {
+      "anchorDisk80Below80Pct": {
+        "F1": 0.213,
+        "F2": 0.415,
+        "F4": 0.476,
+        "F5": 0.17,
+        "F3": 0.326,
+        "F6": 0.584
+      },
+      "note": "80px 圆盘可站比例 <0.8 项已在报告中单独列出为不过/视觉妥协，未标为通过。"
+    }
   }
 }

@@ -1,0 +1,1304 @@
+{
+  "cgDom": {
+    "f1": {
+      "default": {
+        "m0": {
+          "img": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "top": {
+            "x": 20,
+            "y": 18,
+            "w": 1240,
+            "h": 40
+          },
+          "lines": {
+            "x": 64,
+            "y": 576,
+            "w": 1152,
+            "h": 96
+          },
+          "left": {
+            "x": 14,
+            "y": 14,
+            "w": 520,
+            "h": 287.78
+          },
+          "prompt": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "naturalW": 2560,
+          "naturalH": 1440,
+          "linesBottomPct": 93.33,
+          "leftAboveCg": false,
+          "promptAboveCg": false
+        },
+        "m5": {
+          "img": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "top": {
+            "x": 20,
+            "y": 18,
+            "w": 1240,
+            "h": 40
+          },
+          "lines": {
+            "x": 64,
+            "y": 576,
+            "w": 1152,
+            "h": 96
+          },
+          "left": {
+            "x": 14,
+            "y": 14,
+            "w": 520,
+            "h": 287.78
+          },
+          "prompt": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "naturalW": 2560,
+          "naturalH": 1440,
+          "linesBottomPct": 93.33,
+          "leftAboveCg": false,
+          "promptAboveCg": false
+        },
+        "m10": {
+          "img": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "top": {
+            "x": 20,
+            "y": 18,
+            "w": 1240,
+            "h": 40
+          },
+          "lines": {
+            "x": 64,
+            "y": 576,
+            "w": 1152,
+            "h": 96
+          },
+          "left": {
+            "x": 14,
+            "y": 14,
+            "w": 520,
+            "h": 287.78
+          },
+          "prompt": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "naturalW": 2560,
+          "naturalH": 1440,
+          "linesBottomPct": 93.33,
+          "leftAboveCg": false,
+          "promptAboveCg": false
+        },
+        "maxDriftPxT0T5T10": 0,
+        "overlapDefault": {
+          "linesSourceRect": [
+            128.0,
+            1152.0,
+            2432.0,
+            1344.0
+          ],
+          "linesBottomPctOfH": 93.33,
+          "overlapBottom10PctAreaPx": 110592.0,
+          "overlapBottom10PctOfBand": 25.0,
+          "featureOverlaps": {
+            "锁/牌等关键框": {
+              "overlapPx": 0,
+              "overlapOfFeaturePct": 0.0
+            },
+            "人物": {
+              "overlapPx": 133440,
+              "overlapOfFeaturePct": 30.16
+            }
+          }
+        }
+      },
+      "dialog": {
+        "m": {
+          "img": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "top": {
+            "x": 20,
+            "y": 18,
+            "w": 1240,
+            "h": 40
+          },
+          "lines": {
+            "x": 56,
+            "y": 574.41,
+            "w": 1168,
+            "h": 111.59
+          },
+          "left": {
+            "x": 14,
+            "y": 14,
+            "w": 520,
+            "h": 287.78
+          },
+          "prompt": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "naturalW": 2560,
+          "naturalH": 1440,
+          "linesBottomPct": 95.28,
+          "leftAboveCg": false,
+          "promptAboveCg": false
+        },
+        "overlapDialog": {
+          "linesSourceRect": [
+            112.0,
+            1148.8,
+            2448.0,
+            1372.0
+          ],
+          "linesBottomPctOfH": 95.28,
+          "overlapBottom10PctAreaPx": 177536.0,
+          "overlapBottom10PctOfBand": 34.05,
+          "featureOverlaps": {
+            "锁/牌等关键框": {
+              "overlapPx": 0,
+              "overlapOfFeaturePct": 0.0
+            },
+            "人物": {
+              "overlapPx": 139820,
+              "overlapOfFeaturePct": 26.82
+            }
+          }
+        }
+      }
+    },
+    "f3": {
+      "default": {
+        "m0": {
+          "img": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "top": {
+            "x": 20,
+            "y": 18,
+            "w": 1240,
+            "h": 40
+          },
+          "lines": {
+            "x": 64,
+            "y": 576,
+            "w": 1152,
+            "h": 96
+          },
+          "left": {
+            "x": 14,
+            "y": 14,
+            "w": 520,
+            "h": 287.78
+          },
+          "prompt": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "naturalW": 2560,
+          "naturalH": 1440,
+          "linesBottomPct": 93.33,
+          "leftAboveCg": false,
+          "promptAboveCg": false
+        },
+        "m5": {
+          "img": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "top": {
+            "x": 20,
+            "y": 18,
+            "w": 1240,
+            "h": 40
+          },
+          "lines": {
+            "x": 64,
+            "y": 576,
+            "w": 1152,
+            "h": 96
+          },
+          "left": {
+            "x": 14,
+            "y": 14,
+            "w": 520,
+            "h": 287.78
+          },
+          "prompt": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "naturalW": 2560,
+          "naturalH": 1440,
+          "linesBottomPct": 93.33,
+          "leftAboveCg": false,
+          "promptAboveCg": false
+        },
+        "m10": {
+          "img": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "top": {
+            "x": 20,
+            "y": 18,
+            "w": 1240,
+            "h": 40
+          },
+          "lines": {
+            "x": 64,
+            "y": 576,
+            "w": 1152,
+            "h": 96
+          },
+          "left": {
+            "x": 14,
+            "y": 14,
+            "w": 520,
+            "h": 287.78
+          },
+          "prompt": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "naturalW": 2560,
+          "naturalH": 1440,
+          "linesBottomPct": 93.33,
+          "leftAboveCg": false,
+          "promptAboveCg": false
+        },
+        "maxDriftPxT0T5T10": 0,
+        "overlapDefault": {
+          "linesSourceRect": [
+            128.0,
+            1152.0,
+            2432.0,
+            1344.0
+          ],
+          "linesBottomPctOfH": 93.33,
+          "overlapBottom10PctAreaPx": 110592.0,
+          "overlapBottom10PctOfBand": 25.0,
+          "featureOverlaps": {
+            "右侧蓝牌": {
+              "overlapPx": 0,
+              "overlapOfFeaturePct": 0.0
+            },
+            "车堆主体框": {
+              "overlapPx": 0,
+              "overlapOfFeaturePct": 0.0
+            }
+          }
+        }
+      },
+      "dialog": {
+        "m": {
+          "img": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "top": {
+            "x": 20,
+            "y": 18,
+            "w": 1240,
+            "h": 40
+          },
+          "lines": {
+            "x": 56,
+            "y": 574.41,
+            "w": 1168,
+            "h": 111.59
+          },
+          "left": {
+            "x": 14,
+            "y": 14,
+            "w": 520,
+            "h": 287.78
+          },
+          "prompt": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "naturalW": 2560,
+          "naturalH": 1440,
+          "linesBottomPct": 95.28,
+          "leftAboveCg": false,
+          "promptAboveCg": false
+        },
+        "overlapDialog": {
+          "linesSourceRect": [
+            112.0,
+            1148.8,
+            2448.0,
+            1372.0
+          ],
+          "linesBottomPctOfH": 95.28,
+          "overlapBottom10PctAreaPx": 177536.0,
+          "overlapBottom10PctOfBand": 34.05,
+          "featureOverlaps": {
+            "右侧蓝牌": {
+              "overlapPx": 0,
+              "overlapOfFeaturePct": 0.0
+            },
+            "车堆主体框": {
+              "overlapPx": 0,
+              "overlapOfFeaturePct": 0.0
+            }
+          }
+        }
+      }
+    },
+    "f4": {
+      "default": {
+        "m0": {
+          "img": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "top": {
+            "x": 20,
+            "y": 18,
+            "w": 1240,
+            "h": 40
+          },
+          "lines": {
+            "x": 64,
+            "y": 576,
+            "w": 1152,
+            "h": 96
+          },
+          "left": {
+            "x": 14,
+            "y": 14,
+            "w": 520,
+            "h": 287.78
+          },
+          "prompt": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "naturalW": 2560,
+          "naturalH": 1440,
+          "linesBottomPct": 93.33,
+          "leftAboveCg": false,
+          "promptAboveCg": false
+        },
+        "m5": {
+          "img": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "top": {
+            "x": 20,
+            "y": 18,
+            "w": 1240,
+            "h": 40
+          },
+          "lines": {
+            "x": 64,
+            "y": 576,
+            "w": 1152,
+            "h": 96
+          },
+          "left": {
+            "x": 14,
+            "y": 14,
+            "w": 520,
+            "h": 287.78
+          },
+          "prompt": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "naturalW": 2560,
+          "naturalH": 1440,
+          "linesBottomPct": 93.33,
+          "leftAboveCg": false,
+          "promptAboveCg": false
+        },
+        "m10": {
+          "img": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "top": {
+            "x": 20,
+            "y": 18,
+            "w": 1240,
+            "h": 40
+          },
+          "lines": {
+            "x": 64,
+            "y": 576,
+            "w": 1152,
+            "h": 96
+          },
+          "left": {
+            "x": 14,
+            "y": 14,
+            "w": 520,
+            "h": 287.78
+          },
+          "prompt": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "naturalW": 2560,
+          "naturalH": 1440,
+          "linesBottomPct": 93.33,
+          "leftAboveCg": false,
+          "promptAboveCg": false
+        },
+        "maxDriftPxT0T5T10": 0,
+        "overlapDefault": {
+          "linesSourceRect": [
+            128.0,
+            1152.0,
+            2432.0,
+            1344.0
+          ],
+          "linesBottomPctOfH": 93.33,
+          "overlapBottom10PctAreaPx": 110592.0,
+          "overlapBottom10PctOfBand": 25.0,
+          "featureOverlaps": {
+            "挂锁": {
+              "overlapPx": 0,
+              "overlapOfFeaturePct": 0.0
+            },
+            "通知纸": {
+              "overlapPx": 0,
+              "overlapOfFeaturePct": 0.0
+            },
+            "人物": {
+              "overlapPx": 101760,
+              "overlapOfFeaturePct": 23.0
+            }
+          }
+        }
+      },
+      "dialog": {
+        "m": {
+          "img": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "top": {
+            "x": 20,
+            "y": 18,
+            "w": 1240,
+            "h": 40
+          },
+          "lines": {
+            "x": 56,
+            "y": 574.41,
+            "w": 1168,
+            "h": 111.59
+          },
+          "left": {
+            "x": 14,
+            "y": 14,
+            "w": 520,
+            "h": 287.78
+          },
+          "prompt": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "naturalW": 2560,
+          "naturalH": 1440,
+          "linesBottomPct": 95.28,
+          "leftAboveCg": false,
+          "promptAboveCg": false
+        },
+        "overlapDialog": {
+          "linesSourceRect": [
+            112.0,
+            1148.8,
+            2448.0,
+            1372.0
+          ],
+          "linesBottomPctOfH": 95.28,
+          "overlapBottom10PctAreaPx": 177536.0,
+          "overlapBottom10PctOfBand": 34.05,
+          "featureOverlaps": {
+            "挂锁": {
+              "overlapPx": 0,
+              "overlapOfFeaturePct": 0.0
+            },
+            "通知纸": {
+              "overlapPx": 0,
+              "overlapOfFeaturePct": 0.0
+            },
+            "人物": {
+              "overlapPx": 118285,
+              "overlapOfFeaturePct": 22.69
+            }
+          }
+        }
+      }
+    },
+    "f5": {
+      "default": {
+        "m0": {
+          "img": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "top": {
+            "x": 20,
+            "y": 18,
+            "w": 1240,
+            "h": 40
+          },
+          "lines": {
+            "x": 64,
+            "y": 576,
+            "w": 1152,
+            "h": 96
+          },
+          "left": {
+            "x": 14,
+            "y": 14,
+            "w": 520,
+            "h": 287.78
+          },
+          "prompt": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "naturalW": 2560,
+          "naturalH": 1440,
+          "linesBottomPct": 93.33,
+          "leftAboveCg": false,
+          "promptAboveCg": false
+        },
+        "m5": {
+          "img": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "top": {
+            "x": 20,
+            "y": 18,
+            "w": 1240,
+            "h": 40
+          },
+          "lines": {
+            "x": 64,
+            "y": 576,
+            "w": 1152,
+            "h": 96
+          },
+          "left": {
+            "x": 14,
+            "y": 14,
+            "w": 520,
+            "h": 287.78
+          },
+          "prompt": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "naturalW": 2560,
+          "naturalH": 1440,
+          "linesBottomPct": 93.33,
+          "leftAboveCg": false,
+          "promptAboveCg": false
+        },
+        "m10": {
+          "img": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "top": {
+            "x": 20,
+            "y": 18,
+            "w": 1240,
+            "h": 40
+          },
+          "lines": {
+            "x": 64,
+            "y": 576,
+            "w": 1152,
+            "h": 96
+          },
+          "left": {
+            "x": 14,
+            "y": 14,
+            "w": 520,
+            "h": 287.78
+          },
+          "prompt": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "naturalW": 2560,
+          "naturalH": 1440,
+          "linesBottomPct": 93.33,
+          "leftAboveCg": false,
+          "promptAboveCg": false
+        },
+        "maxDriftPxT0T5T10": 0,
+        "overlapDefault": {
+          "linesSourceRect": [
+            128.0,
+            1152.0,
+            2432.0,
+            1344.0
+          ],
+          "linesBottomPctOfH": 93.33,
+          "overlapBottom10PctAreaPx": 110592.0,
+          "overlapBottom10PctOfBand": 25.0,
+          "featureOverlaps": {
+            "维护带/链条带": {
+              "overlapPx": 0,
+              "overlapOfFeaturePct": 0.0
+            },
+            "红叉立牌": {
+              "overlapPx": 15990,
+              "overlapOfFeaturePct": 3.61
+            },
+            "四盏灯": {
+              "overlapPx": 0,
+              "overlapOfFeaturePct": 0.0
+            }
+          }
+        }
+      },
+      "dialog": {
+        "m": {
+          "img": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "top": {
+            "x": 20,
+            "y": 18,
+            "w": 1240,
+            "h": 40
+          },
+          "lines": {
+            "x": 56,
+            "y": 574.41,
+            "w": 1168,
+            "h": 111.59
+          },
+          "left": {
+            "x": 14,
+            "y": 14,
+            "w": 520,
+            "h": 287.78
+          },
+          "prompt": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "naturalW": 2560,
+          "naturalH": 1440,
+          "linesBottomPct": 95.28,
+          "leftAboveCg": false,
+          "promptAboveCg": false
+        },
+        "overlapDialog": {
+          "linesSourceRect": [
+            112.0,
+            1148.8,
+            2448.0,
+            1372.0
+          ],
+          "linesBottomPctOfH": 95.28,
+          "overlapBottom10PctAreaPx": 177536.0,
+          "overlapBottom10PctOfBand": 34.05,
+          "featureOverlaps": {
+            "维护带/链条带": {
+              "overlapPx": 0,
+              "overlapOfFeaturePct": 0.0
+            },
+            "红叉立牌": {
+              "overlapPx": 16403,
+              "overlapOfFeaturePct": 3.15
+            },
+            "四盏灯": {
+              "overlapPx": 0,
+              "overlapOfFeaturePct": 0.0
+            }
+          }
+        }
+      }
+    },
+    "f6": {
+      "default": {
+        "m0": {
+          "img": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "top": {
+            "x": 20,
+            "y": 18,
+            "w": 1240,
+            "h": 40
+          },
+          "lines": {
+            "x": 64,
+            "y": 576,
+            "w": 1152,
+            "h": 96
+          },
+          "left": {
+            "x": 14,
+            "y": 14,
+            "w": 520,
+            "h": 287.78
+          },
+          "prompt": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "naturalW": 2560,
+          "naturalH": 1440,
+          "linesBottomPct": 93.33,
+          "leftAboveCg": false,
+          "promptAboveCg": false
+        },
+        "m5": {
+          "img": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "top": {
+            "x": 20,
+            "y": 18,
+            "w": 1240,
+            "h": 40
+          },
+          "lines": {
+            "x": 64,
+            "y": 576,
+            "w": 1152,
+            "h": 96
+          },
+          "left": {
+            "x": 14,
+            "y": 14,
+            "w": 520,
+            "h": 287.78
+          },
+          "prompt": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "naturalW": 2560,
+          "naturalH": 1440,
+          "linesBottomPct": 93.33,
+          "leftAboveCg": false,
+          "promptAboveCg": false
+        },
+        "m10": {
+          "img": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "top": {
+            "x": 20,
+            "y": 18,
+            "w": 1240,
+            "h": 40
+          },
+          "lines": {
+            "x": 64,
+            "y": 576,
+            "w": 1152,
+            "h": 96
+          },
+          "left": {
+            "x": 14,
+            "y": 14,
+            "w": 520,
+            "h": 287.78
+          },
+          "prompt": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "naturalW": 2560,
+          "naturalH": 1440,
+          "linesBottomPct": 93.33,
+          "leftAboveCg": false,
+          "promptAboveCg": false
+        },
+        "maxDriftPxT0T5T10": 0,
+        "overlapDefault": {
+          "linesSourceRect": [
+            128.0,
+            1152.0,
+            2432.0,
+            1344.0
+          ],
+          "linesBottomPctOfH": 93.33,
+          "overlapBottom10PctAreaPx": 110592.0,
+          "overlapBottom10PctOfBand": 25.0,
+          "featureOverlaps": {
+            "台阶主体": {
+              "overlapPx": 4960,
+              "overlapOfFeaturePct": 1.12
+            },
+            "柱面蓝牌估计框": {
+              "overlapPx": 0,
+              "overlapOfFeaturePct": 0.0
+            }
+          }
+        }
+      },
+      "dialog": {
+        "m": {
+          "img": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "top": {
+            "x": 20,
+            "y": 18,
+            "w": 1240,
+            "h": 40
+          },
+          "lines": {
+            "x": 56,
+            "y": 574.41,
+            "w": 1168,
+            "h": 111.59
+          },
+          "left": {
+            "x": 14,
+            "y": 14,
+            "w": 520,
+            "h": 287.78
+          },
+          "prompt": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "naturalW": 2560,
+          "naturalH": 1440,
+          "linesBottomPct": 95.28,
+          "leftAboveCg": false,
+          "promptAboveCg": false
+        },
+        "overlapDialog": {
+          "linesSourceRect": [
+            112.0,
+            1148.8,
+            2448.0,
+            1372.0
+          ],
+          "linesBottomPctOfH": 95.28,
+          "overlapBottom10PctAreaPx": 177536.0,
+          "overlapBottom10PctOfBand": 34.05,
+          "featureOverlaps": {
+            "台阶主体": {
+              "overlapPx": 6932,
+              "overlapOfFeaturePct": 1.33
+            },
+            "柱面蓝牌估计框": {
+              "overlapPx": 0,
+              "overlapOfFeaturePct": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "hud": {
+    "F1": {
+      "file": "hud-anchor-f1.jpg",
+      "cam": {
+        "x": 640,
+        "y": 908
+      },
+      "anchor": {
+        "x": 366,
+        "y": 908
+      },
+      "hudRect": {
+        "hud": {
+          "x": 14,
+          "y": 14,
+          "w": 520,
+          "h": 281.78125,
+          "bottom": 295.78125
+        },
+        "hero": {
+          "x": 301,
+          "y": 205,
+          "w": 130,
+          "h": 155
+        },
+        "heroHudOverlapPx": 11801.5625,
+        "topLeftHitTag": "wmission-dest",
+        "legendHidden": false
+      }
+    },
+    "F2": {
+      "file": "hud-anchor-f2.jpg",
+      "cam": {
+        "x": 855,
+        "y": 745
+      },
+      "anchor": {
+        "x": 855,
+        "y": 745
+      },
+      "hudRect": {
+        "hud": {
+          "x": 14,
+          "y": 14,
+          "w": 520,
+          "h": 281.78125,
+          "bottom": 295.78125
+        },
+        "hero": {
+          "x": 575,
+          "y": 205,
+          "w": 130,
+          "h": 155
+        },
+        "heroHudOverlapPx": 0,
+        "topLeftHitTag": "wmission-dest",
+        "legendHidden": false
+      }
+    },
+    "F4": {
+      "file": "hud-anchor-f4.jpg",
+      "cam": {
+        "x": 1238,
+        "y": 602
+      },
+      "anchor": {
+        "x": 1238,
+        "y": 602
+      },
+      "hudRect": {
+        "hud": {
+          "x": 14,
+          "y": 14,
+          "w": 520,
+          "h": 281.78125,
+          "bottom": 295.78125
+        },
+        "hero": {
+          "x": 575,
+          "y": 205,
+          "w": 130,
+          "h": 155
+        },
+        "heroHudOverlapPx": 0,
+        "topLeftHitTag": "wmission-dest",
+        "legendHidden": false
+      }
+    },
+    "F5": {
+      "file": "hud-anchor-f5.jpg",
+      "cam": {
+        "x": 1380,
+        "y": 504
+      },
+      "anchor": {
+        "x": 1380,
+        "y": 504
+      },
+      "hudRect": {
+        "hud": {
+          "x": 14,
+          "y": 14,
+          "w": 520,
+          "h": 281.78125,
+          "bottom": 295.78125
+        },
+        "hero": {
+          "x": 575,
+          "y": 205,
+          "w": 130,
+          "h": 155
+        },
+        "heroHudOverlapPx": 0,
+        "topLeftHitTag": "wmission-dest",
+        "legendHidden": false
+      }
+    },
+    "F3": {
+      "file": "hud-anchor-f3.jpg",
+      "cam": {
+        "x": 1540,
+        "y": 1080
+      },
+      "anchor": {
+        "x": 1540,
+        "y": 1182
+      },
+      "hudRect": {
+        "hud": {
+          "x": 14,
+          "y": 14,
+          "w": 520,
+          "h": 281.78125,
+          "bottom": 295.78125
+        },
+        "hero": {
+          "x": 575,
+          "y": 307,
+          "w": 130,
+          "h": 155
+        },
+        "heroHudOverlapPx": 0,
+        "topLeftHitTag": "wmission-dest",
+        "legendHidden": false
+      }
+    },
+    "F6": {
+      "file": "hud-anchor-f6.jpg",
+      "cam": {
+        "x": 1595,
+        "y": 795
+      },
+      "anchor": {
+        "x": 1595,
+        "y": 795
+      },
+      "hudRect": {
+        "hud": {
+          "x": 14,
+          "y": 14,
+          "w": 520,
+          "h": 281.78125,
+          "bottom": 295.78125
+        },
+        "hero": {
+          "x": 575,
+          "y": 205,
+          "w": 130,
+          "h": 155
+        },
+        "heroHudOverlapPx": 0,
+        "topLeftHitTag": "wmission-dest",
+        "legendHidden": false
+      }
+    },
+    "lobbyGoal": {
+      "file": "hud-lobby-to-goal.jpg",
+      "cam": {
+        "x": 1400,
+        "y": 434
+      },
+      "anchor": {
+        "x": 1380,
+        "y": 504
+      },
+      "note": "角色置于 F5 锚点(1380,504)电梯厅前坪，镜头中心(1400,434)，避开左上展开图例 HUD；青框为终点 96×64 触发区，右侧青蓝框门为 H 教室门。"
+    },
+    "gateClosed": {
+      "file": "hud-guides-gate-closed.jpg",
+      "cam": {
+        "x": 1180,
+        "y": 640
+      },
+      "anchor": {
+        "x": 855,
+        "y": 745
+      },
+      "hudRect": {
+        "hud": {
+          "x": 14,
+          "y": 14,
+          "w": 520,
+          "h": 281.78125,
+          "bottom": 295.78125
+        },
+        "hero": {
+          "x": 250,
+          "y": 310,
+          "w": 130,
+          "h": 155
+        },
+        "heroHudOverlapPx": 0,
+        "topLeftHitTag": "wmission-dest",
+        "legendHidden": false
+      }
+    },
+    "gateOpen": {
+      "file": "hud-guides-gate-open.jpg",
+      "cam": {
+        "x": 1180,
+        "y": 640
+      },
+      "anchor": {
+        "x": 855,
+        "y": 745
+      },
+      "hudRect": {
+        "hud": {
+          "x": 14,
+          "y": 14,
+          "w": 520,
+          "h": 281.78125,
+          "bottom": 295.78125
+        },
+        "hero": {
+          "x": 250,
+          "y": 310,
+          "w": 130,
+          "h": 155
+        },
+        "heroHudOverlapPx": 0,
+        "topLeftHitTag": "wmission-dest",
+        "legendHidden": false
+      }
+    }
+  },
+  "viewport": [
+    1280,
+    720
+  ],
+  "hudCssRect": {
+    "x": 14,
+    "y": 14,
+    "w": 520,
+    "h": 281.78
+  },
+  "note": "链接真实 src/walkable/walkable.css；t0/t5/t10 关闭 CSS animation/transition，测量 img/.wcg-top/.wcg-lines 位置，最大位移 0px。",
+  "t0VsT5T10PixelDiff": {
+    "f1-t0-vs-t5": {
+      "maxAbsDiff": 0,
+      "diffPixels": 0
+    },
+    "f1-t0-vs-t10": {
+      "maxAbsDiff": 0,
+      "diffPixels": 0
+    },
+    "f3-t0-vs-t5": {
+      "maxAbsDiff": 0,
+      "diffPixels": 0
+    },
+    "f3-t0-vs-t10": {
+      "maxAbsDiff": 0,
+      "diffPixels": 0
+    },
+    "f4-t0-vs-t5": {
+      "maxAbsDiff": 0,
+      "diffPixels": 0
+    },
+    "f4-t0-vs-t10": {
+      "maxAbsDiff": 0,
+      "diffPixels": 0
+    },
+    "f5-t0-vs-t5": {
+      "maxAbsDiff": 0,
+      "diffPixels": 0
+    },
+    "f5-t0-vs-t10": {
+      "maxAbsDiff": 0,
+      "diffPixels": 0
+    },
+    "f6-t0-vs-t5": {
+      "maxAbsDiff": 0,
+      "diffPixels": 0
+    },
+    "f6-t0-vs-t10": {
+      "maxAbsDiff": 0,
+      "diffPixels": 0
+    }
+  }
+}

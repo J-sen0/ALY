@@ -1,0 +1,549 @@
+{
+  "method": "直接加载 src/walkable/world.ts 的 canStand（24×16 九采样、禁斜穿角）与 pointInPoly/getPointProximity 在 Node 中执行；BFS 为 4px 网格 8 邻域、禁止切角；引导线逐段 0.5px 步长调用真实 canStand 验证。",
+  "canStandNote": "直接加载 src/walkable/world.ts 的 canStand（24×16 脚底盒九采样），未改写判定函数；BFS 为 4px 网格八邻域禁止切角（目标容差 ≤8px），命中路径经视线简化后逐段 0.5px 步长复核 canStand。",
+  "spawn": {
+    "name": "SPAWN",
+    "x": 210,
+    "y": 834,
+    "canStand": true,
+    "ring56StandFrac": 0.125,
+    "disk80StandFrac": 0.187
+  },
+  "standPoints": {
+    "F1": {
+      "name": "F1",
+      "x": 366,
+      "y": 908,
+      "canStand": true,
+      "ring56StandFrac": 0.125,
+      "disk80StandFrac": 0.213
+    },
+    "F2": {
+      "name": "F2",
+      "x": 855,
+      "y": 745,
+      "canStand": true,
+      "ring56StandFrac": 0.281,
+      "disk80StandFrac": 0.415
+    },
+    "F4": {
+      "name": "F4",
+      "x": 1238,
+      "y": 602,
+      "canStand": true,
+      "ring56StandFrac": 0.438,
+      "disk80StandFrac": 0.476
+    },
+    "F5": {
+      "name": "F5",
+      "x": 1380,
+      "y": 504,
+      "canStand": true,
+      "ring56StandFrac": 0.172,
+      "disk80StandFrac": 0.17
+    },
+    "F3": {
+      "name": "F3",
+      "x": 1540,
+      "y": 1182,
+      "canStand": true,
+      "ring56StandFrac": 0.25,
+      "disk80StandFrac": 0.326
+    },
+    "F6": {
+      "name": "F6",
+      "x": 1595,
+      "y": 795,
+      "canStand": true,
+      "ring56StandFrac": 0.469,
+      "disk80StandFrac": 0.584
+    },
+    "LANDING_F1_INNER": {
+      "name": "LANDING_F1_INNER",
+      "x": 685,
+      "y": 805,
+      "canStand": true,
+      "ring56StandFrac": 0.25,
+      "disk80StandFrac": 0.303,
+      "gateSet": "closed"
+    },
+    "LANDING_F2_DETOUR_LANDING": {
+      "name": "LANDING_F2_DETOUR_LANDING",
+      "x": 935,
+      "y": 525,
+      "canStand": true,
+      "ring56StandFrac": 0.078,
+      "disk80StandFrac": 0.128,
+      "gateSet": "f2DetourOpen"
+    },
+    "LANDING_F4_LOBBY_LANDING": {
+      "name": "LANDING_F4_LOBBY_LANDING",
+      "x": 1314,
+      "y": 498,
+      "canStand": true,
+      "ring56StandFrac": 0.078,
+      "disk80StandFrac": 0.111,
+      "gateSet": "closed"
+    },
+    "LANDING_F5_CLASS_LANDING": {
+      "name": "LANDING_F5_CLASS_LANDING",
+      "x": 1930,
+      "y": 724,
+      "canStand": true,
+      "ring56StandFrac": 0.563,
+      "disk80StandFrac": 0.646,
+      "gateSet": "closed"
+    }
+  },
+  "sectorChecks": {
+    "F1": {
+      "front": {
+        "x": 0.9473,
+        "y": 0.3203
+      },
+      "standFront": {
+        "x": 396.3,
+        "y": 918.2
+      },
+      "standFrontCanStand": true,
+      "autoAtFront32": true,
+      "autoAtAnchor": true
+    },
+    "F2": {
+      "front": {
+        "x": 0.9959,
+        "y": -0.0905
+      },
+      "standFront": {
+        "x": 886.9,
+        "y": 742.1
+      },
+      "standFrontCanStand": true,
+      "autoAtFront32": true,
+      "autoAtAnchor": true
+    },
+    "F4": {
+      "front": {
+        "x": -0.9271,
+        "y": -0.3747
+      },
+      "standFront": {
+        "x": 1208.3,
+        "y": 590
+      },
+      "standFrontCanStand": true,
+      "autoAtFront32": true,
+      "autoAtAnchor": true
+    },
+    "F5": {
+      "front": {
+        "x": -0.9923,
+        "y": 0.124
+      },
+      "standFront": {
+        "x": 1348.2,
+        "y": 508
+      },
+      "standFrontCanStand": true,
+      "autoAtFront32": true,
+      "autoAtAnchor": true
+    },
+    "F3": {
+      "front": {
+        "x": 0.6191,
+        "y": -0.7853
+      },
+      "standFront": {
+        "x": 1559.8,
+        "y": 1156.9
+      },
+      "standFrontCanStand": true,
+      "autoAtFront32": true,
+      "autoAtAnchor": true
+    },
+    "F6": {
+      "front": {
+        "x": 0.678,
+        "y": -0.7351
+      },
+      "standFront": {
+        "x": 1616.7,
+        "y": 771.5
+      },
+      "standFrontCanStand": true,
+      "autoAtFront32": true,
+      "autoAtAnchor": true
+    }
+  },
+  "frontSectorAndApproach": {
+    "F1": {
+      "frontSectorCanStandFrac": 0.148,
+      "sectorSamples": 2452,
+      "front32Point": {
+        "x": 396.3,
+        "y": 918.2
+      },
+      "front32CanStand": true,
+      "front32ToAnchorStraightHalfPxStand": true,
+      "proximityAtFront32": {
+        "pointId": "F1",
+        "dist": 31.97076789819102,
+        "near80": true,
+        "front56": true
+      },
+      "proximityAtAnchor": {
+        "pointId": "F1",
+        "dist": 0,
+        "near80": true,
+        "front56": true
+      }
+    },
+    "F2": {
+      "frontSectorCanStandFrac": 0.257,
+      "sectorSamples": 2452,
+      "front32Point": {
+        "x": 886.9,
+        "y": 742.1
+      },
+      "front32CanStand": true,
+      "front32ToAnchorStraightHalfPxStand": true,
+      "proximityAtFront32": {
+        "pointId": "F2",
+        "dist": 32.03154694984303,
+        "near80": true,
+        "front56": true
+      },
+      "proximityAtAnchor": {
+        "pointId": "F2",
+        "dist": 0,
+        "near80": true,
+        "front56": true
+      }
+    },
+    "F4": {
+      "frontSectorCanStandFrac": 0.339,
+      "sectorSamples": 2452,
+      "front32Point": {
+        "x": 1208.3,
+        "y": 590
+      },
+      "front32CanStand": true,
+      "front32ToAnchorStraightHalfPxStand": true,
+      "proximityAtFront32": {
+        "pointId": "F4",
+        "dist": 32.032639604003954,
+        "near80": true,
+        "front56": true
+      },
+      "proximityAtAnchor": {
+        "pointId": "F4",
+        "dist": 0,
+        "near80": true,
+        "front56": true
+      }
+    },
+    "F5": {
+      "frontSectorCanStandFrac": 0.155,
+      "sectorSamples": 2452,
+      "front32Point": {
+        "x": 1348.2,
+        "y": 508
+      },
+      "front32CanStand": true,
+      "front32ToAnchorStraightHalfPxStand": true,
+      "proximityAtFront32": {
+        "pointId": "F5",
+        "dist": 32.05058501806163,
+        "near80": true,
+        "front56": true
+      },
+      "proximityAtAnchor": {
+        "pointId": "F5",
+        "dist": 0,
+        "near80": true,
+        "front56": true
+      }
+    },
+    "F3": {
+      "frontSectorCanStandFrac": 0.215,
+      "sectorSamples": 2452,
+      "front32Point": {
+        "x": 1559.8,
+        "y": 1156.9
+      },
+      "front32CanStand": true,
+      "front32ToAnchorStraightHalfPxStand": true,
+      "proximityAtFront32": {
+        "pointId": "F3",
+        "dist": 31.969516730785806,
+        "near80": true,
+        "front56": true
+      },
+      "proximityAtAnchor": {
+        "pointId": "F3",
+        "dist": 0,
+        "near80": true,
+        "front56": true
+      }
+    },
+    "F6": {
+      "frontSectorCanStandFrac": 0.36,
+      "sectorSamples": 2452,
+      "front32Point": {
+        "x": 1616.7,
+        "y": 771.5
+      },
+      "front32CanStand": true,
+      "front32ToAnchorStraightHalfPxStand": true,
+      "proximityAtFront32": {
+        "pointId": "F6",
+        "dist": 31.986559677464566,
+        "near80": true,
+        "front56": true
+      },
+      "proximityAtAnchor": {
+        "pointId": "F6",
+        "dist": 0,
+        "near80": true,
+        "front56": true
+      }
+    }
+  },
+  "triggerChecks": {
+    "goalRect": {
+      "rect": {
+        "x": 1882,
+        "y": 692,
+        "w": 96,
+        "h": 64
+      },
+      "total": 6305,
+      "ok": 6305,
+      "frac": 1
+    },
+    "goal": {
+      "rect": {
+        "x": 1882,
+        "y": 692,
+        "w": 96,
+        "h": 64,
+        "cx": 1930,
+        "cy": 724,
+        "anchorRef": null
+      },
+      "total": 6305,
+      "ok": 6305,
+      "frac": 1
+    },
+    "mainEntrance": {
+      "center": {
+        "x": 1238,
+        "y": 602
+      },
+      "mode": "anchorFront56",
+      "anchorCanStand": true,
+      "frac": 1
+    },
+    "sideDoor": {
+      "center": {
+        "x": 1595,
+        "y": 795
+      },
+      "mode": "anchorFront56",
+      "anchorCanStand": true,
+      "frac": 1
+    },
+    "elevatorHall": {
+      "center": {
+        "x": 1380,
+        "y": 504
+      },
+      "mode": "anchorFront56",
+      "anchorCanStand": true,
+      "frac": 1
+    }
+  },
+  "bfsChecks": {
+    "spawn_to_F1_anchor_closed": {
+      "reachable": true,
+      "expected": true,
+      "pass": true,
+      "visitedCount": 435
+    },
+    "spawn_to_F1_INNER_before_F1_closed": {
+      "reachable": false,
+      "expected": false,
+      "pass": true,
+      "visitedCount": 3548
+    },
+    "F1_INNER_to_F2_anchor_closed": {
+      "reachable": true,
+      "expected": true,
+      "pass": true,
+      "visitedCount": 989
+    },
+    "F1_INNER_to_F4_anchor_before_F2_gate_closed": {
+      "reachable": false,
+      "expected": false,
+      "pass": true,
+      "visitedCount": 1190
+    },
+    "F2_anchor_to_F4_anchor_gate_closed": {
+      "reachable": false,
+      "expected": false,
+      "pass": true,
+      "visitedCount": 1190
+    },
+    "F2_anchor_to_F4_anchor_after_F2_gate_open": {
+      "reachable": true,
+      "expected": true,
+      "pass": true,
+      "visitedCount": 3087
+    },
+    "LOBBY_landing_to_F5_anchor_closed": {
+      "reachable": true,
+      "expected": true,
+      "pass": true,
+      "visitedCount": 109
+    },
+    "LOBBY_landing_to_F5_anchor_open": {
+      "reachable": true,
+      "expected": true,
+      "pass": true,
+      "visitedCount": 109
+    },
+    "LOBBY_to_goal_trigger_center_closed": {
+      "reachable": false,
+      "expected": false,
+      "pass": true,
+      "visitedCount": 0
+    },
+    "LOBBY_to_goal_trigger_center_open": {
+      "reachable": false,
+      "expected": false,
+      "pass": true,
+      "visitedCount": 0
+    },
+    "spawn_outer_to_F3_optional_anchor_closed": {
+      "reachable": true,
+      "expected": true,
+      "pass": true,
+      "visitedCount": 3229
+    }
+  },
+  "f4RampChecks": {
+    "rampFootStandPoint": {
+      "x": 1055,
+      "y": 672
+    },
+    "rampFootToF4Anchor_gatesClosed": {
+      "reachable": true,
+      "visited": 1205,
+      "simplifiedNodes": [
+        {
+          "x": 1056,
+          "y": 672
+        },
+        {
+          "x": 1236,
+          "y": 608
+        }
+      ],
+      "allSegmentsHalfPxStandOk": true
+    },
+    "rampFootToF4Anchor_gatesOpen": {
+      "reachable": true,
+      "visited": 1446,
+      "simplifiedNodes": [
+        {
+          "x": 1056,
+          "y": 672
+        },
+        {
+          "x": 1236,
+          "y": 608
+        }
+      ],
+      "allSegmentsHalfPxStandOk": true
+    }
+  },
+  "extraGateBfs": {
+    "spawnToF4Anchor_gatesClosed": {
+      "reachable": false,
+      "visited": 3548
+    },
+    "spawnToF5Anchor_gatesOpen": {
+      "reachable": false,
+      "visited": 3548
+    },
+    "landingF4ToGoalRect_gatesOpen": {
+      "reachable": false,
+      "visited": 214
+    },
+    "spawn_to_F2_closed": {
+      "reachable": false,
+      "visitedNodes": 3548
+    },
+    "F1INNER_to_F6_closed": {
+      "reachable": false,
+      "visitedNodes": 1190
+    },
+    "F1INNER_to_F3_closed": {
+      "reachable": false,
+      "visitedNodes": 1190
+    },
+    "spawn_to_F3_closed": {
+      "reachable": true,
+      "visitedNodes": 3242,
+      "end": [
+        1536,
+        1188
+      ]
+    }
+  },
+  "guides": {
+    "GUIDE_TO_F1": {
+      "ok": true,
+      "lengthPx": 172.7,
+      "waypointCount": 2
+    },
+    "GUIDE_TO_F2": {
+      "ok": true,
+      "lengthPx": 180.3,
+      "waypointCount": 2
+    },
+    "GUIDE_TO_F4": {
+      "ok": true,
+      "lengthPx": 855,
+      "waypointCount": 11
+    },
+    "GUIDE_TO_F5_FROM_F4": {
+      "ok": true,
+      "lengthPx": 66.3,
+      "waypointCount": 2
+    },
+    "GUIDE_TO_F5_FROM_F4B": {
+      "ok": true,
+      "lengthPx": 66.3,
+      "waypointCount": 2
+    }
+  },
+  "passSummary": {
+    "allKeyCanStand": true,
+    "allGoalTriggerRectIntegerPoints100": true,
+    "allRequiredBfsBehaviorPass": true,
+    "allGuidePathsCanStandAt0_5px": true,
+    "allFrontSectorApproachStandable": true
+  },
+  "nonPassMetrics": {
+    "anchorDisk80Below80Pct": {
+      "F1": 0.213,
+      "F2": 0.415,
+      "F4": 0.476,
+      "F5": 0.17,
+      "F3": 0.326,
+      "F6": 0.584
+    },
+    "note": "80px 圆盘可站比例 <0.8 项已在报告中单独列出为不过/视觉妥协，未标为通过。"
+  }
+}
