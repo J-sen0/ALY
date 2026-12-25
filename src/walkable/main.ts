@@ -1,4 +1,4 @@
-// 可操控等距切片入口：由 ?mode=walkable 动态加载，独立于旧 DOM 原型
+// 《一平方米》第一关可走切片入口
 import './walkable.css';
 import { WalkApp } from './WalkApp';
 

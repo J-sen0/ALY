@@ -45,7 +45,10 @@ const ACCEL_TIME = 0.12; // 起步加速 0.12s（要求 0.1–0.15s）
 const DECEL_TIME = 0.14; // 停步减速 0.14s（要求 0.1–0.15s）
 const MAX_SUBSTEP = 4; // 每子步最大位移（px），低帧率下不穿透 24×16 脚底盒
 const MAX_FRAME_DT = 0.1; // 单帧最大时间步（卡顿/切后台回来不瞬移）
-const GUIDE_FADE_MOVE = 120; // 玩家移动超过该距离后，路径提示淡出
+const GUIDE_FADE_MOVE = 120; // 玩家移动超过该距离后，路径提示降到低透明度并持续保留
+const GUIDE_DIM_ALPHA = 0.3;
+const GUIDE_LOOKAHEAD = 96; // 方向箭头沿路线向前看的距离
+const GUIDE_ARROW_HIDE_RADIUS = 66; // 距目标锚点足够近时隐藏箭头（此时已出现交互提示）
 const SLIDE_ANGLES_DEG = [15, 30, 45, 60, 75, 85] as const; // 斜向撞墙时由近到远探测可滑动的切向角
 
 const AMBER = 0xffc42f;
@@ -236,6 +239,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   private charFrame = 0;
 
   private loadFailed: string[] = [];
+  private guidePoints: readonly Point[] = [];
   private guideFadeDist = 0;
   private guideFading = false;
   private guideActive = false;
@@ -244,6 +248,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   private charSprite!: Phaser.GameObjects.Image;
   private spokes!: Phaser.GameObjects.Graphics;
   private guideGfx!: Phaser.GameObjects.Graphics;
+  private guideArrow!: Phaser.GameObjects.Container;
   private decalGfx!: Phaser.GameObjects.Graphics;
   private markers = new Map<FrictionId, MarkerView>();
   private f3Bikes?: Phaser.GameObjects.Container;
@@ -522,6 +527,23 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   private createGuide(): void {
     this.guideGfx = this.add.graphics().setDepth(1);
     this.guideGfx.setVisible(false);
+
+    // 跟随角色的方向箭头：始终指向路线前方或当前目标，虚线变淡后仍持续指引
+    const arrow = this.add.container(0, 0).setDepth(1390).setVisible(false);
+    const glow = this.add.ellipse(0, 0, 46, 28, GUIDE_ORANGE, 0.24);
+    const arrowG = this.add.graphics();
+    arrowG.fillStyle(GUIDE_ORANGE, 0.98);
+    arrowG.lineStyle(2.5, INK, 0.95);
+    arrowG.beginPath();
+    arrowG.moveTo(18, 0);
+    arrowG.lineTo(-10, 11);
+    arrowG.lineTo(-2, 0);
+    arrowG.lineTo(-10, -11);
+    arrowG.closePath();
+    arrowG.fillPath();
+    arrowG.strokePath();
+    arrow.add([glow, arrowG]);
+    this.guideArrow = arrow;
   }
 
   private createMarkers(): void {
@@ -1130,6 +1152,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   setGuide(points: readonly Point[]): void {
     this.tweens.killTweensOf(this.guideGfx);
     this.guideGfx.clear();
+    this.guidePoints = points.map((p) => ({ x: p.x, y: p.y }));
     this.guideFadeDist = 0;
     this.guideFading = false;
     if (points.length < 2) {
@@ -1379,6 +1402,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     // 即使处于面板 / 等待卡 / CG 锁定状态也继续收敛镜头，避免解锁后角色停在画面边缘或面板后方
     this.updateCamera(dt, allowed);
     this.updateLabelClamps();
+    this.updateGuideArrow(allowed);
 
     if (allowed) {
       if (this.activeTarget) {
@@ -1445,21 +1469,96 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     if (this.guideFadeDist < GUIDE_FADE_MOVE) return;
     this.guideFading = true;
     if (this.host.isReducedMotion()) {
-      this.guideGfx.setAlpha(0);
-      this.guideGfx.setVisible(false);
-      this.guideActive = false;
+      this.guideGfx.setAlpha(GUIDE_DIM_ALPHA);
     } else {
       this.tweens.add({
         targets: this.guideGfx,
-        alpha: 0,
+        alpha: GUIDE_DIM_ALPHA,
         duration: 900,
         ease: 'Sine.easeInOut',
-        onComplete: () => {
-          this.guideGfx.setVisible(false);
-          this.guideActive = false;
-        },
       });
     }
+  }
+
+  /** 当前应指向的位置：优先沿引导路线向前看一段，路线为空时直接指向目标锚点 */
+  private getGuideAim(): Point | null {
+    const tgt = this.activeTarget;
+    if (!tgt) return null;
+    const pts = this.guidePoints;
+    if (pts.length < 2) return tgt.anchor;
+
+    const px = this.player.x;
+    const py = this.player.y;
+    let bestSeg = 0;
+    let bestT = 0;
+    let bestD2 = Infinity;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i];
+      const b = pts[i + 1];
+      const abx = b.x - a.x;
+      const aby = b.y - a.y;
+      const len2 = abx * abx + aby * aby || 1;
+      const t = Math.max(0, Math.min(1, ((px - a.x) * abx + (py - a.y) * aby) / len2));
+      const qx = a.x + abx * t;
+      const qy = a.y + aby * t;
+      const d2 = (px - qx) ** 2 + (py - qy) ** 2;
+      if (d2 < bestD2) {
+        bestD2 = d2;
+        bestSeg = i;
+        bestT = t;
+      }
+    }
+
+    let cur: Point = {
+      x: pts[bestSeg].x + (pts[bestSeg + 1].x - pts[bestSeg].x) * bestT,
+      y: pts[bestSeg].y + (pts[bestSeg + 1].y - pts[bestSeg].y) * bestT,
+    };
+    let remain = GUIDE_LOOKAHEAD;
+    for (let i = bestSeg; i < pts.length - 1; i++) {
+      const b = pts[i + 1];
+      const segLen = Math.hypot(b.x - cur.x, b.y - cur.y);
+      if (segLen <= 1e-4) continue;
+      if (segLen >= remain) {
+        const k = remain / segLen;
+        return { x: cur.x + (b.x - cur.x) * k, y: cur.y + (b.y - cur.y) * k };
+      }
+      remain -= segLen;
+      cur = b;
+    }
+    return tgt.anchor;
+  }
+
+  /** 角色头顶的路线方向箭头（仅在可移动且尚未靠近目标时显示） */
+  private updateGuideArrow(allowed: boolean): void {
+    const arrow = this.guideArrow;
+    if (!arrow) return;
+    const tgt = this.activeTarget;
+    if (!allowed || !tgt) {
+      arrow.setVisible(false);
+      return;
+    }
+    const distGoal = Math.hypot(this.player.x - tgt.anchor.x, this.player.y - tgt.anchor.y);
+    if (distGoal <= GUIDE_ARROW_HIDE_RADIUS) {
+      arrow.setVisible(false);
+      return;
+    }
+    const aim = this.getGuideAim();
+    if (!aim) {
+      arrow.setVisible(false);
+      return;
+    }
+    const dx = aim.x - this.player.x;
+    const dy = aim.y - this.player.y;
+    const len = Math.hypot(dx, dy);
+    if (len < 1e-3) {
+      arrow.setVisible(false);
+      return;
+    }
+    const bob = this.host.isReducedMotion() ? 0 : Math.sin(this.t * 4.2) * 2.2;
+    arrow.setVisible(true);
+    // 浮在角色头顶上方，避免与角色、道具和地面标签互相遮挡
+    arrow.setPosition(this.player.x, this.player.y - 188 + bob);
+    arrow.setRotation(Math.atan2(dy, dx));
   }
 
   private updateFacing(vx: number, vy: number): void {
