@@ -1,26 +1,28 @@
 // 「可操控等距切片」Phaser 场景：
 // 背景整图 + 多边形可行走区域 + 角色（4 方向 2 帧精灵图：全部 A/B 行走帧交替）
-// + 加减速与滑动碰撞 + 轻微跟随镜头 + F1–F6 锚点/路径提示/道具视觉状态。
+// + 加减速与滑动碰撞 + 轻微跟随镜头 + 关卡配置驱动的锚点/路径提示/道具视觉状态。
 import Phaser from 'phaser';
 import type { Facing, MarkerState, WalkHost, WalkSceneApi, ScreenPoint } from './types';
-import { POINT_GEO } from './frictions';
+import type {
+  ChoiceKey,
+  FrictionId,
+  LevelConfig,
+  Point,
+  ResolveEffect,
+  ScenePropConfig,
+  SceneShape,
+} from './levels/types';
 import {
   CAM_DEAD_W,
   CAM_DEAD_H,
   CAM_FOLLOW_RATE,
   EMPTY_PROXIMITY,
   MOVE_SPEED,
-  SPAWN,
   VIEW_H,
   VIEW_W,
-  WORLD_H,
-  WORLD_W,
   canStand,
   clampCameraCenter,
   getPointProximity,
-  type ChoiceKey,
-  type FrictionId,
-  type Point,
 } from './world';
 
 const ART_BASE = `${import.meta.env.BASE_URL}art/`;
@@ -57,57 +59,83 @@ const DEST_TEAL = 0x57aeb3;
 const INK = 0x182c47;
 const PAPER = 0xfff8ea;
 
-// F5 升降平台道具（public/art/prop-f5-lift-platform.png）：
-// 2560×1440 透明底「已处理态」底图（平台降下、入口敞开、指示灯熄灭）；
-// 锚点为平台板前角 (1282,1144)，缩放 0.24（平台板宽约 226px ≈ 2.0m）。
-const F5_PROP_KEY = 'prop-f5-lift';
-const F5_PROP_SRC_W = 2560;
-const F5_PROP_SRC_H = 1440;
-const F5_PROP_ANCHOR_X = 1282;
-const F5_PROP_ANCHOR_Y = 1144;
-const F5_PROP_SCALE = 0.24;
-const F5_PROP_POS = { x: 1862, y: 936 } as const;
-const F5_PROP_DEPTH = 945;
-// 未处理态引擎矢量叠加（源图 2560×1440 像素坐标，按锚点 / 缩放换算到道具局部坐标）
-const F5_ENTRANCE_A = { x: 808, y: 885 } as const; // 入口栏杆立柱底部（左）
-const F5_ENTRANCE_B = { x: 1296, y: 1112 } as const; // 入口栏杆立柱底部（前）
-const F5_LAMP = { x: 1657, y: 290, r: 23 } as const; // 指示灯圆心 / 半径
-const F5_FENCE_H = 160 * F5_PROP_SCALE; // 入口围栏显示高度（源 160px）
-
-function f5Local(sx: number, sy: number): Point {
-  return {
-    x: (sx - F5_PROP_ANCHOR_X) * F5_PROP_SCALE,
-    y: (sy - F5_PROP_ANCHOR_Y) * F5_PROP_SCALE,
-  };
+/** 通用矢量图形渲染：消费关卡配置里的 SceneShape 列表（道具回退、叠加层、停运带等） */
+function renderShapes(g: Phaser.GameObjects.Graphics, shapes: readonly SceneShape[]): void {
+  for (const shape of shapes) {
+    switch (shape.kind) {
+      case 'polygon': {
+        const pts = shape.points.map((p) => new Phaser.Geom.Point(p.x, p.y));
+        if (shape.fill) {
+          g.fillStyle(shape.fill.color, shape.fill.alpha);
+          g.fillPoints(pts, true);
+        }
+        if (shape.stroke) {
+          g.lineStyle(shape.stroke.width, shape.stroke.color, shape.stroke.alpha ?? 1);
+          g.strokePoints(pts, true);
+        }
+        break;
+      }
+      case 'ellipse':
+        if (shape.fill) {
+          g.fillStyle(shape.fill.color, shape.fill.alpha);
+          g.fillEllipse(shape.x, shape.y, shape.width, shape.height);
+        }
+        if (shape.stroke) {
+          g.lineStyle(shape.stroke.width, shape.stroke.color, shape.stroke.alpha ?? 1);
+          g.strokeEllipse(shape.x, shape.y, shape.width, shape.height);
+        }
+        break;
+      case 'circle':
+        if (shape.fill) {
+          g.fillStyle(shape.fill.color, shape.fill.alpha);
+          g.fillCircle(shape.cx, shape.cy, shape.r);
+        }
+        if (shape.stroke) {
+          g.lineStyle(shape.stroke.width, shape.stroke.color, shape.stroke.alpha ?? 1);
+          g.strokeCircle(shape.cx, shape.cy, shape.r);
+        }
+        break;
+      case 'rect':
+        if (shape.fill) {
+          g.fillStyle(shape.fill.color, shape.fill.alpha);
+          g.fillRect(shape.x, shape.y, shape.width, shape.height);
+        }
+        if (shape.stroke) {
+          g.lineStyle(shape.stroke.width, shape.stroke.color, shape.stroke.alpha ?? 1);
+          g.strokeRect(shape.x, shape.y, shape.width, shape.height);
+        }
+        break;
+      case 'roundedRect':
+        if (shape.fill) {
+          g.fillStyle(shape.fill.color, shape.fill.alpha);
+          g.fillRoundedRect(shape.x, shape.y, shape.width, shape.height, shape.radius);
+        }
+        if (shape.stroke) {
+          g.lineStyle(shape.stroke.width, shape.stroke.color, shape.stroke.alpha ?? 1);
+          g.strokeRoundedRect(shape.x, shape.y, shape.width, shape.height, shape.radius);
+        }
+        break;
+      case 'line':
+        g.lineStyle(shape.width, shape.color, shape.alpha ?? 1);
+        g.lineBetween(shape.x1, shape.y1, shape.x2, shape.y2);
+        break;
+      case 'arc':
+        g.lineStyle(shape.width, shape.color, shape.alpha ?? 1);
+        g.beginPath();
+        g.arc(shape.cx, shape.cy, shape.r, shape.start, shape.end);
+        g.strokePath();
+        break;
+    }
+  }
 }
 
-// F6 天桥台阶道具（public/art/prop-f6-overpass-stairs.png）：
-// 2560×1440 透明底「已处理态」底图（台阶口敞开），实测 9 级台阶；
-// 锚点为最下一级台阶前缘中点 (1034,1168)，缩放 0.28。
-// 已知偏差：扶手在左侧侧墙（原单要求右侧）、主体偏大（结构 bbox 约 1096×1209px）。
-const F6_PROP_KEY = 'prop-f6-overpass';
-const F6_PROP_SRC_W = 2560;
-const F6_PROP_SRC_H = 1440;
-const F6_PROP_ANCHOR_X = 1034;
-const F6_PROP_ANCHOR_Y = 1168;
-const F6_PROP_SCALE = 0.28;
-const F6_PROP_POS = { x: 806, y: 886 } as const;
-// B 路线落点 SIDE_EXIT(960,835) 在道具右墙图像范围内，depth 需低于 835 才能让角色在落点/进近段完整可见；
-// 角色走到 y<828 的道具后方时仍会被道具遮挡。
-const F6_PROP_DEPTH = 828;
-// 接近道具到该距离内才懒加载两张 2560×1440 道具底图，避免首屏预加载约 3MB。
-const PROP_LAZY_RADIUS = 300;
-// 未处理态引擎矢量叠加（源图 2560×1440 像素坐标，按锚点 / 缩放换算到道具局部坐标）
-const F6_ENTRANCE_L = { x: 847, y: 1091 } as const; // 最下一级台阶前缘左端
-const F6_ENTRANCE_R = { x: 1222, y: 1244 } as const; // 最下一级台阶前缘右端
-const F6_LAMP = { x: 1038, y: 476, r: 26 } as const; // 台阶口上方檐口琥珀灯
-const F6_BARRIER_H = 165 * F6_PROP_SCALE; // 台阶口围挡显示高度（源 165px）
-
-function f6Local(sx: number, sy: number): Point {
-  return {
-    x: (sx - F6_PROP_ANCHOR_X) * F6_PROP_SCALE,
-    y: (sy - F6_PROP_ANCHOR_Y) * F6_PROP_SCALE,
-  };
+interface PropView {
+  config: ScenePropConfig;
+  container: Phaser.GameObjects.Container;
+  fallbackLayers: Phaser.GameObjects.Graphics[];
+  overlay?: Phaser.GameObjects.Graphics;
+  label?: Phaser.GameObjects.Text;
+  resolved: boolean;
 }
 
 interface Hub {
@@ -137,73 +165,7 @@ const SPOKE_HUBS: Record<Facing, readonly Hub[]> = {
   ],
 };
 
-interface Occluder {
-  key: string;
-  poly: readonly Point[];
-  baseY: number;
-}
 
-/**
- * 场景道具遮挡层：从背景整图裁出道具像素作为前景层，按道具底边 y 排序。
- * 角色 depth = 玩家锚点 y；角色走到道具后方（y 更小）会被道具遮住，走到前方则盖住道具。
- */
-const OCCLUDERS: readonly Occluder[] = [
-  {
-    key: 'occ-bikes',
-    baseY: 715,
-    poly: [
-      { x: 1295, y: 590 },
-      { x: 1410, y: 530 },
-      { x: 1558, y: 575 },
-      { x: 1562, y: 665 },
-      { x: 1450, y: 730 },
-      { x: 1318, y: 700 },
-    ],
-  },
-  {
-    key: 'occ-elevator',
-    baseY: 800,
-    poly: [
-      { x: 1575, y: 462 },
-      { x: 1743, y: 390 },
-      { x: 2013, y: 517 },
-      { x: 1998, y: 805 },
-      { x: 1840, y: 895 },
-      { x: 1600, y: 800 },
-      { x: 1590, y: 650 },
-    ],
-  },
-  {
-    key: 'occ-sign',
-    baseY: 895,
-    poly: [
-      { x: 1872, y: 782 },
-      { x: 1958, y: 778 },
-      { x: 1962, y: 905 },
-      { x: 1876, y: 905 },
-    ],
-  },
-  {
-    key: 'occ-boxes',
-    baseY: 520,
-    poly: [
-      { x: 902, y: 428 },
-      { x: 974, y: 442 },
-      { x: 968, y: 522 },
-      { x: 908, y: 520 },
-    ],
-  },
-];
-
-/** 各摩擦点标签相对锚点的位置（避开角色与遮挡） */
-const MARKER_LABEL_OFFSET: Record<FrictionId, Point> = {
-  F1: { x: 0, y: 40 },
-  F2: { x: 6, y: 46 },
-  F3: { x: 0, y: 46 },
-  F4: { x: 0, y: 46 },
-  F5: { x: 0, y: 46 },
-  F6: { x: -6, y: 46 },
-};
 
 interface MarkerView {
   ringRoot: Phaser.GameObjects.Container;
@@ -221,8 +183,9 @@ interface MarkerView {
 
 export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   private readonly host: WalkHost;
+  private readonly level: LevelConfig;
 
-  private player: Point = { x: SPAWN.x, y: SPAWN.y };
+  private player: Point;
   private facing: Facing = 'front';
   private vx = 0;
   private vy = 0;
@@ -231,7 +194,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   private activeTarget: { pointId: FrictionId; anchor: Point; front: Point } | null = null;
   private reportedProx = false;
 
-  private camCenter: Point = { x: SPAWN.x, y: SPAWN.y };
+  private camCenter: Point;
   private t = 0;
   private wheelAngle = 0;
   private walkFrameTime = 0;
@@ -251,28 +214,19 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   private guideArrow!: Phaser.GameObjects.Container;
   private decalGfx!: Phaser.GameObjects.Graphics;
   private markers = new Map<FrictionId, MarkerView>();
-  private f3Bikes?: Phaser.GameObjects.Container;
-  private f3Parked?: Phaser.GameObjects.Container;
-  private f4SideDoorGfx?: Phaser.GameObjects.Graphics;
+  private propViews = new Map<string, PropView>();
   private npcCue?: Phaser.GameObjects.Container;
   private npcLabel?: Phaser.GameObjects.Text;
-  private f5Lift?: Phaser.GameObjects.Container;
-  private f5Overlay?: Phaser.GameObjects.Container;
-  private f5FallbackGfx?: Phaser.GameObjects.Graphics;
-  private f6Bridge?: Phaser.GameObjects.Container;
-  private f6Overlay?: Phaser.GameObjects.Container;
-  private f6FallbackGfx?: Phaser.GameObjects.Graphics;
-  private f5Label?: Phaser.GameObjects.Text;
-  private f6Label?: Phaser.GameObjects.Text;
-  private f5Resolved = false;
-  private f6Resolved = false;
   private requestedPropKeys = new Set<string>();
   private sceneReady = false;
   private labelBases = new WeakMap<Phaser.GameObjects.Text, Point>();
 
-  constructor(host: WalkHost) {
+  constructor(host: WalkHost, level: LevelConfig) {
     super('WalkScene');
     this.host = host;
+    this.level = level;
+    this.player = { x: level.world.spawn.x, y: level.world.spawn.y };
+    this.camCenter = { x: level.world.spawn.x, y: level.world.spawn.y };
   }
 
   preload(): void {
@@ -284,12 +238,13 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       if (this.sceneReady) this.host.onLoadDegraded([...new Set(this.loadFailed)]);
     });
     this.load.on('filecomplete', (key: string) => {
-      if (key === F5_PROP_KEY) this.attachF5Prop();
-      else if (key === F6_PROP_KEY) this.attachF6Prop();
+      for (const prop of this.level.scene.props) {
+        if (prop.lazyImage?.key === key) this.attachLazyProp(prop.id);
+      }
     });
 
-    this.load.image('walk-bg', `${ART_BASE}level1-bg-2x1.jpg`);
-    // F5/F6 两张 2560×1440 道具底图改为运行时接近再加载（见 updateLazyProps），不走首屏预加载
+    this.load.image('walk-bg', `${ART_BASE}${this.level.scene.backgroundAsset}`);
+    // 懒加载道具底图不占首屏预加载（见 updateLazyProps）
     // 1680×1040 精灵图：按 840×1040 切 2 帧（索引 0 = A 帧，1 = B 帧）
     for (const dir of DIRECTIONS) {
       this.load.spritesheet(`hero-${dir}`, `${ART_BASE}hero-${dir}-2f.png`, {
@@ -302,14 +257,15 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   create(): void {
     this.ensureFallbackTextures();
 
-    this.cameras.main.setBounds(0, 0, WORLD_W, WORLD_H);
+    const world = this.level.world;
+    this.cameras.main.setBounds(0, 0, world.width, world.height);
     this.cameras.main.setBackgroundColor('#FAF5E3');
 
-    // 背景整图（2560×1440，1:1 世界像素）
+    // 背景整图（按配置尺寸 1:1 世界像素铺开）
     this.add
       .image(0, 0, 'walk-bg')
       .setOrigin(0, 0)
-      .setDisplaySize(WORLD_W, WORLD_H)
+      .setDisplaySize(world.width, world.height)
       .setDepth(0);
 
     this.createOccluders();
@@ -319,7 +275,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     this.createMarkers();
     this.createCharacter();
 
-    this.placePlayer(SPAWN.x, SPAWN.y, 'front', true);
+    this.placePlayer(world.spawn.x, world.spawn.y, 'front', true);
     this.sceneReady = true;
     if (this.loadFailed.length > 0) {
       this.host.onLoadDegraded([...new Set(this.loadFailed)]);
@@ -347,94 +303,33 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   }
 
   private createFallbackBg(): void {
+    const world = this.level.world;
+    const bg = this.level.scene.fallbackBackground;
     const canvas = document.createElement('canvas');
-    canvas.width = WORLD_W;
-    canvas.height = WORLD_H;
+    canvas.width = world.width;
+    canvas.height = world.height;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    ctx.fillStyle = '#FAF5E3';
-    ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+    ctx.fillStyle = bg.background;
+    ctx.fillRect(0, 0, world.width, world.height);
 
-    const fillPoly = (pts: Array<[number, number]>, fill: string, stroke?: string, width = 4): void => {
+    for (const poly of bg.polygons) {
       ctx.beginPath();
-      pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+      poly.points.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
       ctx.closePath();
-      ctx.fillStyle = fill;
+      ctx.fillStyle = poly.fill;
       ctx.fill();
-      if (stroke) {
-        ctx.strokeStyle = stroke;
-        ctx.lineWidth = width;
+      if (poly.stroke) {
+        ctx.strokeStyle = poly.stroke;
+        ctx.lineWidth = poly.width ?? 4;
         ctx.stroke();
       }
-    };
-
-    fillPoly(
-      [
-        [282, 800],
-        [1302, 315],
-        [2270, 800],
-        [1250, 1335],
-      ],
-      '#465770',
-    );
-    fillPoly(
-      [
-        [302, 800],
-        [1302, 337],
-        [2250, 800],
-        [1250, 1313],
-      ],
-      '#C5B097',
-      '#182C47',
-      4,
-    );
-    fillPoly(
-      [
-        [800, 520],
-        [1260, 545],
-        [1600, 800],
-        [1830, 1022],
-        [1680, 982],
-        [1525, 1004],
-        [1367, 907],
-        [1250, 795],
-        [900, 605],
-      ],
-      '#FBE9D1',
-      '#182C47',
-      3,
-    );
-    fillPoly(
-      [
-        [975, 464],
-        [1140, 494],
-        [1320, 640],
-        [1210, 695],
-        [1090, 678],
-        [875, 585],
-      ],
-      '#EED8CA',
-      '#182C47',
-      3,
-    );
-    fillPoly(
-      [
-        [1595, 500],
-        [1740, 415],
-        [2000, 535],
-        [1995, 805],
-        [1840, 895],
-        [1600, 800],
-      ],
-      '#57AEB3',
-      '#182C47',
-      4,
-    );
-    ctx.fillStyle = '#182C47';
-    ctx.font = `bold 46px ${FONT_FAMILY}`;
-    ctx.fillText('背景加载失败 · 简化画面', 1160, 200);
-    ctx.font = `500 28px ${FONT_FAMILY}`;
-    ctx.fillText('仍可沿路径行走并完成本段', 1160, 248);
+    }
+    for (const text of bg.texts) {
+      ctx.fillStyle = text.color;
+      ctx.font = `${text.weight} ${text.size}px ${FONT_FAMILY}`;
+      ctx.fillText(text.text, text.x, text.y);
+    }
 
     this.textures.addCanvas('walk-bg', canvas);
   }
@@ -488,13 +383,14 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     } catch {
       return;
     }
-    for (const occ of OCCLUDERS) {
+    const world = this.level.world;
+    for (const occ of this.level.scene.occluders) {
       const xs = occ.poly.map((p) => p.x);
       const ys = occ.poly.map((p) => p.y);
       const minX = Math.max(0, Math.floor(Math.min(...xs)));
       const minY = Math.max(0, Math.floor(Math.min(...ys)));
-      const maxX = Math.min(WORLD_W, Math.ceil(Math.max(...xs)));
-      const maxY = Math.min(WORLD_H, Math.ceil(Math.max(...ys)));
+      const maxX = Math.min(world.width, Math.ceil(Math.max(...xs)));
+      const maxY = Math.min(world.height, Math.ceil(Math.max(...ys)));
       const w = maxX - minX;
       const h = maxY - minY;
       if (w <= 0 || h <= 0) continue;
@@ -547,17 +443,17 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   }
 
   private createMarkers(): void {
-    const ids: FrictionId[] = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6'];
-    for (const id of ids) {
-      const geo = POINT_GEO[id];
-      const ringRoot = this.add.container(geo.anchor.x, geo.anchor.y).setDepth(3);
+    for (const id of this.level.pointOrder) {
+      const point = this.level.points[id];
+      const anchor = point.anchor;
+      const ringRoot = this.add.container(anchor.x, anchor.y).setDepth(3);
       const ring = this.add.ellipse(0, 6, 80, 44, GUIDE_ORANGE, 0.2);
       ring.setStrokeStyle(3, GUIDE_ORANGE, 0.95);
       ringRoot.add(ring);
 
-      const off = MARKER_LABEL_OFFSET[id];
-      const baseX = geo.anchor.x + off.x;
-      const baseY = geo.anchor.y + off.y;
+      const off = point.markerLabelOffset;
+      const baseX = anchor.x + off.x;
+      const baseY = anchor.y + off.y;
       const chipRoot = this.add.container(baseX, baseY).setDepth(1400);
       const chip = this.add.graphics();
       const label = this.add
@@ -588,173 +484,75 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   }
 
   private createPointProps(): void {
-    // F3：坡口上 3 辆占道矢量单车（与背景 3 辆合计 6 辆，堵住坡道与盲道）
-    const bikes = this.add.container(0, 0).setDepth(966);
-    const bikeSpecs: Array<[number, number, number, number]> = [
-      [1455, 930, 0xffb832, 1.05],
-      [1512, 902, 0x4fb2ee, 0.98],
-      [1568, 938, 0xff8a1f, 1.02],
-    ];
-    for (const [x, y, color, scale] of bikeSpecs) {
-      this.drawBike(bikes, x, y, color, scale);
-    }
-    this.f3Bikes = bikes;
+    for (const config of this.level.scene.props) {
+      const container = this.add
+        .container(config.x, config.y)
+        .setDepth(config.depth)
+        .setVisible(config.visible !== false);
+      const fallbackLayers: Phaser.GameObjects.Graphics[] = [];
+      const layers = config.layers ?? (config.shapes ? [{ shapes: config.shapes }] : []);
+      for (const layer of layers) {
+        const g = this.add.graphics();
+        renderShapes(g, layer.shapes);
+        if (layer.alpha !== undefined) g.setAlpha(layer.alpha);
+        container.add(g);
+        fallbackLayers.push(g);
+      }
 
-    // F3 清障后：2 辆停在路侧不挡道的位置
-    const parked = this.add.container(0, 0).setDepth(920).setVisible(false);
-    this.drawBike(parked, 1228, 906, 0xffb832, 0.82, 0.8);
-    this.drawBike(parked, 1272, 922, 0x4fb2ee, 0.8, 0.8);
-    this.f3Parked = parked;
+      let label: Phaser.GameObjects.Text | undefined;
+      if (config.label) {
+        label = this.add
+          .text(config.label.x, config.label.y, config.label.text, {
+            fontFamily: FONT_FAMILY,
+            fontSize: config.label.fontSize,
+            fontStyle: config.label.fontStyle,
+            color: config.label.color,
+            backgroundColor: config.label.backgroundColor,
+            padding: { x: config.label.paddingX ?? 0, y: config.label.paddingY ?? 0 },
+          })
+          .setOrigin(0.5, 0.5);
+        container.add(label);
+        this.labelBases.set(label, { x: config.label.x, y: config.label.y });
+      }
 
-    // F4：A 口直梯停运——门底斜纹维护带 + 琥珀灯（持续存在，不因解决而撤掉）
-    const outage = this.add.graphics().setDepth(805);
-    // 斜纹带
-    outage.fillStyle(INK, 0.92);
-    outage.fillPoints(
-      [
-        new Phaser.Geom.Point(1668, 812),
-        new Phaser.Geom.Point(1768, 852),
-        new Phaser.Geom.Point(1760, 876),
-        new Phaser.Geom.Point(1660, 836),
-      ],
-      true,
-    );
-    outage.fillStyle(AMBER, 0.95);
-    for (let i = 0; i < 6; i++) {
-      const t = i / 6;
-      const x1 = 1672 + t * 88;
-      const y1 = 818 + t * 35;
-      outage.fillPoints(
-        [
-          new Phaser.Geom.Point(x1, y1),
-          new Phaser.Geom.Point(x1 + 7, y1 + 2.8),
-          new Phaser.Geom.Point(x1 - 5, y1 + 27),
-          new Phaser.Geom.Point(x1 - 12, y1 + 24),
-        ],
-        true,
-      );
-    }
-    // 琥珀灯
-    const glow = this.add.ellipse(1772, 772, 34, 34, AMBER, 0.32).setDepth(804);
-    const lamp = this.add.ellipse(1772, 772, 15, 15, 0xffe08a, 1).setDepth(805);
-    lamp.setStrokeStyle(2.5, INK, 1);
-    if (!this.host.isReducedMotion()) {
-      this.tweens.add({
-        targets: glow,
-        alpha: { from: 0.18, to: 0.55 },
-        scaleX: { from: 0.9, to: 1.16 },
-        scaleY: { from: 0.9, to: 1.16 },
-        duration: 950,
-        yoyo: true,
-        repeat: -1,
-        ease: 'Sine.easeInOut',
-      });
-    }
+      const view: PropView = {
+        config,
+        container,
+        fallbackLayers,
+        label,
+        resolved: false,
+      };
+      this.propViews.set(config.id, view);
 
-    // F4-A：侧门通道打开后的小提示（解决后显示）
-    const sideDoor = this.add.graphics().setDepth(806).setVisible(false);
-    sideDoor.lineStyle(4, DEST_TEAL, 0.85);
-    sideDoor.lineBetween(1648, 878, 1612, 908);
-    sideDoor.lineBetween(1612, 908, 1584, 942);
-    this.f4SideDoorGfx = sideDoor;
-
-    // F5：站厅升降平台（先显示矢量回退；接近道具时懒加载底图并叠加未处理态矢量层）
-    const lift = this.add.container(F5_PROP_POS.x, F5_PROP_POS.y).setDepth(F5_PROP_DEPTH);
-    const liftG = this.add.graphics();
-    liftG.fillStyle(INK, 0.16);
-    liftG.fillEllipse(0, 22, 56, 16);
-    liftG.fillStyle(0x7fb7bd, 1);
-    liftG.fillRoundedRect(-25, -32, 50, 56, 8);
-    liftG.lineStyle(2.5, INK, 1);
-    liftG.strokeRoundedRect(-25, -32, 50, 56, 8);
-    liftG.fillStyle(0x3c7077, 1);
-    liftG.fillRect(-17, -21, 15, 36);
-    liftG.fillRect(2, -21, 15, 36);
-    liftG.fillStyle(AMBER, 1);
-    liftG.fillCircle(0, -26, 4.5);
-    // 虚线占位边框
-    liftG.lineStyle(1.5, INK, 0.45);
-    for (let k = 0; k < 12; k++) {
-      const a1 = (k / 12) * Math.PI * 2;
-      const a2 = ((k + 0.55) / 12) * Math.PI * 2;
-      liftG.beginPath();
-      liftG.arc(0, -2, 37, a1, a2);
-      liftG.strokePath();
+      if (config.pulse && !this.host.isReducedMotion()) {
+        const p = config.pulse;
+        this.tweens.add({
+          targets: container,
+          alpha: { from: p.alphaFrom, to: p.alphaTo },
+          scaleX: { from: p.scaleFrom, to: p.scaleTo },
+          scaleY: { from: p.scaleFrom, to: p.scaleTo },
+          duration: p.duration,
+          yoyo: p.yoyo,
+          repeat: p.repeat,
+          ease: p.ease,
+        });
+      }
+      if (config.lazyImage && this.textures.exists(config.lazyImage.key)) {
+        this.attachLazyProp(config.id);
+      }
     }
-    lift.add(liftG);
-    this.f5FallbackGfx = liftG;
-    const liftLabel = this.add
-      .text(0, 36, '升降平台', {
-        fontFamily: FONT_FAMILY,
-        fontSize: '12px',
-        fontStyle: 'bold',
-        color: '#182c47',
-        backgroundColor: '#FFF8EA',
-        padding: { x: 5, y: 2 },
-      })
-      .setOrigin(0.5, 0.5);
-    lift.add(liftLabel);
-    this.f5Lift = lift;
-    this.f5Label = liftLabel;
-    this.labelBases.set(liftLabel, { x: 0, y: 36 });
-    if (this.textures.exists(F5_PROP_KEY)) this.attachF5Prop();
-
-    // F6：侧门天桥/地下通道台阶（先显示矢量回退；接近道具时懒加载底图并叠加未处理态矢量层）
-    const bridge = this.add.container(F6_PROP_POS.x, F6_PROP_POS.y).setDepth(F6_PROP_DEPTH);
-    const bg = this.add.graphics();
-    bg.fillStyle(INK, 0.16);
-    bg.fillEllipse(0, 22, 78, 20);
-    for (let i = 0; i < 3; i++) {
-      bg.fillStyle(0xe9d6ba, 1);
-      bg.fillRoundedRect(-30 + i * 11, 2 - i * 11, 42, 16, 3);
-      bg.lineStyle(2, INK, 0.95);
-      bg.strokeRoundedRect(-30 + i * 11, 2 - i * 11, 42, 16, 3);
-    }
-    bg.lineStyle(3, INK, 0.9);
-    bg.lineBetween(26, -24, 26, 8);
-    bg.lineBetween(26, -24, 0, -34);
-    bg.lineBetween(0, -34, -26, -24);
-    bg.lineBetween(-26, -24, -26, -8);
-    // 虚线占位边框
-    bg.lineStyle(1.5, INK, 0.45);
-    for (let k = 0; k < 14; k++) {
-      const a1 = (k / 14) * Math.PI * 2;
-      const a2 = ((k + 0.55) / 14) * Math.PI * 2;
-      bg.beginPath();
-      bg.arc(0, -8, 42, a1, a2);
-      bg.strokePath();
-    }
-    bridge.add(bg);
-    this.f6FallbackGfx = bg;
-    const bridgeLabel = this.add
-      .text(0, 46, '天桥台阶', {
-        fontFamily: FONT_FAMILY,
-        fontSize: '12px',
-        fontStyle: 'bold',
-        color: '#182c47',
-        backgroundColor: '#FFF8EA',
-        padding: { x: 5, y: 2 },
-      })
-      .setOrigin(0.5, 0.5);
-    bridge.add(bridgeLabel);
-    this.f6Bridge = bridge;
-    this.f6Label = bridgeLabel;
-    this.labelBases.set(bridgeLabel, { x: 0, y: 46 });
-    if (this.textures.exists(F6_PROP_KEY)) this.attachF6Prop();
   }
 
-  /** 接近道具 300px 内才请求对应底图，避免首屏预加载两张 2560×1440 PNG */
+  /** 接近懒加载半径内才请求对应底图，避免首屏预加载大图 */
   private updateLazyProps(): void {
-    const r2 = PROP_LAZY_RADIUS * PROP_LAZY_RADIUS;
-    const dx5 = this.player.x - F5_PROP_POS.x;
-    const dy5 = this.player.y - F5_PROP_POS.y;
-    if (dx5 * dx5 + dy5 * dy5 <= r2) {
-      this.requestPropLoad(F5_PROP_KEY, 'prop-f5-lift-platform.png');
-    }
-    const dx6 = this.player.x - F6_PROP_POS.x;
-    const dy6 = this.player.y - F6_PROP_POS.y;
-    if (dx6 * dx6 + dy6 * dy6 <= r2) {
-      this.requestPropLoad(F6_PROP_KEY, 'prop-f6-overpass-stairs.png');
+    for (const view of this.propViews.values()) {
+      const lazy = view.config.lazyImage;
+      if (!lazy) continue;
+      const dx = this.player.x - view.config.x;
+      const dy = this.player.y - view.config.y;
+      if (dx * dx + dy * dy <= lazy.radius * lazy.radius) {
+        this.requestPropLoad(lazy.key, lazy.file);
+      }
     }
   }
 
@@ -765,263 +563,23 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     if (!this.load.isLoading()) this.load.start();
   }
 
-  /** 底图加载完成后替换矢量回退，并恢复未处理态矢量叠加（若已处理则保持隐藏） */
-  private attachF5Prop(): void {
-    if (!this.f5Lift || this.f5Overlay || !this.textures.exists(F5_PROP_KEY)) return;
-    this.f5FallbackGfx?.destroy();
-    this.f5FallbackGfx = undefined;
+  /** 底图加载完成后替换矢量回退，并叠加未处理态矢量层（若已处理则保持隐藏） */
+  private attachLazyProp(propId: string): void {
+    const view = this.propViews.get(propId);
+    const lazy = view?.config.lazyImage;
+    if (!view || !lazy || view.overlay || !this.textures.exists(lazy.key)) return;
+    for (const g of view.fallbackLayers) g.destroy();
+    view.fallbackLayers = [];
     const base = this.add
-      .image(0, 0, F5_PROP_KEY)
-      .setOrigin(F5_PROP_ANCHOR_X / F5_PROP_SRC_W, F5_PROP_ANCHOR_Y / F5_PROP_SRC_H)
-      .setScale(F5_PROP_SCALE);
-    const overlay = this.createF5LiftOverlay();
-    if (this.f5Resolved) overlay.setVisible(false);
-    this.f5Lift.addAt(base, 0);
-    this.f5Lift.addAt(overlay, 1);
-    this.f5Overlay = overlay;
-  }
-
-  private attachF6Prop(): void {
-    if (!this.f6Bridge || this.f6Overlay || !this.textures.exists(F6_PROP_KEY)) return;
-    this.f6FallbackGfx?.destroy();
-    this.f6FallbackGfx = undefined;
-    const base = this.add
-      .image(0, 0, F6_PROP_KEY)
-      .setOrigin(F6_PROP_ANCHOR_X / F6_PROP_SRC_W, F6_PROP_ANCHOR_Y / F6_PROP_SRC_H)
-      .setScale(F6_PROP_SCALE);
-    const overlay = this.createF6BridgeOverlay();
-    if (this.f6Resolved) overlay.setVisible(false);
-    this.f6Bridge.addAt(base, 0);
-    this.f6Bridge.addAt(overlay, 1);
-    this.f6Overlay = overlay;
-  }
-
-  /** F6 未处理态矢量叠加：台阶口两侧黄黑斜纹围挡 + 中间维护带 + 檐口琥珀灯（处理完成后整体隐藏） */
-  private createF6BridgeOverlay(): Phaser.GameObjects.Container {
-    const overlay = this.add.container(0, 0);
-    const g = this.add.graphics();
-    const left = f6Local(F6_ENTRANCE_L.x, F6_ENTRANCE_L.y);
-    const right = f6Local(F6_ENTRANCE_R.x, F6_ENTRANCE_R.y);
-    const vx = right.x - left.x;
-    const vy = right.y - left.y;
-    const at = (t: number): Point => ({ x: left.x + vx * t, y: left.y + vy * t });
-
-    // 维护带：入口中部沿台阶前缘铺开（向台阶内侧偏移 12px）
-    const bandA = at(0.24);
-    const bandB = at(0.76);
-    const bandInset = { x: 0.378 * 12, y: -0.926 * 12 };
-    const bandA2 = { x: bandA.x + bandInset.x, y: bandA.y + bandInset.y };
-    const bandB2 = { x: bandB.x + bandInset.x, y: bandB.y + bandInset.y };
-    this.fillHazardQuad(g, bandA, bandB, bandB2, bandA2, AMBER, INK, 7);
-    g.lineStyle(1.5, INK, 0.9);
-    g.strokePoints(
-      [
-        new Phaser.Geom.Point(bandA.x, bandA.y),
-        new Phaser.Geom.Point(bandB.x, bandB.y),
-        new Phaser.Geom.Point(bandB2.x, bandB2.y),
-        new Phaser.Geom.Point(bandA2.x, bandA2.y),
-      ],
-      true,
-    );
-
-    // 台阶口两侧各一块黄黑斜纹围挡
-    const barrier = (t0: number, t1: number): void => {
-      const a = at(t0);
-      const b = at(t1);
-      const ta = { x: a.x, y: a.y - F6_BARRIER_H };
-      const tb = { x: b.x, y: b.y - F6_BARRIER_H };
-      this.fillHazardQuad(g, a, b, tb, ta, AMBER, INK, 4);
-      g.lineStyle(2.5, INK, 1);
-      g.strokePoints(
-        [
-          new Phaser.Geom.Point(a.x, a.y),
-          new Phaser.Geom.Point(b.x, b.y),
-          new Phaser.Geom.Point(tb.x, tb.y),
-          new Phaser.Geom.Point(ta.x, ta.y),
-        ],
-        true,
-      );
-      g.lineStyle(4, INK, 1);
-      g.lineBetween(a.x, a.y + 1, a.x, ta.y - 6);
-      g.lineBetween(b.x, b.y + 1, b.x, tb.y - 6);
-      g.fillStyle(AMBER, 1);
-      g.fillCircle(a.x, ta.y - 6, 2.4);
-      g.fillCircle(b.x, tb.y - 6, 2.4);
-    };
-    barrier(0, 0.34);
-    barrier(0.66, 1);
-
-    // 台阶口上方檐口琥珀灯
-    const lamp = f6Local(F6_LAMP.x, F6_LAMP.y);
-    const lampR = F6_LAMP.r * F6_PROP_SCALE;
-    g.fillStyle(AMBER, 0.32);
-    g.fillCircle(lamp.x, lamp.y, lampR * 2.6);
-    g.fillStyle(0xffc532, 1);
-    g.fillCircle(lamp.x, lamp.y, lampR);
-    g.lineStyle(1.8, INK, 1);
-    g.strokeCircle(lamp.x, lamp.y, lampR);
-    g.fillStyle(0xfff2b8, 0.75);
-    g.fillCircle(lamp.x - lampR * 0.28, lamp.y - lampR * 0.28, lampR * 0.32);
-
-    overlay.add(g);
-    return overlay;
-  }
-
-  /** F5 未处理态矢量叠加：入口黄黑斜纹围栏 + 地面维护带 + 立柱琥珀灯（处理完成后整体隐藏） */
-  private createF5LiftOverlay(): Phaser.GameObjects.Container {
-    const overlay = this.add.container(0, 0);
-    const g = this.add.graphics();
-
-    const a = f5Local(F5_ENTRANCE_A.x, F5_ENTRANCE_A.y);
-    const b = f5Local(F5_ENTRANCE_B.x, F5_ENTRANCE_B.y);
-
-    // 入口边维护带：沿入口边缘向平台内侧铺的一条黄黑斜纹带
-    const inward = { x: 0.4226 * 14, y: -0.9085 * 14 };
-    const bandA = { x: a.x + inward.x, y: a.y + inward.y };
-    const bandB = { x: b.x + inward.x, y: b.y + inward.y };
-    this.fillHazardQuad(g, a, b, bandB, bandA, AMBER, INK, 8);
-    g.lineStyle(1.5, INK, 0.9);
-    g.strokePoints(
-      [
-        new Phaser.Geom.Point(a.x, a.y),
-        new Phaser.Geom.Point(b.x, b.y),
-        new Phaser.Geom.Point(bandB.x, bandB.y),
-        new Phaser.Geom.Point(bandA.x, bandA.y),
-      ],
-      true,
-    );
-
-    // 入口围栏：拦住朝镜头的入口边，两端立柱落在 manifest 的入口端点
-    const topA = { x: a.x, y: a.y - F5_FENCE_H };
-    const topB = { x: b.x, y: b.y - F5_FENCE_H };
-    this.fillHazardQuad(g, a, b, topB, topA, AMBER, INK, 9);
-    g.lineStyle(2.5, INK, 1);
-    g.strokePoints(
-      [
-        new Phaser.Geom.Point(a.x, a.y),
-        new Phaser.Geom.Point(b.x, b.y),
-        new Phaser.Geom.Point(topB.x, topB.y),
-        new Phaser.Geom.Point(topA.x, topA.y),
-      ],
-      true,
-    );
-    g.lineStyle(4, INK, 1);
-    g.lineBetween(a.x, a.y + 1, a.x, topA.y - 6);
-    g.lineBetween(b.x, b.y + 1, b.x, topB.y - 6);
-    g.fillStyle(AMBER, 1);
-    g.fillCircle(a.x, topA.y - 6, 2.4);
-    g.fillCircle(b.x, topB.y - 6, 2.4);
-
-    // 立柱指示灯亮起（琥珀色）
-    const lamp = f5Local(F5_LAMP.x, F5_LAMP.y);
-    const lampR = F5_LAMP.r * F5_PROP_SCALE;
-    g.fillStyle(AMBER, 0.32);
-    g.fillCircle(lamp.x, lamp.y, lampR * 2.6);
-    g.fillStyle(0xffc532, 1);
-    g.fillCircle(lamp.x, lamp.y, lampR);
-    g.lineStyle(1.8, INK, 1);
-    g.strokeCircle(lamp.x, lamp.y, lampR);
-    g.fillStyle(0xfff2b8, 0.75);
-    g.fillCircle(lamp.x - lampR * 0.28, lamp.y - lampR * 0.28, lampR * 0.32);
-
-    overlay.add(g);
-    return overlay;
-  }
-
-  /** 在任意平行四边形内填充斜纹（p0→p1 为下边，p3→p2 为上边） */
-  private fillHazardQuad(
-    g: Phaser.GameObjects.Graphics,
-    p0: Point,
-    p1: Point,
-    p2: Point,
-    p3: Point,
-    base: number,
-    stripe: number,
-    stripes: number,
-  ): void {
-    const map = (u: number, v: number): Phaser.Geom.Point => {
-      const bx = p0.x + (p1.x - p0.x) * u;
-      const by = p0.y + (p1.y - p0.y) * u;
-      const tx = p3.x + (p2.x - p3.x) * u;
-      const ty = p3.y + (p2.y - p3.y) * u;
-      return new Phaser.Geom.Point(bx + (tx - bx) * v, by + (ty - by) * v);
-    };
-
-    g.fillStyle(base, 0.96);
-    g.fillPoints([map(0, 0), map(1, 0), map(1, 1), map(0, 1)], true);
-
-    // 参数空间 (u, v) 内按 u - shear·v 切出斜纹带，再映射回四边形
-    const shear = 0.38;
-    const pitch = 1 / stripes;
-    const width = pitch * 0.52;
-    const clipHalf = (
-      poly: Array<[number, number]>,
-      evalFn: (p: [number, number]) => number,
-    ): Array<[number, number]> => {
-      const out: Array<[number, number]> = [];
-      for (let i = 0; i < poly.length; i++) {
-        const cur = poly[i];
-        const next = poly[(i + 1) % poly.length];
-        const fCur = evalFn(cur);
-        const fNext = evalFn(next);
-        if (fCur >= 0) out.push(cur);
-        if ((fCur >= 0) !== (fNext >= 0)) {
-          const t = fCur / (fCur - fNext);
-          out.push([cur[0] + (next[0] - cur[0]) * t, cur[1] + (next[1] - cur[1]) * t]);
-        }
-      }
-      return out;
-    };
-
-    g.fillStyle(stripe, 0.95);
-    for (let i = -1; i <= stripes; i++) {
-      const lo = i * pitch;
-      const hi = lo + width;
-      let poly: Array<[number, number]> = [
-        [0, 0],
-        [1, 0],
-        [1, 1],
-        [0, 1],
-      ];
-      poly = clipHalf(poly, ([u, v]) => u - shear * v - lo);
-      poly = clipHalf(poly, ([u, v]) => hi + shear * v - u);
-      if (poly.length < 3) continue;
-      g.fillPoints(
-        poly.map(([u, v]) => map(u, v)),
-        true,
-      );
-    }
-  }
-
-  private drawBike(
-    parent: Phaser.GameObjects.Container,
-    x: number,
-    y: number,
-    color: number,
-    scale: number,
-    alpha = 1,
-  ): void {
-    const g = this.add.graphics().setAlpha(alpha);
-    g.fillStyle(INK, 0.14);
-    g.fillEllipse(x, y + 18 * scale, 62 * scale, 12 * scale);
-    g.lineStyle(3.2, INK, 0.95);
-    const r = 14 * scale;
-    g.strokeCircle(x - 18 * scale, y, r);
-    g.strokeCircle(x + 18 * scale, y, r);
-    g.lineStyle(3, color, 0.98);
-    g.lineBetween(x - 18 * scale, y, x - 2 * scale, y - 16 * scale);
-    g.lineBetween(x - 2 * scale, y - 16 * scale, x + 14 * scale, y - 2 * scale);
-    g.lineBetween(x - 18 * scale, y, x + 2 * scale, y);
-    g.lineBetween(x + 2 * scale, y, x + 18 * scale, y);
-    g.lineBetween(x + 14 * scale, y - 2 * scale, x + 18 * scale, y);
-    g.lineBetween(x - 2 * scale, y - 16 * scale, x + 4 * scale, y - 22 * scale);
-    g.lineBetween(x + 4 * scale, y - 22 * scale, x + 11 * scale, y - 22 * scale);
-    // 车筐
-    g.fillStyle(color, 0.95);
-    g.fillRoundedRect(x + 12 * scale, y - 24 * scale, 15 * scale, 11 * scale, 3);
-    g.lineStyle(2, INK, 0.95);
-    g.strokeRoundedRect(x + 12 * scale, y - 24 * scale, 15 * scale, 11 * scale, 3);
-    parent.add(g);
+      .image(0, 0, lazy.key)
+      .setOrigin(lazy.anchorX / lazy.srcW, lazy.anchorY / lazy.srcH)
+      .setScale(lazy.scale);
+    const overlay = this.add.graphics();
+    renderShapes(overlay, lazy.overlayShapes);
+    if (view.resolved) overlay.setVisible(false);
+    view.container.addAt(base, 0);
+    view.container.addAt(overlay, 1);
+    view.overlay = overlay;
   }
 
   private createCharacter(): void {
@@ -1206,101 +764,45 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     }
   }
 
-  resolvePointVisual(pointId: FrictionId, _choice: ChoiceKey, resolvedBy: string): void {
-    if (pointId === 'F2') {
-      if (resolvedBy === 'detour') {
-        // 沿人行道绕到下一个路口（路缘保持原样，不画"修好"效果）
+  resolvePointVisual(pointId: FrictionId, choice: ChoiceKey, _resolvedBy: string): void {
+    const effects = this.level.points[pointId].resolveEffects[choice];
+    for (const effect of effects) this.applyResolveEffect(effect);
+  }
+
+  private applyResolveEffect(effect: ResolveEffect): void {
+    switch (effect.kind) {
+      case 'dashedPolyline':
         this.drawDashedPolyline(
           this.decalGfx,
-          [
-            { x: 1035, y: 659 },
-            { x: 1100, y: 686 },
-            { x: 1180, y: 706 },
-          ],
-          3,
-          DEST_TEAL,
-          0.5,
-          8,
-          9,
+          effect.points,
+          effect.width,
+          effect.color,
+          effect.alpha,
+          effect.dash,
+          effect.gap,
         );
-      } else {
-        this.showNpcCue('路人', 1082, 632, 0x759ebb);
-      }
-    } else if (pointId === 'F3') {
-      this.rampOpen = true;
-      this.f3Bikes?.setVisible(false);
-      this.f3Parked?.setVisible(true);
-      if (resolvedBy === 'staff') {
-        this.showNpcCue('保安 / 店员', 1432, 992, 0x5b8fb9);
-      } else {
-        // 自己挪车：用虚线标出清出的坡道与盲道，不生成路人
-        this.drawDashedPolyline(
-          this.decalGfx,
-          [
-            { x: 1490, y: 1045 },
-            { x: 1512, y: 985 },
-            { x: 1545, y: 930 },
-            { x: 1600, y: 902 },
-          ],
-          3,
-          DEST_TEAL,
-          0.55,
-          8,
-          9,
-        );
-      }
-    } else if (pointId === 'F4') {
-      if (resolvedBy === 'wait_staff') {
-        this.f4SideDoorGfx?.setVisible(true);
-        this.showNpcCue('工作人员', 1658, 886, 0x57aeb3);
-      }
-    } else if (pointId === 'F5') {
-      // 处理完成：隐藏未处理态矢量叠加（围栏 / 琥珀灯 / 维护带），露出已处理态底图
-      this.f5Resolved = true;
-      this.f5Overlay?.setVisible(false);
-      if (resolvedBy === 'wait_staff') {
-        this.showNpcCue('工作人员', 1752, 932, 0x57aeb3);
-      } else {
-        // 走到站台另一端：地面虚线提示绕行方向
-        this.drawDashedPolyline(
-          this.decalGfx,
-          [
-            { x: 1810, y: 965 },
-            { x: 1868, y: 986 },
-            { x: 1902, y: 976 },
-          ],
-          3,
-          DEST_TEAL,
-          0.55,
-          8,
-          9,
-        );
-      }
-    } else if (pointId === 'F6') {
-      // 处理完成：隐藏未处理态矢量叠加（围挡 / 维护带 / 琥珀灯），露出已处理态底图
-      this.f6Resolved = true;
-      this.f6Overlay?.setVisible(false);
-      if (resolvedBy === 'zebra') {
-        // 地面斑马线高亮 + 绕行虚线（天桥保持原样）
-        for (let i = 0; i < 5; i++) {
-          this.drawRotRect(this.decalGfx, 1012 + i * 20, 1008 + i * 9, 12, 58, -0.42, 0xffffff, 0.82);
+        break;
+      case 'rotatedRects':
+        for (const rect of effect.rects) {
+          this.drawRotRect(this.decalGfx, rect.cx, rect.cy, rect.w, rect.h, rect.angle, rect.color, rect.alpha);
         }
-        this.drawDashedPolyline(
-          this.decalGfx,
-          [
-            { x: 880, y: 925 },
-            { x: 1010, y: 1040 },
-            { x: 1140, y: 1010 },
-            { x: 1300, y: 990 },
-          ],
-          3,
-          DEST_TEAL,
-          0.55,
-          8,
-          9,
-        );
-      } else {
-        this.showNpcCue('路人', 958, 898, 0x759ebb);
+        break;
+      case 'npc':
+        this.showNpcCue(effect.label, effect.x, effect.y, effect.color);
+        break;
+      case 'setRampOpen':
+        this.rampOpen = true;
+        break;
+      case 'setPropVisible':
+        this.propViews.get(effect.propId)?.container.setVisible(effect.visible);
+        break;
+      case 'resolveProp': {
+        const view = this.propViews.get(effect.propId);
+        if (view) {
+          view.resolved = true;
+          view.overlay?.setVisible(false);
+        }
+        break;
       }
     }
   }
@@ -1344,7 +846,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   }
 
   snapCamera(): void {
-    this.camCenter = clampCameraCenter(this.player.x, this.player.y);
+    this.camCenter = clampCameraCenter(this.level.world, this.player.x, this.player.y);
     this.applyCamera();
   }
 
@@ -1447,13 +949,13 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     for (let i = 0; i < steps; i++) {
       const x = this.player.x;
       const y = this.player.y;
-      if (canStand(x + sx, y + sy, this.stepsOpen, this.rampOpen)) {
+      if (canStand(this.level.world, x + sx, y + sy, this.stepsOpen, this.rampOpen)) {
         this.player.x = x + sx;
         this.player.y = y + sy;
         continue;
       }
       for (const [cx, cy] of candidates) {
-        if (canStand(x + cx, y + cy, this.stepsOpen, this.rampOpen)) {
+        if (canStand(this.level.world, x + cx, y + cy, this.stepsOpen, this.rampOpen)) {
           this.player.x = x + cx;
           this.player.y = y + cy;
           break;
@@ -1594,7 +1096,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       else if (py < this.camCenter.y - halfH) ty = py + halfH;
     }
 
-    const clampedTarget = clampCameraCenter(tx, ty);
+    const clampedTarget = clampCameraCenter(this.level.world, tx, ty);
     if (this.host.isReducedMotion()) {
       // 减少动态效果：关闭镜头平滑，直接对准目标（仍在场景内夹取）
       this.camCenter.x = clampedTarget.x;
@@ -1605,7 +1107,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       this.camCenter.x += (clampedTarget.x - this.camCenter.x) * k;
       this.camCenter.y += (clampedTarget.y - this.camCenter.y) * k;
     }
-    this.camCenter = clampCameraCenter(this.camCenter.x, this.camCenter.y);
+    this.camCenter = clampCameraCenter(this.level.world, this.camCenter.x, this.camCenter.y);
     this.applyCamera();
   }
 
@@ -1636,7 +1138,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     const cam = this.cameras.main;
     for (const [id, view] of this.markers) {
       if (!view.shown) continue;
-      const anchor = POINT_GEO[id].anchor;
+      const anchor = this.level.points[id].anchor;
       const sx = anchor.x - cam.scrollX;
       const sy = anchor.y - cam.scrollY;
       const nearView = sx >= -20 && sx <= VIEW_W + 20 && sy >= -20 && sy <= VIEW_H + 20;
@@ -1665,8 +1167,9 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       );
       text.setPosition(p.x - container.x, p.y - container.y);
     };
-    clampChild(this.f5Lift, this.f5Label);
-    clampChild(this.f6Bridge, this.f6Label);
+    for (const view of this.propViews.values()) {
+      clampChild(view.container, view.label);
+    }
 
     if (this.npcCue && this.npcLabel) {
       const base = this.labelBases.get(this.npcLabel);

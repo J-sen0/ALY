@@ -1,25 +1,11 @@
 // 「可操控等距切片」DOM 控制层：
-// HUD、F1–F6 面板、等待跳切卡、CG（F1 等待后 E 风格；F2–F6 首次开面板前）、
-// 换路/绕楼转场、结算权重与主要摩擦点、键盘可达与焦点管理。
+// HUD、F1–F6 面板、等待跳切卡、CG、转场、到达页、结算、键盘可达与焦点管理。
+// 所有关卡内容（文案、锚点、路线、代价、资源）来自注入的 LevelConfig。
 import Phaser from 'phaser';
 import { WalkScene } from './WalkScene';
 import type { MarkerState, WalkHost, WalkSceneApi } from './types';
 import {
   EMPTY_PROXIMITY,
-  F1_ANCHOR,
-  F1_FRONT,
-  F4B_LANDING,
-  F5_ANCHOR,
-  F5_FRONT,
-  GUIDE_TO_F2,
-  GUIDE_TO_F3,
-  GUIDE_TO_F4,
-  GUIDE_TO_F5_FROM_F3,
-  GUIDE_TO_F5_FROM_F4,
-  GUIDE_TO_F5_FROM_F4B,
-  GUIDE_TO_F6,
-  SIDE_EXIT,
-  STEP_BOTTOM,
   VIEW_H,
   VIEW_W,
   type ChoiceKey,
@@ -28,23 +14,24 @@ import {
   type Proximity,
 } from './world';
 import {
-  FRICTION_DEFS,
-  POINT_GEO,
-  POINT_NAMES,
-  POINT_ORDER,
   getChosenOptionInfo,
   sortByWeight,
   type ChosenOptionInfo,
-  type FrictionOption,
 } from './frictions';
 import {
-  BASE_MINUTES,
-  applyF1Choice,
+  applyOptionCost,
   createInitialCounters,
   formatHud,
   hudAriaLabel,
   type Counters,
 } from './state';
+import type {
+  CardCopy,
+  FrictionOptionConfig,
+  LevelConfig,
+  RouteKey,
+  TransitionConfig,
+} from './levels/types';
 
 type Phase =
   | 'loading'
@@ -64,8 +51,6 @@ const CG_MS = 5200; // CG 自动播放 4–6s
 const CG_LINE1_DELAY = 260;
 const CG_LINE2_DELAY = 2000;
 const PANEL_INPUT_GUARD_MS = 320; // 面板刚打开时忽略回车/空格，避免跳过 CG 或连按后误选默认选项
-// F1-A 使用单元门 CG（与三级台阶独白一致），不再使用 style-e 电梯图；F4 继续使用地铁电梯 CG
-const F1_CG_ASSET = 'cg-f2-unit-door.jpg';
 
 const MOVEMENT_CODES = new Set([
   'KeyW',
@@ -80,102 +65,7 @@ const MOVEMENT_CODES = new Set([
 
 const ART_BASE = `${import.meta.env.BASE_URL}art/`;
 
-/** 点位提示相对锚点的纵向偏移（避开标签与角色） */
-const PROMPT_OFFSET_Y: Record<FrictionId, number> = {
-  F1: 64,
-  F2: 98,
-  F3: 98,
-  F4: 98,
-  F5: 98,
-  F6: 98,
-};
-
-const VIEW_GOAL: Record<FrictionId, string> = {
-  F1: '查看台阶',
-  F2: '查看路缘',
-  F3: '查看坡道',
-  F4: '查看直梯',
-  F5: '查看升降平台',
-  F6: '查看天桥',
-};
-
-const TRAVEL_GOAL: Record<FrictionId, string> = {
-  F1: '前往单元门台阶',
-  F2: '前往小区正门',
-  F3: '前往 B 口坡道',
-  F4: '前往 A 口直梯',
-  F5: '前往站厅升降平台',
-  F6: '前往侧门天桥',
-};
-
-const ACTIVE_MARKER_LABEL: Record<FrictionId, string> = {
-  F1: 'F1 · 台阶',
-  F2: 'F2 · 正门路缘',
-  F3: 'F3 · 单车堵坡道',
-  F4: 'F4 · A 口直梯停运',
-  F5: 'F5 · 升降平台停运',
-  F6: 'F6 · 侧门天桥',
-};
-
 type MissionStepState = 'done' | 'current' | 'todo';
-
-const ROUTE_POINTS_A: readonly FrictionId[] = ['F1', 'F2', 'F4', 'F5'];
-const ROUTE_POINTS_B: readonly FrictionId[] = ['F1', 'F6', 'F3', 'F5'];
-
-const ROUTE_STEP_LABEL: Record<FrictionId, string> = {
-  F1: 'F1 台阶',
-  F2: 'F2 正门路缘',
-  F3: 'F3 B口坡道',
-  F4: 'F4 A口直梯',
-  F5: 'F5 升降平台',
-  F6: 'F6 侧门天桥',
-};
-
-/** 未靠近目标点时：说明我们要去哪里、接下来要做什么 */
-const MISSION_TRAVEL: Record<FrictionId, string> = {
-  F1: '你坐轮椅从单元门口出发，要去地铁站站台。先跟着橙黄虚线和箭头走到单元门台阶前；靠近后会自动弹出处理选项，也可按 E / 空格打开。',
-  F2: '沿橙黄虚线和箭头穿过门前地砖，走到小区正门的缘石坡道。靠近路缘会自动弹出处理选项；处理完后继续沿指引前往地铁 A 口直梯。',
-  F4: '继续沿橙黄虚线和箭头走到地铁 A 口的直梯亭。直梯正在停运：可以按呼叫按钮等工作人员，或直接换去 B 口进站。',
-  F5: '沿橙黄虚线和箭头走到站厅里的升降平台前。升降平台停运：可以等工作人员启动备用平台，或走到站台另一端；处理完就到达站台。',
-  F6: '你选了绕楼，从侧门通道接回小区路。沿橙黄虚线和箭头前往侧门天桥：前面只有台阶没有坡道，处理完还要经过 B 口坡道 F3，再去站厅升降平台 F5。',
-  F3: '沿橙黄虚线和箭头顺着小区路前往地铁 B 口，处理被共享单车堵住的坡道口。清开单车后继续前往站厅升降平台 F5。',
-};
-
-/** 已靠近当前目标点时：提示打开面板 */
-const MISSION_NEAR: Record<FrictionId, string> = {
-  F1: '你坐轮椅从单元门口出发，要去地铁站站台。现在已到单元门台阶前：按 E / 空格 / Enter 打开选择面板。',
-  F2: '已到小区正门缘石前：按 E / 空格打开选择面板。',
-  F3: '已到 B 口坡道口，坡道和盲道被共享单车堵住：按 E / 空格打开选择面板。',
-  F4: '已到 A 口直梯亭前，直梯贴着停运带：按 E / 空格打开选择面板。',
-  F5: '已到站厅升降平台前，平台停运：按 E / 空格打开选择面板。',
-  F6: '已到侧门天桥前，只有台阶没有坡道：按 E / 空格打开选择面板。',
-};
-
-/** 选项面板打开时：说明两种选择之后会怎样 */
-const MISSION_PANEL_OUTCOME: Record<FrictionId, string> = {
-  F1: '选 A 会先播放等待跳切卡和单元门 CG，再从台阶下方继续；选 B 会淡出转到楼侧通道，之后走侧门路线 F6 → F3 → F5。',
-  F2: '选 A 继续走正门路线去 A 口直梯；选 B 请路人协助，路缘仍保持没有坡口。',
-  F3: '两种选择都会清开坡道与盲道，之后前往站厅升降平台 F5。',
-  F4: '选 A 留在 A 口等工作人员；选 B 换去 B 口直接进站厅，不经过也不补算 F3，之后前往 F5 升降平台。',
-  F5: '两种选择都会下到站台，随后显示本段结算。',
-  F6: '选 A 绕斑马线时天桥保持原样；选 B 由路人协助抬过天桥。之后前往 B 口坡道 F3。',
-};
-
-/** 结算页的“这一路卡在哪”：每个已处理摩擦点用一句话讲清障碍与轮椅使用者的实际代价 */
-const SETTLEMENT_STORY: Record<`${FrictionId}-${ChoiceKey}`, string> = {
-  'F1-A': '单元门有 3 级台阶且没有坡道：等物业送临时坡道 12 分钟，求助 1 次。',
-  'F1-B': '单元门有 3 级台阶且没有坡道：只能绕楼走无障碍入口，多走 600 米、多花 10 分钟。',
-  'F2-A': '小区正门路缘没有坡口：绕到下一个路口，多走 350 米、多花 6 分钟。',
-  'F2-B': '小区正门路缘没有坡口：请路人抬轮下路缘，等 3 分钟、求助 1 次；路缘还是原样。',
-  'F3-A': 'B 口坡道和盲道被共享单车堵死：自己挪车花 4 分钟，额外点击 1 次。',
-  'F3-B': 'B 口坡道和盲道被共享单车堵死：请保安/店员挪车，等 3 分钟、求助 1 次。',
-  'F4-A': 'A 口直梯停运：等工作人员开侧门，等 15 分钟、求助 1 次；直梯仍停运。',
-  'F4-B': 'A 口直梯停运：站前换去 B 口，多走 350 米、多花 7 分钟（不经过 F3）。',
-  'F5-A': '站厅升降平台停运：等工作人员启动备用平台，等 20 分钟、求助 1 次。',
-  'F5-B': '站厅升降平台停运：走到站台另一端，多走 400 米、多花 10 分钟。',
-  'F6-A': '侧门天桥只有台阶、没有坡道：绕地面斑马线，多走 500 米、多花 8 分钟。',
-  'F6-B': '侧门天桥只有台阶、没有坡道：请路人抬过天桥，等 5 分钟、求助 1 次；天桥还是原样。',
-};
 
 interface ChosenRecord {
   choice: ChoiceKey;
@@ -183,14 +73,15 @@ interface ChosenRecord {
 }
 
 interface WaitCtx {
-  kind: 'f1Wait' | 'wait' | 'action';
+  kind: 'waitThenCg' | 'wait' | 'action';
   pointId: FrictionId;
   choice: ChoiceKey;
 }
 
 interface CgCtx {
-  mode: 'f1' | 'prePanel';
+  mode: 'prePanel' | 'afterWait';
   pointId: FrictionId;
+  choice?: ChoiceKey;
 }
 
 function byId<T extends HTMLElement = HTMLElement>(id: string): T {
@@ -216,21 +107,93 @@ function escapeHtml(raw: string): string {
   });
 }
 
-/** 选项代价标签（选择前显示完整四项代价；F3-A 额外显示额外点击） */
-function costTagsHtml(opt: FrictionOption): string {
-  const tags: Array<{ text: string; warn: boolean }> = [
-    { text: `行程 +${opt.extraMin + opt.waitMin}′`, warn: false },
-    { text: `绕路 +${opt.detourM}m`, warn: false },
-    { text: `等待 ${opt.waitMin}′`, warn: opt.waitMin > 0 },
-    { text: opt.help > 0 ? `求助 +${opt.help}` : '求助 0', warn: opt.help > 0 },
-  ];
-  if (opt.extraClicks > 0) tags.push({ text: `额外点击 ${opt.extraClicks} 次`, warn: false });
+function applyTemplate(template: string, vars: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (_m, key: string) =>
+    key in vars ? String(vars[key]) : `{${key}}`,
+  );
+}
+
+function counterVars(counters: Counters): Record<string, number> {
+  return {
+    time: counters.timeMin,
+    detour: counters.detourM,
+    wait: counters.waitMin,
+    help: counters.helpCount,
+  };
+}
+
+function buildDeltas(info: ChosenOptionInfo): string[] {
+  const deltas: string[] = [];
+  const timeDelta = info.extraMin + info.waitMin;
+  if (timeDelta > 0) deltas.push(`行程 +${timeDelta}′`);
+  if (info.detourM > 0) deltas.push(`绕路 +${info.detourM}m`);
+  if (info.waitMin > 0) deltas.push(`等待 +${info.waitMin}′`);
+  if (info.help > 0) deltas.push(`求助 +${info.help}`);
+  if (info.extraClicks > 0) deltas.push(`额外点击 +${info.extraClicks}`);
+  return deltas;
+}
+
+/** 选项代价标签（选择前显示完整四项代价；可由关卡配置覆盖为短标签） */
+function costTagsHtml(opt: FrictionOptionConfig): string {
+  const tags: Array<{ text: string; warn: boolean }> = opt.costLabels
+    ? [...opt.costLabels]
+    : [
+        { text: `行程 +${opt.extraMin + opt.waitMin}′`, warn: false },
+        { text: `绕路 +${opt.detourM}m`, warn: false },
+        { text: `等待 ${opt.waitMin}′`, warn: opt.waitMin > 0 },
+        { text: opt.help > 0 ? `求助 +${opt.help}` : '求助 0', warn: opt.help > 0 },
+      ];
+  if (!opt.costLabels && opt.extraClicks > 0) {
+    tags.push({ text: `额外点击 ${opt.extraClicks} 次`, warn: false });
+  }
   return tags
     .map((t) => `<span class="wcost${t.warn ? ' wcost-warn' : ''}">${escapeHtml(t.text)}</span>`)
     .join('');
 }
 
+function defaultWaitCard(opt: FrictionOptionConfig): CardCopy {
+  return {
+    kicker: '时间跳切 · 不用真的等',
+    title: `等待 ${opt.waitMin} 分钟`,
+    sub: `行程 +${opt.waitMin} 分钟${opt.help > 0 ? ' / 求助 +1' : ''} · ${opt.title}`,
+    button: '跳过（空格 / 点击）',
+    foot: '约 1.5 秒后自动继续 · 期间计数器暂停',
+    showBar: true,
+    announce: `等待 ${opt.waitMin} 分钟，行程加 ${opt.waitMin} 分钟${opt.help > 0 ? '，求助加 1 次' : ''}。可以按空格跳过。`,
+    missionDetail: `正在等待「${opt.title}」：等待 ${opt.waitMin} 分钟${opt.help > 0 ? '、求助 +1' : ''}。等待卡结束后会把代价计入计数器并继续下一步；可点击或按空格 / Esc 跳过，期间计数器暂停。`,
+  };
+}
+
+function defaultActionCard(opt: FrictionOptionConfig): CardCopy {
+  return {
+    kicker: '操作确认 · 额外点击不计权重',
+    title: opt.title,
+    sub: `额外点击 ${opt.extraClicks} 次 · 行程 +${opt.extraMin} 分钟`,
+    button: `确认操作（空格 / 点击 · 额外点击 +${opt.extraClicks}）`,
+    foot: `需要额外点击 ${opt.extraClicks} 次 · 期间计数器暂停`,
+    showBar: false,
+    announce: `${opt.title}，需要额外点击 ${opt.extraClicks} 次，行程加 ${opt.extraMin} 分钟。按空格或点击执行。`,
+    missionDetail: `正在处理「${opt.title}」：按空格或点击完成额外点击。期间计数器暂停。`,
+  };
+}
+
+function resolveCardCopy(base: CardCopy, override?: Partial<CardCopy>): CardCopy {
+  return override ? { ...base, ...override } : base;
+}
+
+function costAnnounce(opt: FrictionOptionConfig): string {
+  const parts: string[] = [];
+  const timeDelta = opt.extraMin + opt.waitMin;
+  parts.push(`行程加 ${timeDelta} 分钟`);
+  if (opt.detourM > 0) parts.push(`绕路 ${opt.detourM} 米`);
+  if (opt.waitMin > 0) parts.push(`等待 ${opt.waitMin} 分钟`);
+  if (opt.help > 0) parts.push(`求助 ${opt.help} 次`);
+  if (opt.extraClicks > 0) parts.push(`额外点击 ${opt.extraClicks} 次`);
+  return parts.join('，');
+}
+
 export class WalkApp implements WalkHost {
+  private readonly level: LevelConfig;
   private root!: HTMLElement;
   private phase: Phase = 'loading';
   private reducedMotion = false;
@@ -238,32 +201,20 @@ export class WalkApp implements WalkHost {
   private scene: WalkSceneApi | null = null;
   private sceneReady = false;
 
-  private counters: Counters = createInitialCounters();
+  private counters: Counters;
   private chosen: Partial<Record<FrictionId, ChosenRecord>> = {};
-  private pointPhase: Record<FrictionId, PointPhase> = {
-    F1: 'pending',
-    F2: 'pending',
-    F3: 'pending',
-    F4: 'pending',
-    F5: 'pending',
-    F6: 'pending',
-  };
-  private activePoint: FrictionId | null = 'F1';
-  private route: 'A' | 'B' | null = null;
-  private f4SwitchedToB = false;
-  private f3Skipped = false;
+  private pointPhase: Record<FrictionId, PointPhase>;
+  private activePoint: FrictionId | null;
+  private route: RouteKey | null = null;
+  private routeSwitchUsed = false;
+  private skippedPoints = new Set<FrictionId>();
   private extraClicks = 0;
 
-  // 视觉状态字段（与设计单一致）
-  private curbState: 'missing' = 'missing';
-  private bikesState: 'blocked' | 'cleared' = 'blocked';
-  private bikesMovedBy: 'self' | 'staff' | null = null;
-  private aElevatorState: 'out_of_service' = 'out_of_service';
-  private platformLiftState: 'out_of_service' = 'out_of_service';
-  private bridgeState: 'stairs_only' = 'stairs_only';
+  // 关卡相关的持久状态字段（如 F3 清障前后），初值与更新完全由配置驱动
+  private visualState: Record<string, unknown>;
 
-  private f1Choice: ChoiceKey | null = null;
-  private f1Resolved = false;
+  private initialChoice: ChoiceKey | null = null;
+  private initialResolved = false;
   private pendingDeltas: string[] = [];
 
   private pressed = new Set<string>();
@@ -280,6 +231,8 @@ export class WalkApp implements WalkHost {
   private optionIndex = 0;
   private panelPoint: FrictionId | null = null;
   private waitCtx: WaitCtx | null = null;
+  private waitCardCopy: CardCopy | null = null;
+  private transitionDetail: string | null = null;
   private cgCtx: CgCtx | null = null;
   private cgPlayed = new Set<FrictionId>();
   private autoOpened = new Set<FrictionId>();
@@ -361,6 +314,16 @@ export class WalkApp implements WalkHost {
     announcer: HTMLElement;
   };
 
+  constructor(level: LevelConfig) {
+    this.level = level;
+    this.counters = createInitialCounters(level.baseMinutes);
+    this.pointPhase = Object.fromEntries(
+      level.pointOrder.map((id) => [id, 'pending']),
+    ) as Record<FrictionId, PointPhase>;
+    this.activePoint = level.initialPoint;
+    this.visualState = { ...level.initialVisualState };
+  }
+
   start(): void {
     const oldApp = document.getElementById('app');
     if (oldApp) oldApp.style.display = 'none';
@@ -371,7 +334,7 @@ export class WalkApp implements WalkHost {
     this.syncReducedMotion();
     this.phase = 'loading';
 
-    const scene = new WalkScene(this);
+    const scene = new WalkScene(this, this.level);
     new Phaser.Game({
       type: Phaser.CANVAS,
       parent: this.el.game,
@@ -395,7 +358,7 @@ export class WalkApp implements WalkHost {
       (window as unknown as { __walkDebug?: () => unknown }).__walkDebug = () => {
         const settlement = this.computeSettlement();
         const chosenObj: Record<string, unknown> = {};
-        for (const id of POINT_ORDER) {
+        for (const id of this.level.pointOrder) {
           const rec = this.chosen[id];
           if (!rec) continue;
           chosenObj[id] = {
@@ -410,30 +373,24 @@ export class WalkApp implements WalkHost {
             extraClicks: rec.info.extraClicks,
           };
         }
+        const k = this.level.debugCompat;
         return {
           phase: this.phase,
           counters: { ...this.counters },
           extraMin: settlement.extraMin,
           activePoint: this.activePoint,
           route: this.route,
-          f1Choice: this.f1Choice,
-          f1Resolved: this.f1Resolved,
-          f1AutoOpened: this.autoOpened.has('F1'),
+          [k.initialChoiceKey]: this.initialChoice,
+          [k.initialResolvedKey]: this.initialResolved,
+          [k.initialAutoOpenedKey]: this.autoOpened.has(this.level.initialPoint),
           pointPhase: { ...this.pointPhase },
           chosen: chosenObj,
-          f4SwitchedToB: this.f4SwitchedToB,
-          f3Skipped: this.f3Skipped,
+          [k.routeSwitchedKey]: this.routeSwitchUsed,
+          [k.skippedKey]: this.skippedPoints.size > 0,
           extraClicks: this.extraClicks,
           weights: Object.fromEntries(settlement.sorted.map((c) => [c.pointId, c.weight])),
           topFrictionIds: settlement.top.map((c) => c.pointId),
-          visual: {
-            curbState: this.curbState,
-            bikesState: this.bikesState,
-            bikesMovedBy: this.bikesMovedBy,
-            aElevatorState: this.aElevatorState,
-            platformLiftState: this.platformLiftState,
-            bridgeState: this.bridgeState,
-          },
+          visual: { ...this.visualState },
           cgPlayed: [...this.cgPlayed],
           player: this.scene?.getPlayerPosition() ?? null,
           prox: { ...this.prox },
@@ -447,6 +404,22 @@ export class WalkApp implements WalkHost {
   // DOM 骨架
   // ---------------------------------------------------------------------------
   private mountShell(): void {
+    const level = this.level;
+    const initial = level.points[level.initialPoint];
+    const initialHud = formatHud(this.counters);
+    const counterInit = counterVars(this.counters);
+    const initialWait = resolveCardCopy(defaultWaitCard(initial.options.A), initial.options.A.waitCard);
+    const initialCg = initial.cg;
+    const initialArrivalRoute = `${level.arrival.routeLinePrefix}${initial.routeStepLabel} → ${level.routes.destinationLabel}`;
+    const initialArrivalStats = applyTemplate(level.arrival.statsTemplate, counterInit);
+    const initialSettlementTitle = applyTemplate(level.settlement.titleTemplate, counterInit);
+    const initialSettlementLead = applyTemplate(level.settlement.leadTemplate, {
+      base: level.baseMinutes,
+      extra: 0,
+    });
+    const brief = level.briefing;
+    const panelAria = initial.panelOptsAriaLabel ?? `处理${initial.name}的两个选择`;
+
     const root = document.createElement('div');
     root.id = 'walk-root';
     root.innerHTML = `
@@ -456,26 +429,26 @@ export class WalkApp implements WalkHost {
           <div class="wleft">
             <header id="walk-hud" class="whud" aria-label="行程状态">
               <div class="whud-counters">
-                <div class="whud-item"><span class="whud-k">行程</span><span class="whud-v" id="whud-time">9′</span></div>
+                <div class="whud-item"><span class="whud-k">行程</span><span class="whud-v" id="whud-time">${escapeHtml(initialHud.time)}</span></div>
                 <span class="whud-sep" aria-hidden="true"></span>
-                <div class="whud-item"><span class="whud-k">绕路</span><span class="whud-v" id="whud-detour">0m</span></div>
+                <div class="whud-item"><span class="whud-k">绕路</span><span class="whud-v" id="whud-detour">${escapeHtml(initialHud.detour)}</span></div>
                 <span class="whud-sep" aria-hidden="true"></span>
-                <div class="whud-item"><span class="whud-k">等待</span><span class="whud-v" id="whud-wait">0′</span></div>
+                <div class="whud-item"><span class="whud-k">等待</span><span class="whud-v" id="whud-wait">${escapeHtml(initialHud.wait)}</span></div>
                 <span class="whud-sep" aria-hidden="true"></span>
-                <div class="whud-item"><span class="whud-k">求助</span><span class="whud-v" id="whud-help">0 次</span></div>
+                <div class="whud-item"><span class="whud-k">求助</span><span class="whud-v" id="whud-help">${escapeHtml(initialHud.help)}</span></div>
               </div>
               <div class="wgoal-row">
                 <span class="wgoal-label">目标</span>
-                <span id="walk-goal" class="wgoal-text" aria-live="polite">前往单元门台阶</span>
+                <span id="walk-goal" class="wgoal-text" aria-live="polite">${escapeHtml(initial.travelGoal)}</span>
                 <button id="walk-legend-toggle" type="button" class="wlegend-toggle" aria-expanded="true" aria-controls="walk-legend">收起图例 ▴</button>
               </div>
               <div id="walk-mission" class="wmission" aria-label="当前任务指引">
                 <div class="wmission-head">
                   <span class="wmission-kicker">任务指引</span>
-                  <span class="wmission-dest">最终目的地：地铁站台</span>
+                  <span class="wmission-dest">${escapeHtml(level.copy.finalDestination)}</span>
                   <button id="walk-brief-btn" type="button" class="wmission-btn">重看任务</button>
                 </div>
-                <p id="walk-mission-detail" class="wmission-detail">你坐轮椅从单元门口出发，要去地铁站站台。跟着橙黄虚线和箭头走到单元门台阶前；靠近后会自动弹出处理选项，也可按 E / 空格打开。</p>
+                <p id="walk-mission-detail" class="wmission-detail">${escapeHtml(initial.mission.travel)}</p>
                 <div class="wmission-route-row">
                   <span class="wmission-route-label">本段路线</span>
                   <div id="walk-route" class="wroute" aria-label="本段路线"></div>
@@ -504,7 +477,7 @@ export class WalkApp implements WalkHost {
 
           <div id="walk-loading" class="wloading" role="status" aria-live="polite">
             <div class="wloading-box">
-              <div id="walk-load-title" class="wloading-title">正在加载场景…</div>
+              <div id="walk-load-title" class="wloading-title">${escapeHtml(level.copy.loadingDetail)}</div>
               <div id="walk-load-bar" class="wloading-bar" role="progressbar" aria-label="场景加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                 <i id="walk-load-fill"></i>
               </div>
@@ -514,28 +487,25 @@ export class WalkApp implements WalkHost {
 
           <div id="walk-brief" class="wbrief w-hidden" role="dialog" aria-modal="true" aria-labelledby="wbrief-title">
             <div class="wbrief-card">
-              <div class="wbrief-kicker">《一平方米》第一关 · 数字原型</div>
-              <h2 id="wbrief-title" class="wbrief-title">从家到地铁站</h2>
-              <p class="wbrief-lead">你坐轮椅，独自出门去地铁站。这段路从<b>单元门口</b>开始，到<b>地铁站站台</b>结束。</p>
+              <div class="wbrief-kicker">${brief.kicker}</div>
+              <h2 id="wbrief-title" class="wbrief-title">${brief.title}</h2>
+              <p class="wbrief-lead">${brief.leadHtml}</p>
               <div class="wbrief-grid">
                 <section class="wbrief-box">
-                  <h3>你的任务</h3>
+                  <h3>${brief.tasksTitle}</h3>
                   <ol>
-                    <li>跟着橙黄虚线、头顶方向箭头和左上角「任务指引」，走到沿途的摩擦点。</li>
-                    <li>每个摩擦点有 A / B 两个办法：靠近会自动弹出面板，也可以按 E / 空格打开。</li>
-                    <li>一路处理完 4 个摩擦点，最后到达地铁站台，本段就完成了。</li>
+                    ${brief.tasks.map((task) => `<li>${task}</li>`).join('\n                    ')}
                   </ol>
                 </section>
                 <section class="wbrief-box">
-                  <h3>这一路会怎么走</h3>
+                  <h3>${brief.routeTitle}</h3>
                   <ul>
-                    <li><b>F1 单元门台阶</b>：先决定怎么下台阶。<br/>A 正门路线：F2 正门路缘 → F4 A口直梯 → F5 升降平台；<br/>B 绕楼路线：F6 侧门天桥 → F3 B口坡道 → F5 升降平台。</li>
-                    <li>处理完 <b>F5 站厅升降平台</b>后，你就到达地铁站台，会看到「到达目的地」并查看本趟结算。</li>
+                    ${brief.routeBullets.map((item) => `<li>${item}</li>`).join('\n                    ')}
                   </ul>
                 </section>
               </div>
               <div class="wbrief-note">
-                <b>没有失败、没有倒计时。</b>每个选择只会改变四件事：行程时间、绕路里程、等待时间、求助次数。
+                ${brief.noteHtml}
               </div>
               <div class="wbrief-keys" aria-label="操作提示">
                 <span><kbd>WASD</kbd> / <kbd>方向键</kbd> 移动</span>
@@ -543,31 +513,31 @@ export class WalkApp implements WalkHost {
                 <span><kbd>↑</kbd> / <kbd>↓</kbd> + <kbd>Enter</kbd> 选择</span>
                 <span><kbd>Esc</kbd> 关闭面板</span>
               </div>
-              <button id="wbrief-start" type="button" class="wbtn wbtn-primary wbrief-start">开始出发 · 去地铁站</button>
+              <button id="wbrief-start" type="button" class="wbtn wbtn-primary wbrief-start">${brief.startButton}</button>
             </div>
           </div>
 
           <section id="walk-panel" class="wpanel w-hidden" role="dialog" aria-modal="true" aria-labelledby="wpanel-title" aria-describedby="wpanel-sub">
             <div class="wpanel-head">
-              <h2 id="wpanel-title" class="wpanel-title">F1 · 单元门台阶</h2>
-              <p id="wpanel-sub" class="wpanel-sub">3 级台阶，无坡道</p>
+              <h2 id="wpanel-title" class="wpanel-title">${escapeHtml(`${initial.id} · ${initial.name}`)}</h2>
+              <p id="wpanel-sub" class="wpanel-sub">${escapeHtml(initial.sub)}</p>
             </div>
-            <p id="wpanel-lead" class="wpanel-lead">台阶就在门口。你可以：</p>
-            <div id="wpanel-opts" class="wpanel-opts" role="radiogroup" aria-label="处理台阶的两个选择">
+            <p id="wpanel-lead" class="wpanel-lead">${escapeHtml(initial.lead)}</p>
+            <div id="wpanel-opts" class="wpanel-opts" role="radiogroup" aria-label="${escapeHtml(panelAria)}">
               <button id="walk-opt-a" type="button" class="wopt" role="radio" aria-checked="false">
                 <span class="wopt-badge" aria-hidden="true">A</span>
                 <span class="wopt-main">
-                  <span class="wopt-title" id="wopt-a-title">等物业送临时坡道</span>
-                  <span class="wopt-hint" id="wopt-a-hint">物业送来临时坡道后，从台阶下去</span>
-                  <span class="wopt-costs" id="wopt-a-costs"><span class="wcost wcost-warn">等待 12 分钟</span><span class="wcost wcost-warn">求助 +1</span></span>
+                  <span class="wopt-title" id="wopt-a-title">${escapeHtml(initial.options.A.title)}</span>
+                  <span class="wopt-hint" id="wopt-a-hint">${escapeHtml(initial.options.A.hint)}</span>
+                  <span class="wopt-costs" id="wopt-a-costs">${costTagsHtml(initial.options.A)}</span>
                 </span>
               </button>
               <button id="walk-opt-b" type="button" class="wopt" role="radio" aria-checked="false">
                 <span class="wopt-badge wopt-badge-b" aria-hidden="true">B</span>
                 <span class="wopt-main">
-                  <span class="wopt-title" id="wopt-b-title">绕楼后无障碍入口</span>
-                  <span class="wopt-hint" id="wopt-b-hint">走楼侧通道，接回小区路，不求助</span>
-                  <span class="wopt-costs" id="wopt-b-costs"><span class="wcost">+600m</span><span class="wcost">+10 分钟</span></span>
+                  <span class="wopt-title" id="wopt-b-title">${escapeHtml(initial.options.B.title)}</span>
+                  <span class="wopt-hint" id="wopt-b-hint">${escapeHtml(initial.options.B.hint)}</span>
+                  <span class="wopt-costs" id="wopt-b-costs">${costTagsHtml(initial.options.B)}</span>
                 </span>
               </button>
             </div>
@@ -576,16 +546,16 @@ export class WalkApp implements WalkHost {
 
           <div id="walk-wait" class="woverlay w-hidden" role="dialog" aria-modal="true" aria-labelledby="wwait-title">
             <div class="wwait-card">
-              <div id="wwait-kicker" class="wwait-kicker">时间跳切 · 不用真的等</div>
-              <h2 id="wwait-title" class="wwait-title">等待 12 分钟</h2>
-              <p id="wwait-sub" class="wwait-sub">时间 +12 分钟 / 求助 +1</p>
+              <div id="wwait-kicker" class="wwait-kicker">${escapeHtml(initialWait.kicker)}</div>
+              <h2 id="wwait-title" class="wwait-title">${escapeHtml(initialWait.title)}</h2>
+              <p id="wwait-sub" class="wwait-sub">${escapeHtml(initialWait.sub)}</p>
               <div id="wwait-bar" class="wwait-bar" aria-hidden="true"><i id="wwait-fill"></i></div>
-              <button id="wwait-skip" type="button" class="wbtn wbtn-primary">跳过（空格 / 点击）</button>
-              <div id="wwait-foot" class="wwait-foot">约 1.5 秒后自动继续 · 期间计数器暂停</div>
+              <button id="wwait-skip" type="button" class="wbtn wbtn-primary">${escapeHtml(initialWait.button)}</button>
+              <div id="wwait-foot" class="wwait-foot">${escapeHtml(initialWait.foot)}</div>
             </div>
           </div>
 
-          <div id="walk-cg" class="wcg w-hidden" role="dialog" aria-modal="true" aria-label="在单元门口等待物业">
+          <div id="walk-cg" class="wcg w-hidden" role="dialog" aria-modal="true" aria-label="${escapeHtml(initialCg?.ariaLabel ?? '')}">
             <img id="wcg-img" class="wcg-img" alt="" />
             <div id="wcg-fallback" class="wcg-fallback w-hidden">画面暂时没加载出来</div>
             <div class="wcg-shade" aria-hidden="true"></div>
@@ -594,8 +564,8 @@ export class WalkApp implements WalkHost {
               <button id="wcg-skip" type="button" class="wcg-skip-btn">跳过（空格 / Esc / 点击）</button>
             </div>
             <div class="wcg-lines">
-              <p id="wcg-line1" class="wcg-line">“门就在眼前。三级台阶，十二分钟，等一块临时坡道。”</p>
-              <p id="wcg-line2" class="wcg-line">“不是轮椅过不去，是这里还没有坡道。”</p>
+              <p id="wcg-line1" class="wcg-line">${escapeHtml(initialCg?.lines[0] ?? '')}</p>
+              <p id="wcg-line2" class="wcg-line">${escapeHtml(initialCg?.lines[1] ?? '')}</p>
             </div>
           </div>
 
@@ -604,27 +574,27 @@ export class WalkApp implements WalkHost {
           <div id="walk-arrive" class="warrive w-hidden" role="dialog" aria-modal="true" aria-labelledby="warrive-title">
             <div class="warrive-card">
               <div class="warrive-badge" aria-hidden="true">✓</div>
-              <div class="warrive-kicker">抵达目的地</div>
-              <h2 id="warrive-title" class="warrive-title">地铁站台</h2>
-              <p class="warrive-text">升降平台把你送到了站台。从家门口的单元门到地铁站台，这一趟走完了。</p>
-              <p id="warrive-route" class="warrive-route">本次路线：F1 台阶 → 站台</p>
-              <p id="warrive-stats" class="warrive-stats">行程 9 分钟 · 绕路 0 米 · 等待 0 分钟 · 求助 0 次</p>
-              <p class="warrive-hint">接下来看看这一趟多花了多少时间、卡在了哪里。</p>
-              <button id="warrive-next" type="button" class="wbtn wbtn-primary warrive-next">查看本趟结算</button>
+              <div class="warrive-kicker">${level.arrival.kicker}</div>
+              <h2 id="warrive-title" class="warrive-title">${level.arrival.title}</h2>
+              <p class="warrive-text">${level.arrival.text}</p>
+              <p id="warrive-route" class="warrive-route">${escapeHtml(initialArrivalRoute)}</p>
+              <p id="warrive-stats" class="warrive-stats">${escapeHtml(initialArrivalStats)}</p>
+              <p class="warrive-hint">${level.arrival.hint}</p>
+              <button id="warrive-next" type="button" class="wbtn wbtn-primary warrive-next">${level.arrival.nextButton}</button>
             </div>
           </div>
 
           <div id="walk-settle" class="wsettle w-hidden" role="dialog" aria-modal="true" aria-labelledby="wsettle-title">
             <div class="wsettle-card">
-              <div class="wsettle-kicker">任务完成 · 这一趟走完了</div>
-              <h2 id="wsettle-title" class="wsettle-title">这一趟，你用了 62 分钟</h2>
-              <p id="wsettle-lead" class="wsettle-lead">如果一路无障碍，这段路只要 9 分钟；这一趟，你多花了 53 分钟。</p>
+              <div class="wsettle-kicker">${level.settlement.kicker}</div>
+              <h2 id="wsettle-title" class="wsettle-title">${escapeHtml(initialSettlementTitle)}</h2>
+              <p id="wsettle-lead" class="wsettle-lead">${initialSettlementLead}</p>
               <dl class="wsettle-stats" id="wsettle-stats"></dl>
               <div class="wsettle-frictions" id="wsettle-frictions"></div>
-              <p class="wsettle-note" id="wsettle-note">站台之后的路，这里还没做到。</p>
+              <p class="wsettle-note" id="wsettle-note">${level.settlement.note}</p>
               <div class="wsettle-foot">
-                <span class="wsettle-end">这一段走完了 · 谢谢你走这一段</span>
-                <button id="wsettle-end-btn" type="button" class="wbtn wbtn-primary">完成 · 返回标题</button>
+                <span class="wsettle-end">${level.settlement.footer}</span>
+                <button id="wsettle-end-btn" type="button" class="wbtn wbtn-primary">${level.settlement.endButton}</button>
               </div>
             </div>
           </div>
@@ -808,11 +778,10 @@ export class WalkApp implements WalkHost {
     const labels = [
       ...new Set(
         failedKeys.map((k) => {
-          if (k === 'walk-bg') return '背景';
-          if (k.startsWith('hero-')) return '角色';
-          if (k === 'prop-f5-lift') return '升降平台';
-          if (k === 'prop-f6-overpass') return '天桥台阶';
-          return k;
+          const cfg = this.level.degradationLabels;
+          if (k === 'walk-bg') return cfg.background;
+          if (k.startsWith('hero-')) return cfg.character;
+          return cfg.props[k] ?? k;
         }),
       ),
     ];
@@ -829,15 +798,15 @@ export class WalkApp implements WalkHost {
     this.onLoadProgress(1);
     this.el.loading.classList.add('w-hidden');
     this.renderHud();
-    // 初始目标 F1（沿用现有流程与文案）
-    this.activePoint = 'F1';
+    const initial = this.level.points[this.level.initialPoint];
+    this.activePoint = this.level.initialPoint;
     scene.setStepsOpen(false);
-    scene.setActiveTarget('F1', F1_ANCHOR, F1_FRONT);
+    scene.setActiveTarget(this.level.initialPoint, initial.anchor, initial.front);
     scene.setGuide([]);
-    scene.setMarker('F1', 'active', ACTIVE_MARKER_LABEL.F1);
-    for (const id of ['F2', 'F3', 'F4', 'F5', 'F6'] as const) {
+    for (const id of this.level.pointOrder) {
       scene.setMarker(id, 'hidden', '');
     }
+    scene.setMarker(this.level.initialPoint, 'active', initial.activeMarkerLabel);
     this.openInitialBriefing();
   }
 
@@ -848,11 +817,11 @@ export class WalkApp implements WalkHost {
     this.briefFromPlay = false;
     this.briefOpenedAt = performance.now();
     this.pressed.clear();
-    this.el.briefStart.textContent = '开始出发 · 去地铁站';
+    this.el.briefStart.textContent = this.level.briefing.startButton;
     this.el.brief.classList.remove('w-hidden');
     this.syncPromptAndGoal();
     this.el.briefStart.focus({ preventScroll: true });
-    this.announce('任务说明：你坐轮椅从单元门口出发，要去地铁站站台。看完后按 Enter 或空格开始出发。');
+    this.announce(this.level.briefing.announce);
   }
 
   /** 游玩中重看任务说明（不丢进度，关闭后从原位置继续） */
@@ -863,7 +832,7 @@ export class WalkApp implements WalkHost {
     this.briefFromPlay = true;
     this.briefOpenedAt = performance.now();
     this.pressed.clear();
-    this.el.briefStart.textContent = '继续这一段';
+    this.el.briefStart.textContent = this.level.briefing.continueButton;
     this.el.brief.classList.remove('w-hidden');
     this.syncPromptAndGoal();
     this.el.briefStart.focus({ preventScroll: true });
@@ -879,9 +848,7 @@ export class WalkApp implements WalkHost {
     this.focusStage();
     this.syncPromptAndGoal();
     this.announce(
-      this.briefFromPlay
-        ? '继续这一段。跟着橙黄虚线、箭头和左上角任务指引前进。'
-        : '出发。跟着橙黄虚线、箭头和左上角任务指引，先走到单元门台阶前。',
+      this.briefFromPlay ? this.level.briefing.continueAnnounce : this.level.briefing.startAnnounce,
     );
     this.briefFromPlay = false;
   }
@@ -906,18 +873,15 @@ export class WalkApp implements WalkHost {
   }
 
   // ---------------------------------------------------------------------------
-  // 目标触发：F1 直接开面板；F2–F6 首次先播 CG 再开面板
+  // 目标触发：按配置决定首次先播 CG 还是直接开面板
   // ---------------------------------------------------------------------------
   private triggerPoint(id: FrictionId): void {
     if (this.phase !== 'playing' || this.activePoint !== id) return;
     if (this.pointPhase[id] !== 'pending') return;
     this.openedOnce.add(id);
-    if (id === 'F1') {
-      this.openPanelF1();
-      return;
-    }
-    if (!this.cgPlayed.has(id)) {
-      this.startPrePanelCg(id);
+    const point = this.level.points[id];
+    if (point.cg?.timing === 'prePanel' && !this.cgPlayed.has(id)) {
+      this.startPointCg(id, 'prePanel');
     } else {
       this.openPointPanel(id);
     }
@@ -1086,39 +1050,21 @@ export class WalkApp implements WalkHost {
   }
 
   // ---------------------------------------------------------------------------
-  // F1 面板（保留原有文案与流程）
+  // 点位面板（由关卡配置动态填充；选择前显示完整四项代价）
   // ---------------------------------------------------------------------------
-  private openPanelF1(): void {
-    if (this.phase !== 'playing' || this.f1Resolved) return;
-    this.panelPoint = 'F1';
-    this.phase = 'panel';
-    this.panelOpenedAt = performance.now();
-    this.pressed.clear();
-    this.pendingDeltas = [];
-    this.el.fade.classList.remove('is-on');
-    this.el.panel.classList.remove('w-hidden');
-    this.syncPromptAndGoal();
-    this.setOptionIndex(0);
-    this.announce(
-      'F1 单元门台阶，三级台阶无坡道。A 等物业送临时坡道：等待 12 分钟，求助 1 次。B 绕楼后无障碍入口：加 600 米，加 10 分钟。',
-    );
-  }
-
-  // ---------------------------------------------------------------------------
-  // F2–F6 面板（动态填充；选择前显示完整四项代价）
-  // ---------------------------------------------------------------------------
-  private openPointPanel(id: Exclude<FrictionId, 'F1'>): void {
+  private openPointPanel(id: FrictionId): void {
     if (this.pointPhase[id] !== 'pending') return;
-    const def = FRICTION_DEFS[id];
+    const def = this.level.points[id];
     this.panelPoint = id;
     this.phase = 'panel';
     this.panelOpenedAt = performance.now();
     this.pressed.clear();
     this.pendingDeltas = [];
+    this.el.fade.classList.remove('is-on');
     this.el.panelTitle.textContent = `${id} · ${def.name}`;
     this.el.panelSub.textContent = def.sub;
     this.el.panelLead.textContent = def.lead;
-    this.el.panelOpts.setAttribute('aria-label', `处理${def.name}的两个选择`);
+    this.el.panelOpts.setAttribute('aria-label', def.panelOptsAriaLabel ?? `处理${def.name}的两个选择`);
     const a = def.options.A;
     const b = def.options.B;
     this.el.optATitle.textContent = a.title;
@@ -1127,11 +1073,13 @@ export class WalkApp implements WalkHost {
     this.el.optBTitle.textContent = b.title;
     this.el.optBHint.textContent = b.hint;
     this.el.optBCosts.innerHTML = costTagsHtml(b);
-    this.el.fade.classList.remove('is-on');
     this.el.panel.classList.remove('w-hidden');
     this.syncPromptAndGoal();
     this.setOptionIndex(0);
-    this.announce(`${id} ${def.name}。A ${a.title}：${costAnnounce(a)}。B ${b.title}：${costAnnounce(b)}。`);
+    this.announce(
+      def.mission.panelAnnounce ??
+        `${id} ${def.name}。A ${a.title}：${costAnnounce(a)}。B ${b.title}：${costAnnounce(b)}。`,
+    );
   }
 
   private closePanel(): void {
@@ -1144,7 +1092,8 @@ export class WalkApp implements WalkHost {
     this.phase = 'playing';
     this.focusStage();
     this.syncPromptAndGoal();
-    this.announce(id === 'F1' ? '已关闭面板，台阶仍未解决' : `已关闭面板，${POINT_NAMES[id]}仍未处理`);
+    const def = this.level.points[id];
+    this.announce(def.mission.closeAnnounce ?? `已关闭面板，${def.name}仍未处理`);
   }
 
   private setOptionIndex(index: number): void {
@@ -1161,174 +1110,67 @@ export class WalkApp implements WalkHost {
   private choose(choice: ChoiceKey): void {
     if (this.phase !== 'panel' || !this.panelPoint) return;
     const id = this.panelPoint;
-    if (id === 'F1') {
-      if (this.f1Choice) return;
-      this.f1Choice = choice;
-      this.panelPoint = null;
-      this.el.panel.classList.add('w-hidden');
-      this.el.optA.blur();
-      this.el.optB.blur();
-      if (choice === 'A') this.startF1Wait();
-      else this.startF1Detour();
-      return;
-    }
     if (this.pointPhase[id] !== 'pending') return;
+    const point = this.level.points[id];
+    const opt = point.options[choice];
+    if (id === this.level.initialPoint) {
+      if (this.initialChoice) return;
+      this.initialChoice = choice;
+    }
     this.panelPoint = null;
     this.el.panel.classList.add('w-hidden');
     this.el.optA.blur();
     this.el.optB.blur();
-    const opt = FRICTION_DEFS[id].options[choice];
-    if (opt.waitMin > 0) {
-      this.startPointWaitCard(id, choice);
-    } else if (opt.extraClicks > 0) {
-      this.startActionCard(id, choice);
-    } else {
-      this.applyAndResolve(id, choice);
+    if (point.cg?.timing === 'afterWait' && point.cg.triggerChoice === choice) {
+      this.startWaitCard(id, choice, 'waitThenCg');
+      return;
     }
+    if (opt.waitMin > 0) {
+      this.startWaitCard(id, choice, 'wait');
+      return;
+    }
+    if (opt.extraClicks > 0) {
+      this.startActionCard(id, choice);
+      return;
+    }
+    this.applyAndResolve(id, choice);
   }
 
   // ---------------------------------------------------------------------------
-  // F1-A：等待 12′ 跳切卡 → 入账 → E 风格 CG → 台阶下方继续（A 路线 → F2）
+  // 等待跳切卡 / 额外点击操作卡
   // ---------------------------------------------------------------------------
-  private startF1Wait(): void {
-    this.waitCtx = { kind: 'f1Wait', pointId: 'F1', choice: 'A' };
+  private startWaitCard(id: FrictionId, choice: ChoiceKey, kind: 'wait' | 'waitThenCg'): void {
+    const opt = this.level.points[id].options[choice];
+    const copy = resolveCardCopy(defaultWaitCard(opt), opt.waitCard);
+    this.waitCtx = { kind, pointId: id, choice };
+    this.waitCardCopy = copy;
     this.phase = 'wait';
     this.pressed.clear();
     this.syncPromptAndGoal();
     this.el.hud.classList.add('is-paused');
     this.el.pauseBadge.classList.remove('w-hidden');
-    this.setWaitDom({
-      kicker: '时间跳切 · 不用真的等',
-      title: '等待 12 分钟',
-      sub: '时间 +12 分钟 / 求助 +1',
-      button: '跳过（空格 / 点击）',
-      foot: '约 1.5 秒后自动继续 · 期间计数器暂停',
-      showBar: true,
-    });
+    this.setWaitDom(copy);
     this.el.waitSkip.focus({ preventScroll: true });
-    this.announce('等待 12 分钟，时间加 12 分钟，求助加 1 次。可以按空格跳过。');
+    this.announce(copy.announce);
     this.waitTimer = window.setTimeout(() => this.finishWait(), WAIT_MS);
   }
 
-  private startCgF1(): void {
-    this.cgPlayed.add('F1');
-    this.cgCtx = { mode: 'f1', pointId: 'F1' };
-    this.phase = 'cg';
-    this.pressed.clear();
-    this.syncPromptAndGoal();
-    this.setupCgDom({
-      asset: F1_CG_ASSET,
-      ariaLabel: '单元门口的三级台阶与窄坡道',
-      lines: [
-        '“门就在眼前。三级台阶，十二分钟，等一块临时坡道。”',
-        '“不是轮椅过不去，是这里还没有坡道。”',
-      ],
-      dialog: true,
-    });
-    this.el.cgSkip.focus({ preventScroll: true });
-    this.announce('在台阶前等待物业。可随时按空格、Esc 或点击跳过。');
-    this.scheduleCgTimers();
-  }
-
-  // ---------------------------------------------------------------------------
-  // F1-B：入账 → 0.8s 淡出转场到楼侧出口 → B 路线（侧门 → F6）
-  // ---------------------------------------------------------------------------
-  private startF1Detour(): void {
-    this.phase = 'transition';
-    this.pressed.clear();
-    this.route = 'B';
-    this.chosen.F1 = { choice: 'B', info: getChosenOptionInfo('F1', 'B') };
-    this.counters = applyF1Choice(this.counters, 'B');
-    this.renderHud();
-    this.popDeltas(['绕路 +600m', '行程 +10′']);
-    this.activePoint = 'F6';
-    this.syncPromptAndGoal();
-    this.announce('绕楼后无障碍入口：绕路 600 米，行程加 10 分钟。');
-    this.el.fade.classList.remove('w-hidden', 'is-on');
-    void this.el.fade.offsetWidth;
-    this.el.fade.classList.add('is-on');
-
-    const outMs = 400;
-    const inMs = 400;
-    window.setTimeout(() => {
-      this.f1Resolved = true;
-      this.pointPhase.F1 = 'resolved';
-      this.scene?.setStepsOpen(true);
-      this.scene?.setMarker('F1', 'hidden', '');
-      this.scene?.placePlayer(SIDE_EXIT.x, SIDE_EXIT.y, 'right', true);
-      // 进入 B 路线：目标 F6
-      this.activePoint = 'F6';
-      this.prox = EMPTY_PROXIMITY;
-      this.scene?.setActiveTarget('F6', POINT_GEO.F6.anchor, POINT_GEO.F6.front);
-      this.scene?.setGuide(GUIDE_TO_F6);
-      this.scene?.setMarker('F6', 'active', ACTIVE_MARKER_LABEL.F6);
-      this.el.fade.classList.remove('is-on');
-      window.setTimeout(() => {
-        this.el.fade.classList.add('w-hidden');
-        if (this.phase !== 'transition') return;
-        this.phase = 'playing';
-        this.focusStage();
-        this.syncPromptAndGoal();
-        this.showToast('从楼侧通道出来 · 目标：侧门天桥');
-        this.announce('已从楼侧通道出来，接回小区路。行程 19 分钟，绕路 600 米，等待 0 分钟，求助 0 次。');
-      }, inMs);
-    }, outMs);
-  }
-
-  // ---------------------------------------------------------------------------
-  // F2–F6：等待跳切卡 / 额外点击操作卡
-  // ---------------------------------------------------------------------------
-  private startPointWaitCard(id: Exclude<FrictionId, 'F1'>, choice: ChoiceKey): void {
-    const opt = FRICTION_DEFS[id].options[choice];
-    this.waitCtx = { kind: 'wait', pointId: id, choice };
-    this.phase = 'wait';
-    this.pressed.clear();
-    this.syncPromptAndGoal();
-    this.el.hud.classList.add('is-paused');
-    this.el.pauseBadge.classList.remove('w-hidden');
-    this.setWaitDom({
-      kicker: '时间跳切 · 不用真的等',
-      title: `等待 ${opt.waitMin} 分钟`,
-      sub: `行程 +${opt.waitMin} 分钟${opt.help > 0 ? ' / 求助 +1' : ''} · ${opt.title}`,
-      button: '跳过（空格 / 点击）',
-      foot: '约 1.5 秒后自动继续 · 期间计数器暂停',
-      showBar: true,
-    });
-    this.el.waitSkip.focus({ preventScroll: true });
-    this.announce(
-      `等待 ${opt.waitMin} 分钟，行程加 ${opt.waitMin} 分钟${opt.help > 0 ? '，求助加 1 次' : ''}。可以按空格跳过。`,
-    );
-    this.waitTimer = window.setTimeout(() => this.finishWait(), WAIT_MS);
-  }
-
-  private startActionCard(id: Exclude<FrictionId, 'F1'>, choice: ChoiceKey): void {
-    const opt = FRICTION_DEFS[id].options[choice];
+  private startActionCard(id: FrictionId, choice: ChoiceKey): void {
+    const opt = this.level.points[id].options[choice];
+    const copy = resolveCardCopy(defaultActionCard(opt), opt.actionCard);
     this.waitCtx = { kind: 'action', pointId: id, choice };
+    this.waitCardCopy = copy;
     this.phase = 'wait';
     this.pressed.clear();
     this.syncPromptAndGoal();
     this.el.hud.classList.add('is-paused');
     this.el.pauseBadge.classList.remove('w-hidden');
-    this.setWaitDom({
-      kicker: '清障操作 · 额外点击不计权重',
-      title: opt.title,
-      sub: `额外点击 ${opt.extraClicks} 次 · 行程 +${opt.extraMin} 分钟`,
-      button: `挪开单车（空格 / 点击 · 额外点击 +${opt.extraClicks}）`,
-      foot: `需要额外点击 ${opt.extraClicks} 次 · 期间计数器暂停`,
-      showBar: false,
-    });
+    this.setWaitDom(copy);
     this.el.waitSkip.focus({ preventScroll: true });
-    this.announce(`自己挪开占道单车，需要额外点击一次，行程加 ${opt.extraMin} 分钟。按空格或点击执行。`);
+    this.announce(copy.announce);
   }
 
-  private setWaitDom(cfg: {
-    kicker: string;
-    title: string;
-    sub: string;
-    button: string;
-    foot: string;
-    showBar: boolean;
-  }): void {
+  private setWaitDom(cfg: CardCopy): void {
     this.el.waitKicker.textContent = cfg.kicker;
     this.el.waitTitle.textContent = cfg.title;
     this.el.waitSub.textContent = cfg.sub;
@@ -1362,161 +1204,157 @@ export class WalkApp implements WalkHost {
 
     const ctx = this.waitCtx;
     this.waitCtx = null;
+    this.waitCardCopy = null;
 
-    if (ctx.kind === 'f1Wait') {
-      // F1-A 沿用现有顺序：等待卡后入账，再播 E 风格 CG
-      this.chosen.F1 = { choice: 'A', info: getChosenOptionInfo('F1', 'A') };
-      this.counters = applyF1Choice(this.counters, 'A');
-      this.pendingDeltas = ['等待 +12′', '求助 +1'];
+    if (ctx.kind === 'waitThenCg') {
+      const opt = this.level.points[ctx.pointId].options[ctx.choice];
+      const info = getChosenOptionInfo(this.level, ctx.pointId, ctx.choice);
+      this.chosen[ctx.pointId] = { choice: ctx.choice, info };
+      this.counters = applyOptionCost(this.counters, opt);
+      this.pendingDeltas = opt.deltas ? [...opt.deltas] : buildDeltas(info);
       this.renderHud();
       this.popDeltas(this.pendingDeltas);
-      this.startCgF1();
+      this.startPointCg(ctx.pointId, 'afterWait', ctx.choice);
       return;
     }
 
     if (ctx.kind === 'action') {
-      const opt = FRICTION_DEFS[ctx.pointId as Exclude<FrictionId, 'F1'>].options[ctx.choice];
+      const opt = this.level.points[ctx.pointId].options[ctx.choice];
       this.extraClicks += opt.extraClicks;
     }
-    this.applyAndResolve(ctx.pointId as Exclude<FrictionId, 'F1'>, ctx.choice);
+    this.applyAndResolve(ctx.pointId, ctx.choice);
   }
 
   // ---------------------------------------------------------------------------
   // 入账 + 场景视觉 + 推进到下一目标
   // ---------------------------------------------------------------------------
-  private applyAndResolve(id: Exclude<FrictionId, 'F1'>, choice: ChoiceKey): void {
+  private applyAndResolve(id: FrictionId, choice: ChoiceKey): void {
     if (this.pointPhase[id] !== 'pending') return;
-    const def = FRICTION_DEFS[id];
-    const opt = def.options[choice];
-    const info = getChosenOptionInfo(id, choice);
+    const point = this.level.points[id];
+    const opt = point.options[choice];
+    const trans = point.transitions[choice];
+    const info = getChosenOptionInfo(this.level, id, choice);
     this.chosen[id] = { choice, info };
     this.pointPhase[id] = 'resolved';
 
-    const timeDelta = info.extraMin + info.waitMin;
-    this.counters = {
-      timeMin: this.counters.timeMin + timeDelta,
-      detourM: this.counters.detourM + info.detourM,
-      waitMin: this.counters.waitMin + info.waitMin,
-      helpCount: this.counters.helpCount + info.help,
-    };
-    const deltas: string[] = [];
-    if (timeDelta > 0) deltas.push(`行程 +${timeDelta}′`);
-    if (info.detourM > 0) deltas.push(`绕路 +${info.detourM}m`);
-    if (info.waitMin > 0) deltas.push(`等待 +${info.waitMin}′`);
-    if (info.help > 0) deltas.push(`求助 +${info.help}`);
-    if (info.extraClicks > 0) deltas.push(`额外点击 +${info.extraClicks}`);
+    this.counters = applyOptionCost(this.counters, opt);
+    const deltas = opt.deltas ? [...opt.deltas] : buildDeltas(info);
     this.pendingDeltas = deltas;
     this.renderHud();
     this.popDeltas(deltas);
 
-    // 场景视觉状态与状态字段（与设计单一致）
-    let markerLabel = '';
-    let toast = '';
-    if (id === 'F2') {
-      // curbState 始终为 missing，仅 resolvedBy 变化；不把路缘伪装成修好
-      markerLabel = choice === 'A' ? 'F2 · 已绕下一个路口 · 路缘原样' : 'F2 · 路人协助 · 路缘原样';
-      toast = choice === 'A' ? '已绕到下一个路口 · 路缘保持原样' : '路人帮忙抬轮下路缘 · 路缘仍未改造';
-    } else if (id === 'F3') {
-      this.bikesState = 'cleared';
-      this.bikesMovedBy = opt.resolvedBy === 'staff' ? 'staff' : 'self';
-      markerLabel = choice === 'A' ? 'F3 · 自己挪开 · 坡道清出' : 'F3 · 保安店员挪开 · 坡道清出';
-      toast = choice === 'A' ? '自己挪开了占道单车 · 坡道与盲道露出' : '保安 / 店员挪走了单车 · 坡道与盲道露出';
-    } else if (id === 'F4') {
-      // aElevatorState 始终为 out_of_service
-      if (choice === 'B') {
-        this.f4SwitchedToB = true;
-        this.f3Skipped = true;
-        this.pointPhase.F3 = 'skipped';
-        markerLabel = 'F4 · 已换 B 口 · 直梯仍停运';
-        toast = '已换到 B 口，直接进站厅 · 不补算 F3';
-      } else {
-        markerLabel = 'F4 · 侧门已开 · 直梯仍停运';
-        toast = '工作人员打开侧门通道 · 直梯仍停运';
+    if (opt.stateUpdates) Object.assign(this.visualState, opt.stateUpdates);
+    if (trans.skipPoints) {
+      for (const skipped of trans.skipPoints) {
+        this.pointPhase[skipped] = 'skipped';
+        this.skippedPoints.add(skipped);
       }
-    } else if (id === 'F5') {
-      // platformLiftState 始终为 out_of_service
-      markerLabel = choice === 'A' ? 'F5 · 备用平台已启动' : 'F5 · 已从另一端下站台';
-      toast = choice === 'A' ? '工作人员启动备用升降平台 · 已下到站台' : '沿站台端部绕行 · 从另一端下到站台';
-    } else if (id === 'F6') {
-      // bridgeState 始终为 stairs_only
-      markerLabel = choice === 'A' ? 'F6 · 已绕斑马线 · 天桥原样' : 'F6 · 路人抬过桥 · 天桥原样';
-      toast = choice === 'A' ? '绕地面斑马线前往 B 口 · 天桥保持原样' : '路人帮忙抬过天桥 · 天桥保持原样';
     }
+    if (trans.setsRouteSwitch) this.routeSwitchUsed = true;
 
-    this.scene?.setMarker(id, 'resolved', markerLabel);
+    const texts = point.resolvedText[choice];
+    if (trans.markOwnResolved !== false) {
+      this.scene?.setMarker(id, 'resolved', texts.markerLabel);
+    }
     this.scene?.resolvePointVisual(id, choice, opt.resolvedBy);
 
-    // 推进逻辑（回头/已处理点不重复计费；F4-B 跳过 F3，不补算）
-    if (id === 'F2') {
-      this.advanceTo('F4', GUIDE_TO_F4, toast);
-    } else if (id === 'F6') {
-      this.advanceTo('F3', GUIDE_TO_F3, toast);
-    } else if (id === 'F3') {
-      this.advanceTo('F5', GUIDE_TO_F5_FROM_F3, toast);
-    } else if (id === 'F4') {
-      if (choice === 'B') {
-        this.startF4BSwitch(toast);
-      } else {
-        this.advanceTo('F5', GUIDE_TO_F5_FROM_F4, toast);
-      }
-    } else if (id === 'F5') {
-      this.startPlatformFinish(choice, toast);
+    this.runTransition(id, choice, trans, texts.toast);
+  }
+
+  private runTransition(
+    id: FrictionId,
+    _choice: ChoiceKey,
+    trans: TransitionConfig,
+    fallbackToast: string,
+  ): void {
+    const toast = trans.toast ?? fallbackToast;
+    if (trans.kind === 'advance') {
+      if (trans.route) this.route = trans.route;
+      if (trans.target) this.advanceTo(trans.target, trans.guideId, toast, trans.appendNextStep !== false);
+      return;
+    }
+    if (trans.kind === 'fade') {
+      this.startFadeTransition(id, trans, toast);
+      return;
+    }
+    if (trans.kind === 'finish') {
+      this.startFinish(trans, toast);
     }
   }
 
   /** 推进到下一目标点（恢复可移动、更新路径提示与 HUD 目标） */
-  private advanceTo(next: Exclude<FrictionId, 'F1'>, guide: readonly Point[], toast: string): void {
+  private advanceTo(next: FrictionId, guideId: string | undefined, toast: string, appendNextStep: boolean): void {
+    const nextPoint = this.level.points[next];
     this.activePoint = next;
     this.prox = EMPTY_PROXIMITY;
-    this.scene?.setActiveTarget(next, POINT_GEO[next].anchor, POINT_GEO[next].front);
-    this.scene?.setGuide(guide);
-    this.scene?.setMarker(next, 'active', ACTIVE_MARKER_LABEL[next]);
+    this.scene?.setActiveTarget(next, nextPoint.anchor, nextPoint.front);
+    this.scene?.setGuide(guideId ? (this.level.world.guidePaths[guideId] ?? []) : []);
+    this.scene?.setMarker(next, 'active', nextPoint.activeMarkerLabel);
     this.phase = 'playing';
     this.focusStage();
     this.syncPromptAndGoal();
-    const toastWithNext = `${toast} · 下一步：${TRAVEL_GOAL[next]}`;
+    const toastWithNext = appendNextStep ? `${toast} · 下一步：${nextPoint.travelGoal}` : toast;
     this.showToast(toastWithNext);
-    const c = this.counters;
     this.announce(
-      `${toastWithNext}。当前行程 ${c.timeMin} 分钟，绕路 ${c.detourM} 米，等待 ${c.waitMin} 分钟，求助 ${c.helpCount} 次。`,
+      applyTemplate(this.level.copy.advanceAnnounceTemplate, {
+        toast: toastWithNext,
+        ...counterVars(this.counters),
+      }),
     );
   }
 
-  /** F4-B 站前换路：0.8s 淡出转场到 B 口/站厅入口，直接进入 F5；不经过也不补算 F3 */
-  private startF4BSwitch(toast: string): void {
+  /** 0.8s 淡出转场：落点与下一目标完全由配置提供（如 F1-B 绕楼、F4-B 站前换路） */
+  private startFadeTransition(id: FrictionId, trans: TransitionConfig, toast: string): void {
     this.phase = 'transition';
     this.pressed.clear();
-    this.activePoint = 'F5';
+    this.transitionDetail = trans.missionDetail ?? null;
+    if (trans.route) this.route = trans.route;
+    if (trans.target) this.activePoint = trans.target;
     this.syncPromptAndGoal();
+    if (trans.preAnnounce) this.announce(trans.preAnnounce);
     this.el.fade.classList.remove('w-hidden', 'is-on');
     void this.el.fade.offsetWidth;
     this.el.fade.classList.add('is-on');
     const outMs = 400;
     const inMs = 400;
     window.setTimeout(() => {
-      this.scene?.placePlayer(F4B_LANDING.x, F4B_LANDING.y, 'right', true);
-      this.prox = EMPTY_PROXIMITY;
-      this.scene?.setActiveTarget('F5', F5_ANCHOR, F5_FRONT);
-      this.scene?.setGuide(GUIDE_TO_F5_FROM_F4B);
-      this.scene?.setMarker('F5', 'active', ACTIVE_MARKER_LABEL.F5);
+      if (id === this.level.initialPoint) this.initialResolved = true;
+      if (trans.openSteps) this.scene?.setStepsOpen(true);
+      if (trans.hideOwnMarker) this.scene?.setMarker(id, 'hidden', '');
+      if (trans.landing) {
+        this.scene?.placePlayer(trans.landing.x, trans.landing.y, trans.facing ?? 'front', true);
+      }
+      if (trans.target) {
+        const targetPoint = this.level.points[trans.target];
+        this.activePoint = trans.target;
+        this.prox = EMPTY_PROXIMITY;
+        this.scene?.setActiveTarget(trans.target, targetPoint.anchor, targetPoint.front);
+        this.scene?.setGuide(trans.guideId ? (this.level.world.guidePaths[trans.guideId] ?? []) : []);
+        this.scene?.setMarker(trans.target, 'active', targetPoint.activeMarkerLabel);
+      }
       this.el.fade.classList.remove('is-on');
       window.setTimeout(() => {
         this.el.fade.classList.add('w-hidden');
         if (this.phase !== 'transition') return;
         this.phase = 'playing';
+        this.transitionDetail = null;
         this.focusStage();
         this.syncPromptAndGoal();
         this.showToast(toast);
-        const c = this.counters;
         this.announce(
-          `${toast}。当前行程 ${c.timeMin} 分钟，绕路 ${c.detourM} 米，等待 ${c.waitMin} 分钟，求助 ${c.helpCount} 次。`,
+          trans.endAnnounce
+            ? applyTemplate(trans.endAnnounce, { toast, ...counterVars(this.counters) })
+            : applyTemplate(this.level.copy.advanceAnnounceTemplate, {
+                toast,
+                ...counterVars(this.counters),
+              }),
         );
       }, inMs);
     }, outMs);
   }
 
-  /** F5 解决 → 到达站台 → 短暂过场后结算 */
-  private startPlatformFinish(choice: ChoiceKey, toast: string): void {
+  /** 终点处理完成 → 短暂过场后进入到达页 */
+  private startFinish(trans: TransitionConfig, toast: string): void {
     this.phase = 'finishing';
     this.pressed.clear();
     this.activePoint = null;
@@ -1525,7 +1363,7 @@ export class WalkApp implements WalkHost {
     this.scene?.setGuide([]);
     this.syncPromptAndGoal();
     this.showToast(toast);
-    this.announce(choice === 'A' ? '工作人员启动备用升降平台，已下到站台。' : '沿站台端部绕行，从另一端下到站台。');
+    this.announce(trans.announce ?? toast);
     const delay = this.reducedMotion ? 120 : 650;
     const fadeMs = this.reducedMotion ? 120 : 400;
     window.setTimeout(() => {
@@ -1543,7 +1381,7 @@ export class WalkApp implements WalkHost {
   }
 
   // ---------------------------------------------------------------------------
-  // CG（F1 等待后 / F2–F6 首次开面板前）：4–6s、可跳过、计数器暂停
+  // CG（prePanel：首次开面板前；afterWait：等待卡后）：4–6s、可跳过、计数器暂停
   // ---------------------------------------------------------------------------
   private setupCgDom(cfg: {
     asset: string;
@@ -1581,21 +1419,23 @@ export class WalkApp implements WalkHost {
     this.cgTimer = window.setTimeout(() => this.finishCg(), CG_MS);
   }
 
-  private startPrePanelCg(id: Exclude<FrictionId, 'F1'>): void {
-    const def = FRICTION_DEFS[id];
+  private startPointCg(id: FrictionId, mode: 'prePanel' | 'afterWait', choice?: ChoiceKey): void {
+    const point = this.level.points[id];
+    const cg = point.cg;
+    if (!cg) return;
     this.cgPlayed.add(id);
-    this.cgCtx = { mode: 'prePanel', pointId: id };
+    this.cgCtx = { mode, pointId: id, choice };
     this.phase = 'cg';
     this.pressed.clear();
     this.syncPromptAndGoal();
     this.setupCgDom({
-      asset: def.cgAsset,
-      ariaLabel: def.cgAriaLabel,
-      lines: def.cgLines,
-      dialog: false,
+      asset: cg.asset,
+      ariaLabel: cg.ariaLabel,
+      lines: cg.lines,
+      dialog: cg.dialog,
     });
     this.el.cgSkip.focus({ preventScroll: true });
-    this.announce(`${def.cgAriaLabel}。可随时按空格、Esc 或点击跳过。`);
+    this.announce(cg.skipAnnounce ?? `${cg.ariaLabel}。可随时按空格、Esc 或点击跳过。`);
     this.scheduleCgTimers();
   }
 
@@ -1629,34 +1469,53 @@ export class WalkApp implements WalkHost {
     const ctx = this.cgCtx;
     this.cgCtx = null;
 
-    if (ctx.mode === 'f1') {
-      // F1-A：CG 结束后台阶可通行，进入 A 路线 → F2
-      this.f1Resolved = true;
-      this.pointPhase.F1 = 'resolved';
-      this.scene?.setStepsOpen(true);
-      this.scene?.setMarker('F1', 'hidden', '');
-      this.scene?.placePlayer(STEP_BOTTOM.x, STEP_BOTTOM.y, 'front', true);
-      this.route = 'A';
-      this.activePoint = 'F2';
-      this.prox = EMPTY_PROXIMITY;
-      this.scene?.setActiveTarget('F2', POINT_GEO.F2.anchor, POINT_GEO.F2.front);
-      this.scene?.setGuide(GUIDE_TO_F2);
-      this.scene?.setMarker('F2', 'active', ACTIVE_MARKER_LABEL.F2);
-      this.phase = 'playing';
-      this.focusStage();
-      this.renderHud();
-      this.syncPromptAndGoal();
-      if (this.pendingDeltas.length > 0) {
-        this.popDeltas(this.pendingDeltas);
-        this.pendingDeltas = [];
-      }
-      this.showToast('已从台阶下方继续 · 目标：小区正门路缘');
-      this.announce('等待结束，已从台阶下方继续。行程 21 分钟，绕路 0 米，等待 12 分钟，求助 1 次。');
+    if (ctx.mode === 'afterWait') {
+      const id = ctx.pointId;
+      const choice = ctx.choice ?? this.chosen[id]?.choice;
+      if (!choice) return;
+      const trans = this.level.points[id].transitions[choice];
+      this.completeAfterCg(id, trans, trans.toast ?? '');
       return;
     }
 
-    // F2–F6：CG 关闭/跳过后再显示选项面板
-    this.openPointPanel(ctx.pointId as Exclude<FrictionId, 'F1'>);
+    this.openPointPanel(ctx.pointId);
+  }
+
+  /** 等待后 CG 结束：按配置落点/路线继续（如 F1-A 从台阶下方进入正门路线） */
+  private completeAfterCg(id: FrictionId, trans: TransitionConfig, toast: string): void {
+    if (id === this.level.initialPoint) this.initialResolved = true;
+    this.pointPhase[id] = 'resolved';
+    if (trans.openSteps) this.scene?.setStepsOpen(true);
+    if (trans.hideOwnMarker) this.scene?.setMarker(id, 'hidden', '');
+    if (trans.route) this.route = trans.route;
+    if (trans.landing) {
+      this.scene?.placePlayer(trans.landing.x, trans.landing.y, trans.facing ?? 'front', true);
+    }
+    if (trans.target) {
+      const nextPoint = this.level.points[trans.target];
+      this.activePoint = trans.target;
+      this.prox = EMPTY_PROXIMITY;
+      this.scene?.setActiveTarget(trans.target, nextPoint.anchor, nextPoint.front);
+      this.scene?.setGuide(trans.guideId ? (this.level.world.guidePaths[trans.guideId] ?? []) : []);
+      this.scene?.setMarker(trans.target, 'active', nextPoint.activeMarkerLabel);
+    }
+    this.phase = 'playing';
+    this.focusStage();
+    this.renderHud();
+    this.syncPromptAndGoal();
+    if (this.pendingDeltas.length > 0) {
+      this.popDeltas(this.pendingDeltas);
+      this.pendingDeltas = [];
+    }
+    if (toast) this.showToast(toast);
+    this.announce(
+      trans.endAnnounce
+        ? applyTemplate(trans.endAnnounce, { toast, ...counterVars(this.counters) })
+        : applyTemplate(this.level.copy.advanceAnnounceTemplate, {
+            toast,
+            ...counterVars(this.counters),
+          }),
+    );
   }
 
   // ---------------------------------------------------------------------------
@@ -1669,11 +1528,11 @@ export class WalkApp implements WalkHost {
     extraMin: number;
   } {
     const list: ChosenOptionInfo[] = [];
-    for (const id of POINT_ORDER) {
+    for (const id of this.level.pointOrder) {
       const rec = this.chosen[id];
       if (rec) list.push(rec.info);
     }
-    const sorted = sortByWeight(list);
+    const sorted = sortByWeight(this.level, list);
     return {
       list,
       sorted,
@@ -1682,7 +1541,7 @@ export class WalkApp implements WalkHost {
     };
   }
 
-  /** 到达目的地：先给出明确的“抵达地铁站台”收束，再由玩家主动查看结算 */
+  /** 到达目的地：先给出明确的“抵达”收束，再由玩家主动查看结算 */
   private showArrival(): void {
     if (this.phase === 'arrival' || this.phase === 'settlement') return;
     this.phase = 'arrival';
@@ -1696,15 +1555,19 @@ export class WalkApp implements WalkHost {
     this.el.wait.classList.add('w-hidden');
     this.el.cg.classList.add('w-hidden');
 
-    const ids = this.missionRouteIds() ?? ROUTE_POINTS_A;
-    const labels = ids.map((id) => (id === 'F4' && this.f4SwitchedToB ? 'F4 换 B 口' : ROUTE_STEP_LABEL[id]));
-    const c = this.counters;
-    this.el.arriveRoute.textContent = `本次路线：${labels.join(' → ')} → 站台`;
-    this.el.arriveStats.textContent = `行程 ${c.timeMin} 分钟 · 绕路 ${c.detourM} 米 · 等待 ${c.waitMin} 分钟 · 求助 ${c.helpCount} 次`;
+    const ids = this.missionRouteIds() ?? this.level.routes.primary.pointIds;
+    const labels = ids.map((id) => this.routeStepLabel(id));
+    const arrival = this.level.arrival;
+    const vars = counterVars(this.counters);
+    this.el.arriveRoute.textContent = `${arrival.routeLinePrefix}${labels.join(' → ')} → ${this.level.routes.destinationLabel}`;
+    this.el.arriveStats.textContent = applyTemplate(arrival.statsTemplate, vars);
     this.el.arrive.classList.remove('w-hidden');
     this.el.arriveNext.focus({ preventScroll: true });
     this.announce(
-      `已到达目的地：地铁站台。本次路线：${labels.join('、')}。按 Enter 或空格查看本趟结算。`,
+      applyTemplate(arrival.announceTemplate, {
+        title: arrival.title,
+        labels: labels.join('、'),
+      }),
     );
   }
 
@@ -1728,17 +1591,17 @@ export class WalkApp implements WalkHost {
 
     const c = this.counters;
     const { list } = this.computeSettlement();
-    const extraTotal = c.timeMin - BASE_MINUTES;
+    const settlement = this.level.settlement;
+    const extraTotal = c.timeMin - this.level.baseMinutes;
+    const vars = { ...counterVars(c), base: this.level.baseMinutes, extra: extraTotal };
 
-    this.el.settleTitle.textContent = `这一趟，你用了 ${c.timeMin} 分钟`;
-    this.el.settleLead.innerHTML = `如果一路无障碍，这段路只要 ${BASE_MINUTES} 分钟；这一趟，你多花了 <strong>${extraTotal} 分钟</strong>。`;
+    this.el.settleTitle.textContent = applyTemplate(settlement.titleTemplate, vars);
+    this.el.settleLead.innerHTML = applyTemplate(settlement.leadTemplate, vars);
 
-    const stats: Array<{ label: string; value: string }> = [
-      { label: '行程时间', value: `${c.timeMin} 分钟` },
-      { label: '绕路里程', value: `${c.detourM} 米` },
-      { label: '等待时间', value: `${c.waitMin} 分钟` },
-      { label: '求助次数', value: `${c.helpCount} 次` },
-    ];
+    const stats = settlement.stats.map((stat) => ({
+      label: stat.label,
+      value: applyTemplate(stat.valueTemplate, vars),
+    }));
     this.el.settleStats.innerHTML = stats
       .map(
         (s) => `
@@ -1757,28 +1620,33 @@ export class WalkApp implements WalkHost {
 
     const storyRows = storyList
       .map((x) => {
-        const story = SETTLEMENT_STORY[`${x.pointId}-${x.choice}`];
+        const point = this.level.points[x.pointId];
+        const story = point.settlementStory[x.choice];
         return `
           <li class="wstory-item">
             <span class="wstory-code">${escapeHtml(x.pointId)}</span>
             <div class="wstory-body">
-              <strong class="wstory-name">${escapeHtml(POINT_NAMES[x.pointId])}</strong>
+              <strong class="wstory-name">${escapeHtml(point.name)}</strong>
               <span class="wstory-text">${escapeHtml(story)}</span>
             </div>
           </li>`;
       })
       .join('');
     this.el.settleFrictions.innerHTML = `
-      <div class="wsettle-subhead">这一路，卡在哪</div>
+      <div class="wsettle-subhead">${settlement.storySubhead}</div>
       <ol class="wstory-list">${storyRows}</ol>
-      <p class="wsettle-quote">不是轮椅走得慢，是这一路上的台阶、坡口、坡道和停运设备，把同一段路拉长了 ${extraTotal} 分钟。<br/>对轮椅使用者来说，这不是偶然，而是每天出门都要面对的一段路。</p>
+      <p class="wsettle-quote">${applyTemplate(settlement.quoteTemplate, vars)}</p>
     `;
-    this.el.settleNote.textContent = '站台之后的路，这里还没做到。';
+    this.el.settleNote.textContent = settlement.note;
     this.settleShownAt = performance.now();
     this.el.settle.classList.remove('w-hidden');
     this.el.settleEndBtn.focus({ preventScroll: true });
     this.announce(
-      `任务完成，已到达地铁站台。这一趟用了 ${c.timeMin} 分钟，比无障碍直达多花 ${extraTotal} 分钟，绕路 ${c.detourM} 米，等待 ${c.waitMin} 分钟，求助 ${c.helpCount} 次，共经过 ${storyList.length} 个摩擦点。`,
+      applyTemplate(settlement.announceTemplate, {
+        ...vars,
+        title: this.level.arrival.title,
+        count: storyList.length,
+      }),
     );
   }
 
@@ -1786,9 +1654,6 @@ export class WalkApp implements WalkHost {
     window.location.href = window.location.pathname;
   }
 
-  // ---------------------------------------------------------------------------
-  // HUD / 提示 / 浮字
-  // ---------------------------------------------------------------------------
   private renderHud(): void {
     const f = formatHud(this.counters);
     this.el.hudTime.textContent = f.time;
@@ -1818,7 +1683,7 @@ export class WalkApp implements WalkHost {
 
   /** 选项的简要代价文案（基于与结算同源的数据，避免指引与面板口径不一致） */
   private optionBrief(pointId: FrictionId, choice: ChoiceKey): string {
-    const info = getChosenOptionInfo(pointId, choice);
+    const info = getChosenOptionInfo(this.level, pointId, choice);
     const parts: string[] = [];
     if (info.detourM > 0) parts.push(`绕路 ${info.detourM} 米`);
     if (info.extraMin > 0) parts.push(`多花 ${info.extraMin} 分钟`);
@@ -1828,71 +1693,67 @@ export class WalkApp implements WalkHost {
     return `${info.title}（${parts.join('、')}）`;
   }
 
-  /** 当前已确定的路线点位；F1 尚未选择前返回 null */
+  /** 路线步骤条上的点位标签（换路等选项可在配置中覆盖） */
+  private routeStepLabel(id: FrictionId): string {
+    const rec = this.chosen[id];
+    if (rec) {
+      const override = this.level.points[id].transitions[rec.choice].routeStepOverride;
+      if (override) return override;
+    }
+    return this.level.points[id].routeStepLabel;
+  }
+
+  /** 当前已确定的路线点位；初始点尚未选择前返回 null */
   private missionRouteIds(): readonly FrictionId[] | null {
-    if (this.route === 'B') return ROUTE_POINTS_B;
-    if (this.f1Resolved || this.f1Choice !== null) return ROUTE_POINTS_A;
+    const routes = this.level.routes;
+    if (this.route === routes.alternate.key) return routes.alternate.pointIds;
+    if (this.route === routes.primary.key || this.initialResolved || this.initialChoice !== null) {
+      return routes.primary.pointIds;
+    }
     return null;
   }
 
   /** 当前阶段“我们要去哪、要做什么”的详细指引 */
   private missionDetail(): string {
     const pointId = this.activePoint;
-    if (this.phase === 'loading') return '正在加载场景…';
-    if (this.phase === 'briefing') {
-      return '先看清楚这趟任务：你坐轮椅从单元门口出发，要去地铁站站台。点击「开始出发」或按 Enter / 空格，开始这一段路。';
-    }
-    if (this.phase === 'arrival') {
-      return '已到达最终目的地：地铁站台。这一段走完了；点击「查看本趟结算」或按 Enter / 空格，看看这一趟多花了多少时间、卡在了哪里。';
-    }
-    if (this.phase === 'settlement') {
-      return '任务完成：你已到达地铁站台。这一页记录了这一趟多花的时间，以及一路上让你停下来、绕路或求助的地方。';
-    }
-    if (this.phase === 'finishing') {
-      return '升降平台已处理好，正在下到站台……马上到达最终目的地「地铁站台」。';
-    }
+    const copy = this.level.copy;
+    if (this.phase === 'loading') return copy.loadingDetail;
+    if (this.phase === 'briefing') return copy.briefingDetail;
+    if (this.phase === 'arrival') return copy.arrivalDetail;
+    if (this.phase === 'settlement') return copy.settlementDetail;
+    if (this.phase === 'finishing') return copy.finishingDetail;
     if (this.phase === 'wait' && this.waitCtx) {
       const ctx = this.waitCtx;
-      if (ctx.kind === 'f1Wait') {
-        return '正在等物业送临时坡道：等待 12 分钟、求助 +1。等待卡结束后会播放单元门 CG，再从台阶下方继续前往小区正门。可点击或按空格 / Esc 跳过；期间计数器暂停。';
-      }
-      const info = getChosenOptionInfo(ctx.pointId, ctx.choice);
-      if (ctx.kind === 'action') {
-        return '正在挪开占道单车：按空格或点击完成额外点击，随后坡道清出，继续前往站厅升降平台。期间计数器暂停。';
-      }
-      return `正在等待「${info.title}」：等待 ${info.waitMin} 分钟${info.help > 0 ? '、求助 +1' : ''}。等待卡结束后会把代价计入计数器并继续下一步；可点击或按空格 / Esc 跳过，期间计数器暂停。`;
+      const fallback = defaultWaitCard(this.level.points[ctx.pointId].options[ctx.choice]);
+      return this.waitCardCopy?.missionDetail ?? fallback.missionDetail;
     }
     if (this.phase === 'cg' && this.cgCtx) {
-      if (this.cgCtx.mode === 'f1') {
-        return '正在播放单元门 CG：看完或跳过后，会从台阶下方继续，前往小区正门路缘 F2。可点击或按空格 / Esc 跳过；期间计数器暂停。';
+      const point = this.level.points[this.cgCtx.pointId];
+      if (this.cgCtx.mode === 'afterWait') {
+        return point.cg?.missionDetail ?? '';
       }
-      const id = this.cgCtx.pointId;
-      return `正在观看「${POINT_NAMES[id]}」的现场 CG：看完或跳过后再打开处理面板。可点击或按空格 / Esc 跳过；期间计数器暂停。`;
+      return `正在观看「${point.name}」的现场 CG：看完或跳过后再打开处理面板。可点击或按空格 / Esc 跳过；期间计数器暂停。`;
     }
     if (this.phase === 'transition') {
-      if (this.activePoint === 'F6') {
-        return '正在绕楼前往侧门通道：行程已 +10 分钟、绕路 +600 米。接回小区路后，从侧门天桥 F6 继续，之后去 B 口坡道 F3 与站厅升降平台 F5。';
-      }
-      if (this.activePoint === 'F5' && this.chosen.F4?.choice === 'B') {
-        return '正在站前换到 B 口：绕路 +350 米、行程 +7 分钟，直接进入站厅，不经过也不补算 F3。接下来前往站厅升降平台 F5。';
-      }
-      return '正在转场…';
+      return this.transitionDetail ?? copy.transitionDefaultDetail;
     }
     if (this.phase === 'panel' && this.panelPoint) {
       const id = this.panelPoint;
-      return `请选择处理「${POINT_NAMES[id]}」的方式：A ${this.optionBrief(id, 'A')}；B ${this.optionBrief(id, 'B')}。${MISSION_PANEL_OUTCOME[id]}`;
+      const point = this.level.points[id];
+      return `请选择处理「${point.name}」的方式：A ${this.optionBrief(id, 'A')}；B ${this.optionBrief(id, 'B')}。${point.mission.panelOutcome}`;
     }
     if (this.phase === 'playing' && pointId) {
+      const point = this.level.points[pointId];
       const near = this.prox.pointId === pointId && this.prox.near80;
       if (near) {
-        return `${MISSION_NEAR[pointId]}选项：A ${this.optionBrief(pointId, 'A')}；B ${this.optionBrief(pointId, 'B')}。`;
+        return `${point.mission.near}选项：A ${this.optionBrief(pointId, 'A')}；B ${this.optionBrief(pointId, 'B')}。`;
       }
-      if (pointId === 'F5' && this.f4SwitchedToB) {
-        return '已换到 B 口直接进入站厅，不经过也不补算 F3。沿橙黄虚线和箭头走到站厅另一侧的升降平台前：A 等工作人员启动备用平台，B 走到站台另一端；处理后下到站台。';
+      if (this.routeSwitchUsed && point.mission.afterSwitchTravel) {
+        return point.mission.afterSwitchTravel;
       }
-      return MISSION_TRAVEL[pointId];
+      return point.mission.travel;
     }
-    return MISSION_TRAVEL.F1;
+    return this.level.points[this.level.initialPoint].mission.travel;
   }
 
   /** 渲染“任务指引”详情与路线步骤条 */
@@ -1905,20 +1766,19 @@ export class WalkApp implements WalkHost {
 
     const parts: string[] = [];
     if (!ids) {
-      parts.push(`<span class="wstep is-current">● ${escapeHtml(ROUTE_STEP_LABEL.F1)}</span>`);
+      const initial = this.level.points[this.level.initialPoint];
+      parts.push(`<span class="wstep is-current">● ${escapeHtml(initial.routeStepLabel)}</span>`);
       parts.push('<span class="wroute-arrow" aria-hidden="true">→</span>');
-      parts.push(
-        '<span class="wroute-hint">处理 F1 后确定路线：A 正门（F2 正门路缘 → F4 A口直梯 → F5 升降平台）或 B 绕楼（F6 侧门天桥 → F3 B口坡道 → F5 升降平台），终点站台</span>',
-      );
-      this.el.route.setAttribute('aria-label', '本段路线：先处理 F1 单元门台阶，之后按选择走 A 正门或 B 绕楼路线到站台');
+      parts.push(`<span class="wroute-hint">${this.level.routes.pendingHintHtml}</span>`);
+      this.el.route.setAttribute('aria-label', this.level.routes.pendingAriaLabel);
     } else {
       const labels: string[] = [];
       ids.forEach((id, idx) => {
         let state: MissionStepState = 'todo';
         if (this.pointPhase[id] === 'resolved' || this.pointPhase[id] === 'skipped') state = 'done';
         else if (this.activePoint === id) state = 'current';
-        else if (id === 'F1' && this.f1Choice !== null) state = 'done';
-        const label = id === 'F4' && this.f4SwitchedToB ? 'F4 换 B 口' : ROUTE_STEP_LABEL[id];
+        else if (id === this.level.initialPoint && this.initialChoice !== null) state = 'done';
+        const label = this.routeStepLabel(id);
         const mark = state === 'done' ? '✓ ' : state === 'current' ? '● ' : '';
         parts.push(`<span class="wstep is-${state}">${escapeHtml(mark + label)}</span>`);
         labels.push(`${label}${state === 'done' ? '（已完成）' : state === 'current' ? '（当前）' : ''}`);
@@ -1929,15 +1789,16 @@ export class WalkApp implements WalkHost {
       if (this.phase === 'arrival' || this.phase === 'settlement') goalState = 'done';
       else if (this.phase === 'finishing') goalState = 'current';
       const goalMark = goalState === 'done' ? '✓ ' : goalState === 'current' ? '● ' : '';
-      parts.push(`<span class="wstep is-${goalState}">${goalMark}站台</span>`);
-      labels.push(`站台${goalState === 'done' ? '（已完成）' : goalState === 'current' ? '（当前）' : ''}`);
+      const destination = this.level.routes.destinationLabel;
+      parts.push(`<span class="wstep is-${goalState}">${escapeHtml(goalMark + destination)}</span>`);
+      labels.push(`${destination}${goalState === 'done' ? '（已完成）' : goalState === 'current' ? '（当前）' : ''}`);
       this.el.route.setAttribute('aria-label', `本段路线：${labels.join(' → ')}`);
     }
     const html = parts.join('');
     if (this.el.route.innerHTML !== html) this.el.route.innerHTML = html;
   }
 
-  /** 同步当前目标文字与场景内交互提示（F1–F6 通用） */
+  /** 同步当前目标文字与场景内交互提示（点位通用） */
   private syncPromptAndGoal(): void {
     const playing = this.phase === 'playing';
     const active = this.activePoint;
@@ -1952,7 +1813,7 @@ export class WalkApp implements WalkHost {
     if (mode !== this.promptPoint) {
       this.promptPoint = mode;
       if (mode) {
-        const verb = mode === 'F1' ? '查看台阶' : FRICTION_DEFS[mode].promptVerb;
+        const verb = this.level.points[mode].promptVerb;
         this.el.prompt.innerHTML = `<kbd>E</kbd> / <kbd>空格</kbd>：${escapeHtml(verb)}`;
       } else {
         this.el.prompt.innerHTML = '';
@@ -1960,14 +1821,18 @@ export class WalkApp implements WalkHost {
     }
     this.el.prompt.classList.toggle('w-hidden', mode === null);
 
+    const copy = this.level.copy;
     let goal: string;
-    if (this.phase === 'briefing') goal = '准备出发 · 去地铁站台';
-    else if (this.phase === 'settlement') goal = '任务完成 · 已到达地铁站台';
-    else if (this.phase === 'arrival') goal = '已到达地铁站台';
-    else if (this.phase === 'finishing' || !active) goal = '进入站台';
-    else if (this.phase === 'panel' || this.phase === 'wait' || this.phase === 'cg') goal = VIEW_GOAL[active];
-    else if (this.phase === 'transition') goal = TRAVEL_GOAL[active];
-    else goal = near ? VIEW_GOAL[active] : TRAVEL_GOAL[active];
+    if (this.phase === 'briefing') goal = copy.goalBriefing;
+    else if (this.phase === 'settlement') goal = copy.goalSettlement;
+    else if (this.phase === 'arrival') goal = copy.goalArrival;
+    else if (this.phase === 'finishing' || !active) goal = copy.goalFinishing;
+    else {
+      const point = this.level.points[active];
+      if (this.phase === 'panel' || this.phase === 'wait' || this.phase === 'cg') goal = point.viewGoal;
+      else if (this.phase === 'transition') goal = point.travelGoal;
+      else goal = near ? point.viewGoal : point.travelGoal;
+    }
     if (goal !== this.goalText) {
       this.goalText = goal;
       this.el.goal.textContent = goal;
@@ -2005,21 +1870,11 @@ export class WalkApp implements WalkHost {
     if (!this.scene) return;
     if (this.promptPoint === null || this.el.prompt.classList.contains('w-hidden')) return;
     const id = this.promptPoint;
-    const sp = this.scene.worldToScreen(POINT_GEO[id].anchor.x, POINT_GEO[id].anchor.y);
+    const point = this.level.points[id];
+    const sp = this.scene.worldToScreen(point.anchor.x, point.anchor.y);
     const x = Math.min(VIEW_W - 130, Math.max(130, sp.x));
-    const y = Math.min(VIEW_H - 64, Math.max(64, sp.y + PROMPT_OFFSET_Y[id]));
+    const y = Math.min(VIEW_H - 64, Math.max(64, sp.y + point.promptOffsetY));
     this.el.prompt.style.left = `${x}px`;
     this.el.prompt.style.top = `${y}px`;
   };
-}
-
-function costAnnounce(opt: FrictionOption): string {
-  const parts: string[] = [];
-  const timeDelta = opt.extraMin + opt.waitMin;
-  parts.push(`行程加 ${timeDelta} 分钟`);
-  if (opt.detourM > 0) parts.push(`绕路 ${opt.detourM} 米`);
-  if (opt.waitMin > 0) parts.push(`等待 ${opt.waitMin} 分钟`);
-  if (opt.help > 0) parts.push(`求助 ${opt.help} 次`);
-  if (opt.extraClicks > 0) parts.push(`额外点击 ${opt.extraClicks} 次`);
-  return parts.join('，');
 }
