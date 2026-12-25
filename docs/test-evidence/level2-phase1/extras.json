@@ -1,0 +1,850 @@
+{
+  "meta": {
+    "testedAt": "2026-12-25T06:28:05.486Z"
+  },
+  "checks": [
+    {
+      "id": "EX-01",
+      "name": "CG 覆盖层左上「计数器暂停」标识可见",
+      "pass": true,
+      "detail": {
+        "pauseText": "计数器暂停",
+        "display": "flex"
+      }
+    },
+    {
+      "id": "EX-02",
+      "name": "占位 CG 两行独白按 260ms/2000ms 淡入，2.7s 时均可见",
+      "pass": true,
+      "detail": {
+        "op1": "1",
+        "op2": "1"
+      }
+    },
+    {
+      "id": "EX-03",
+      "name": "占位 CG 标题/说明/两行独白互不重叠且在舞台内",
+      "pass": true,
+      "detail": {
+        "note": {
+          "x": 361,
+          "y": 365,
+          "w": 557,
+          "h": 27,
+          "bottom": 392
+        },
+        "l1": {
+          "x": 64,
+          "y": 576,
+          "w": 1020,
+          "h": 42,
+          "bottom": 618
+        },
+        "l2": {
+          "x": 64,
+          "y": 630,
+          "w": 1020,
+          "h": 42,
+          "bottom": 672
+        }
+      }
+    },
+    {
+      "id": "EX-04",
+      "name": "F2 未处理（门控关闭）：从 F2 出发尝试进入绕行段 (900,660) 被阻挡",
+      "pass": true,
+      "detail": {
+        "bestDist": "110.3",
+        "bestPos": {
+          "x": 951.4248475962411,
+          "y": 757.5479881720778
+        },
+        "final": {
+          "x": 901.2787879897811,
+          "y": 782.708043684959
+        }
+      }
+    },
+    {
+      "id": "EX-05",
+      "name": "门控关闭尝试后仍能走回 F2 并保持 near80（不卡死）",
+      "pass": true,
+      "detail": {
+        "player": {
+          "x": 1041.3854208789758,
+          "y": 805.4126780467572
+        },
+        "prox": {
+          "pointId": "F2",
+          "dist": 28.611204051434314,
+          "near80": true,
+          "front56": true
+        }
+      }
+    },
+    {
+      "id": "EX-06",
+      "name": "F2 选 A 后入账 19′/650m/0′/0，门控打开",
+      "pass": true,
+      "detail": {
+        "counters": {
+          "timeMin": 19,
+          "detourM": 650,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "active": "F4"
+      }
+    },
+    {
+      "id": "EX-07",
+      "name": "F2 选 A（门控打开）：真实键盘可穿过绕行段到达 (900,660)",
+      "pass": true,
+      "detail": {
+        "trace": [
+          {
+            "wpIndex": 0,
+            "reached": true,
+            "ms": 1716,
+            "player": {
+              "x": 817.8806504941699,
+              "y": 811.8079877556692
+            },
+            "prox": {
+              "pointId": "F4",
+              "dist": 679.7229344703937,
+              "near80": false,
+              "front56": false
+            }
+          },
+          {
+            "wpIndex": 1,
+            "reached": true,
+            "ms": 364,
+            "player": {
+              "x": 810.8790379670012,
+              "y": 774.9961428067186
+            },
+            "prox": {
+              "pointId": "F4",
+              "dist": 675.1150445830676,
+              "near80": false,
+              "front56": false
+            }
+          },
+          {
+            "wpIndex": 2,
+            "reached": true,
+            "ms": 1090,
+            "player": {
+              "x": 902.6542452331943,
+              "y": 667.0732276654753
+            },
+            "prox": {
+              "pointId": "F4",
+              "dist": 562.2219020023541,
+              "near80": false,
+              "front56": false
+            }
+          }
+        ],
+        "final": {
+          "x": 901.4189719274585,
+          "y": 663.2514466407299
+        }
+      }
+    },
+    {
+      "id": "EX-08",
+      "name": "回头走到已处理的 F2 锚点不重复触发/不重复计费",
+      "pass": true,
+      "detail": {
+        "phase": "playing",
+        "active": "F4",
+        "counters": {
+          "timeMin": 19,
+          "detourM": 650,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "cgPlayed": [
+          "F1",
+          "F2"
+        ]
+      }
+    },
+    {
+      "id": "EX-09",
+      "name": "附加流程控制台 0 报错/0 请求失败",
+      "pass": true,
+      "detail": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": [],
+        "consoleAll": [
+          "[debug] [vite] connecting...",
+          "[debug] [vite] connected.",
+          "[log] %c %c %c %c %c Phaser v3.90.0 (Canvas | Web Audio) %c https://phaser.io/v390 background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent"
+        ]
+      }
+    },
+    {
+      "id": "EX-10",
+      "name": "URL 入口：/ 与 ?mode=walkable 仍是第一关；?level=2（含 mode=walkable、level2 别名）进第二关；未知 level 回落第一关",
+      "pass": true,
+      "detail": {
+        "/": {
+          "title": "从家到地铁站",
+          "pointOrder": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "docTitle": "一平方米 · 第一关：家 → 地铁站"
+        },
+        "/?mode=walkable": {
+          "title": "从家到地铁站",
+          "pointOrder": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "docTitle": "一平方米 · 第一关：家 → 地铁站"
+        },
+        "/?level=2": {
+          "title": "从校门到教学楼",
+          "pointOrder": [
+            "F1",
+            "F2",
+            "F4",
+            "F5"
+          ],
+          "docTitle": "一平方米 · 第一关：家 → 地铁站"
+        },
+        "/?level=2&mode=walkable": {
+          "title": "从校门到教学楼",
+          "pointOrder": [
+            "F1",
+            "F2",
+            "F4",
+            "F5"
+          ],
+          "docTitle": "一平方米 · 第一关：家 → 地铁站"
+        },
+        "/?level=level2": {
+          "title": "从校门到教学楼",
+          "pointOrder": [
+            "F1",
+            "F2",
+            "F4",
+            "F5"
+          ],
+          "docTitle": "一平方米 · 第一关：家 → 地铁站"
+        },
+        "/?level=3": {
+          "title": "从家到地铁站",
+          "pointOrder": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "docTitle": "一平方米 · 第一关：家 → 地铁站"
+        },
+        "/?level=foo": {
+          "title": "从家到地铁站",
+          "pointOrder": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "docTitle": "一平方米 · 第一关：家 → 地铁站"
+        }
+      }
+    },
+    {
+      "id": "EX-11",
+      "name": "1024×768：舞台等比 16:9 无溢出，面板完整落在舞台内",
+      "pass": true,
+      "detail": {
+        "briefing": {
+          "stage": {
+            "x": 0,
+            "y": 96,
+            "w": 1024,
+            "h": 576
+          },
+          "docW": 1024,
+          "docH": 768,
+          "winW": 1024,
+          "winH": 768
+        },
+        "panel": {
+          "stage": {
+            "x": 0,
+            "y": 96,
+            "w": 1024,
+            "h": 576
+          },
+          "panel": {
+            "x": 643,
+            "y": 346,
+            "w": 352,
+            "h": 297,
+            "right": 995,
+            "bottom": 643
+          },
+          "optA": {
+            "x": 660,
+            "y": 433,
+            "w": 318,
+            "h": 76,
+            "right": 978,
+            "bottom": 509
+          },
+          "optB": {
+            "x": 660,
+            "y": 517,
+            "w": 318,
+            "h": 92,
+            "right": 978,
+            "bottom": 609
+          },
+          "hud": {
+            "x": 11,
+            "y": 107,
+            "w": 416,
+            "h": 255,
+            "right": 427,
+            "bottom": 363
+          },
+          "docW": 1024,
+          "docH": 768,
+          "panelInStage": true
+        }
+      }
+    }
+  ],
+  "raw": {
+    "cgEarly": {
+      "pauseText": "计数器暂停",
+      "pauseDisplay": "flex",
+      "line1Opacity": "0",
+      "line2Opacity": "0",
+      "skipRect": {
+        "x": 1075.1875,
+        "y": 18,
+        "width": 184.8125,
+        "height": 40,
+        "top": 18,
+        "right": 1260,
+        "bottom": 58,
+        "left": 1075.1875
+      }
+    },
+    "cgLate": {
+      "phase": "cg",
+      "counters": {
+        "timeMin": 8,
+        "detourM": 0,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "line1Opacity": "1",
+      "line2Opacity": "1",
+      "line1Rect": {
+        "x": 64,
+        "y": 576,
+        "w": 1020,
+        "h": 42,
+        "bottom": 618
+      },
+      "line2Rect": {
+        "x": 64,
+        "y": 630,
+        "w": 1020,
+        "h": 42,
+        "bottom": 672
+      },
+      "noteRect": {
+        "x": 361,
+        "y": 365,
+        "w": 557,
+        "h": 27,
+        "bottom": 392
+      },
+      "titleRect": {
+        "x": 460,
+        "y": 299,
+        "w": 360,
+        "h": 52,
+        "bottom": 351
+      },
+      "badgeRect": {
+        "x": 556,
+        "y": 248,
+        "w": 167,
+        "h": 37,
+        "bottom": 285
+      },
+      "skipRect": {
+        "x": 1075,
+        "y": 18,
+        "w": 185,
+        "h": 40,
+        "bottom": 58
+      },
+      "stageRect": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720,
+        "bottom": 720
+      },
+      "line1Text": "“校门入口，石墩错落挡在闸机前，通道窄得轮椅过不去。”",
+      "line2Text": "“门柱上的无障碍牌，还指着这个被石墩堵住的口。”",
+      "placeholderTexts": [
+        {
+          "cls": "wcg-placeholder-badge",
+          "text": "占位 CG · 文字占位",
+          "rect": {
+            "y": 248,
+            "bottom": 285
+          }
+        },
+        {
+          "cls": "wcg-placeholder-title",
+          "text": "校门入口闸机与石墩",
+          "rect": {
+            "y": 299,
+            "bottom": 351
+          }
+        },
+        {
+          "cls": "wcg-placeholder-note",
+          "text": "正式画面待美术出图；当前为简化文字占位，流程与计时与正式 CG 一致。",
+          "rect": {
+            "y": 365,
+            "bottom": 392
+          }
+        }
+      ]
+    },
+    "cgShot": "l2-02b-f1-cg-lines.png",
+    "contrast": {
+      "panelDisabledB": {
+        "buttonOpacity": 0.6,
+        "titleColor": "rgb(24, 44, 71)",
+        "hintColor": "rgb(71, 85, 105)",
+        "effectiveTitleContrast": 3.87,
+        "effectiveHintContrast": 2.78,
+        "hintFontSize": "12.5px"
+      },
+      "mission": "请选择处理「校门入口闸机与石墩」的方式：A 绕到正门侧无障碍坡道（绕路 350 米、多花 6 分钟）；B 请保安开侧门（等待 4 分钟、求助 +1）。选 A 走正门路线（F2 主校道围挡 → F4 主入口坡道 → F5 教学楼电梯）；B 侧门路线（F6 侧门连廊 → F3 侧门坡道 → F5 教学楼电梯）将在二期开放。",
+      "panelSub": "石墩挡道 · 闸机通道太窄",
+      "panelLead": "石墩挡道、闸机通道太窄。你可以："
+    },
+    "gateClosed": {
+      "final": {
+        "x": 901.2787879897811,
+        "y": 782.708043684959
+      },
+      "best": 110.27295655198718,
+      "bestPos": {
+        "x": 951.4248475962411,
+        "y": 757.5479881720778
+      },
+      "state": {
+        "phase": "playing",
+        "counters": {
+          "timeMin": 14,
+          "detourM": 350,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "extraMin": 6,
+        "activePoint": "F2",
+        "route": "A",
+        "f1Choice": "A",
+        "f1Resolved": true,
+        "f1AutoOpened": true,
+        "pointPhase": {
+          "F1": "resolved",
+          "F2": "pending",
+          "F4": "pending",
+          "F5": "pending"
+        },
+        "chosen": {
+          "F1": {
+            "choice": "A",
+            "title": "绕到正门侧无障碍坡道",
+            "resolvedBy": "detour_ramp",
+            "weight": 13,
+            "extraMin": 6,
+            "waitMin": 0,
+            "detourM": 350,
+            "help": 0,
+            "extraClicks": 0
+          }
+        },
+        "f4SwitchedToSide": false,
+        "f3Skipped": false,
+        "extraClicks": 0,
+        "weights": {
+          "F1": 13
+        },
+        "topFrictionIds": [
+          "F1"
+        ],
+        "visual": {
+          "gateState": "narrow",
+          "roadworkState": "blocked",
+          "rampDoorState": "locked",
+          "elevatorState": "out_of_service",
+          "corridorState": "stairs_only",
+          "bikesState": "blocked",
+          "bikesMovedBy": null
+        },
+        "cgPlayed": [
+          "F1",
+          "F2"
+        ],
+        "player": {
+          "x": 901.2787879897811,
+          "y": 782.708043684959
+        },
+        "prox": {
+          "pointId": "F2",
+          "dist": 114.77323808233479,
+          "near80": false,
+          "front56": false
+        },
+        "goal": "前往主校道围挡"
+      }
+    },
+    "gateClosedShot": "l2-07b-gate-closed-west.png",
+    "gateOpenWalk": {
+      "interrupted": null,
+      "state": {
+        "phase": "playing",
+        "counters": {
+          "timeMin": 19,
+          "detourM": 650,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "extraMin": 11,
+        "activePoint": "F4",
+        "route": "A",
+        "f1Choice": "A",
+        "f1Resolved": true,
+        "f1AutoOpened": true,
+        "pointPhase": {
+          "F1": "resolved",
+          "F2": "resolved",
+          "F4": "pending",
+          "F5": "pending"
+        },
+        "chosen": {
+          "F1": {
+            "choice": "A",
+            "title": "绕到正门侧无障碍坡道",
+            "resolvedBy": "detour_ramp",
+            "weight": 13,
+            "extraMin": 6,
+            "waitMin": 0,
+            "detourM": 350,
+            "help": 0,
+            "extraClicks": 0
+          },
+          "F2": {
+            "choice": "A",
+            "title": "绕到下一个路口斑马线",
+            "resolvedBy": "zebra_crossing",
+            "weight": 11,
+            "extraMin": 5,
+            "waitMin": 0,
+            "detourM": 300,
+            "help": 0,
+            "extraClicks": 0
+          }
+        },
+        "f4SwitchedToSide": false,
+        "f3Skipped": false,
+        "extraClicks": 0,
+        "weights": {
+          "F1": 13,
+          "F2": 11
+        },
+        "topFrictionIds": [
+          "F1",
+          "F2"
+        ],
+        "visual": {
+          "gateState": "narrow",
+          "roadworkState": "blocked",
+          "rampDoorState": "locked",
+          "elevatorState": "out_of_service",
+          "corridorState": "stairs_only",
+          "bikesState": "blocked",
+          "bikesMovedBy": null
+        },
+        "cgPlayed": [
+          "F1",
+          "F2"
+        ],
+        "player": {
+          "x": 901.4189719274585,
+          "y": 663.2514466407299
+        },
+        "prox": {
+          "pointId": "F4",
+          "dist": 562.9070872484355,
+          "near80": false,
+          "front56": false
+        },
+        "goal": "前往教学楼主入口"
+      },
+      "trace": [
+        {
+          "wpIndex": 0,
+          "reached": true,
+          "ms": 1716,
+          "player": {
+            "x": 817.8806504941699,
+            "y": 811.8079877556692
+          },
+          "prox": {
+            "pointId": "F4",
+            "dist": 679.7229344703937,
+            "near80": false,
+            "front56": false
+          }
+        },
+        {
+          "wpIndex": 1,
+          "reached": true,
+          "ms": 364,
+          "player": {
+            "x": 810.8790379670012,
+            "y": 774.9961428067186
+          },
+          "prox": {
+            "pointId": "F4",
+            "dist": 675.1150445830676,
+            "near80": false,
+            "front56": false
+          }
+        },
+        {
+          "wpIndex": 2,
+          "reached": true,
+          "ms": 1090,
+          "player": {
+            "x": 902.6542452331943,
+            "y": 667.0732276654753
+          },
+          "prox": {
+            "pointId": "F4",
+            "dist": 562.2219020023541,
+            "near80": false,
+            "front56": false
+          }
+        }
+      ]
+    },
+    "gateOpenShot": "l2-07c-gate-open-west.png",
+    "backToResolvedF2": {
+      "phase": "playing",
+      "active": "F4",
+      "player": {
+        "x": 1014.3495997893955,
+        "y": 809.1501315525368
+      },
+      "counters": {
+        "timeMin": 19,
+        "detourM": 650,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "cgPlayed": [
+        "F1",
+        "F2"
+      ],
+      "chosen": {
+        "F1": {
+          "choice": "A",
+          "title": "绕到正门侧无障碍坡道",
+          "resolvedBy": "detour_ramp",
+          "weight": 13,
+          "extraMin": 6,
+          "waitMin": 0,
+          "detourM": 350,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F2": {
+          "choice": "A",
+          "title": "绕到下一个路口斑马线",
+          "resolvedBy": "zebra_crossing",
+          "weight": 11,
+          "extraMin": 5,
+          "waitMin": 0,
+          "detourM": 300,
+          "help": 0,
+          "extraClicks": 0
+        }
+      }
+    },
+    "backShot": "l2-07d-back-resolved-f2.png",
+    "urls": {
+      "/": {
+        "title": "从家到地铁站",
+        "pointOrder": [
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F6"
+        ],
+        "docTitle": "一平方米 · 第一关：家 → 地铁站"
+      },
+      "/?mode=walkable": {
+        "title": "从家到地铁站",
+        "pointOrder": [
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F6"
+        ],
+        "docTitle": "一平方米 · 第一关：家 → 地铁站"
+      },
+      "/?level=2": {
+        "title": "从校门到教学楼",
+        "pointOrder": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "docTitle": "一平方米 · 第一关：家 → 地铁站"
+      },
+      "/?level=2&mode=walkable": {
+        "title": "从校门到教学楼",
+        "pointOrder": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "docTitle": "一平方米 · 第一关：家 → 地铁站"
+      },
+      "/?level=level2": {
+        "title": "从校门到教学楼",
+        "pointOrder": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "docTitle": "一平方米 · 第一关：家 → 地铁站"
+      },
+      "/?level=3": {
+        "title": "从家到地铁站",
+        "pointOrder": [
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F6"
+        ],
+        "docTitle": "一平方米 · 第一关：家 → 地铁站"
+      },
+      "/?level=foo": {
+        "title": "从家到地铁站",
+        "pointOrder": [
+          "F1",
+          "F2",
+          "F3",
+          "F4",
+          "F5",
+          "F6"
+        ],
+        "docTitle": "一平方米 · 第一关：家 → 地铁站"
+      }
+    },
+    "layout1024": {
+      "briefing": {
+        "stage": {
+          "x": 0,
+          "y": 96,
+          "w": 1024,
+          "h": 576
+        },
+        "docW": 1024,
+        "docH": 768,
+        "winW": 1024,
+        "winH": 768
+      },
+      "panel": {
+        "stage": {
+          "x": 0,
+          "y": 96,
+          "w": 1024,
+          "h": 576
+        },
+        "panel": {
+          "x": 643,
+          "y": 346,
+          "w": 352,
+          "h": 297,
+          "right": 995,
+          "bottom": 643
+        },
+        "optA": {
+          "x": 660,
+          "y": 433,
+          "w": 318,
+          "h": 76,
+          "right": 978,
+          "bottom": 509
+        },
+        "optB": {
+          "x": 660,
+          "y": 517,
+          "w": 318,
+          "h": 92,
+          "right": 978,
+          "bottom": 609
+        },
+        "hud": {
+          "x": 11,
+          "y": 107,
+          "w": 416,
+          "h": 255,
+          "right": 427,
+          "bottom": 363
+        },
+        "docW": 1024,
+        "docH": 768,
+        "panelInStage": true
+      }
+    }
+  }
+}

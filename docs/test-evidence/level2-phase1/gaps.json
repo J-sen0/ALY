@@ -1,0 +1,38 @@
+{
+  "escapeDuringPlaying": {
+    "before": "playing",
+    "after": "playing",
+    "panelHidden": true,
+    "visibleDialogs": []
+  },
+  "eAtSpawn": {
+    "phaseAfterE": "cg"
+  },
+  "beforeReload": "panel",
+  "afterReload": {
+    "phase": "briefing",
+    "counters": {
+      "timeMin": 8,
+      "detourM": 0,
+      "waitMin": 0,
+      "helpCount": 0
+    },
+    "activePoint": "F1"
+  },
+  "hasSourcesText": false,
+  "storageKeys": [],
+  "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": [],
+    "consoleAll": [
+      "[debug] [vite] connecting...",
+      "[debug] [vite] connected.",
+      "[log] %c %c %c %c %c Phaser v3.90.0 (Canvas | Web Audio) %c https://phaser.io/v390 background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent",
+      "[debug] [vite] connecting...",
+      "[debug] [vite] connected.",
+      "[log] %c %c %c %c %c Phaser v3.90.0 (Canvas | Web Audio) %c https://phaser.io/v390 background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent"
+    ]
+  }
+}

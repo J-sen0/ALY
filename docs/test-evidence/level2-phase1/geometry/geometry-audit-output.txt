@@ -1,0 +1,77 @@
+=== gateprobe ===
+detour mid-north 900 660 closed= false open= true
+detour west upper 812 740 closed= false open= true
+guide wp 812 768 closed= false open= true
+detour north 1000 620 closed= false open= true
+guide wp 1128 624 closed= false open= true
+detour west corner 708 854 closed= true open= true
+between 812 780 closed= false open= true
+south 812 790 closed= false open= true
+lower 812 805 closed= true open= true
+main road 800 840 closed= true open= true
+
+=== clearance ===
+
+== level2 guide clearance (min half-width beyond foot box, px) ==
+GUIDE_TO_F2 ok, min half-clearance=0px at seg 0 (829.4,805.1)
+GUIDE_TO_F4 ok, min half-clearance=5px at seg 3 (1220.5,633.3)
+GUIDE_TO_F5_FROM_F4 ok, min half-clearance=14px at seg 0 (1895.0,496.0)
+GUIDE_TO_F5_FROM_F4B ok, min half-clearance=14px at seg 0 (1895.0,496.0)
+
+== level1 guide clearance (min half-width beyond foot box, px) ==
+GUIDE_TO_F2 ok, min half-clearance=4px at seg 1 (1080.0,684.0)
+GUIDE_TO_F4 ok, min half-clearance=0px at seg 0 (1075.3,669.9)
+GUIDE_TO_F5_FROM_F4 ok, min half-clearance=30px at seg 0 (1712.0,900.0)
+GUIDE_TO_F5_FROM_F4B ok, min half-clearance=30px at seg 0 (1680.0,940.0)
+GUIDE_TO_F5_FROM_F3 ok, min half-clearance=5px at seg 0 (1509.0,993.2)
+GUIDE_TO_F6 ok, min half-clearance=30px at seg 0 (960.0,835.0)
+GUIDE_TO_F3 ok, min half-clearance=30px at seg 0 (880.0,925.0)
+GUIDE_PATH BLOCKED at seg 0 (1181.9,744.5)
+
+level2 blockers check points:
+{ x: 340, y: 806 } blocker? -1
+{ x: 1013, y: 809 } blocker? -1
+{ x: 1459, y: 586 } blocker? -1
+{ x: 1855, y: 507 } blocker? -1
+
+=== audit2 ===
+=== level2 segment reachability ===
+S1 spawn(295,825) -> F1 front56: cands=478, reachable=478
+  nearest reachable front56: (340,806)@0.0 (340,804)@2.0 (342,806)@2.0 (342,804)@2.8 (342,808)@2.8
+  farthest reachable front56: (394,820)@55.8 (392,826)@55.7 (374,850)@55.6
+  near80 reachable count: 984
+  spawn prox: {
+  pointId: 'F1',
+  dist: 48.84669896727925,
+  near80: true,
+  front56: false
+}
+S2 F1_INNER -> F2 front56 gate=false: cands=633, reachable=633
+   F1_INNER -> F4 front56 gate=false: reachable=0; F5 front56: 0
+   guide GUIDE_TO_F2 waypoints reachable: YYYY
+   guide GUIDE_TO_F4 waypoints reachable: YYNNNNNN
+   guide GUIDE_TO_F5_FROM_F4 waypoints reachable: NNN
+   guide GUIDE_TO_F5_FROM_F4B waypoints reachable: NNN
+S2 F1_INNER -> F2 front56 gate=true: cands=633, reachable=633
+   F1_INNER -> F4 front56 gate=true: reachable=587; F5 front56: 0
+   guide GUIDE_TO_F2 waypoints reachable: YYYY
+   guide GUIDE_TO_F4 waypoints reachable: YYYYYYYY
+   guide GUIDE_TO_F5_FROM_F4 waypoints reachable: NNN
+   guide GUIDE_TO_F5_FROM_F4B waypoints reachable: NNN
+S3 F4_LANDING(1595,518) -> F5 front56: cands=874, reachable=874
+  nearest: (1855,507)@0.0 (1855,505)@2.0 (1857,507)@2.0 (1857,505)@2.8 (1857,509)@2.8
+  reach F3 ramp (1380,1070): false stand: false
+  reach F6 corridor (1400,800): false stand: false
+  reach class corridor (2100,690): false stand: true
+  reach side_lobby (1780,620): true stand: true
+  reach SIDE_ENTRY (1810,650): true stand: true
+gate closed reachable from F1_INNER bounds: maxX=1138 y=[658,970]
+
+=== level1 sanity ===
+level1 base 9 order F1,F2,F3,F4,F5,F6
+F1 anchor { x: 1042, y: 560 } front { x: -0.09545257331431295, y: -0.9954339788492635 } stand false
+F2 anchor { x: 1035, y: 659 } front { x: 0.9181422776021254, y: 0.3962508777019699 } stand true
+F3 anchor { x: 1490, y: 1045 } front { x: -0.9578262852211513, y: -0.2873478855663454 } stand true
+F4 anchor { x: 1712, y: 900 } front { x: -0.9486832980505138, y: 0.3162277660168379 } stand true
+F5 anchor { x: 1810, y: 965 } front { x: -0.996815278536125, y: -0.07974522228289 } stand true
+F6 anchor { x: 880, y: 925 } front { x: 0.6643638388299198, y: -0.7474093186836598 } stand true

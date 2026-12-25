@@ -1,0 +1,19 @@
+{
+  "msAfterSkip": 17,
+  "phaseBefore": "panel",
+  "phaseAfter": "transition",
+  "chosen": {
+    "F1": {
+      "choice": "A",
+      "title": "绕到正门侧无障碍坡道",
+      "resolvedBy": "detour_ramp",
+      "weight": 13,
+      "extraMin": 6,
+      "waitMin": 0,
+      "detourM": 350,
+      "help": 0,
+      "extraClicks": 0
+    }
+  },
+  "elapsedSinceSkip": 67
+}

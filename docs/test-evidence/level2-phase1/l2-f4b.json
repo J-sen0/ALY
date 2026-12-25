@@ -1,0 +1,312 @@
+{
+  "meta": {
+    "testedAt": "2026-12-25T06:29:18.046Z",
+    "note": "level2 F4-B 换路（文件头注释称属后续 Phase，但 UI 未禁用）"
+  },
+  "checks": [
+    {
+      "id": "F4B-01",
+      "name": "F4 面板 B「换去侧门电梯厅入口」未被禁用（可选）",
+      "pass": true,
+      "detail": {
+        "bDisabled": false,
+        "bText": "B\n换去侧门电梯厅入口\n换去侧门电梯厅入口，直接到 F5，不经过也不补算 F6、F3\n行程 +8′\n绕路 +400m\n等待 0′\n求助 0",
+        "aChecked": "true"
+      }
+    },
+    {
+      "id": "F4B-02",
+      "name": "F4 选 B 立即入账：27′/1050m/0′/0（+8′/+400m）",
+      "pass": true,
+      "detail": {
+        "timeMin": 27,
+        "detourM": 1050,
+        "waitMin": 0,
+        "helpCount": 0
+      }
+    },
+    {
+      "id": "F4B-03",
+      "name": "F4-B 落点 (1595,518)、目标 F5、F6/F3 标记跳过、换路标记 true",
+      "pass": true,
+      "detail": {
+        "player": {
+          "x": 1595,
+          "y": 518
+        },
+        "route": "A",
+        "switched": true,
+        "skipped": true,
+        "pointPhase": {
+          "F1": "resolved",
+          "F2": "resolved",
+          "F4": "resolved",
+          "F5": "pending",
+          "F6": "skipped",
+          "F3": "skipped"
+        },
+        "counters": {
+          "timeMin": 27,
+          "detourM": 1050,
+          "waitMin": 0,
+          "helpCount": 0
+        }
+      }
+    },
+    {
+      "id": "F4B-04",
+      "name": "路线步骤条显示「F4 换侧门」；F5 指引切换为换路后文案",
+      "pass": true,
+      "detail": {
+        "route": "✓ F1 校门 → ✓ F2 施工围挡 → ✓ F4 换侧门 → ● F5 教学楼电梯 → 教室门口",
+        "mission": "已换到侧门电梯厅入口，不经过也不补算 F6、F3。沿橙黄虚线和箭头走到教学楼电梯前：电梯停运，可以等工作人员启动备用电梯，或换到另一侧货梯；处理完就到教室门口。"
+      }
+    },
+    {
+      "id": "F4B-05",
+      "name": "F1-A/F2-A/F4-B/F5-A 闭合 45′/1050m/18′/1，权重前 2 F5=20、F4=16",
+      "pass": true,
+      "detail": {
+        "counters": {
+          "timeMin": 45,
+          "detourM": 1050,
+          "waitMin": 18,
+          "helpCount": 1
+        },
+        "weights": {
+          "F5": 20,
+          "F4": 16,
+          "F1": 13,
+          "F2": 11
+        },
+        "top": [
+          "F5",
+          "F4"
+        ]
+      }
+    },
+    {
+      "id": "F4B-06",
+      "name": "到达页路线显示「F4 换侧门」，故事顺序 F1→F2→F4→F5，F3 不出现",
+      "pass": true,
+      "detail": {
+        "arrivalRoute": "本次路线：F1 校门 → F2 施工围挡 → F4 换侧门 → F5 教学楼电梯 → 教室门口",
+        "stories": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ]
+      }
+    },
+    {
+      "id": "F4B-07",
+      "name": "F4-B 结算故事文案与页脚无权重残留",
+      "pass": true,
+      "detail": {
+        "code": "F4",
+        "text": "教学楼主入口的坡道门锁着：换去侧门电梯厅入口，多走 400 米、多花 8 分钟（不经过 F6、F3）。"
+      }
+    },
+    {
+      "id": "F4B-08",
+      "name": "F4-B 流程控制台 0 报错/0 请求失败",
+      "pass": true,
+      "detail": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": [],
+        "consoleAll": [
+          "[debug] [vite] connecting...",
+          "[debug] [vite] connected.",
+          "[log] %c %c %c %c %c Phaser v3.90.0 (Canvas | Web Audio) %c https://phaser.io/v390 background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent"
+        ]
+      }
+    }
+  ],
+  "raw": {
+    "f4Panel": {
+      "bDisabled": false,
+      "bText": "B\n换去侧门电梯厅入口\n换去侧门电梯厅入口，直接到 F5，不经过也不补算 F6、F3\n行程 +8′\n绕路 +400m\n等待 0′\n求助 0",
+      "aChecked": "true"
+    },
+    "afterF4BImmediate": {
+      "phase": "transition",
+      "counters": {
+        "timeMin": 27,
+        "detourM": 1050,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "route": "A",
+      "switched": true
+    },
+    "afterF4B": {
+      "player": {
+        "x": 1595,
+        "y": 518
+      },
+      "route": "A",
+      "switched": true,
+      "skipped": true,
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "resolved",
+        "F4": "resolved",
+        "F5": "pending",
+        "F6": "skipped",
+        "F3": "skipped"
+      },
+      "counters": {
+        "timeMin": 27,
+        "detourM": 1050,
+        "waitMin": 0,
+        "helpCount": 0
+      }
+    },
+    "routeAfterF4B": "✓ F1 校门\n→\n✓ F2 施工围挡\n→\n✓ F4 换侧门\n→\n● F5 教学楼电梯\n→\n教室门口",
+    "missionAfterF4B": "已换到侧门电梯厅入口，不经过也不补算 F6、F3。沿橙黄虚线和箭头走到教学楼电梯前：电梯停运，可以等工作人员启动备用电梯，或换到另一侧货梯；处理完就到教室门口。",
+    "arrivalDebug": {
+      "phase": "arrival",
+      "counters": {
+        "timeMin": 45,
+        "detourM": 1050,
+        "waitMin": 18,
+        "helpCount": 1
+      },
+      "extraMin": 19,
+      "activePoint": null,
+      "route": "A",
+      "f1Choice": "A",
+      "f1Resolved": true,
+      "f1AutoOpened": true,
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "resolved",
+        "F4": "resolved",
+        "F5": "resolved",
+        "F6": "skipped",
+        "F3": "skipped"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "A",
+          "title": "绕到正门侧无障碍坡道",
+          "resolvedBy": "detour_ramp",
+          "weight": 13,
+          "extraMin": 6,
+          "waitMin": 0,
+          "detourM": 350,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F2": {
+          "choice": "A",
+          "title": "绕到下一个路口斑马线",
+          "resolvedBy": "zebra_crossing",
+          "weight": 11,
+          "extraMin": 5,
+          "waitMin": 0,
+          "detourM": 300,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F4": {
+          "choice": "B",
+          "title": "换去侧门电梯厅入口",
+          "resolvedBy": "switch_side_lobby",
+          "weight": 16,
+          "extraMin": 8,
+          "waitMin": 0,
+          "detourM": 400,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F5": {
+          "choice": "A",
+          "title": "等工作人员启动备用电梯",
+          "resolvedBy": "wait_staff",
+          "weight": 20,
+          "extraMin": 0,
+          "waitMin": 18,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        }
+      },
+      "f4SwitchedToSide": true,
+      "f3Skipped": true,
+      "extraClicks": 0,
+      "weights": {
+        "F5": 20,
+        "F4": 16,
+        "F1": 13,
+        "F2": 11
+      },
+      "topFrictionIds": [
+        "F5",
+        "F4"
+      ],
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "blocked",
+        "bikesMovedBy": null
+      },
+      "cgPlayed": [
+        "F1",
+        "F2",
+        "F4",
+        "F5"
+      ],
+      "player": {
+        "x": 1852.9258617754328,
+        "y": 496.70826341693123
+      },
+      "prox": {
+        "pointId": null,
+        "dist": null,
+        "near80": false,
+        "front56": false
+      },
+      "goal": "已到达教学楼教室门口"
+    },
+    "arrival": {
+      "route": "本次路线：F1 校门 → F2 施工围挡 → F4 换侧门 → F5 教学楼电梯 → 教室门口",
+      "stats": "行程 45 分钟 · 绕路 1050 米 · 等待 18 分钟 · 求助 1 次"
+    },
+    "settlement": {
+      "title": "这一趟，你用了 45 分钟",
+      "lead": "如果一路无障碍，这段路只要 8 分钟；这一趟，你多花了 37 分钟。",
+      "stats": [
+        "行程时间 45 分钟",
+        "绕路里程 1050 米",
+        "等待时间 18 分钟",
+        "求助次数 1 次"
+      ],
+      "stories": [
+        {
+          "code": "F1",
+          "text": "校门入口被石墩和窄闸机挡住：绕到正门侧的无障碍坡道，多走 350 米、多花 6 分钟。"
+        },
+        {
+          "code": "F2",
+          "text": "主校道施工围挡占去人行道和坡口：绕到下一个路口走斑马线，多走 300 米、多花 5 分钟。"
+        },
+        {
+          "code": "F4",
+          "text": "教学楼主入口的坡道门锁着：换去侧门电梯厅入口，多走 400 米、多花 8 分钟（不经过 F6、F3）。"
+        },
+        {
+          "code": "F5",
+          "text": "教学楼电梯停运：等工作人员启动备用电梯，等 18 分钟、求助 1 次。"
+        }
+      ],
+      "innerText": "任务完成 · 这一趟走完了\n这一趟，你用了 45 分钟\n\n如果一路无障碍，这段路只要 8 分钟；这一趟，你多花了 37 分钟。\n\n行程时间\n45 分钟\n绕路里程\n1050 米\n等待时间\n18 分钟\n求助次数\n1 次\n这一路，卡在哪\nF1\n校门入口闸机与石墩\n校门入口被石墩和窄闸机挡住：绕到正门侧的无障碍坡道，多走 350 米、多花 6 分钟。\nF2\n主校道施工围挡\n主校道施工围挡占去人行道和坡口：绕到下一个路口走斑马线，多走 300 米、多花 5 分钟。\nF4\n教学楼主入口坡道门被锁\n教学楼主入口的坡道门锁着：换去侧门电梯厅入口，多走 400 米、多花 8 分钟（不经过 F6、F3）。\nF5\n教学楼电梯停运\n教学楼电梯停运：等工作人员启动备用电梯，等 18 分钟、求助 1 次。\n\n不是轮椅走得慢，是校门、围挡、坡道门和停运的电梯，把同一段路拉长了 37 分钟。\n对轮椅使用者来说，这不是偶然，而是每天上学都要面对的一段路。\n\n教学楼之后的路，这里还没做到。\n\n这一段走完了 · 谢谢你走这一段\n完成 · 返回标题"
+    }
+  }
+}

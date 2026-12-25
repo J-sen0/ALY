@@ -1,0 +1,2474 @@
+{
+  "meta": {
+    "branch": "feat/level2-phase1",
+    "commit": "904e2b9",
+    "url": "http://127.0.0.1:5173/?level=2",
+    "testedAt": "2026-12-25T06:21:50.793Z"
+  },
+  "checks": [
+    {
+      "id": "L2-01",
+      "name": "?level=2 直达第二关开场任务说明卡",
+      "pass": true,
+      "detail": "从校门到教学楼"
+    },
+    {
+      "id": "L2-02",
+      "name": "开场说明含二期提示与开始按钮",
+      "pass": true
+    },
+    {
+      "id": "L2-03",
+      "name": "浏览器标签标题是否随关卡变化",
+      "pass": false,
+      "detail": "实际 title = \"一平方米 · 第一关：家 → 地铁站\""
+    },
+    {
+      "id": "L2-04",
+      "name": "进入游玩初始计数器 8′/0m/0′/0 次",
+      "pass": true,
+      "detail": {
+        "timeMin": 8,
+        "detourM": 0,
+        "waitMin": 0,
+        "helpCount": 0
+      }
+    },
+    {
+      "id": "L2-05",
+      "name": "初始目标「前往校门入口」",
+      "pass": false,
+      "detail": "查看闸机"
+    },
+    {
+      "id": "L2-06",
+      "name": "出生点距 F1 锚点 48.8px：80px 提示可见但不在正面 56px 扇区",
+      "pass": true,
+      "detail": {
+        "prox": {
+          "pointId": "F1",
+          "dist": 48.84669896727925,
+          "near80": true,
+          "front56": false
+        },
+        "prompt": "E\n/\n空格\n：查看闸机"
+      }
+    },
+    {
+      "id": "L2-07",
+      "name": "从出生点用真实键盘走向 F1 锚点可自动触发（CG）",
+      "pass": true,
+      "detail": {
+        "state": {
+          "x": 339.537646176747,
+          "y": 805.5099838568287
+        },
+        "prox": {
+          "pointId": "F1",
+          "dist": 0.6737112723156068,
+          "near80": true,
+          "front56": true
+        },
+        "phase": "cg"
+      }
+    },
+    {
+      "id": "L2-08",
+      "name": "F1 占位 CG：标注「占位 CG · 文字占位」、标题、说明、两行文字、aria 含（占位 CG）",
+      "pass": true,
+      "detail": {
+        "cls": "wcg is-placeholder",
+        "aria": "校门入口闸机与石墩（占位 CG）",
+        "placeholderHidden": false,
+        "badge": "占位 CG · 文字占位",
+        "title": "校门入口闸机与石墩",
+        "note": "正式画面待美术出图；当前为简化文字占位，流程与计时与正式 CG 一致。",
+        "line1": "“校门入口，石墩错落挡在闸机前，通道窄得轮椅过不去。”",
+        "line2": "“门柱上的无障碍牌，还指着这个被石墩堵住的口。”",
+        "imgSrcAttr": null,
+        "imgHiddenByRule": "none",
+        "pauseBadgeHidden": true,
+        "focusId": "wcg-skip",
+        "mission": "正在观看「校门入口闸机与石墩」的现场 CG：看完或跳过后再打开处理面板。可点击或按空格 / Esc 跳过；期间计数器暂停。"
+      }
+    },
+    {
+      "id": "L2-09",
+      "name": "F1 占位 CG 不请求未出库图片（img 无 src）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "L2-10",
+      "name": "CG 期间计数器暂停标识可见、焦点在跳过按钮、指引说明 CG",
+      "pass": false,
+      "detail": {
+        "pauseHidden": true,
+        "focus": "wcg-skip",
+        "mission": "正在观看「校门入口闸机与石墩」的现场 CG：看完或跳过后再打开处理面板。可点击或按空格 / Esc 跳过；期间计数器暂停。"
+      }
+    },
+    {
+      "id": "L2-11",
+      "name": "F1 占位 CG 可用空格跳过并打开面板",
+      "pass": true,
+      "detail": "14ms"
+    },
+    {
+      "id": "L2-12",
+      "name": "面板打开 320ms 内连按空格不会误选",
+      "pass": true,
+      "detail": {
+        "phase": "panel",
+        "chosen": {},
+        "elapsed": 87
+      }
+    },
+    {
+      "id": "L2-13",
+      "name": "F1-B 禁用并标明二期：disabled + aria-disabled + 提示含「二期开放」",
+      "pass": true,
+      "detail": "B\n请保安开侧门\n请保安打开侧门，走侧门路线（F6 侧门连廊 → F3 侧门坡道 将在二期开放，本期请选 A 走正门路线）\n行程 +4′\n绕路 +0m\n等待 4′\n求助 +1"
+    },
+    {
+      "id": "L2-14",
+      "name": "F1 面板默认选中 A（可用项），焦点在 A",
+      "pass": true,
+      "detail": {
+        "aChecked": "true",
+        "aFocus": true
+      }
+    },
+    {
+      "id": "L2-15",
+      "name": "F1 面板四项代价可见（A +6′/+350m/0′/0；B +4′/0m/4′/+1）",
+      "pass": true,
+      "detail": "A | 绕到正门侧无障碍坡道 | 沿正门侧的无障碍坡道进校，不求助 | 行程 +6′ | 绕路 +350m | 等待 0′ | 求助 0"
+    },
+    {
+      "id": "L2-16",
+      "name": "打开面板时朗读内容包含 B 暂未开放原因",
+      "pass": true,
+      "detail": "F1 校门入口闸机与石墩。A 绕到正门侧无障碍坡道：行程加 6 分钟，绕路 350 米。B 请保安开侧门：暂未开放（F6 侧门连廊 → F3 侧门坡道 将在二期开放，本期请选 A 走正门路线）。"
+    },
+    {
+      "id": "L2-17",
+      "name": "禁用项视觉：opacity 0.6 / not-allowed",
+      "pass": true,
+      "detail": {
+        "opacity": "0.6",
+        "cursor": "not-allowed",
+        "bHeight": 114.421875,
+        "aHeight": 95.546875
+      }
+    },
+    {
+      "id": "L2-18",
+      "name": "F1 面板 ↓ 键跳过禁用项，选中态仍停在 A",
+      "pass": true,
+      "detail": {
+        "a": "true",
+        "b": "false",
+        "focusA": true,
+        "focusB": false
+      }
+    },
+    {
+      "id": "L2-19",
+      "name": "F1 面板 Tab 跳过禁用项，焦点仍在 A",
+      "pass": true,
+      "detail": {
+        "a": "true",
+        "b": "false",
+        "focusA": true,
+        "focusB": false
+      }
+    },
+    {
+      "id": "L2-20",
+      "name": "F1 面板按 2 不能选择禁用的 B，保持 panel 并朗读原因",
+      "pass": true,
+      "detail": {
+        "phase": "panel",
+        "chosen": {},
+        "announcer": "F6 侧门连廊 → F3 侧门坡道 将在二期开放，本期请选 A 走正门路线"
+      }
+    },
+    {
+      "id": "L2-21",
+      "name": "F1 面板点击禁用的 B 无效（仍 panel，未选择）",
+      "pass": true,
+      "detail": {
+        "phase": "panel",
+        "chosen": {}
+      }
+    },
+    {
+      "id": "L2-22",
+      "name": "Esc 关闭 F1 面板回到游玩，已播放 CG 不重播",
+      "pass": true,
+      "detail": {
+        "phase": "playing",
+        "cgPlayed": [
+          "F1"
+        ]
+      }
+    },
+    {
+      "id": "L2-23",
+      "name": "关闭面板后停留在正面 56px 内不会自动反复弹面板",
+      "pass": true,
+      "detail": {
+        "phase": "playing",
+        "prox": {
+          "pointId": "F1",
+          "dist": 0.6737112723156068,
+          "near80": true,
+          "front56": true
+        }
+      }
+    },
+    {
+      "id": "L2-24",
+      "name": "80px 内按 E 可重开面板，CG 不重播",
+      "pass": true,
+      "detail": {
+        "phase": "panel",
+        "cgPlayed": [
+          "F1"
+        ]
+      }
+    },
+    {
+      "id": "L2-25",
+      "name": "重开面板 320ms 内 Enter 被忽略（防误触）",
+      "pass": true,
+      "detail": {
+        "phase": "panel"
+      }
+    },
+    {
+      "id": "L2-26",
+      "name": "F1 选 A 立即入账：行程 14′ / 绕路 350m / 等待 0′ / 求助 0",
+      "pass": true,
+      "detail": {
+        "timeMin": 14,
+        "detourM": 350,
+        "waitMin": 0,
+        "helpCount": 0
+      }
+    },
+    {
+      "id": "L2-27",
+      "name": "F1-A 淡出转场落点 F1_INNER(482,735) 附近、目标切到 F2",
+      "pass": true,
+      "detail": {
+        "player": {
+          "x": 482,
+          "y": 735
+        },
+        "active": "F2"
+      }
+    },
+    {
+      "id": "L2-28",
+      "name": "F1-A 后目标行「前往主校道围挡」、指引提到主校道",
+      "pass": true,
+      "detail": {
+        "goal": "前往主校道围挡",
+        "mission": "沿橙黄虚线和箭头走上主校道，前往被施工围挡占去的人行道。靠近围挡会自动弹出选项；处理后继续前往教学楼主入口。"
+      }
+    },
+    {
+      "id": "L2-29",
+      "name": "沿引导路径真实键盘走到 F2 可自动触发（CG）",
+      "pass": true,
+      "detail": {
+        "phase": "cg",
+        "player": {
+          "x": 1013.3057645780762,
+          "y": 807.1442315402307
+        },
+        "prox": {
+          "pointId": "F2",
+          "dist": 1.8807893431962088,
+          "near80": true,
+          "front56": true
+        },
+        "trace": [
+          {
+            "wpIndex": 0,
+            "reached": true,
+            "ms": 3215,
+            "player": {
+              "x": 838.3127645780761,
+              "y": 807.1442315402307
+            },
+            "prox": {
+              "pointId": "F2",
+              "dist": 174.69709240834814,
+              "near80": false,
+              "front56": false
+            }
+          },
+          {
+            "wpIndex": 1,
+            "reached": false,
+            "interrupted": "cg",
+            "player": {
+              "x": 1013.3057645780762,
+              "y": 807.1442315402307
+            },
+            "prox": {
+              "pointId": "F2",
+              "dist": 1.8807893431962088,
+              "near80": true,
+              "front56": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "L2-30",
+      "name": "F2 占位 CG 标注/标题/两行文字正确，不请求图片",
+      "pass": true,
+      "detail": {
+        "aria": "主校道施工围挡（占位 CG）",
+        "placeholderHidden": false,
+        "badge": "占位 CG · 文字占位",
+        "title": "主校道施工围挡",
+        "line1": "“主校道被施工围挡拦腰截断，围挡上还挂着直行箭头。”",
+        "line2": "“要么绕到下一个路口走斑马线，要么请施工人员带过。”",
+        "imgSrcAttr": null,
+        "pauseBadgeHidden": true,
+        "counters": {
+          "timeMin": 14,
+          "detourM": 350,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "player": {
+          "x": 1013.3057645780762,
+          "y": 807.1442315402307
+        }
+      }
+    },
+    {
+      "id": "L2-31",
+      "name": "占位 CG 自动播放时长 4–6s 后自动打开面板",
+      "pass": true,
+      "detail": "5203ms"
+    },
+    {
+      "id": "L2-32",
+      "name": "CG 播放中玩家位置/计数器冻结、暂停标识可见",
+      "pass": false,
+      "detail": {
+        "player": {
+          "x": 1013.3057645780762,
+          "y": 807.1442315402307
+        },
+        "counters": {
+          "timeMin": 14,
+          "detourM": 350,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "pauseHidden": true
+      }
+    },
+    {
+      "id": "L2-33",
+      "name": "F2 面板 A/B 均可用（B 未被禁用）且默认焦点 A",
+      "pass": true,
+      "detail": {
+        "title": "F2 · 主校道施工围挡",
+        "aText": "A\n绕到下一个路口斑马线\n绕到下一个路口走斑马线，围挡保持原样，不求助\n行程 +5′\n绕路 +300m\n等待 0′\n求助 0",
+        "bText": "B\n请施工人员带过\n请施工人员带你绕过围挡，围挡保持原样\n行程 +5′\n绕路 +0m\n等待 5′\n求助 +1",
+        "aDisabled": false,
+        "bDisabled": false,
+        "aChecked": "true",
+        "bChecked": "false",
+        "focusA": true,
+        "announcer": "F2 主校道施工围挡。A 绕到下一个路口斑马线：行程加 5 分钟，绕路 300 米。B 请施工人员带过：行程加 5 分钟，等待 5 分钟，求助 1 次。"
+      }
+    },
+    {
+      "id": "L2-34",
+      "name": "F2 面板代价：A +5′/+300m/0′/0；B +5′/0m/5′/+1",
+      "pass": true,
+      "detail": {
+        "a": "A | 绕到下一个路口斑马线 | 绕到下一个路口走斑马线，围挡保持原样，不求助 | 行程 +5′ | 绕路 +300m | 等待 0′ | 求助 0",
+        "b": "B | 请施工人员带过 | 请施工人员带你绕过围挡，围挡保持原样 | 行程 +5′ | 绕路 +0m | 等待 5′ | 求助 +1"
+      }
+    },
+    {
+      "id": "L2-35",
+      "name": "F2 面板 ↓ 切到 B（焦点与选中态同步）",
+      "pass": true,
+      "detail": {
+        "a": "false",
+        "b": "true",
+        "focusB": true
+      }
+    },
+    {
+      "id": "L2-36",
+      "name": "F2 面板 ↑ 回到 A",
+      "pass": true,
+      "detail": {
+        "a": "true",
+        "focusA": true
+      }
+    },
+    {
+      "id": "L2-37",
+      "name": "F2 未处理时门控绕行段不可进入（无法到达 812,790）",
+      "pass": false,
+      "detail": {
+        "bestDist": "6.5",
+        "bestPos": {
+          "x": 812.8162368197958,
+          "y": 796.461008075219
+        },
+        "final": {
+          "x": 808.0338679993974,
+          "y": 794.0916852321747
+        }
+      }
+    },
+    {
+      "id": "L2-38",
+      "name": "关闭面板后可走回 F2 锚点 80px 内",
+      "pass": true,
+      "detail": {
+        "player": {
+          "x": 1037.7546859836661,
+          "y": 808.3273114001689
+        },
+        "prox": {
+          "pointId": "F2",
+          "dist": 24.76382418170223,
+          "near80": true,
+          "front56": true
+        }
+      }
+    },
+    {
+      "id": "L2-39",
+      "name": "F2 关闭后按 E 重开面板且 CG 不重播",
+      "pass": true,
+      "detail": {
+        "phase": "panel",
+        "cgPlayed": [
+          "F1",
+          "F2"
+        ]
+      }
+    },
+    {
+      "id": "L2-40",
+      "name": "F2 选 A 立即入账：19′/650m/0′/0；目标切到 F4",
+      "pass": true,
+      "detail": {
+        "counters": {
+          "timeMin": 19,
+          "detourM": 650,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "active": "F4"
+      }
+    },
+    {
+      "id": "L2-41",
+      "name": "F2-A 后路线步骤条：F1/F2 已完成，F4 当前，后续 F5 → 教室门口",
+      "pass": true,
+      "detail": "✓ F1 校门 → ✓ F2 施工围挡 → ● F4 主入口坡道 → F5 教学楼电梯 → 教室门口"
+    },
+    {
+      "id": "L2-42",
+      "name": "F2 选 A 后门控打开：真实键盘可进入绕行段 (812,812) 并沿引导走到 F4",
+      "pass": true,
+      "detail": {
+        "gateReached": true,
+        "interrupted": "cg",
+        "player": {
+          "x": 1465.859148603707,
+          "y": 591.5999186284705
+        },
+        "trace": [
+          {
+            "wpIndex": 0,
+            "reached": true,
+            "ms": 1620,
+            "player": {
+              "x": 818.7373503617467,
+              "y": 813.4930108271252
+            },
+            "prox": {
+              "pointId": "F4",
+              "dist": 679.477247961245,
+              "near80": false,
+              "front56": false
+            }
+          },
+          {
+            "wpIndex": 1,
+            "reached": true,
+            "ms": 410,
+            "player": {
+              "x": 812.3119008461241,
+              "y": 775.3181264430248
+            },
+            "prox": {
+              "pointId": "F4",
+              "dist": 673.8299864113725,
+              "near80": false,
+              "front56": false
+            }
+          },
+          {
+            "wpIndex": 2,
+            "reached": true,
+            "ms": 2709,
+            "player": {
+              "x": 1122.682655171451,
+              "y": 625.0969195400415
+            },
+            "prox": {
+              "pointId": "F4",
+              "dist": 338.5822286388428,
+              "near80": false,
+              "front56": false
+            }
+          },
+          {
+            "wpIndex": 3,
+            "reached": true,
+            "ms": 1522,
+            "player": {
+              "x": 1322.473714401806,
+              "y": 642.9296491731428
+            },
+            "prox": {
+              "pointId": "F4",
+              "dist": 147.92028804128503,
+              "near80": false,
+              "front56": false
+            }
+          },
+          {
+            "wpIndex": 4,
+            "reached": true,
+            "ms": 1088,
+            "player": {
+              "x": 1448.966969770883,
+              "y": 604.7089001096552
+            },
+            "prox": {
+              "pointId": "F4",
+              "dist": 21.229334395864456,
+              "near80": true,
+              "front56": false
+            }
+          },
+          {
+            "wpIndex": 5,
+            "reached": false,
+            "interrupted": "cg",
+            "player": {
+              "x": 1465.859148603707,
+              "y": 591.5999186284705
+            },
+            "prox": {
+              "pointId": "F4",
+              "dist": 8.854773188129963,
+              "near80": true,
+              "front56": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "L2-43",
+      "name": "F4 占位 CG 标注/标题/文字正确，不请求图片",
+      "pass": true,
+      "detail": {
+        "aria": "教学楼主入口坡道门被锁（占位 CG）",
+        "placeholderHidden": false,
+        "badge": "占位 CG · 文字占位",
+        "title": "教学楼主入口坡道门被锁",
+        "line1": "“坡道明明修到了门口，尽头的双扇门却挂着铁链和大锁。”",
+        "line2": "“等楼管开侧面临时通道，或者换去侧门电梯厅。”",
+        "imgSrcAttr": null,
+        "counters": {
+          "timeMin": 19,
+          "detourM": 650,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "player": {
+          "x": 1465.859148603707,
+          "y": 591.5999186284705
+        }
+      }
+    },
+    {
+      "id": "L2-44",
+      "name": "F4 占位 CG 可用 Enter 跳过并打开面板",
+      "pass": true,
+      "detail": "9ms"
+    },
+    {
+      "id": "L2-45",
+      "name": "F4 面板代价：A 等待 10′/求助 +1（权重 12）；B +8′/+400m（权重 16）",
+      "pass": true,
+      "detail": {
+        "a": "A | 等楼管开侧面临时通道 | 等楼管打开侧面临时通道，坡道门仍锁着 | 行程 +10′ | 绕路 +0m | 等待 10′ | 求助 +1",
+        "b": "B | 换去侧门电梯厅入口 | 换去侧门电梯厅入口，直接到 F5，不经过也不补算 F6、F3 | 行程 +8′ | 绕路 +400m | 等待 0′ | 求助 0"
+      }
+    },
+    {
+      "id": "L2-46",
+      "name": "F4 面板默认焦点 A",
+      "pass": true,
+      "detail": {
+        "title": "F4 · 教学楼主入口坡道门被锁",
+        "aText": "A\n等楼管开侧面临时通道\n等楼管打开侧面临时通道，坡道门仍锁着\n行程 +10′\n绕路 +0m\n等待 10′\n求助 +1",
+        "bText": "B\n换去侧门电梯厅入口\n换去侧门电梯厅入口，直接到 F5，不经过也不补算 F6、F3\n行程 +8′\n绕路 +400m\n等待 0′\n求助 0",
+        "aDisabled": false,
+        "bDisabled": false,
+        "aChecked": "true",
+        "focusA": true,
+        "announcer": "F4 教学楼主入口坡道门被锁。A 等楼管开侧面临时通道：行程加 10 分钟，等待 10 分钟，求助 1 次。B 换去侧门电梯厅入口：行程加 8 分钟，绕路 400 米。"
+      }
+    },
+    {
+      "id": "L2-47",
+      "name": "F4-A 选择后进入等待跳切卡「等待 10 分钟」，期间计数器仍为 19′/650m/0′/0",
+      "pass": true,
+      "detail": {
+        "title": "等待 10 分钟",
+        "sub": "行程 +10 分钟 / 求助 +1 · 等楼管开侧面临时通道",
+        "kicker": "时间跳切 · 不用真的等",
+        "foot": "约 1.5 秒后自动继续 · 期间计数器暂停",
+        "pauseHidden": false,
+        "counters": {
+          "timeMin": 19,
+          "detourM": 650,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "phase": "wait"
+      }
+    },
+    {
+      "id": "L2-48",
+      "name": "F4-A 入账后：29′/650m/10′/1，落点 (1595,518)，目标 F5",
+      "pass": true,
+      "detail": {
+        "counters": {
+          "timeMin": 29,
+          "detourM": 650,
+          "waitMin": 10,
+          "helpCount": 1
+        },
+        "player": {
+          "x": 1595,
+          "y": 518
+        },
+        "active": "F5"
+      }
+    },
+    {
+      "id": "L2-49",
+      "name": "沿引导路径走到 F5 可自动触发（CG）",
+      "pass": true,
+      "detail": {
+        "phase": "cg",
+        "player": {
+          "x": 1852.498150373715,
+          "y": 495.19933035195726
+        },
+        "prox": {
+          "pointId": "F5",
+          "dist": 12.06296214429856,
+          "near80": true,
+          "front56": true
+        },
+        "trace": [
+          {
+            "wpIndex": 0,
+            "reached": false,
+            "interrupted": "cg",
+            "player": {
+              "x": 1852.498150373715,
+              "y": 495.19933035195726
+            },
+            "prox": {
+              "pointId": "F5",
+              "dist": 12.06296214429856,
+              "near80": true,
+              "front56": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "L2-50",
+      "name": "F5 占位 CG 标注/标题/文字正确，不请求图片，计数器暂停在 29′/650m/10′/1",
+      "pass": false,
+      "detail": {
+        "aria": "教学楼电梯停运（占位 CG）",
+        "placeholderHidden": false,
+        "badge": "占位 CG · 文字占位",
+        "title": "教学楼电梯停运",
+        "note": "正式画面待美术出图；当前为简化文字占位，流程与计时与正式 CG 一致。",
+        "line1": "“教学楼电梯拉着维护带，琥珀灯亮着，轿厢门紧闭。”",
+        "line2": "“等工作人员启动备用电梯，或换到另一侧货梯。”",
+        "imgSrcAttr": null,
+        "counters": {
+          "timeMin": 29,
+          "detourM": 650,
+          "waitMin": 10,
+          "helpCount": 1
+        },
+        "pauseHidden": true,
+        "focusId": "wcg-skip"
+      }
+    },
+    {
+      "id": "L2-51",
+      "name": "F5 占位 CG 可用 Esc 跳过并打开面板",
+      "pass": true,
+      "detail": "4ms"
+    },
+    {
+      "id": "L2-52",
+      "name": "F5 面板代价：A 等待 18′/求助 +1（权重 20）；B +10′/+400m（权重 18）",
+      "pass": true,
+      "detail": {
+        "a": "A | 等工作人员启动备用电梯 | 等工作人员来启动备用电梯，送你到教室所在楼层 | 行程 +18′ | 绕路 +0m | 等待 18′ | 求助 +1",
+        "b": "B | 换到另一侧货梯 | 沿指引走到另一侧的货梯，不求助 | 行程 +10′ | 绕路 +400m | 等待 0′ | 求助 0"
+      }
+    },
+    {
+      "id": "L2-53",
+      "name": "F5-A 选择后等待跳切卡「等待 18 分钟」，选择瞬间计数器仍停在 29′/650m/10′/1",
+      "pass": true,
+      "detail": {
+        "title": "等待 18 分钟",
+        "counters": {
+          "timeMin": 29,
+          "detourM": 650,
+          "waitMin": 10,
+          "helpCount": 1
+        },
+        "pauseHidden": false,
+        "phase": "wait"
+      }
+    },
+    {
+      "id": "L2-54",
+      "name": "等待卡自动停留 1.2–1.8s 后自动继续（无需按键）",
+      "pass": true,
+      "detail": "1527ms"
+    },
+    {
+      "id": "L2-55",
+      "name": "到达页四项计数器闭合：47′ / 650m / 28′ / 2 次",
+      "pass": true,
+      "detail": {
+        "timeMin": 47,
+        "detourM": 650,
+        "waitMin": 28,
+        "helpCount": 2
+      }
+    },
+    {
+      "id": "L2-56",
+      "name": "权重前 2：F5=20、F1=13（topFrictionIds=[F5,F1]）",
+      "pass": true,
+      "detail": {
+        "weights": {
+          "F5": 20,
+          "F1": 13,
+          "F4": 12,
+          "F2": 11
+        },
+        "top": [
+          "F5",
+          "F1"
+        ]
+      }
+    },
+    {
+      "id": "L2-57",
+      "name": "视觉状态不伪装：gate narrow / roadwork blocked / rampDoor locked / elevator out_of_service",
+      "pass": true,
+      "detail": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "blocked",
+        "bikesMovedBy": null
+      }
+    },
+    {
+      "id": "L2-58",
+      "name": "到达页文案与需求 8.5 一致（kicker/标题/正文/提示/按钮）",
+      "pass": true,
+      "detail": {
+        "visible": true,
+        "title": "教学楼教室门口",
+        "kicker": "抵达目的地",
+        "text": "电梯把你送到教室所在楼层。从校门到教室门口，这一趟走完了。",
+        "hint": "接下来看看这一趟多花了多少时间、卡在了哪里。",
+        "route": "本次路线：F1 校门 → F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯 → 教室门口",
+        "stats": "行程 47 分钟 · 绕路 650 米 · 等待 28 分钟 · 求助 2 次",
+        "button": "查看本趟结算",
+        "focusId": "warrive-next",
+        "innerText": "✓\n抵达目的地\n教学楼教室门口\n\n电梯把你送到教室所在楼层。从校门到教室门口，这一趟走完了。\n\n本次路线：F1 校门 → F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯 → 教室门口\n\n行程 47 分钟 · 绕路 650 米 · 等待 28 分钟 · 求助 2 次\n\n接下来看看这一趟多花了多少时间、卡在了哪里。\n\n查看本趟结算",
+        "announcer": "已到达目的地：教学楼教室门口。本次路线：F1 校门、F2 施工围挡、F4 主入口坡道、F5 教学楼电梯。按 Enter 或空格查看本趟结算。"
+      }
+    },
+    {
+      "id": "L2-59",
+      "name": "到达页路线行：F1 校门 → F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯 → 教室门口",
+      "pass": true,
+      "detail": "本次路线：F1 校门 → F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯 → 教室门口"
+    },
+    {
+      "id": "L2-60",
+      "name": "到达页计数行：行程 47 分钟 · 绕路 650 米 · 等待 28 分钟 · 求助 2 次",
+      "pass": true,
+      "detail": "行程 47 分钟 · 绕路 650 米 · 等待 28 分钟 · 求助 2 次"
+    },
+    {
+      "id": "L2-61",
+      "name": "到达页焦点在「查看本趟结算」按钮",
+      "pass": true,
+      "detail": "warrive-next"
+    },
+    {
+      "id": "L2-62",
+      "name": "结算页 kicker/标题/导语：任务完成 · 这一趟走完了 / 这一趟，你用了 47 分钟 / 多花了 39 分钟",
+      "pass": true,
+      "detail": {
+        "kicker": "任务完成 · 这一趟走完了",
+        "title": "这一趟，你用了 47 分钟",
+        "lead": "如果一路无障碍，这段路只要 8 分钟；这一趟，你多花了 39 分钟。"
+      }
+    },
+    {
+      "id": "L2-63",
+      "name": "结算四张计数卡：47 分钟 / 650 米 / 28 分钟 / 2 次",
+      "pass": true,
+      "detail": [
+        {
+          "label": "行程时间",
+          "value": "47 分钟"
+        },
+        {
+          "label": "绕路里程",
+          "value": "650 米"
+        },
+        {
+          "label": "等待时间",
+          "value": "28 分钟"
+        },
+        {
+          "label": "求助次数",
+          "value": "2 次"
+        }
+      ]
+    },
+    {
+      "id": "L2-64",
+      "name": "「这一路，卡在哪」故事顺序为 F1 → F2 → F4 → F5",
+      "pass": true,
+      "detail": [
+        "F1",
+        "F2",
+        "F4",
+        "F5"
+      ]
+    },
+    {
+      "id": "L2-65",
+      "name": "四条故事文案与需求 8.6 逐字一致",
+      "pass": true,
+      "detail": [
+        {
+          "code": "F1",
+          "name": "校门入口闸机与石墩",
+          "text": "校门入口被石墩和窄闸机挡住：绕到正门侧的无障碍坡道，多走 350 米、多花 6 分钟。"
+        },
+        {
+          "code": "F2",
+          "name": "主校道施工围挡",
+          "text": "主校道施工围挡占去人行道和坡口：绕到下一个路口走斑马线，多走 300 米、多花 5 分钟。"
+        },
+        {
+          "code": "F4",
+          "name": "教学楼主入口坡道门被锁",
+          "text": "教学楼主入口的坡道门锁着：等楼管打开侧面临时通道，等 10 分钟、求助 1 次；坡道门仍锁着。"
+        },
+        {
+          "code": "F5",
+          "name": "教学楼电梯停运",
+          "text": "教学楼电梯停运：等工作人员启动备用电梯，等 18 分钟、求助 1 次。"
+        }
+      ]
+    },
+    {
+      "id": "L2-66",
+      "name": "结算小节/收束句/备注/页脚/按钮与需求 8.6 一致",
+      "pass": true,
+      "detail": {
+        "subhead": "这一路，卡在哪",
+        "quote": "不是轮椅走得慢，是校门、围挡、坡道门和停运的电梯，把同一段路拉长了 39 分钟。\n对轮椅使用者来说，这不是偶然，而是每天上学都要面对的一段路。",
+        "note": "教学楼之后的路，这里还没做到。",
+        "footer": "这一段走完了 · 谢谢你走这一段",
+        "button": "完成 · 返回标题"
+      }
+    },
+    {
+      "id": "L2-67",
+      "name": "结算页不出现权重/排名/公式/内部数值",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "id": "L2-68",
+      "name": "结算页焦点在「完成 · 返回标题」",
+      "pass": true,
+      "detail": "wsettle-end-btn"
+    },
+    {
+      "id": "L2-69",
+      "name": "结算页 Enter 后返回 `/`（第一关开场页）",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5173/",
+        "title": "从家到地铁站",
+        "docTitle": "一平方米 · 第一关：家 → 地铁站",
+        "debug": {
+          "phase": "briefing",
+          "counters": {
+            "timeMin": 9,
+            "detourM": 0,
+            "waitMin": 0,
+            "helpCount": 0
+          },
+          "extraMin": 0,
+          "activePoint": "F1",
+          "route": null,
+          "f1Choice": null,
+          "f1Resolved": false,
+          "f1AutoOpened": false,
+          "pointPhase": {
+            "F1": "pending",
+            "F2": "pending",
+            "F3": "pending",
+            "F4": "pending",
+            "F5": "pending",
+            "F6": "pending"
+          },
+          "chosen": {},
+          "f4SwitchedToB": false,
+          "f3Skipped": false,
+          "extraClicks": 0,
+          "weights": {},
+          "topFrictionIds": [],
+          "visual": {
+            "curbState": "missing",
+            "bikesState": "blocked",
+            "bikesMovedBy": null,
+            "aElevatorState": "out_of_service",
+            "platformLiftState": "out_of_service",
+            "bridgeState": "stairs_only"
+          },
+          "cgPlayed": [],
+          "player": {
+            "x": 1035,
+            "y": 487
+          },
+          "prox": {
+            "pointId": null,
+            "dist": null,
+            "near80": false,
+            "front56": false
+          },
+          "goal": "准备出发 · 去地铁站台"
+        }
+      }
+    },
+    {
+      "id": "L2-70",
+      "name": "第二关全流程控制台 0 报错 / 0 页面异常 / 0 请求失败 / 0 HTTP>=400",
+      "pass": true,
+      "detail": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": []
+      }
+    }
+  ],
+  "steps": [
+    "2026-12-25T06:21:52.816Z briefing",
+    "2026-12-25T06:21:53.599Z walk to F1 (real keyboard toward anchor)",
+    "2026-12-25T06:21:54.639Z F1 panel inspect + disabled B keyboard tests",
+    "2026-12-25T06:21:57.101Z walk F1_INNER -> F2 along guide",
+    "2026-12-25T06:22:07.117Z F2 panel + gated detour test",
+    "2026-12-25T06:22:13.140Z walk F2 -> F4 along guide (through opened gate)",
+    "2026-12-25T06:22:22.491Z walk F4 lobby -> F5 along guide"
+  ],
+  "evidence": [
+    "l2-00-briefing.png",
+    "l2-01-f1-spawn.png",
+    "l2-02-f1-cg.png",
+    "l2-03-f1-panel.png",
+    "l2-04-f2-route.png",
+    "l2-05-f2-cg.png",
+    "l2-06-f2-panel.png",
+    "l2-07-f2-gate-closed-blocked.png",
+    "l2-08-f4-route.png",
+    "l2-09-f4-cg.png",
+    "l2-10-f4-panel.png",
+    "l2-11-f4-wait.png",
+    "l2-12-f5-lobby-route.png",
+    "l2-13-f5-cg.png",
+    "l2-14-f5-panel.png",
+    "l2-15-f5-wait.png",
+    "l2-16-arrival.png",
+    "l2-17-settlement.png",
+    "l2-18-return-title.png"
+  ],
+  "raw": {
+    "docTitle": "一平方米 · 第一关：家 → 地铁站",
+    "briefingText": "《一平方米》第二关\n从校门到教学楼\n\n你坐轮椅，独自去教学楼上课。这段路从校门开始，到教学楼教室门口结束。\n\n你的任务\n跟着橙黄虚线、头顶方向箭头和左上角「任务指引」，走到沿途的摩擦点。\n每个摩擦点有 A / B 两个办法：靠近会自动弹出面板，也可以按 E / 空格打开。\n一路处理完 4 个摩擦点，最后到达教室门口，本段就完成了。\n这一路会怎么走\nF1 校门入口：先决定怎么进校。A 正门路线：F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯；\nB 侧门路线：F6 侧门连廊 → F3 侧门坡道 → F5 教学楼电梯（本期先开放 A 正门路线，B 侧门路线将在二期开放）。\n处理完 F5 教学楼电梯后，你就到达教室门口，会看到「到达目的地」并查看本趟结算。\n没有失败、没有倒计时。每个选择只会改变四件事：行程时间、绕路里程、等待时间、求助次数。\nWASD / 方向键 移动\nE / 空格 交互\n↑ / ↓ + Enter 选择\nEsc 关闭面板\n开始出发 · 去教学楼",
+    "afterStart": {
+      "phase": "playing",
+      "counters": {
+        "timeMin": 8,
+        "detourM": 0,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "extraMin": 0,
+      "activePoint": "F1",
+      "route": null,
+      "f1Choice": null,
+      "f1Resolved": false,
+      "f1AutoOpened": false,
+      "pointPhase": {
+        "F1": "pending",
+        "F2": "pending",
+        "F4": "pending",
+        "F5": "pending"
+      },
+      "chosen": {},
+      "f4SwitchedToSide": false,
+      "f3Skipped": false,
+      "extraClicks": 0,
+      "weights": {},
+      "topFrictionIds": [],
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "blocked",
+        "bikesMovedBy": null
+      },
+      "cgPlayed": [],
+      "player": {
+        "x": 295,
+        "y": 825
+      },
+      "prox": {
+        "pointId": "F1",
+        "dist": 48.84669896727925,
+        "near80": true,
+        "front56": false
+      },
+      "goal": "查看闸机"
+    },
+    "spawnPrompt": "E\n/\n空格\n：查看闸机",
+    "f1Approach": {
+      "interrupted": "cg",
+      "state": {
+        "phase": "cg",
+        "counters": {
+          "timeMin": 8,
+          "detourM": 0,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "extraMin": 0,
+        "activePoint": "F1",
+        "route": null,
+        "f1Choice": null,
+        "f1Resolved": false,
+        "f1AutoOpened": true,
+        "pointPhase": {
+          "F1": "pending",
+          "F2": "pending",
+          "F4": "pending",
+          "F5": "pending"
+        },
+        "chosen": {},
+        "f4SwitchedToSide": false,
+        "f3Skipped": false,
+        "extraClicks": 0,
+        "weights": {},
+        "topFrictionIds": [],
+        "visual": {
+          "gateState": "narrow",
+          "roadworkState": "blocked",
+          "rampDoorState": "locked",
+          "elevatorState": "out_of_service",
+          "corridorState": "stairs_only",
+          "bikesState": "blocked",
+          "bikesMovedBy": null
+        },
+        "cgPlayed": [
+          "F1"
+        ],
+        "player": {
+          "x": 339.537646176747,
+          "y": 805.5099838568287
+        },
+        "prox": {
+          "pointId": "F1",
+          "dist": 0.6737112723156068,
+          "near80": true,
+          "front56": true
+        },
+        "goal": "查看闸机"
+      },
+      "trace": [
+        {
+          "wpIndex": 0,
+          "reached": true,
+          "ms": 416,
+          "player": {
+            "x": 337.48422435452477,
+            "y": 805.5099838568287
+          },
+          "prox": {
+            "pointId": "F1",
+            "dist": 2.563053436613203,
+            "near80": true,
+            "front56": false
+          }
+        }
+      ]
+    },
+    "f1Cg": {
+      "cls": "wcg is-placeholder",
+      "aria": "校门入口闸机与石墩（占位 CG）",
+      "placeholderHidden": false,
+      "badge": "占位 CG · 文字占位",
+      "title": "校门入口闸机与石墩",
+      "note": "正式画面待美术出图；当前为简化文字占位，流程与计时与正式 CG 一致。",
+      "line1": "“校门入口，石墩错落挡在闸机前，通道窄得轮椅过不去。”",
+      "line2": "“门柱上的无障碍牌，还指着这个被石墩堵住的口。”",
+      "imgSrcAttr": null,
+      "imgHiddenByRule": "none",
+      "pauseBadgeHidden": true,
+      "focusId": "wcg-skip",
+      "mission": "正在观看「校门入口闸机与石墩」的现场 CG：看完或跳过后再打开处理面板。可点击或按空格 / Esc 跳过；期间计数器暂停。"
+    },
+    "f1CgSkipMs": 14,
+    "f1Panel": {
+      "title": "F1 · 校门入口闸机与石墩",
+      "sub": "石墩挡道 · 闸机通道太窄",
+      "lead": "石墩挡道、闸机通道太窄。你可以：",
+      "aText": "A\n绕到正门侧无障碍坡道\n沿正门侧的无障碍坡道进校，不求助\n行程 +6′\n绕路 +350m\n等待 0′\n求助 0",
+      "bText": "B\n请保安开侧门\n请保安打开侧门，走侧门路线（F6 侧门连廊 → F3 侧门坡道 将在二期开放，本期请选 A 走正门路线）\n行程 +4′\n绕路 +0m\n等待 4′\n求助 +1",
+      "aDisabled": false,
+      "bDisabled": true,
+      "aAriaDisabled": "false",
+      "bAriaDisabled": "true",
+      "aChecked": "true",
+      "bChecked": "false",
+      "bAriaChecked": "false",
+      "aClass": "wopt is-selected",
+      "bClass": "wopt is-unavailable",
+      "aFocus": true,
+      "bFocus": false,
+      "bOpacity": "0.6",
+      "bCursor": "not-allowed",
+      "bHeight": 114.421875,
+      "aHeight": 95.546875,
+      "announcer": "F1 校门入口闸机与石墩。A 绕到正门侧无障碍坡道：行程加 6 分钟，绕路 350 米。B 请保安开侧门：暂未开放（F6 侧门连廊 → F3 侧门坡道 将在二期开放，本期请选 A 走正门路线）。",
+      "mission": "请选择处理「校门入口闸机与石墩」的方式：A 绕到正门侧无障碍坡道（绕路 350 米、多花 6 分钟）；B 请保安开侧门（等待 4 分钟、求助 +1）。选 A 走正门路线（F2 主校道围挡 → F4 主入口坡道 → F5 教学楼电梯）；B 侧门路线（F6 侧门连廊 → F3 侧门坡道 → F5 教学楼电梯）将在二期开放。",
+      "goal": "查看闸机"
+    },
+    "afterF1A": {
+      "phase": "transition",
+      "counters": {
+        "timeMin": 14,
+        "detourM": 350,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "extraMin": 6,
+      "activePoint": "F2",
+      "route": "A",
+      "f1Choice": "A",
+      "f1Resolved": false,
+      "f1AutoOpened": true,
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "pending",
+        "F4": "pending",
+        "F5": "pending"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "A",
+          "title": "绕到正门侧无障碍坡道",
+          "resolvedBy": "detour_ramp",
+          "weight": 13,
+          "extraMin": 6,
+          "waitMin": 0,
+          "detourM": 350,
+          "help": 0,
+          "extraClicks": 0
+        }
+      },
+      "f4SwitchedToSide": false,
+      "f3Skipped": false,
+      "extraClicks": 0,
+      "weights": {
+        "F1": 13
+      },
+      "topFrictionIds": [
+        "F1"
+      ],
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "blocked",
+        "bikesMovedBy": null
+      },
+      "cgPlayed": [
+        "F1"
+      ],
+      "player": {
+        "x": 339.537646176747,
+        "y": 805.5099838568287
+      },
+      "prox": {
+        "pointId": "F1",
+        "dist": 0.6737112723156068,
+        "near80": true,
+        "front56": true
+      },
+      "goal": "前往主校道围挡"
+    },
+    "f1Landing": {
+      "phase": "playing",
+      "counters": {
+        "timeMin": 14,
+        "detourM": 350,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "extraMin": 6,
+      "activePoint": "F2",
+      "route": "A",
+      "f1Choice": "A",
+      "f1Resolved": true,
+      "f1AutoOpened": true,
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "pending",
+        "F4": "pending",
+        "F5": "pending"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "A",
+          "title": "绕到正门侧无障碍坡道",
+          "resolvedBy": "detour_ramp",
+          "weight": 13,
+          "extraMin": 6,
+          "waitMin": 0,
+          "detourM": 350,
+          "help": 0,
+          "extraClicks": 0
+        }
+      },
+      "f4SwitchedToSide": false,
+      "f3Skipped": false,
+      "extraClicks": 0,
+      "weights": {
+        "F1": 13
+      },
+      "topFrictionIds": [
+        "F1"
+      ],
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "blocked",
+        "bikesMovedBy": null
+      },
+      "cgPlayed": [
+        "F1"
+      ],
+      "player": {
+        "x": 482,
+        "y": 735
+      },
+      "prox": {
+        "pointId": null,
+        "dist": null,
+        "near80": false,
+        "front56": false
+      },
+      "goal": "前往主校道围挡"
+    },
+    "routeAfterF1": "✓ F1 校门\n→\n● F2 施工围挡\n→\nF4 主入口坡道\n→\nF5 教学楼电梯\n→\n教室门口",
+    "f2Approach": {
+      "interrupted": "cg",
+      "state": {
+        "phase": "cg",
+        "counters": {
+          "timeMin": 14,
+          "detourM": 350,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "extraMin": 6,
+        "activePoint": "F2",
+        "route": "A",
+        "f1Choice": "A",
+        "f1Resolved": true,
+        "f1AutoOpened": true,
+        "pointPhase": {
+          "F1": "resolved",
+          "F2": "pending",
+          "F4": "pending",
+          "F5": "pending"
+        },
+        "chosen": {
+          "F1": {
+            "choice": "A",
+            "title": "绕到正门侧无障碍坡道",
+            "resolvedBy": "detour_ramp",
+            "weight": 13,
+            "extraMin": 6,
+            "waitMin": 0,
+            "detourM": 350,
+            "help": 0,
+            "extraClicks": 0
+          }
+        },
+        "f4SwitchedToSide": false,
+        "f3Skipped": false,
+        "extraClicks": 0,
+        "weights": {
+          "F1": 13
+        },
+        "topFrictionIds": [
+          "F1"
+        ],
+        "visual": {
+          "gateState": "narrow",
+          "roadworkState": "blocked",
+          "rampDoorState": "locked",
+          "elevatorState": "out_of_service",
+          "corridorState": "stairs_only",
+          "bikesState": "blocked",
+          "bikesMovedBy": null
+        },
+        "cgPlayed": [
+          "F1",
+          "F2"
+        ],
+        "player": {
+          "x": 1013.3057645780762,
+          "y": 807.1442315402307
+        },
+        "prox": {
+          "pointId": "F2",
+          "dist": 1.8807893431962088,
+          "near80": true,
+          "front56": true
+        },
+        "goal": "查看围挡"
+      },
+      "trace": [
+        {
+          "wpIndex": 0,
+          "reached": true,
+          "ms": 3215,
+          "player": {
+            "x": 838.3127645780761,
+            "y": 807.1442315402307
+          },
+          "prox": {
+            "pointId": "F2",
+            "dist": 174.69709240834814,
+            "near80": false,
+            "front56": false
+          }
+        },
+        {
+          "wpIndex": 1,
+          "reached": false,
+          "interrupted": "cg",
+          "player": {
+            "x": 1013.3057645780762,
+            "y": 807.1442315402307
+          },
+          "prox": {
+            "pointId": "F2",
+            "dist": 1.8807893431962088,
+            "near80": true,
+            "front56": true
+          }
+        }
+      ]
+    },
+    "f2Cg": {
+      "aria": "主校道施工围挡（占位 CG）",
+      "placeholderHidden": false,
+      "badge": "占位 CG · 文字占位",
+      "title": "主校道施工围挡",
+      "line1": "“主校道被施工围挡拦腰截断，围挡上还挂着直行箭头。”",
+      "line2": "“要么绕到下一个路口走斑马线，要么请施工人员带过。”",
+      "imgSrcAttr": null,
+      "pauseBadgeHidden": true,
+      "counters": {
+        "timeMin": 14,
+        "detourM": 350,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "player": {
+        "x": 1013.3057645780762,
+        "y": 807.1442315402307
+      }
+    },
+    "f2CgAutoMs": 5203,
+    "f2Panel": {
+      "title": "F2 · 主校道施工围挡",
+      "aText": "A\n绕到下一个路口斑马线\n绕到下一个路口走斑马线，围挡保持原样，不求助\n行程 +5′\n绕路 +300m\n等待 0′\n求助 0",
+      "bText": "B\n请施工人员带过\n请施工人员带你绕过围挡，围挡保持原样\n行程 +5′\n绕路 +0m\n等待 5′\n求助 +1",
+      "aDisabled": false,
+      "bDisabled": false,
+      "aChecked": "true",
+      "bChecked": "false",
+      "focusA": true,
+      "announcer": "F2 主校道施工围挡。A 绕到下一个路口斑马线：行程加 5 分钟，绕路 300 米。B 请施工人员带过：行程加 5 分钟，等待 5 分钟，求助 1 次。"
+    },
+    "gateClosedTry": {
+      "final": {
+        "x": 808.0338679993974,
+        "y": 794.0916852321747
+      },
+      "best": 6.512362696751073,
+      "bestPos": {
+        "x": 812.8162368197958,
+        "y": 796.461008075219
+      },
+      "state": {
+        "phase": "playing",
+        "counters": {
+          "timeMin": 14,
+          "detourM": 350,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "extraMin": 6,
+        "activePoint": "F2",
+        "route": "A",
+        "f1Choice": "A",
+        "f1Resolved": true,
+        "f1AutoOpened": true,
+        "pointPhase": {
+          "F1": "resolved",
+          "F2": "pending",
+          "F4": "pending",
+          "F5": "pending"
+        },
+        "chosen": {
+          "F1": {
+            "choice": "A",
+            "title": "绕到正门侧无障碍坡道",
+            "resolvedBy": "detour_ramp",
+            "weight": 13,
+            "extraMin": 6,
+            "waitMin": 0,
+            "detourM": 350,
+            "help": 0,
+            "extraClicks": 0
+          }
+        },
+        "f4SwitchedToSide": false,
+        "f3Skipped": false,
+        "extraClicks": 0,
+        "weights": {
+          "F1": 13
+        },
+        "topFrictionIds": [
+          "F1"
+        ],
+        "visual": {
+          "gateState": "narrow",
+          "roadworkState": "blocked",
+          "rampDoorState": "locked",
+          "elevatorState": "out_of_service",
+          "corridorState": "stairs_only",
+          "bikesState": "blocked",
+          "bikesMovedBy": null
+        },
+        "cgPlayed": [
+          "F1",
+          "F2"
+        ],
+        "player": {
+          "x": 808.0338679993974,
+          "y": 794.0916852321747
+        },
+        "prox": {
+          "pointId": "F2",
+          "dist": 205.50759868312656,
+          "near80": false,
+          "front56": false
+        },
+        "goal": "前往主校道围挡"
+      }
+    },
+    "backToF2": {
+      "interrupted": null,
+      "state": {
+        "phase": "playing",
+        "counters": {
+          "timeMin": 14,
+          "detourM": 350,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "extraMin": 6,
+        "activePoint": "F2",
+        "route": "A",
+        "f1Choice": "A",
+        "f1Resolved": true,
+        "f1AutoOpened": true,
+        "pointPhase": {
+          "F1": "resolved",
+          "F2": "pending",
+          "F4": "pending",
+          "F5": "pending"
+        },
+        "chosen": {
+          "F1": {
+            "choice": "A",
+            "title": "绕到正门侧无障碍坡道",
+            "resolvedBy": "detour_ramp",
+            "weight": 13,
+            "extraMin": 6,
+            "waitMin": 0,
+            "detourM": 350,
+            "help": 0,
+            "extraClicks": 0
+          }
+        },
+        "f4SwitchedToSide": false,
+        "f3Skipped": false,
+        "extraClicks": 0,
+        "weights": {
+          "F1": 13
+        },
+        "topFrictionIds": [
+          "F1"
+        ],
+        "visual": {
+          "gateState": "narrow",
+          "roadworkState": "blocked",
+          "rampDoorState": "locked",
+          "elevatorState": "out_of_service",
+          "corridorState": "stairs_only",
+          "bikesState": "blocked",
+          "bikesMovedBy": null
+        },
+        "cgPlayed": [
+          "F1",
+          "F2"
+        ],
+        "player": {
+          "x": 1037.7546859836661,
+          "y": 808.3273114001689
+        },
+        "prox": {
+          "pointId": "F2",
+          "dist": 24.76382418170223,
+          "near80": true,
+          "front56": true
+        },
+        "goal": "查看围挡"
+      },
+      "trace": [
+        {
+          "wpIndex": 0,
+          "reached": true,
+          "ms": 734,
+          "player": {
+            "x": 894.2350784081821,
+            "y": 811.8420378479268
+          },
+          "prox": {
+            "pointId": "F2",
+            "dist": 118.79892162742772,
+            "near80": false,
+            "front56": false
+          }
+        },
+        {
+          "wpIndex": 1,
+          "reached": true,
+          "ms": 1381,
+          "player": {
+            "x": 1033.9329049589207,
+            "y": 808.8103899164523
+          },
+          "prox": {
+            "pointId": "F2",
+            "dist": 20.933763684607495,
+            "near80": true,
+            "front56": true
+          }
+        },
+        {
+          "wpIndex": 2,
+          "reached": true,
+          "ms": 2,
+          "player": {
+            "x": 1033.9329049589207,
+            "y": 808.8103899164523
+          },
+          "prox": {
+            "pointId": "F2",
+            "dist": 20.933763684607495,
+            "near80": true,
+            "front56": true
+          }
+        }
+      ]
+    },
+    "afterF2A": {
+      "phase": "playing",
+      "counters": {
+        "timeMin": 19,
+        "detourM": 650,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "extraMin": 11,
+      "activePoint": "F4",
+      "route": "A",
+      "f1Choice": "A",
+      "f1Resolved": true,
+      "f1AutoOpened": true,
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "resolved",
+        "F4": "pending",
+        "F5": "pending"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "A",
+          "title": "绕到正门侧无障碍坡道",
+          "resolvedBy": "detour_ramp",
+          "weight": 13,
+          "extraMin": 6,
+          "waitMin": 0,
+          "detourM": 350,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F2": {
+          "choice": "A",
+          "title": "绕到下一个路口斑马线",
+          "resolvedBy": "zebra_crossing",
+          "weight": 11,
+          "extraMin": 5,
+          "waitMin": 0,
+          "detourM": 300,
+          "help": 0,
+          "extraClicks": 0
+        }
+      },
+      "f4SwitchedToSide": false,
+      "f3Skipped": false,
+      "extraClicks": 0,
+      "weights": {
+        "F1": 13,
+        "F2": 11
+      },
+      "topFrictionIds": [
+        "F1",
+        "F2"
+      ],
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "blocked",
+        "bikesMovedBy": null
+      },
+      "cgPlayed": [
+        "F1",
+        "F2"
+      ],
+      "player": {
+        "x": 1037.7546859836661,
+        "y": 808.3273114001689
+      },
+      "prox": {
+        "pointId": "F4",
+        "dist": 476.31612189295817,
+        "near80": false,
+        "front56": false
+      },
+      "goal": "前往教学楼主入口"
+    },
+    "routeAfterF2": "✓ F1 校门\n→\n✓ F2 施工围挡\n→\n● F4 主入口坡道\n→\nF5 教学楼电梯\n→\n教室门口",
+    "f4Approach": {
+      "interrupted": "cg",
+      "state": {
+        "phase": "cg",
+        "counters": {
+          "timeMin": 19,
+          "detourM": 650,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "extraMin": 11,
+        "activePoint": "F4",
+        "route": "A",
+        "f1Choice": "A",
+        "f1Resolved": true,
+        "f1AutoOpened": true,
+        "pointPhase": {
+          "F1": "resolved",
+          "F2": "resolved",
+          "F4": "pending",
+          "F5": "pending"
+        },
+        "chosen": {
+          "F1": {
+            "choice": "A",
+            "title": "绕到正门侧无障碍坡道",
+            "resolvedBy": "detour_ramp",
+            "weight": 13,
+            "extraMin": 6,
+            "waitMin": 0,
+            "detourM": 350,
+            "help": 0,
+            "extraClicks": 0
+          },
+          "F2": {
+            "choice": "A",
+            "title": "绕到下一个路口斑马线",
+            "resolvedBy": "zebra_crossing",
+            "weight": 11,
+            "extraMin": 5,
+            "waitMin": 0,
+            "detourM": 300,
+            "help": 0,
+            "extraClicks": 0
+          }
+        },
+        "f4SwitchedToSide": false,
+        "f3Skipped": false,
+        "extraClicks": 0,
+        "weights": {
+          "F1": 13,
+          "F2": 11
+        },
+        "topFrictionIds": [
+          "F1",
+          "F2"
+        ],
+        "visual": {
+          "gateState": "narrow",
+          "roadworkState": "blocked",
+          "rampDoorState": "locked",
+          "elevatorState": "out_of_service",
+          "corridorState": "stairs_only",
+          "bikesState": "blocked",
+          "bikesMovedBy": null
+        },
+        "cgPlayed": [
+          "F1",
+          "F2",
+          "F4"
+        ],
+        "player": {
+          "x": 1465.859148603707,
+          "y": 591.5999186284705
+        },
+        "prox": {
+          "pointId": "F4",
+          "dist": 8.854773188129963,
+          "near80": true,
+          "front56": true
+        },
+        "goal": "查看坡道门"
+      },
+      "trace": [
+        {
+          "wpIndex": 0,
+          "reached": true,
+          "ms": 1620,
+          "player": {
+            "x": 818.7373503617467,
+            "y": 813.4930108271252
+          },
+          "prox": {
+            "pointId": "F4",
+            "dist": 679.477247961245,
+            "near80": false,
+            "front56": false
+          }
+        },
+        {
+          "wpIndex": 1,
+          "reached": true,
+          "ms": 410,
+          "player": {
+            "x": 812.3119008461241,
+            "y": 775.3181264430248
+          },
+          "prox": {
+            "pointId": "F4",
+            "dist": 673.8299864113725,
+            "near80": false,
+            "front56": false
+          }
+        },
+        {
+          "wpIndex": 2,
+          "reached": true,
+          "ms": 2709,
+          "player": {
+            "x": 1122.682655171451,
+            "y": 625.0969195400415
+          },
+          "prox": {
+            "pointId": "F4",
+            "dist": 338.5822286388428,
+            "near80": false,
+            "front56": false
+          }
+        },
+        {
+          "wpIndex": 3,
+          "reached": true,
+          "ms": 1522,
+          "player": {
+            "x": 1322.473714401806,
+            "y": 642.9296491731428
+          },
+          "prox": {
+            "pointId": "F4",
+            "dist": 147.92028804128503,
+            "near80": false,
+            "front56": false
+          }
+        },
+        {
+          "wpIndex": 4,
+          "reached": true,
+          "ms": 1088,
+          "player": {
+            "x": 1448.966969770883,
+            "y": 604.7089001096552
+          },
+          "prox": {
+            "pointId": "F4",
+            "dist": 21.229334395864456,
+            "near80": true,
+            "front56": false
+          }
+        },
+        {
+          "wpIndex": 5,
+          "reached": false,
+          "interrupted": "cg",
+          "player": {
+            "x": 1465.859148603707,
+            "y": 591.5999186284705
+          },
+          "prox": {
+            "pointId": "F4",
+            "dist": 8.854773188129963,
+            "near80": true,
+            "front56": true
+          }
+        }
+      ]
+    },
+    "f4Cg": {
+      "aria": "教学楼主入口坡道门被锁（占位 CG）",
+      "placeholderHidden": false,
+      "badge": "占位 CG · 文字占位",
+      "title": "教学楼主入口坡道门被锁",
+      "line1": "“坡道明明修到了门口，尽头的双扇门却挂着铁链和大锁。”",
+      "line2": "“等楼管开侧面临时通道，或者换去侧门电梯厅。”",
+      "imgSrcAttr": null,
+      "counters": {
+        "timeMin": 19,
+        "detourM": 650,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "player": {
+        "x": 1465.859148603707,
+        "y": 591.5999186284705
+      }
+    },
+    "f4CgSkipMs": 9,
+    "f4Panel": {
+      "title": "F4 · 教学楼主入口坡道门被锁",
+      "aText": "A\n等楼管开侧面临时通道\n等楼管打开侧面临时通道，坡道门仍锁着\n行程 +10′\n绕路 +0m\n等待 10′\n求助 +1",
+      "bText": "B\n换去侧门电梯厅入口\n换去侧门电梯厅入口，直接到 F5，不经过也不补算 F6、F3\n行程 +8′\n绕路 +400m\n等待 0′\n求助 0",
+      "aDisabled": false,
+      "bDisabled": false,
+      "aChecked": "true",
+      "focusA": true,
+      "announcer": "F4 教学楼主入口坡道门被锁。A 等楼管开侧面临时通道：行程加 10 分钟，等待 10 分钟，求助 1 次。B 换去侧门电梯厅入口：行程加 8 分钟，绕路 400 米。"
+    },
+    "f4Wait": {
+      "title": "等待 10 分钟",
+      "sub": "行程 +10 分钟 / 求助 +1 · 等楼管开侧面临时通道",
+      "kicker": "时间跳切 · 不用真的等",
+      "foot": "约 1.5 秒后自动继续 · 期间计数器暂停",
+      "pauseHidden": false,
+      "counters": {
+        "timeMin": 19,
+        "detourM": 650,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "phase": "wait"
+    },
+    "afterF4A": {
+      "phase": "playing",
+      "counters": {
+        "timeMin": 29,
+        "detourM": 650,
+        "waitMin": 10,
+        "helpCount": 1
+      },
+      "extraMin": 11,
+      "activePoint": "F5",
+      "route": "A",
+      "f1Choice": "A",
+      "f1Resolved": true,
+      "f1AutoOpened": true,
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "resolved",
+        "F4": "resolved",
+        "F5": "pending"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "A",
+          "title": "绕到正门侧无障碍坡道",
+          "resolvedBy": "detour_ramp",
+          "weight": 13,
+          "extraMin": 6,
+          "waitMin": 0,
+          "detourM": 350,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F2": {
+          "choice": "A",
+          "title": "绕到下一个路口斑马线",
+          "resolvedBy": "zebra_crossing",
+          "weight": 11,
+          "extraMin": 5,
+          "waitMin": 0,
+          "detourM": 300,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F4": {
+          "choice": "A",
+          "title": "等楼管开侧面临时通道",
+          "resolvedBy": "wait_staff",
+          "weight": 12,
+          "extraMin": 0,
+          "waitMin": 10,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        }
+      },
+      "f4SwitchedToSide": false,
+      "f3Skipped": false,
+      "extraClicks": 0,
+      "weights": {
+        "F1": 13,
+        "F4": 12,
+        "F2": 11
+      },
+      "topFrictionIds": [
+        "F1",
+        "F4"
+      ],
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "blocked",
+        "bikesMovedBy": null
+      },
+      "cgPlayed": [
+        "F1",
+        "F2",
+        "F4"
+      ],
+      "player": {
+        "x": 1595,
+        "y": 518
+      },
+      "prox": {
+        "pointId": null,
+        "dist": null,
+        "near80": false,
+        "front56": false
+      },
+      "goal": "前往教学楼电梯"
+    },
+    "routeAfterF4": "✓ F1 校门\n→\n✓ F2 施工围挡\n→\n✓ F4 主入口坡道\n→\n● F5 教学楼电梯\n→\n教室门口",
+    "f5Approach": {
+      "interrupted": "cg",
+      "state": {
+        "phase": "cg",
+        "counters": {
+          "timeMin": 29,
+          "detourM": 650,
+          "waitMin": 10,
+          "helpCount": 1
+        },
+        "extraMin": 11,
+        "activePoint": "F5",
+        "route": "A",
+        "f1Choice": "A",
+        "f1Resolved": true,
+        "f1AutoOpened": true,
+        "pointPhase": {
+          "F1": "resolved",
+          "F2": "resolved",
+          "F4": "resolved",
+          "F5": "pending"
+        },
+        "chosen": {
+          "F1": {
+            "choice": "A",
+            "title": "绕到正门侧无障碍坡道",
+            "resolvedBy": "detour_ramp",
+            "weight": 13,
+            "extraMin": 6,
+            "waitMin": 0,
+            "detourM": 350,
+            "help": 0,
+            "extraClicks": 0
+          },
+          "F2": {
+            "choice": "A",
+            "title": "绕到下一个路口斑马线",
+            "resolvedBy": "zebra_crossing",
+            "weight": 11,
+            "extraMin": 5,
+            "waitMin": 0,
+            "detourM": 300,
+            "help": 0,
+            "extraClicks": 0
+          },
+          "F4": {
+            "choice": "A",
+            "title": "等楼管开侧面临时通道",
+            "resolvedBy": "wait_staff",
+            "weight": 12,
+            "extraMin": 0,
+            "waitMin": 10,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          }
+        },
+        "f4SwitchedToSide": false,
+        "f3Skipped": false,
+        "extraClicks": 0,
+        "weights": {
+          "F1": 13,
+          "F4": 12,
+          "F2": 11
+        },
+        "topFrictionIds": [
+          "F1",
+          "F4"
+        ],
+        "visual": {
+          "gateState": "narrow",
+          "roadworkState": "blocked",
+          "rampDoorState": "locked",
+          "elevatorState": "out_of_service",
+          "corridorState": "stairs_only",
+          "bikesState": "blocked",
+          "bikesMovedBy": null
+        },
+        "cgPlayed": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "player": {
+          "x": 1852.498150373715,
+          "y": 495.19933035195726
+        },
+        "prox": {
+          "pointId": "F5",
+          "dist": 12.06296214429856,
+          "near80": true,
+          "front56": true
+        },
+        "goal": "查看电梯"
+      },
+      "trace": [
+        {
+          "wpIndex": 0,
+          "reached": false,
+          "interrupted": "cg",
+          "player": {
+            "x": 1852.498150373715,
+            "y": 495.19933035195726
+          },
+          "prox": {
+            "pointId": "F5",
+            "dist": 12.06296214429856,
+            "near80": true,
+            "front56": true
+          }
+        }
+      ]
+    },
+    "f5Cg": {
+      "aria": "教学楼电梯停运（占位 CG）",
+      "placeholderHidden": false,
+      "badge": "占位 CG · 文字占位",
+      "title": "教学楼电梯停运",
+      "note": "正式画面待美术出图；当前为简化文字占位，流程与计时与正式 CG 一致。",
+      "line1": "“教学楼电梯拉着维护带，琥珀灯亮着，轿厢门紧闭。”",
+      "line2": "“等工作人员启动备用电梯，或换到另一侧货梯。”",
+      "imgSrcAttr": null,
+      "counters": {
+        "timeMin": 29,
+        "detourM": 650,
+        "waitMin": 10,
+        "helpCount": 1
+      },
+      "pauseHidden": true,
+      "focusId": "wcg-skip"
+    },
+    "f5CgSkipMs": 4,
+    "f5Panel": {
+      "title": "F5 · 教学楼电梯停运",
+      "aText": "A\n等工作人员启动备用电梯\n等工作人员来启动备用电梯，送你到教室所在楼层\n行程 +18′\n绕路 +0m\n等待 18′\n求助 +1",
+      "bText": "B\n换到另一侧货梯\n沿指引走到另一侧的货梯，不求助\n行程 +10′\n绕路 +400m\n等待 0′\n求助 0",
+      "aDisabled": false,
+      "bDisabled": false,
+      "aChecked": "true",
+      "focusA": true,
+      "announcer": "F5 教学楼电梯停运。A 等工作人员启动备用电梯：行程加 18 分钟，等待 18 分钟，求助 1 次。B 换到另一侧货梯：行程加 10 分钟，绕路 400 米。"
+    },
+    "f5Wait": {
+      "title": "等待 18 分钟",
+      "counters": {
+        "timeMin": 29,
+        "detourM": 650,
+        "waitMin": 10,
+        "helpCount": 1
+      },
+      "pauseHidden": false,
+      "phase": "wait"
+    },
+    "f5WaitAutoMs": 1527,
+    "arrivalState": {
+      "phase": "arrival",
+      "counters": {
+        "timeMin": 47,
+        "detourM": 650,
+        "waitMin": 28,
+        "helpCount": 2
+      },
+      "extraMin": 11,
+      "activePoint": null,
+      "route": "A",
+      "f1Choice": "A",
+      "f1Resolved": true,
+      "f1AutoOpened": true,
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "resolved",
+        "F4": "resolved",
+        "F5": "resolved"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "A",
+          "title": "绕到正门侧无障碍坡道",
+          "resolvedBy": "detour_ramp",
+          "weight": 13,
+          "extraMin": 6,
+          "waitMin": 0,
+          "detourM": 350,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F2": {
+          "choice": "A",
+          "title": "绕到下一个路口斑马线",
+          "resolvedBy": "zebra_crossing",
+          "weight": 11,
+          "extraMin": 5,
+          "waitMin": 0,
+          "detourM": 300,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F4": {
+          "choice": "A",
+          "title": "等楼管开侧面临时通道",
+          "resolvedBy": "wait_staff",
+          "weight": 12,
+          "extraMin": 0,
+          "waitMin": 10,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F5": {
+          "choice": "A",
+          "title": "等工作人员启动备用电梯",
+          "resolvedBy": "wait_staff",
+          "weight": 20,
+          "extraMin": 0,
+          "waitMin": 18,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        }
+      },
+      "f4SwitchedToSide": false,
+      "f3Skipped": false,
+      "extraClicks": 0,
+      "weights": {
+        "F5": 20,
+        "F1": 13,
+        "F4": 12,
+        "F2": 11
+      },
+      "topFrictionIds": [
+        "F5",
+        "F1"
+      ],
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "blocked",
+        "bikesMovedBy": null
+      },
+      "cgPlayed": [
+        "F1",
+        "F2",
+        "F4",
+        "F5"
+      ],
+      "player": {
+        "x": 1852.498150373715,
+        "y": 495.19933035195726
+      },
+      "prox": {
+        "pointId": null,
+        "dist": null,
+        "near80": false,
+        "front56": false
+      },
+      "goal": "已到达教学楼教室门口"
+    },
+    "arrival": {
+      "visible": true,
+      "title": "教学楼教室门口",
+      "kicker": "抵达目的地",
+      "text": "电梯把你送到教室所在楼层。从校门到教室门口，这一趟走完了。",
+      "hint": "接下来看看这一趟多花了多少时间、卡在了哪里。",
+      "route": "本次路线：F1 校门 → F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯 → 教室门口",
+      "stats": "行程 47 分钟 · 绕路 650 米 · 等待 28 分钟 · 求助 2 次",
+      "button": "查看本趟结算",
+      "focusId": "warrive-next",
+      "innerText": "✓\n抵达目的地\n教学楼教室门口\n\n电梯把你送到教室所在楼层。从校门到教室门口，这一趟走完了。\n\n本次路线：F1 校门 → F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯 → 教室门口\n\n行程 47 分钟 · 绕路 650 米 · 等待 28 分钟 · 求助 2 次\n\n接下来看看这一趟多花了多少时间、卡在了哪里。\n\n查看本趟结算",
+      "announcer": "已到达目的地：教学楼教室门口。本次路线：F1 校门、F2 施工围挡、F4 主入口坡道、F5 教学楼电梯。按 Enter 或空格查看本趟结算。"
+    },
+    "settlement": {
+      "visible": true,
+      "title": "这一趟，你用了 47 分钟",
+      "lead": "如果一路无障碍，这段路只要 8 分钟；这一趟，你多花了 39 分钟。",
+      "kicker": "任务完成 · 这一趟走完了",
+      "stats": [
+        {
+          "label": "行程时间",
+          "value": "47 分钟"
+        },
+        {
+          "label": "绕路里程",
+          "value": "650 米"
+        },
+        {
+          "label": "等待时间",
+          "value": "28 分钟"
+        },
+        {
+          "label": "求助次数",
+          "value": "2 次"
+        }
+      ],
+      "subhead": "这一路，卡在哪",
+      "stories": [
+        {
+          "code": "F1",
+          "name": "校门入口闸机与石墩",
+          "text": "校门入口被石墩和窄闸机挡住：绕到正门侧的无障碍坡道，多走 350 米、多花 6 分钟。"
+        },
+        {
+          "code": "F2",
+          "name": "主校道施工围挡",
+          "text": "主校道施工围挡占去人行道和坡口：绕到下一个路口走斑马线，多走 300 米、多花 5 分钟。"
+        },
+        {
+          "code": "F4",
+          "name": "教学楼主入口坡道门被锁",
+          "text": "教学楼主入口的坡道门锁着：等楼管打开侧面临时通道，等 10 分钟、求助 1 次；坡道门仍锁着。"
+        },
+        {
+          "code": "F5",
+          "name": "教学楼电梯停运",
+          "text": "教学楼电梯停运：等工作人员启动备用电梯，等 18 分钟、求助 1 次。"
+        }
+      ],
+      "quote": "不是轮椅走得慢，是校门、围挡、坡道门和停运的电梯，把同一段路拉长了 39 分钟。\n对轮椅使用者来说，这不是偶然，而是每天上学都要面对的一段路。",
+      "note": "教学楼之后的路，这里还没做到。",
+      "footer": "这一段走完了 · 谢谢你走这一段",
+      "endButton": "完成 · 返回标题",
+      "focusId": "wsettle-end-btn",
+      "innerText": "任务完成 · 这一趟走完了\n这一趟，你用了 47 分钟\n\n如果一路无障碍，这段路只要 8 分钟；这一趟，你多花了 39 分钟。\n\n行程时间\n47 分钟\n绕路里程\n650 米\n等待时间\n28 分钟\n求助次数\n2 次\n这一路，卡在哪\nF1\n校门入口闸机与石墩\n校门入口被石墩和窄闸机挡住：绕到正门侧的无障碍坡道，多走 350 米、多花 6 分钟。\nF2\n主校道施工围挡\n主校道施工围挡占去人行道和坡口：绕到下一个路口走斑马线，多走 300 米、多花 5 分钟。\nF4\n教学楼主入口坡道门被锁\n教学楼主入口的坡道门锁着：等楼管打开侧面临时通道，等 10 分钟、求助 1 次；坡道门仍锁着。\nF5\n教学楼电梯停运\n教学楼电梯停运：等工作人员启动备用电梯，等 18 分钟、求助 1 次。\n\n不是轮椅走得慢，是校门、围挡、坡道门和停运的电梯，把同一段路拉长了 39 分钟。\n对轮椅使用者来说，这不是偶然，而是每天上学都要面对的一段路。\n\n教学楼之后的路，这里还没做到。\n\n这一段走完了 · 谢谢你走这一段\n完成 · 返回标题",
+      "announcer": "任务完成，已到达 教学楼教室门口。这一趟用了 47 分钟，比无障碍直达多花 39 分钟，绕路 650 米，等待 28 分钟，求助 2 次，共经过 4 个摩擦点。"
+    },
+    "settlementAnnouncer": "任务完成，已到达 教学楼教室门口。这一趟用了 47 分钟，比无障碍直达多花 39 分钟，绕路 650 米，等待 28 分钟，求助 2 次，共经过 4 个摩擦点。",
+    "afterEnd": {
+      "url": "http://127.0.0.1:5173/",
+      "title": "从家到地铁站",
+      "docTitle": "一平方米 · 第一关：家 → 地铁站",
+      "debug": {
+        "phase": "briefing",
+        "counters": {
+          "timeMin": 9,
+          "detourM": 0,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "extraMin": 0,
+        "activePoint": "F1",
+        "route": null,
+        "f1Choice": null,
+        "f1Resolved": false,
+        "f1AutoOpened": false,
+        "pointPhase": {
+          "F1": "pending",
+          "F2": "pending",
+          "F3": "pending",
+          "F4": "pending",
+          "F5": "pending",
+          "F6": "pending"
+        },
+        "chosen": {},
+        "f4SwitchedToB": false,
+        "f3Skipped": false,
+        "extraClicks": 0,
+        "weights": {},
+        "topFrictionIds": [],
+        "visual": {
+          "curbState": "missing",
+          "bikesState": "blocked",
+          "bikesMovedBy": null,
+          "aElevatorState": "out_of_service",
+          "platformLiftState": "out_of_service",
+          "bridgeState": "stairs_only"
+        },
+        "cgPlayed": [],
+        "player": {
+          "x": 1035,
+          "y": 487
+        },
+        "prox": {
+          "pointId": null,
+          "dist": null,
+          "near80": false,
+          "front56": false
+        },
+        "goal": "准备出发 · 去地铁站台"
+      }
+    },
+    "assetRequests": []
+  },
+  "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": [],
+    "consoleAll": [
+      "[debug] [vite] connecting...",
+      "[debug] [vite] connected.",
+      "[log] %c %c %c %c %c Phaser v3.90.0 (Canvas | Web Audio) %c https://phaser.io/v390 background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent",
+      "[debug] [vite] connecting...",
+      "[debug] [vite] connected.",
+      "[log] %c %c %c %c %c Phaser v3.90.0 (Canvas | Web Audio) %c https://phaser.io/v390 background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent"
+    ]
+  }
+}

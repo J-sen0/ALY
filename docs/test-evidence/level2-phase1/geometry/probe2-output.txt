@@ -1,0 +1,35 @@
+=== probe2 (F1->F2 guide lateral clearance) ===
+base canStand true
+offset (0,-1): false
+offset (0,1): true
+offset (0,-3): false
+offset (0,3): true
+offset (0,-6): false
+offset (0,6): true
+offset (0,-10): false
+offset (0,10): true
+offset (-1,0): true
+offset (1,0): false
+offset (-5,0): true
+offset (5,0): true
+t=0.00 (482,735) can=true clear+=40 clear-=40 blocker=-1
+t=0.05 (500,739) can=true clear+=40 clear-=40 blocker=-1
+t=0.10 (518,742) can=true clear+=40 clear-=40 blocker=-1
+t=0.15 (536,746) can=true clear+=40 clear-=40 blocker=-1
+t=0.20 (554,750) can=true clear+=40 clear-=40 blocker=-1
+t=0.25 (573,753) can=true clear+=40 clear-=40 blocker=-1
+t=0.30 (591,757) can=true clear+=40 clear-=40 blocker=-1
+t=0.35 (609,761) can=true clear+=40 clear-=40 blocker=-1
+t=0.40 (627,764) can=true clear+=40 clear-=40 blocker=-1
+t=0.45 (645,768) can=true clear+=40 clear-=40 blocker=-1
+t=0.50 (663,772) can=true clear+=40 clear-=40 blocker=-1
+t=0.55 (681,775) can=true clear+=40 clear-=40 blocker=-1
+t=0.60 (699,779) can=true clear+=40 clear-=36 blocker=-1
+t=0.65 (717,782) can=true clear+=40 clear-=31 blocker=-1
+t=0.70 (735,786) can=true clear+=40 clear-=26 blocker=-1
+t=0.75 (754,790) can=true clear+=40 clear-=21 blocker=-1
+t=0.80 (772,793) can=true clear+=40 clear-=16 blocker=-1
+t=0.85 (790,797) can=true clear+=40 clear-=11 blocker=-1
+t=0.90 (808,801) can=true clear+=40 clear-=6 blocker=-1
+t=0.95 (826,804) can=true clear+=40 clear-=1 blocker=-1
+t=1.00 (844,808) can=true clear+=40 clear-=2 blocker=-1

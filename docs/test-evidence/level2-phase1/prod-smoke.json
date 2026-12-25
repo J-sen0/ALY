@@ -1,0 +1,23 @@
+{
+  "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": []
+  },
+  "briefTitle": "从校门到教学楼",
+  "hasDebugHook": "undefined",
+  "cgBadge": "占位 CG · 文字占位",
+  "cgTitle": "校门入口闸机与石墩",
+  "panelTitle": "F1 · 校门入口闸机与石墩",
+  "bDisabled": true,
+  "hudAfterF1A": {
+    "time": "14′",
+    "detour": "350m",
+    "wait": "0′",
+    "help": "0 次",
+    "goal": "前往主校道围挡"
+  },
+  "fps2s": 60.2,
+  "ok": true
+}
