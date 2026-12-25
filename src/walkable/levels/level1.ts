@@ -1088,6 +1088,8 @@ const points: Record<FrictionPointConfig['id'], FrictionPointConfig> = {
 
 export const level1: LevelConfig = {
   id: 'level1',
+  documentTitle: '一平方米 · 第一关：家 → 地铁站',
+  metaDescription: '《一平方米》第一关可走切片：从家到地铁站，看见城市里的无障碍摩擦点。',
   baseMinutes: 9,
   world: {
     width: 2560,

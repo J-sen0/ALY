@@ -140,7 +140,12 @@ function costTagsHtml(opt: FrictionOptionConfig): string {
     : [
         { text: `行程 +${opt.extraMin + opt.waitMin}′`, warn: false },
         { text: `绕路 +${opt.detourM}m`, warn: false },
-        { text: `等待 ${opt.waitMin}′`, warn: opt.waitMin > 0 },
+        {
+          text: opt.waitRange
+            ? `等待 ${opt.waitRange[0]}–${opt.waitRange[1]}′（按 ${opt.waitMin}′ 计）`
+            : `等待 ${opt.waitMin}′`,
+          warn: opt.waitMin > 0,
+        },
         { text: opt.help > 0 ? `求助 +${opt.help}` : '求助 0', warn: opt.help > 0 },
       ];
   if (!opt.costLabels && opt.extraClicks > 0) {
@@ -151,16 +156,22 @@ function costTagsHtml(opt: FrictionOptionConfig): string {
     .join('');
 }
 
+function waitRangeText(opt: FrictionOptionConfig): string {
+  if (!opt.waitRange) return `${opt.waitMin} 分钟`;
+  return `约 ${opt.waitRange[0]}–${opt.waitRange[1]} 分钟（本趟按 ${opt.waitMin} 分钟计）`;
+}
+
 function defaultWaitCard(opt: FrictionOptionConfig): CardCopy {
+  const range = waitRangeText(opt);
   return {
     kicker: '时间跳切 · 不用真的等',
-    title: `等待 ${opt.waitMin} 分钟`,
+    title: `等待${range}`,
     sub: `行程 +${opt.waitMin} 分钟${opt.help > 0 ? ' / 求助 +1' : ''} · ${opt.title}`,
     button: '跳过（空格 / 点击）',
     foot: '约 1.5 秒后自动继续 · 期间计数器暂停',
     showBar: true,
-    announce: `等待 ${opt.waitMin} 分钟，行程加 ${opt.waitMin} 分钟${opt.help > 0 ? '，求助加 1 次' : ''}。可以按空格跳过。`,
-    missionDetail: `正在等待「${opt.title}」：等待 ${opt.waitMin} 分钟${opt.help > 0 ? '、求助 +1' : ''}。等待卡结束后会把代价计入计数器并继续下一步；可点击或按空格 / Esc 跳过，期间计数器暂停。`,
+    announce: `等待${range}，行程加 ${opt.waitMin} 分钟${opt.help > 0 ? '，求助加 1 次' : ''}。可以按空格跳过。`,
+    missionDetail: `正在等待「${opt.title}」：等待${range}${opt.help > 0 ? '、求助 +1' : ''}。等待卡结束后会把代价计入计数器并继续下一步；可点击或按空格 / Esc 跳过，期间计数器暂停。`,
   };
 }
 
@@ -327,6 +338,9 @@ export class WalkApp implements WalkHost {
   }
 
   start(): void {
+    document.title = this.level.documentTitle;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', this.level.metaDescription);
     const oldApp = document.getElementById('app');
     if (oldApp) oldApp.style.display = 'none';
 
@@ -811,7 +825,8 @@ export class WalkApp implements WalkHost {
     this.activePoint = this.level.initialPoint;
     scene.setStepsOpen(false);
     scene.setActiveTarget(this.level.initialPoint, initial.anchor, initial.front);
-    scene.setGuide([]);
+    const initialGuideId = this.level.world.initialGuideId;
+    scene.setGuide(initialGuideId ? (this.level.world.guidePaths[initialGuideId] ?? []) : []);
     for (const id of this.level.pointOrder) {
       scene.setMarker(id, 'hidden', '');
     }
@@ -927,26 +942,26 @@ export class WalkApp implements WalkHost {
       }
       if (code === 'ArrowUp' || code === 'ArrowDown') {
         e.preventDefault();
-        // 忽略长按移动键触发的自动重复，避免自动弹出面板后选项被快速来回切换
-        if (repeat) return;
+        // 忽略长按移动键触发的自动重复，并纳入 320ms 防误触保护
+        if (repeat || guard) return;
         this.setOptionIndex(this.optionIndex + (code === 'ArrowDown' ? 1 : -1));
         return;
       }
       if (code === 'Digit1' || code === 'Numpad1') {
         e.preventDefault();
-        if (repeat) return;
+        if (repeat || guard) return;
         this.choose('A');
         return;
       }
       if (code === 'Digit2' || code === 'Numpad2') {
         e.preventDefault();
-        if (repeat) return;
+        if (repeat || guard) return;
         this.choose('B');
         return;
       }
       if (code === 'Tab') {
         e.preventDefault();
-        if (repeat) return;
+        if (repeat || guard) return;
         this.setOptionIndex(this.optionIndex + (e.shiftKey ? -1 : 1));
         return;
       }
@@ -1100,9 +1115,11 @@ export class WalkApp implements WalkHost {
     titleEl.textContent = opt.title;
     hintEl.textContent = blocked ? `${opt.hint}（${opt.unavailable}）` : opt.hint;
     costsEl.innerHTML = costTagsHtml(opt);
-    btn.disabled = blocked;
+    // 不设置原生 disabled：保留键盘焦点与读屏可达，让用户能停在禁用项上读到原因；选择逻辑在 choose() 中拦截
     btn.classList.toggle('is-unavailable', blocked);
     btn.setAttribute('aria-disabled', blocked ? 'true' : 'false');
+    if (blocked) btn.title = opt.unavailable ?? '';
+    else btn.removeAttribute('title');
   }
 
   private closePanel(): void {
@@ -1120,13 +1137,7 @@ export class WalkApp implements WalkHost {
   }
 
   private setOptionIndex(index: number): void {
-    let next = ((index % 2) + 2) % 2;
-    if (this.panelPoint) {
-      const opts = this.level.points[this.panelPoint].options;
-      if (opts[next === 0 ? 'A' : 'B'].unavailable && !opts[next === 0 ? 'B' : 'A'].unavailable) {
-        next = next === 0 ? 1 : 0;
-      }
-    }
+    const next = ((index % 2) + 2) % 2;
     this.optionIndex = next;
     this.el.optA.setAttribute('aria-checked', next === 0 ? 'true' : 'false');
     this.el.optB.setAttribute('aria-checked', next === 1 ? 'true' : 'false');
@@ -1138,6 +1149,8 @@ export class WalkApp implements WalkHost {
 
   private choose(choice: ChoiceKey): void {
     if (this.phase !== 'panel' || !this.panelPoint) return;
+    // 320ms 防误触：Enter/Space、数字键、方向键与鼠标点击共用同一保护
+    if (performance.now() - this.panelOpenedAt < PANEL_INPUT_GUARD_MS) return;
     const id = this.panelPoint;
     if (this.pointPhase[id] !== 'pending') return;
     const point = this.level.points[id];
@@ -1728,11 +1741,19 @@ export class WalkApp implements WalkHost {
 
   /** 选项的简要代价文案（基于与结算同源的数据，避免指引与面板口径不一致） */
   private optionBrief(pointId: FrictionId, choice: ChoiceKey): string {
+    const opt = this.level.points[pointId].options[choice];
     const info = getChosenOptionInfo(this.level, pointId, choice);
+    if (opt.unavailable) return `${info.title}（暂未开放，二期开放）`;
     const parts: string[] = [];
     if (info.detourM > 0) parts.push(`绕路 ${info.detourM} 米`);
     if (info.extraMin > 0) parts.push(`多花 ${info.extraMin} 分钟`);
-    if (info.waitMin > 0) parts.push(`等待 ${info.waitMin} 分钟`);
+    if (info.waitMin > 0) {
+      parts.push(
+        opt.waitRange
+          ? `等待约 ${opt.waitRange[0]}–${opt.waitRange[1]} 分钟（本趟按 ${opt.waitMin} 分钟计）`
+          : `等待 ${info.waitMin} 分钟`,
+      );
+    }
     if (info.help > 0) parts.push(`求助 +${info.help}`);
     if (info.extraClicks > 0) parts.push(`额外点击 ${info.extraClicks} 次`);
     return `${info.title}（${parts.join('、')}）`;

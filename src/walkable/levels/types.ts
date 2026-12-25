@@ -46,7 +46,9 @@ export interface FrictionOptionConfig extends OptionCost {
   title: string;
   hint: string;
   resolvedBy: string;
-  /** 该选项在当前关卡阶段暂未开放时的说明（非空时面板禁用该选项并朗读原因） */
+  /** 等待分钟的现实区间 [min, max]；计数器/权重只用 waitMin 基线，UI 展示「区间 + 按基线计」 */
+  waitRange?: readonly [number, number];
+  /** 该选项在当前关卡阶段暂未开放时的说明（非空时面板标为暂未开放并朗读原因） */
   unavailable?: string;
   /** 选择前代价标签的完全覆盖（如 F1 沿用原切片的短标签） */
   costLabels?: readonly CostTag[];
@@ -179,10 +181,19 @@ export interface GatedWalkPolyConfig {
   points: readonly Point[];
 }
 
+export interface CameraPadding {
+  left?: number;
+  right?: number;
+  top?: number;
+  bottom?: number;
+}
+
 export interface WorldConfig {
   width: number;
   height: number;
   spawn: Point;
+  /** 可选：镜头可越出世界的边距（用于给左侧 HUD 留出安全区，避免角色出生/走近左侧时被遮挡） */
+  cameraPadding?: CameraPadding;
   platformPoly: readonly Point[];
   stepsPoly: readonly Point[];
   roadPoly: readonly Point[];
@@ -196,6 +207,8 @@ export interface WorldConfig {
   triggerRect: TriggerRect;
   /** 引导路径按 key 引用（transitions.guideId） */
   guidePaths: Record<string, readonly Point[]>;
+  /** 可选：开场即显示的引导路径 key（如第二关出生点 → F1） */
+  initialGuideId?: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -407,6 +420,9 @@ export interface DegradationLabels {
 
 export interface LevelConfig {
   id: string;
+  /** 浏览器标签标题与 meta description（按关卡切换） */
+  documentTitle: string;
+  metaDescription: string;
   baseMinutes: number;
   world: WorldConfig;
   initialPoint: FrictionId;

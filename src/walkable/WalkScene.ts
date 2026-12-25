@@ -262,7 +262,17 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     this.ensureFallbackTextures();
 
     const world = this.level.world;
-    this.cameras.main.setBounds(0, 0, world.width, world.height);
+    const pad = world.cameraPadding;
+    const padLeft = pad?.left ?? 0;
+    const padRight = pad?.right ?? 0;
+    const padTop = pad?.top ?? 0;
+    const padBottom = pad?.bottom ?? 0;
+    this.cameras.main.setBounds(
+      -padLeft,
+      -padTop,
+      world.width + padLeft + padRight,
+      world.height + padTop + padBottom,
+    );
     this.cameras.main.setBackgroundColor('#FAF5E3');
 
     // 背景整图（按配置尺寸 1:1 世界像素铺开）

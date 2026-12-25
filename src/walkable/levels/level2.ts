@@ -46,8 +46,9 @@ const F5_ELEV_BLOCK = poly([[1838, 396], [2075, 515], [2032, 537], [1795, 418]])
 const CORE_WALL_BLOCK = poly([[2137, 546], [2205, 580], [1883, 741], [1815, 707]]);
 const CLASS_DOOR_BLOCK = poly([[2216, 586], [2352, 653], [2312, 673], [2177, 605]]);
 
-// 出生点按生图单 (295,829) 落，但 24×16 脚底盒会有一角贴出 OUT_FRONT 边界，向上微调 4px 保证可站立。
-const SPAWN: Point = { x: 295, y: 825 };
+// 出生点沿校外人行道后移到 (200,740)：距 F1 锚点约 155px，开局不会直接进入 80px 提示/自动触发范围，
+// 同时为左侧 HUD 留出画面空间（见 world.cameraPadding）；24×16 脚底盒在 OUT_FRONT 内可站立。
+const SPAWN: Point = { x: 200, y: 740 };
 
 const F1_ANCHOR: Point = { x: 340, y: 806 };
 const F2_ANCHOR: Point = { x: 1013, y: 809 };
@@ -64,10 +65,22 @@ const F1_INNER: Point = { x: 482, y: 735 };
 const F4_LOBBY_LANDING: Point = { x: 1595, y: 518 };
 
 // 引导路径（按 24×16 脚底盒与阻挡在建议多边形上验证过；成图后重校）
+// 每条路径都让玩家在约 50–56px 处从正面 160° 扇区进入触发区，且尽量居中于可行走路面。
+const GUIDE_TO_F1: readonly Point[] = [
+  { x: 200, y: 740 },
+  { x: 372, y: 852 },
+  { x: 385, y: 839 },
+  { x: 340, y: 806 },
+];
+
 const GUIDE_TO_F2: readonly Point[] = [
   { x: 482, y: 735 },
-  { x: 844, y: 808 },
-  { x: 1040, y: 806 },
+  { x: 700, y: 815 },
+  { x: 840, y: 835 },
+  { x: 1014, y: 852 },
+  { x: 1047, y: 855 },
+  { x: 1070, y: 858 },
+  { x: 1063, y: 834 },
   { x: 1013, y: 809 },
 ];
 
@@ -77,20 +90,27 @@ const GUIDE_TO_F4: readonly Point[] = [
   { x: 812, y: 768 },
   { x: 1128, y: 624 },
   { x: 1328, y: 644 },
-  { x: 1456, y: 605 },
-  { x: 1485, y: 575 },
+  { x: 1430, y: 642 },
+  { x: 1470, y: 638 },
+  { x: 1482, y: 633 },
+  { x: 1490, y: 628 },
+  { x: 1504, y: 605 },
   { x: 1459, y: 586 },
 ];
 
 const GUIDE_TO_F5_FROM_F4: readonly Point[] = [
   { x: 1595, y: 518 },
-  { x: 1895, y: 496 },
+  { x: 1850, y: 555 },
+  { x: 1890, y: 555 },
+  { x: 1908, y: 519 },
   { x: 1855, y: 507 },
 ];
 
 const GUIDE_TO_F5_FROM_F4B: readonly Point[] = [
   { x: 1595, y: 518 },
-  { x: 1895, y: 496 },
+  { x: 1850, y: 555 },
+  { x: 1890, y: 555 },
+  { x: 1908, y: 519 },
   { x: 1855, y: 507 },
 ];
 
@@ -154,18 +174,19 @@ const PLACEHOLDER_GROUND = {
     { points: CLASS_DOOR_BLOCK, fill: '#57AEB3', stroke: '#182C47', width: 2 },
   ],
   texts: [
-    { text: '第二关背景占位 · 简化矢量（成图后替换）', x: 115, y: 565, size: 30, weight: 'bold', color: '#182C47' },
-    { text: '校园等距总图占位（2560×1440 世界坐标）', x: 1400, y: 150, size: 26, weight: '600', color: '#5B6B7C' },
-    { text: 'F1 校门闸机 / 石墩（占位）', x: 150, y: 655, size: 22, weight: 'bold', color: '#182C47' },
-    { text: 'F2 主校道施工围挡（占位）', x: 930, y: 668, size: 22, weight: 'bold', color: '#182C47' },
-    { text: 'F4 主入口坡道门（占位）', x: 1210, y: 470, size: 22, weight: 'bold', color: '#182C47' },
+    { text: '第二关背景占位 · 简化矢量', x: 310, y: 565, size: 30, weight: 'bold', color: '#182C47' },
+    { text: '（成图后替换）', x: 310, y: 600, size: 22, weight: '600', color: '#5B6B7C' },
+    { text: '校园总图占位（简化矢量）', x: 1780, y: 250, size: 26, weight: '600', color: '#5B6B7C' },
+    { text: 'F1 校门闸机 / 石墩（占位）', x: 330, y: 930, size: 22, weight: 'bold', color: '#182C47' },
+    { text: 'F2 主校道施工围挡（占位）', x: 1000, y: 668, size: 22, weight: 'bold', color: '#182C47' },
+    { text: 'F4 主入口坡道门（占位）', x: 1420, y: 470, size: 22, weight: 'bold', color: '#182C47' },
     { text: 'F5 教学楼电梯（占位）', x: 1780, y: 318, size: 22, weight: 'bold', color: '#182C47' },
     { text: 'F3 / F6 二期区域（未开放）', x: 1180, y: 1140, size: 20, weight: '600', color: '#6B5B45' },
   ],
 };
 
 // ---------------------------------------------------------------------------
-// 四个摩擦点（只做 A 路线；F1-B 侧门路线在面板中禁用并标二期）
+// 四个摩擦点（只做 A 路线；F1-B 侧门路线与 F4-B 换路在面板中禁用并标二期）
 // ---------------------------------------------------------------------------
 
 const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
@@ -191,10 +212,11 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
       A: {
         key: 'A',
         title: '绕到正门侧无障碍坡道',
-        hint: '沿正门侧的无障碍坡道进校，不求助',
-        extraMin: 6,
-        waitMin: 0,
-        detourM: 350,
+        hint: '沿校外人行道折返、过一次斑马线并刷卡进侧坡道，不求助',
+        extraMin: 10,
+        waitMin: 2,
+        waitRange: [1, 3],
+        detourM: 450,
         help: 0,
         extraClicks: 0,
         resolvedBy: 'detour_ramp',
@@ -202,9 +224,10 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
       B: {
         key: 'B',
         title: '请保安开侧门',
-        hint: '请保安打开侧门，走侧门路线',
-        extraMin: 0,
-        waitMin: 4,
+        hint: '请保安打开侧门；侧门有门槛需慢行 1 分钟，等约 7–15 分钟',
+        extraMin: 1,
+        waitMin: 10,
+        waitRange: [7, 15],
         detourM: 0,
         help: 1,
         extraClicks: 0,
@@ -229,18 +252,18 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
         '你坐轮椅从校门出发，要去教学楼教室门口。先沿橙黄虚线和箭头走到校门入口，处理挡住轮椅的石墩和窄闸机；靠近会自动弹出选项，也可按 E / 空格打开。',
       near: '已到校门入口，石墩挡道、闸机通道太窄：按 E / 空格 / Enter 打开选择面板。',
       panelOutcome:
-        '选 A 走正门路线（F2 主校道围挡 → F4 主入口坡道 → F5 教学楼电梯）；B 侧门路线（F6 侧门连廊 → F3 侧门坡道 → F5 教学楼电梯）将在二期开放。',
+        '选 A 走正门路线：绕正门侧无障碍坡道（+450m、约 12 分钟，含过街/门禁等待 1–3 分钟，按 2 分钟计），再走 F2 主校道围挡 → F4 主入口坡道 → F5 教学楼电梯；B 侧门路线：请保安开侧门（等待约 7–15 分钟，按 10 分钟计；求助 1 次；门槛慢行 1 分钟；后续 F6 侧门连廊 → F3 侧门坡道 → F5 教学楼电梯）将在二期开放。',
     },
     settlementStory: {
-      A: '校门入口被石墩和窄闸机挡住：绕到正门侧的无障碍坡道，多走 350 米、多花 6 分钟。',
-      B: '校门入口被石墩和窄闸机挡住：请保安开侧门，等 4 分钟、求助 1 次。',
+      A: '校门入口被石墩和窄闸机挡住：绕到正门侧的无障碍坡道，沿校外人行道折返、过一次斑马线并刷卡进侧坡道，多走 450 米、多花 12 分钟（含过街和门禁等待约 1–3 分钟，按 2 分钟计）。',
+      B: '校门入口被石墩和窄闸机挡住：请保安开侧门，等约 7–15 分钟（按 10 分钟计）、求助 1 次；侧门有门槛需慢行 1 分钟，闸机还是原样。',
     },
     resolvedText: {
       A: {
         markerLabel: 'F1 · 已走正门侧坡道 · 闸机原样',
-        toast: '已绕到正门侧无障碍坡道 · 闸机与石墩保持原样',
+        toast: '已过街刷卡进侧坡道 · 闸机与石墩保持原样',
       },
-      B: { markerLabel: 'F1 · 保安开侧门 · 闸机原样', toast: '保安打开了侧门 · 闸机原样' },
+      B: { markerLabel: 'F1 · 保安开侧门 · 闸机原样', toast: '保安打开了侧门（有门槛，需慢行） · 闸机原样' },
     },
     resolveEffects: {
       A: [],
@@ -254,19 +277,20 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
         route: 'A',
         landing: F1_INNER,
         facing: 'right',
-        preAnnounce: '绕到正门侧无障碍坡道：绕路 350 米，行程加 6 分钟。',
-        toast: '已绕到正门侧无障碍坡道 · 目标：主校道施工围挡',
+        preAnnounce:
+          '绕到正门侧无障碍坡道：绕路 450 米，行程加 12 分钟（含过街和门禁等待约 1–3 分钟，本趟按 2 分钟计）。',
+        toast: '已过街刷卡进侧坡道 · 下一步：前往主校道围挡',
         missionDetail:
-          '正在从正门侧无障碍坡道进入校园：行程已 +6 分钟、绕路 +350 米。接下来沿主校道前往 F2 施工围挡。',
+          '正在从正门侧无障碍坡道进入校园：行程已 +12 分钟（含等待约 1–3 分钟，按 2 分钟计）、绕路 +450 米。接下来沿主校道前往 F2 施工围挡。',
         endAnnounce:
-          '已从正门侧无障碍坡道进入校园。行程 {time} 分钟，绕路 {detour} 米，等待 {wait} 分钟，求助 {help} 次。',
+          '已过街刷卡进侧坡道。行程 {time} 分钟，绕路 {detour} 米，等待 {wait} 分钟，求助 {help} 次。',
       },
       B: {
         // 侧门路线属二期，选项已禁用；保留目标配置以便二期接入 F6
         kind: 'fade',
         target: 'F6',
         route: 'B',
-        toast: '保安打开了侧门 · 下一步：前往侧门连廊',
+        toast: '保安打开了侧门（有门槛，需慢行） · 下一步：前往侧门连廊',
       },
     },
   },
@@ -291,10 +315,11 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
       A: {
         key: 'A',
         title: '绕到下一个路口斑马线',
-        hint: '绕到下一个路口走斑马线，围挡保持原样，不求助',
-        extraMin: 5,
-        waitMin: 0,
-        detourM: 300,
+        hint: '退回路口、往返两次过街走斑马线，围挡保持原样，不求助',
+        extraMin: 12,
+        waitMin: 4,
+        waitRange: [2, 6],
+        detourM: 550,
         help: 0,
         extraClicks: 0,
         resolvedBy: 'zebra_crossing',
@@ -302,9 +327,10 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
       B: {
         key: 'B',
         title: '请施工人员带过',
-        hint: '请施工人员带你绕过围挡，围挡保持原样',
-        extraMin: 0,
-        waitMin: 5,
+        hint: '请施工人员带你穿过围挡；围挡内通道窄需慢行 1 分钟，等约 7–15 分钟',
+        extraMin: 1,
+        waitMin: 10,
+        waitRange: [7, 15],
         detourM: 0,
         help: 1,
         extraClicks: 0,
@@ -327,15 +353,16 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
       travel:
         '沿橙黄虚线和箭头走上主校道，前往被施工围挡占去的人行道。靠近围挡会自动弹出选项；处理后继续前往教学楼主入口。',
       near: '已到主校道施工围挡前：按 E / 空格打开选择面板。',
-      panelOutcome: '选 A 继续走正门路线去教学楼主入口 F4；选 B 请施工人员带过，围挡保持原样。',
+      panelOutcome:
+        '选 A 退回下一个路口、往返两次过街走斑马线（+550m、约 16 分钟，含等灯 2–6 分钟，按 4 分钟计），继续走正门路线去教学楼主入口 F4；选 B 请施工人员带过（等待约 7–15 分钟，按 10 分钟计；求助 1 次；围挡内慢行 1 分钟），围挡保持原样。',
     },
     settlementStory: {
-      A: '主校道施工围挡占去人行道和坡口：绕到下一个路口走斑马线，多走 300 米、多花 5 分钟。',
-      B: '主校道施工围挡占去人行道和坡口：请施工人员带过，等 5 分钟、求助 1 次；围挡还是原样。',
+      A: '主校道施工围挡占去人行道和坡口：退回下一个路口、往返两次走斑马线，多走 550 米、多花 16 分钟（含两次等灯约 2–6 分钟，按 4 分钟计）。',
+      B: '主校道施工围挡占去人行道和坡口：请施工人员带过，等约 7–15 分钟（按 10 分钟计）、求助 1 次；围挡内通道窄需慢行 1 分钟，围挡还是原样。',
     },
     resolvedText: {
-      A: { markerLabel: 'F2 · 已绕斑马线 · 围挡原样', toast: '已绕到下一个路口斑马线 · 围挡保持原样' },
-      B: { markerLabel: 'F2 · 施工人员带过 · 围挡原样', toast: '施工人员带你绕过围挡 · 围挡仍保持原样' },
+      A: { markerLabel: 'F2 · 已绕两次斑马线 · 围挡原样', toast: '已绕两次斑马线 · 围挡保持原样' },
+      B: { markerLabel: 'F2 · 施工人员带过 · 围挡原样', toast: '施工人员带你穿过围挡 · 围挡仍保持原样' },
     },
     resolveEffects: {
       A: [
@@ -373,13 +400,15 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
         kind: 'advance',
         target: 'F4',
         guideId: 'GUIDE_TO_F4',
-        toast: '已绕到下一个路口斑马线 · 围挡保持原样',
+        toast: '已绕两次斑马线 · 下一步：前往教学楼主入口',
+        appendNextStep: false,
       },
       B: {
         kind: 'advance',
         target: 'F4',
         guideId: 'GUIDE_TO_F4',
-        toast: '施工人员带你绕过围挡 · 围挡仍保持原样',
+        toast: '施工人员带你穿过围挡 · 下一步：前往教学楼主入口',
+        appendNextStep: false,
       },
     },
   },
@@ -404,24 +433,34 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
       A: {
         key: 'A',
         title: '等楼管开侧面临时通道',
-        hint: '等楼管打开侧面临时通道，坡道门仍锁着',
-        extraMin: 0,
-        waitMin: 10,
+        hint: '等楼管打开侧面临时通道；临时坡道需慢行 2 分钟，等约 10–25 分钟',
+        extraMin: 2,
+        waitMin: 15,
+        waitRange: [10, 25],
         detourM: 0,
         help: 1,
         extraClicks: 0,
         resolvedBy: 'wait_staff',
+        waitCard: {
+          title: '等待楼管约 10–25 分钟（本趟按 15 分钟计）',
+          sub: '本趟按 15 分钟计（临时坡道慢行 2 分钟）/ 求助 +1 · 等楼管开侧面临时通道',
+          announce: '等待楼管约 10–25 分钟，本趟按 15 分钟计，行程加 17 分钟，求助加 1 次。可以按空格跳过。',
+          missionDetail:
+            '正在等待楼管打开侧面临时通道：等待约 10–25 分钟（本趟按 15 分钟计），临时坡道慢行 2 分钟、求助 +1。等待卡结束后会进入电梯厅；可点击或按空格 / Esc 跳过，期间计数器暂停。',
+        },
       },
       B: {
         key: 'B',
         title: '换去侧门电梯厅入口',
         hint: '换去侧门电梯厅入口，直接到 F5，不经过也不补算 F6、F3',
-        extraMin: 8,
-        waitMin: 0,
-        detourM: 400,
+        extraMin: 15,
+        waitMin: 3,
+        waitRange: [2, 4],
+        detourM: 660,
         help: 0,
         extraClicks: 0,
         resolvedBy: 'switch_side_lobby',
+        unavailable: '换去侧门电梯厅入口的换路将在二期开放，本期请选 A 留在主入口',
       },
     },
     cg: {
@@ -440,15 +479,16 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
       travel:
         '继续沿橙黄虚线和箭头走到教学楼主入口。主入口只有台阶，侧面的坡道门锁着：可以等楼管开侧面临时通道，或换去侧门电梯厅入口。',
       near: '已到教学楼主入口，坡道门锁着：按 E / 空格打开选择面板。',
-      panelOutcome: '选 A 留在主入口等楼管；选 B 换去侧门电梯厅入口，直接到 F5，不经过也不补算 F6、F3。',
+      panelOutcome:
+        '选 A 留在主入口等楼管开侧面临时通道（等待约 10–25 分钟，按 15 分钟计；求助 1 次；临时坡道慢行 2 分钟）；B 换去侧门电梯厅入口（+660m、约 18 分钟，含内部道路/门禁等待 2–4 分钟，按 3 分钟计；直接到 F5，不经过也不补算 F6、F3）将在二期开放。',
     },
     settlementStory: {
-      A: '教学楼主入口的坡道门锁着：等楼管打开侧面临时通道，等 10 分钟、求助 1 次；坡道门仍锁着。',
-      B: '教学楼主入口的坡道门锁着：换去侧门电梯厅入口，多走 400 米、多花 8 分钟（不经过 F6、F3）。',
+      A: '教学楼主入口的坡道门锁着：等楼管打开侧面临时通道，等约 10–25 分钟（按 15 分钟计）、求助 1 次；临时坡道需慢行 2 分钟，坡道门仍锁着。',
+      B: '教学楼主入口的坡道门锁着：换去侧门电梯厅入口，多走 660 米、多花 18 分钟（含内部道路和门禁等待约 2–4 分钟，按 3 分钟计；不经过 F6、F3）。',
     },
     resolvedText: {
-      A: { markerLabel: 'F4 · 临时通道已开 · 坡道门仍锁', toast: '楼管打开侧面临时通道 · 坡道门仍锁' },
-      B: { markerLabel: 'F4 · 已换侧门 · 主入口仍锁', toast: '已换到侧门电梯厅入口 · 直接到教学楼电梯 · 不补算 F6、F3' },
+      A: { markerLabel: 'F4 · 临时通道已开 · 坡道门仍锁', toast: '楼管打开了侧面临时通道（坡道需慢行） · 坡道门仍锁' },
+      B: { markerLabel: 'F4 · 已换侧门 · 主入口仍锁', toast: '已换到侧门电梯厅入口（门禁已刷开） · 直接到教学楼电梯 · 不补算 F6、F3' },
     },
     resolveEffects: {
       A: [
@@ -476,10 +516,10 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
         guideId: 'GUIDE_TO_F5_FROM_F4',
         landing: F4_LOBBY_LANDING,
         facing: 'right',
-        preAnnounce: '等待 10 分钟，楼管打开了侧面临时通道。',
-        toast: '楼管打开侧面临时通道 · 已进入电梯厅 · 下一步：前往教学楼电梯',
+        preAnnounce: '等待楼管约 10–25 分钟（本趟按 15 分钟计），楼管打开了侧面临时通道。',
+        toast: '楼管打开了侧面临时通道（坡道需慢行） · 下一步：前往教学楼电梯',
         missionDetail:
-          '正在通过楼管打开的侧面临时通道进入电梯厅：等待已 +10 分钟、求助 +1；坡道门仍锁着。接下来前往 F5 教学楼电梯。',
+          '正在通过楼管打开的侧面临时通道进入电梯厅：等待约 10–25 分钟（本趟按 15 分钟计）、临时坡道慢行 2 分钟、求助 +1；坡道门仍锁着。接下来前往 F5 教学楼电梯。',
         endAnnounce:
           '已通过侧面临时通道进入电梯厅。行程 {time} 分钟，绕路 {detour} 米，等待 {wait} 分钟，求助 {help} 次。',
       },
@@ -492,10 +532,11 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
         skipPoints: ['F6', 'F3'],
         setsRouteSwitch: true,
         routeStepOverride: 'F4 换侧门',
-        preAnnounce: '换去侧门电梯厅入口：绕路 400 米，行程加 8 分钟。',
-        toast: '已换到侧门电梯厅入口 · 直接到教学楼电梯 · 不补算 F6、F3',
+        preAnnounce:
+          '换去侧门电梯厅入口：绕路 660 米，行程加 18 分钟（含内部道路和门禁等待约 2–4 分钟，本趟按 3 分钟计）。',
+        toast: '已换到侧门电梯厅入口（门禁已刷开） · 直接到教学楼电梯 · 不补算 F6、F3',
         missionDetail:
-          '正在换到侧门电梯厅入口：绕路 +400 米、行程 +8 分钟，直接前往教学楼电梯，不经过也不补算 F6、F3。',
+          '正在换到侧门电梯厅入口：绕路 +660 米、行程 +18 分钟（含内部道路和门禁等待约 2–4 分钟，本趟按 3 分钟计），直接前往教学楼电梯，不经过也不补算 F6、F3。',
         endAnnounce:
           '已换到侧门电梯厅入口，直接到教学楼电梯。行程 {time} 分钟，绕路 {detour} 米，等待 {wait} 分钟，求助 {help} 次。',
       },
@@ -522,21 +563,30 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
       A: {
         key: 'A',
         title: '等工作人员启动备用电梯',
-        hint: '等工作人员来启动备用电梯，送你到教室所在楼层',
+        hint: '等工作人员到场检查、切换并试运行备用电梯，送你到教室所在楼层',
         extraMin: 0,
-        waitMin: 18,
+        waitMin: 22,
+        waitRange: [15, 35],
         detourM: 0,
         help: 1,
         extraClicks: 0,
         resolvedBy: 'wait_staff',
+        waitCard: {
+          title: '等待工作人员约 15–35 分钟（本趟按 22 分钟计）',
+          sub: '本趟按 22 分钟计 / 求助 +1 · 等工作人员启动备用电梯',
+          announce: '等待工作人员约 15–35 分钟，本趟按 22 分钟计，行程加 22 分钟，求助加 1 次。可以按空格跳过。',
+          missionDetail:
+            '正在等待工作人员启动备用电梯：等待约 15–35 分钟（本趟按 22 分钟计）、求助 +1。等待卡结束后会前往教室门口；可点击或按空格 / Esc 跳过，期间计数器暂停。',
+        },
       },
       B: {
         key: 'B',
-        title: '换到另一侧货梯',
-        hint: '沿指引走到另一侧的货梯，不求助',
-        extraMin: 10,
-        waitMin: 0,
-        detourM: 400,
+        title: '换到另一翼货梯',
+        hint: '沿指引绕到另一翼货梯（含门禁与候梯等待），不求助',
+        extraMin: 16,
+        waitMin: 7,
+        waitRange: [5, 10],
+        detourM: 720,
         help: 0,
         extraClicks: 0,
         resolvedBy: 'other_freight_lift',
@@ -548,7 +598,7 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
       ariaLabel: '教学楼电梯停运',
       lines: [
         '“教学楼电梯拉着维护带，琥珀灯亮着，轿厢门紧闭。”',
-        '“等工作人员启动备用电梯，或换到另一侧货梯。”',
+        '“等工作人员启动备用电梯，或换到另一翼货梯。”',
       ],
       dialog: false,
       timing: 'prePanel',
@@ -556,19 +606,20 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
     },
     mission: {
       travel:
-        '沿橙黄虚线和箭头走到教学楼电梯前。电梯停运：可以等工作人员启动备用电梯，或换到另一侧货梯；处理完就到教室门口。',
+        '沿橙黄虚线和箭头走到教学楼电梯前。电梯停运：可以等工作人员启动备用电梯，或换到另一翼货梯；处理完就到教室门口。',
       near: '已到教学楼电梯前，电梯贴着停运带：按 E / 空格打开选择面板。',
-      panelOutcome: '两种选择都会把你送到教室所在楼层，随后显示本段结算。',
+      panelOutcome:
+        '选 A 等工作人员启动备用电梯（等待约 15–35 分钟，按 22 分钟计；求助 1 次）；选 B 绕到另一翼货梯（+720m、约 23 分钟，含门禁/候梯等待 5–10 分钟，按 7 分钟计）。两种选择都会把你送到教室所在楼层，随后显示本段结算。',
       afterSwitchTravel:
-        '已换到侧门电梯厅入口，不经过也不补算 F6、F3。沿橙黄虚线和箭头走到教学楼电梯前：电梯停运，可以等工作人员启动备用电梯，或换到另一侧货梯；处理完就到教室门口。',
+        '已换到侧门电梯厅入口，不经过也不补算 F6、F3。沿橙黄虚线和箭头走到教学楼电梯前：电梯停运，可以等工作人员启动备用电梯，或换到另一翼货梯；处理完就到教室门口。',
     },
     settlementStory: {
-      A: '教学楼电梯停运：等工作人员启动备用电梯，等 18 分钟、求助 1 次。',
-      B: '教学楼电梯停运：换到另一侧货梯，多走 400 米、多花 10 分钟。',
+      A: '教学楼电梯停运：等工作人员启动备用电梯，等约 15–35 分钟（按 22 分钟计）、求助 1 次。',
+      B: '教学楼电梯停运：换到另一翼货梯，多走 720 米、多花 23 分钟（含门禁和候梯等待约 5–10 分钟，按 7 分钟计）。',
     },
     resolvedText: {
-      A: { markerLabel: 'F5 · 备用电梯已启动', toast: '工作人员启动备用电梯 · 已到教室所在楼层' },
-      B: { markerLabel: 'F5 · 已从另一侧货梯上楼', toast: '已从另一侧货梯上楼 · 即将抵达教室门口' },
+      A: { markerLabel: 'F5 · 备用电梯已启动', toast: '工作人员启动了备用电梯 · 即将抵达教室门口' },
+      B: { markerLabel: 'F5 · 已从另一翼货梯上楼', toast: '已从另一翼货梯上楼 · 即将抵达教室门口' },
     },
     resolveEffects: {
       A: [{ kind: 'npc', label: '工作人员', x: 1806, y: 538, color: 0x57aeb3 }],
@@ -577,13 +628,13 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
     transitions: {
       A: {
         kind: 'finish',
-        toast: '工作人员启动备用电梯 · 已到教室所在楼层',
-        announce: '工作人员启动备用电梯，已到教室所在楼层。',
+        toast: '工作人员启动了备用电梯 · 即将抵达教室门口',
+        announce: '工作人员启动了备用电梯，即将抵达教室门口。',
       },
       B: {
         kind: 'finish',
-        toast: '已从另一侧货梯上楼 · 即将抵达教室门口',
-        announce: '已从另一侧货梯上楼，即将抵达教室门口。',
+        toast: '已从另一翼货梯上楼 · 即将抵达教室门口',
+        announce: '已从另一翼货梯上楼，即将抵达教室门口。',
       },
     },
   },
@@ -595,11 +646,15 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
 
 export const level2: LevelConfig = {
   id: 'level2',
+  documentTitle: '一平方米 · 第二关：从校门到教学楼',
+  metaDescription: '《一平方米》第二关可走切片：从校门到教学楼，看见校园里的无障碍摩擦点。',
   baseMinutes: 8,
   world: {
     width: 2560,
     height: 1440,
     spawn: SPAWN,
+    // 左侧留出 HUD 安全区：镜头可左移到世界外，让出生点/F1 的角色与占位标注落在 HUD 右侧
+    cameraPadding: { left: 480 },
     // 基础可走多边形：沿用第一关四个基础段位承载主区域，其余用 extraWalkPolys 追加
     platformPoly: LOBBY,
     stepsPoly: [],
@@ -636,11 +691,13 @@ export const level2: LevelConfig = {
     rampBlocker: [],
     triggerRect: { x: 2111, y: 627, w: 96, h: 64 },
     guidePaths: {
+      GUIDE_TO_F1,
       GUIDE_TO_F2,
       GUIDE_TO_F4,
       GUIDE_TO_F5_FROM_F4,
       GUIDE_TO_F5_FROM_F4B,
     },
+    initialGuideId: 'GUIDE_TO_F1',
   },
   initialPoint: 'F1',
   pointOrder: ['F1', 'F2', 'F4', 'F5'],
@@ -661,7 +718,7 @@ export const level2: LevelConfig = {
     tasksTitle: '你的任务',
     tasks: [
       '跟着橙黄虚线、头顶方向箭头和左上角「任务指引」，走到沿途的摩擦点。',
-      '每个摩擦点有 A / B 两个办法：靠近会自动弹出面板，也可以按 E / 空格打开。',
+      '每个摩擦点有 A / B 两个办法：靠近会自动弹出面板，也可以按 E / 空格打开（F1-B、F4-B 本期暂未开放）。',
       '一路处理完 4 个摩擦点，最后到达教室门口，本段就完成了。',
     ],
     routeTitle: '这一路会怎么走',
@@ -670,7 +727,7 @@ export const level2: LevelConfig = {
       '处理完 <b>F5 教学楼电梯</b>后，你就到达教室门口，会看到「到达目的地」并查看本趟结算。',
     ],
     noteHtml:
-      '<b>没有失败、没有倒计时。</b>每个选择只会改变四件事：行程时间、绕路里程、等待时间、求助次数。',
+      '<b>没有失败、没有倒计时。</b>每个选择只会改变四件事：行程时间、绕路里程、等待时间、求助次数。等待与绕行按现场情况给出区间，本趟结算按基线值计。',
     missionDetail:
       '先看清楚这趟任务：你坐轮椅从校门出发，要去教学楼教室门口。点击「开始出发 · 去教学楼」或按 Enter / 空格，开始这一段路。',
     startButton: '开始出发 · 去教学楼',

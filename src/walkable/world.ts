@@ -152,10 +152,15 @@ export function inTriggerRect(world: WorldConfig, x: number, y: number): boolean
   return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
 }
 
-/** 镜头中心夹取在场景内 */
+/** 镜头中心夹取在场景内（含关卡可选的安全区边距） */
 export function clampCameraCenter(world: WorldConfig, cx: number, cy: number): Point {
+  const pad = world.cameraPadding;
+  const left = pad?.left ?? 0;
+  const right = pad?.right ?? 0;
+  const top = pad?.top ?? 0;
+  const bottom = pad?.bottom ?? 0;
   return {
-    x: Math.min(Math.max(cx, VIEW_W / 2), world.width - VIEW_W / 2),
-    y: Math.min(Math.max(cy, VIEW_H / 2), world.height - VIEW_H / 2),
+    x: Math.min(Math.max(cx, VIEW_W / 2 - left), world.width - VIEW_W / 2 + right),
+    y: Math.min(Math.max(cy, VIEW_H / 2 - top), world.height - VIEW_H / 2 + bottom),
   };
 }

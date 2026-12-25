@@ -821,16 +821,36 @@ button {
   background: var(--w-select);
 }
 
-.wopt:disabled,
+/* 暂未开放的选项：保留可聚焦与满对比度，让用户能读到“为什么不能选” */
 .wopt.is-unavailable {
   cursor: not-allowed;
-  opacity: 0.6;
+  opacity: 1;
+  border-color: #6f7f8f;
+  border-style: dashed;
+  background: #efe7d6;
 }
 
-.wopt:disabled:hover,
+.wopt.is-unavailable .wopt-hint {
+  color: #2f3e4f;
+  font-weight: 600;
+}
+
+.wopt.is-unavailable .wopt-badge {
+  background: #d9cfbd;
+  color: var(--w-ink);
+}
+
 .wopt.is-unavailable:hover {
-  border-color: #8b99ab;
-  background: var(--w-paper-2);
+  border-color: #6f7f8f;
+  background: #efe7d6;
+}
+
+.wopt.is-unavailable.is-selected,
+.wopt.is-unavailable:focus-visible {
+  border-color: var(--w-ink);
+  border-style: solid;
+  background: var(--w-select);
+  box-shadow: inset 4px 0 0 #5f6d7c;
 }
 
 .wopt-badge {
