@@ -296,6 +296,8 @@ export class WalkApp implements WalkHost {
     cg: HTMLElement;
     cgImg: HTMLImageElement;
     cgFallback: HTMLElement;
+    cgPlaceholder: HTMLElement;
+    cgPlaceholderTitle: HTMLElement;
     cgSkip: HTMLButtonElement;
     cgLine1: HTMLElement;
     cgLine2: HTMLElement;
@@ -558,6 +560,11 @@ export class WalkApp implements WalkHost {
           <div id="walk-cg" class="wcg w-hidden" role="dialog" aria-modal="true" aria-label="${escapeHtml(initialCg?.ariaLabel ?? '')}">
             <img id="wcg-img" class="wcg-img" alt="" />
             <div id="wcg-fallback" class="wcg-fallback w-hidden">画面暂时没加载出来</div>
+            <div id="wcg-placeholder" class="wcg-placeholder w-hidden">
+              <div class="wcg-placeholder-badge">占位 CG · 文字占位</div>
+              <div id="wcg-placeholder-title" class="wcg-placeholder-title"></div>
+              <div class="wcg-placeholder-note">正式画面待美术出图；当前为简化文字占位，流程与计时与正式 CG 一致。</div>
+            </div>
             <div class="wcg-shade" aria-hidden="true"></div>
             <div class="wcg-top">
               <span class="wcg-pause" role="status">计数器暂停</span>
@@ -657,6 +664,8 @@ export class WalkApp implements WalkHost {
       cg: byId('walk-cg'),
       cgImg: byId<HTMLImageElement>('wcg-img'),
       cgFallback: byId('wcg-fallback'),
+      cgPlaceholder: byId('wcg-placeholder'),
+      cgPlaceholderTitle: byId('wcg-placeholder-title'),
       cgSkip: byId<HTMLButtonElement>('wcg-skip'),
       cgLine1: byId('wcg-line1'),
       cgLine2: byId('wcg-line2'),
@@ -1067,19 +1076,33 @@ export class WalkApp implements WalkHost {
     this.el.panelOpts.setAttribute('aria-label', def.panelOptsAriaLabel ?? `处理${def.name}的两个选择`);
     const a = def.options.A;
     const b = def.options.B;
-    this.el.optATitle.textContent = a.title;
-    this.el.optAHint.textContent = a.hint;
-    this.el.optACosts.innerHTML = costTagsHtml(a);
-    this.el.optBTitle.textContent = b.title;
-    this.el.optBHint.textContent = b.hint;
-    this.el.optBCosts.innerHTML = costTagsHtml(b);
+    this.fillOptionButton(this.el.optA, this.el.optATitle, this.el.optAHint, this.el.optACosts, a);
+    this.fillOptionButton(this.el.optB, this.el.optBTitle, this.el.optBHint, this.el.optBCosts, b);
     this.el.panel.classList.remove('w-hidden');
     this.syncPromptAndGoal();
     this.setOptionIndex(0);
     this.announce(
       def.mission.panelAnnounce ??
-        `${id} ${def.name}。A ${a.title}：${costAnnounce(a)}。B ${b.title}：${costAnnounce(b)}。`,
+        `${id} ${def.name}。A ${a.title}：${costAnnounce(a)}。B ${b.title}：${
+          b.unavailable ? `暂未开放（${b.unavailable}）` : costAnnounce(b)
+        }。`,
     );
+  }
+
+  private fillOptionButton(
+    btn: HTMLButtonElement,
+    titleEl: HTMLElement,
+    hintEl: HTMLElement,
+    costsEl: HTMLElement,
+    opt: FrictionOptionConfig,
+  ): void {
+    const blocked = Boolean(opt.unavailable);
+    titleEl.textContent = opt.title;
+    hintEl.textContent = blocked ? `${opt.hint}（${opt.unavailable}）` : opt.hint;
+    costsEl.innerHTML = costTagsHtml(opt);
+    btn.disabled = blocked;
+    btn.classList.toggle('is-unavailable', blocked);
+    btn.setAttribute('aria-disabled', blocked ? 'true' : 'false');
   }
 
   private closePanel(): void {
@@ -1097,7 +1120,13 @@ export class WalkApp implements WalkHost {
   }
 
   private setOptionIndex(index: number): void {
-    const next = ((index % 2) + 2) % 2;
+    let next = ((index % 2) + 2) % 2;
+    if (this.panelPoint) {
+      const opts = this.level.points[this.panelPoint].options;
+      if (opts[next === 0 ? 'A' : 'B'].unavailable && !opts[next === 0 ? 'B' : 'A'].unavailable) {
+        next = next === 0 ? 1 : 0;
+      }
+    }
     this.optionIndex = next;
     this.el.optA.setAttribute('aria-checked', next === 0 ? 'true' : 'false');
     this.el.optB.setAttribute('aria-checked', next === 1 ? 'true' : 'false');
@@ -1113,6 +1142,10 @@ export class WalkApp implements WalkHost {
     if (this.pointPhase[id] !== 'pending') return;
     const point = this.level.points[id];
     const opt = point.options[choice];
+    if (opt.unavailable) {
+      this.announce(opt.unavailable);
+      return;
+    }
     if (id === this.level.initialPoint) {
       if (this.initialChoice) return;
       this.initialChoice = choice;
@@ -1388,13 +1421,24 @@ export class WalkApp implements WalkHost {
     ariaLabel: string;
     lines: readonly [string, string];
     dialog?: boolean;
+    placeholder?: boolean;
   }): void {
+    const placeholder = cfg.placeholder === true;
     this.el.cg.classList.toggle('is-dialog', cfg.dialog === true);
-    this.el.cg.setAttribute('aria-label', cfg.ariaLabel);
-    this.el.cgImg.classList.remove('is-broken');
+    this.el.cg.classList.toggle('is-placeholder', placeholder);
+    this.el.cg.setAttribute('aria-label', placeholder ? `${cfg.ariaLabel}（占位 CG）` : cfg.ariaLabel);
     this.el.cgFallback.classList.add('w-hidden');
-    this.el.cgImg.src = `${ART_BASE}${cfg.asset}`;
-    this.el.cgImg.alt = cfg.ariaLabel;
+    this.el.cgPlaceholder.classList.toggle('w-hidden', !placeholder);
+    if (placeholder) {
+      // 占位 CG：不请求尚未出库的图片，纯色底 + 文字占位
+      this.el.cgImg.classList.remove('is-broken');
+      this.el.cgImg.alt = '';
+      this.el.cgPlaceholderTitle.textContent = cfg.ariaLabel;
+    } else {
+      this.el.cgImg.classList.remove('is-broken');
+      this.el.cgImg.src = `${ART_BASE}${cfg.asset}`;
+      this.el.cgImg.alt = cfg.ariaLabel;
+    }
     this.el.cgLine1.textContent = cfg.lines[0];
     this.el.cgLine2.textContent = cfg.lines[1];
     this.el.cgLine1.classList.remove('is-in');
@@ -1433,6 +1477,7 @@ export class WalkApp implements WalkHost {
       ariaLabel: cg.ariaLabel,
       lines: cg.lines,
       dialog: cg.dialog,
+      placeholder: cg.placeholder,
     });
     this.el.cgSkip.focus({ preventScroll: true });
     this.announce(cg.skipAnnounce ?? `${cg.ariaLabel}。可随时按空格、Esc 或点击跳过。`);

@@ -46,6 +46,8 @@ export interface FrictionOptionConfig extends OptionCost {
   title: string;
   hint: string;
   resolvedBy: string;
+  /** 该选项在当前关卡阶段暂未开放时的说明（非空时面板禁用该选项并朗读原因） */
+  unavailable?: string;
   /** 选择前代价标签的完全覆盖（如 F1 沿用原切片的短标签） */
   costLabels?: readonly CostTag[];
   /** 入账浮字的完全覆盖（默认由代价生成） */
@@ -97,6 +99,7 @@ export type ResolveEffect =
     }
   | { kind: 'npc'; label: string; x: number; y: number; color: number }
   | { kind: 'setRampOpen' }
+  | { kind: 'openGate'; gate: string }
   | { kind: 'setPropVisible'; propId: string; visible: boolean }
   | { kind: 'resolveProp'; propId: string };
 
@@ -170,6 +173,12 @@ export interface TriggerRect {
   h: number;
 }
 
+export interface GatedWalkPolyConfig {
+  /** 与 resolveEffects 的 openGate.gate 对应；未打开时不可走 */
+  gate: string;
+  points: readonly Point[];
+}
+
 export interface WorldConfig {
   width: number;
   height: number;
@@ -178,6 +187,10 @@ export interface WorldConfig {
   stepsPoly: readonly Point[];
   roadPoly: readonly Point[];
   sidewalkPoly: readonly Point[];
+  /** 可选：额外恒可走多边形（与上面四个基础多边形取并集） */
+  extraWalkPolys?: readonly (readonly Point[])[];
+  /** 可选：由 resolveEffects openGate 打开的门控可行走多边形 */
+  gatedWalkPolys?: readonly GatedWalkPolyConfig[];
   blockers: readonly (readonly Point[])[];
   rampBlocker: readonly Point[];
   triggerRect: TriggerRect;
@@ -370,6 +383,8 @@ export interface FallbackBgConfig {
 
 export interface SceneConfig {
   backgroundAsset: string;
+  /** 美术成图尚未入库时的简化矢量占位：跳过背景图加载，直接用 fallbackBackground 绘制且不报降级 */
+  backgroundPlaceholder?: boolean;
   fallbackBackground: FallbackBgConfig;
   occluders: readonly OccluderConfig[];
   props: readonly ScenePropConfig[];
@@ -397,7 +412,8 @@ export interface LevelConfig {
   initialPoint: FrictionId;
   pointOrder: readonly FrictionId[];
   routes: RoutesConfig;
-  points: Record<FrictionId, FrictionPointConfig>;
+  /** 本关已接入的摩擦点；由 pointOrder 声明实际顺序（首期可只包含部分点位） */
+  points: Record<string, FrictionPointConfig>;
   briefing: BriefingConfig;
   arrival: ArrivalConfig;
   settlement: SettlementConfig;

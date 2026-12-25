@@ -191,6 +191,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   private vy = 0;
   private stepsOpen = false;
   private rampOpen = false;
+  private openGates = new Set<string>();
   private activeTarget: { pointId: FrictionId; anchor: Point; front: Point } | null = null;
   private reportedProx = false;
 
@@ -243,7 +244,10 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       }
     });
 
-    this.load.image('walk-bg', `${ART_BASE}${this.level.scene.backgroundAsset}`);
+    // 背景占位关卡直接使用 fallbackBackground 画简化矢量占位，不请求尚未出库的成图
+    if (!this.level.scene.backgroundPlaceholder) {
+      this.load.image('walk-bg', `${ART_BASE}${this.level.scene.backgroundAsset}`);
+    }
     // 懒加载道具底图不占首屏预加载（见 updateLazyProps）
     // 1680×1040 精灵图：按 840×1040 切 2 帧（索引 0 = A 帧，1 = B 帧）
     for (const dir of DIRECTIONS) {
@@ -290,7 +294,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     const failed = new Set(this.loadFailed);
     if (!this.textures.exists('walk-bg')) {
       this.createFallbackBg();
-      failed.add('walk-bg');
+      if (!this.level.scene.backgroundPlaceholder) failed.add('walk-bg');
     }
     for (const dir of DIRECTIONS) {
       const key = `hero-${dir}`;
@@ -793,6 +797,9 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       case 'setRampOpen':
         this.rampOpen = true;
         break;
+      case 'openGate':
+        this.openGates.add(effect.gate);
+        break;
       case 'setPropVisible':
         this.propViews.get(effect.propId)?.container.setVisible(effect.visible);
         break;
@@ -949,13 +956,13 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     for (let i = 0; i < steps; i++) {
       const x = this.player.x;
       const y = this.player.y;
-      if (canStand(this.level.world, x + sx, y + sy, this.stepsOpen, this.rampOpen)) {
+      if (canStand(this.level.world, x + sx, y + sy, this.stepsOpen, this.rampOpen, this.openGates)) {
         this.player.x = x + sx;
         this.player.y = y + sy;
         continue;
       }
       for (const [cx, cy] of candidates) {
-        if (canStand(this.level.world, x + cx, y + cy, this.stepsOpen, this.rampOpen)) {
+        if (canStand(this.level.world, x + cx, y + cy, this.stepsOpen, this.rampOpen, this.openGates)) {
           this.player.x = x + cx;
           this.player.y = y + cy;
           break;

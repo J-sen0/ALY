@@ -53,13 +53,14 @@ export function pointInPoly(px: number, py: number, poly: readonly Point[]): boo
   return inside;
 }
 
-/** 单点是否位于可行走区域（stepsOpen：初始台阶已解决可通行；rampOpen：坡口已清障可通行） */
+/** 单点是否位于可行走区域（stepsOpen：初始台阶已解决可通行；rampOpen：坡口已清障可通行；openGates：已打开的门控段） */
 export function isWalkablePoint(
   world: WorldConfig,
   px: number,
   py: number,
   stepsOpen: boolean,
   rampOpen = true,
+  openGates?: ReadonlySet<string>,
 ): boolean {
   if (px < 0 || py < 0 || px > world.width || py > world.height) return false;
   for (const blocker of world.blockers) {
@@ -70,6 +71,16 @@ export function isWalkablePoint(
   if (pointInPoly(px, py, world.roadPoly)) return true;
   if (pointInPoly(px, py, world.sidewalkPoly)) return true;
   if (stepsOpen && pointInPoly(px, py, world.stepsPoly)) return true;
+  if (world.extraWalkPolys) {
+    for (const poly of world.extraWalkPolys) {
+      if (pointInPoly(px, py, poly)) return true;
+    }
+  }
+  if (openGates && world.gatedWalkPolys) {
+    for (const gated of world.gatedWalkPolys) {
+      if (openGates.has(gated.gate) && pointInPoly(px, py, gated.points)) return true;
+    }
+  }
   return false;
 }
 
@@ -92,9 +103,10 @@ export function canStand(
   y: number,
   stepsOpen: boolean,
   rampOpen = true,
+  openGates?: ReadonlySet<string>,
 ): boolean {
   for (const [ox, oy] of FOOT_SAMPLES) {
-    if (!isWalkablePoint(world, x + ox, y + oy, stepsOpen, rampOpen)) return false;
+    if (!isWalkablePoint(world, x + ox, y + oy, stepsOpen, rampOpen, openGates)) return false;
   }
   return true;
 }
