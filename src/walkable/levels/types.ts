@@ -271,7 +271,6 @@ export interface SettlementConfig {
   quoteTemplate: string;
   note: string;
   footer: string;
-  endButton: string;
   announceTemplate: string;
 }
 

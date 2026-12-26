@@ -1092,7 +1092,6 @@ export const level2: LevelConfig = {
       '不是轮椅走得慢，是校门、围挡、坡道门和停运的电梯，把同一段路拉长了 {extra} 分钟。<br/>对轮椅使用者来说，这不是偶然，而是每天上学都要面对的一段路。',
     note: '教学楼之后的路，这里还没做到。',
     footer: '这一段走完了 · 谢谢你走这一段',
-    endButton: '完成 · 返回标题',
     announceTemplate:
       '任务完成，已到达 {title}。这一趟用了 {time} 分钟，比无障碍直达多花 {extra} 分钟，绕路 {detour} 米，等待 {wait} 分钟，求助 {help} 次，共经过 {count} 个摩擦点。',
   },

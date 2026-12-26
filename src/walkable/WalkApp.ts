@@ -32,6 +32,9 @@ import type {
   RouteKey,
   TransitionConfig,
 } from './levels/types';
+import { getLevelMeta } from './levels';
+import { goToLevel, goToLevelSelect } from './levelSelect';
+import { markLevelCleared } from './progress';
 
 type Phase =
   | 'loading'
@@ -326,7 +329,9 @@ export class WalkApp implements WalkHost {
     settleStats: HTMLElement;
     settleFrictions: HTMLElement;
     settleNote: HTMLElement;
-    settleEndBtn: HTMLButtonElement;
+    settleSelectBtn: HTMLButtonElement;
+    settleNextBtn: HTMLButtonElement | null;
+    settleRestartBtn: HTMLButtonElement | null;
     announcer: HTMLElement;
   };
 
@@ -443,6 +448,12 @@ export class WalkApp implements WalkHost {
     });
     const brief = level.briefing;
     const panelAria = initial.panelOptsAriaLabel ?? `处理${initial.name}的两个选择`;
+    const meta = getLevelMeta(level.id);
+    const settleActionsHtml = meta?.nextLevelId
+      ? `<button id="wsettle-select-btn" type="button" class="wbtn">回到关卡选择</button>
+                <button id="wsettle-next-btn" type="button" class="wbtn wbtn-primary">${escapeHtml(meta.continueLabel ?? '继续')}</button>`
+      : `<button id="wsettle-restart-btn" type="button" class="wbtn">重新开始</button>
+                <button id="wsettle-select-btn" type="button" class="wbtn wbtn-primary">回到关卡选择</button>`;
 
     const root = document.createElement('div');
     root.id = 'walk-root';
@@ -623,7 +634,7 @@ export class WalkApp implements WalkHost {
               <p class="wsettle-note" id="wsettle-note">${level.settlement.note}</p>
               <div class="wsettle-foot">
                 <span class="wsettle-end">${level.settlement.footer}</span>
-                <button id="wsettle-end-btn" type="button" class="wbtn wbtn-primary">${level.settlement.endButton}</button>
+                <div class="wsettle-actions">${settleActionsHtml}</div>
               </div>
             </div>
           </div>
@@ -702,7 +713,9 @@ export class WalkApp implements WalkHost {
       settleStats: byId('wsettle-stats'),
       settleFrictions: byId('wsettle-frictions'),
       settleNote: byId('wsettle-note'),
-      settleEndBtn: byId<HTMLButtonElement>('wsettle-end-btn'),
+      settleSelectBtn: byId<HTMLButtonElement>('wsettle-select-btn'),
+      settleNextBtn: root.querySelector<HTMLButtonElement>('#wsettle-next-btn'),
+      settleRestartBtn: root.querySelector<HTMLButtonElement>('#wsettle-restart-btn'),
       announcer: byId('walk-announcer'),
     };
   }
@@ -735,11 +748,19 @@ export class WalkApp implements WalkHost {
     this.el.waitSkip.addEventListener('click', () => this.skipWait());
     this.el.wait.addEventListener('click', () => this.skipWait());
     this.el.cg.addEventListener('click', () => this.skipCg());
-    this.el.settleEndBtn.addEventListener('click', () => {
-      // 防止在到达页用空格/回车进入结算时，同一次按键的抬起/原生点击把玩家直接带出
-      if (performance.now() - this.settleShownAt < 260) return;
-      this.exitToTitle();
+    // 防止在到达页用空格/回车进入结算时，同一次按键的抬起/原生点击把玩家直接带出
+    const bindSettleAction = (btn: HTMLButtonElement | null, action: () => void): void => {
+      btn?.addEventListener('click', () => {
+        if (performance.now() - this.settleShownAt < 260) return;
+        action();
+      });
+    };
+    const nextLevelId = getLevelMeta(this.level.id)?.nextLevelId;
+    bindSettleAction(this.el.settleSelectBtn, () => goToLevelSelect());
+    bindSettleAction(this.el.settleNextBtn, () => {
+      if (nextLevelId) goToLevel(nextLevelId);
     });
+    bindSettleAction(this.el.settleRestartBtn, () => window.location.reload());
 
     this.el.cgImg.addEventListener('error', () => {
       this.el.cgFallback.classList.remove('w-hidden');
@@ -1051,11 +1072,13 @@ export class WalkApp implements WalkHost {
     }
 
     if (this.phase === 'settlement') {
-      // 只有焦点在「结束试玩」按钮上时，空格 / 回车才退出；忽略长按自动重复，避免跳过等待/结算过场后直接被带出
+      // 只有焦点在结算页按钮上时，空格 / 回车才触发对应动作；忽略长按自动重复
       if (code === 'Enter' || code === 'Space') {
-        if (document.activeElement === this.el.settleEndBtn) {
+        const active = document.activeElement;
+        const buttons = [this.el.settleSelectBtn, this.el.settleNextBtn, this.el.settleRestartBtn];
+        if (buttons.some((btn) => btn !== null && btn === active)) {
           e.preventDefault();
-          if (!repeat) this.exitToTitle();
+          if (!repeat) (active as HTMLButtonElement).click();
         }
       }
       return;
@@ -1725,9 +1748,10 @@ export class WalkApp implements WalkHost {
       <p class="wsettle-quote">${applyTemplate(settlement.quoteTemplate, vars)}</p>
     `;
     this.el.settleNote.textContent = settlement.note;
+    markLevelCleared(this.level.id);
     this.settleShownAt = performance.now();
     this.el.settle.classList.remove('w-hidden');
-    this.el.settleEndBtn.focus({ preventScroll: true });
+    (this.el.settleNextBtn ?? this.el.settleSelectBtn).focus({ preventScroll: true });
     this.announce(
       applyTemplate(settlement.announceTemplate, {
         ...vars,
@@ -1735,10 +1759,6 @@ export class WalkApp implements WalkHost {
         count: storyList.length,
       }),
     );
-  }
-
-  private exitToTitle(): void {
-    window.location.href = window.location.pathname;
   }
 
   private renderHud(): void {

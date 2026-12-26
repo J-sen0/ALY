@@ -1706,7 +1706,8 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px 16px;
   margin-top: 12px;
 }
 
@@ -1714,6 +1715,13 @@ button {
   font-size: 13px;
   font-weight: 700;
   color: var(--w-ink-3);
+}
+
+.wsettle-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
 }
 
 /* 第二关 B 路线：F3/F6 故事更长，收紧结算页纵向留白，保证确认按钮在首屏内无需滚动 */
@@ -1780,11 +1788,190 @@ button {
 }
 
 /* ---------------------------------------------------------------------------
+   关卡选择面板（无参数入口 / 结算页「回到关卡选择」）
+--------------------------------------------------------------------------- */
+.wselect {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: auto;
+  background: radial-gradient(circle at 50% 30%, #fbf6e8 0%, #efe6cf 100%);
+  color: var(--w-ink);
+  font-family: var(--wfont);
+}
+
+.wselect-card {
+  width: 820px;
+  max-width: 100%;
+  padding: 26px 30px 22px;
+  border: 3px solid var(--w-ink);
+  border-radius: var(--w-r-lg);
+  background: var(--w-paper);
+  box-shadow: 0 12px 0 rgba(24, 44, 71, 0.22);
+  animation: wcard-in 0.22s ease-out both;
+}
+
+.wselect-kicker {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--w-ink-3);
+}
+
+.wselect-title {
+  margin: 4px 0 8px;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.wselect-lead {
+  margin: 0 0 16px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--w-ink-2);
+}
+
+.wselect-lead kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1.5px solid var(--w-ink);
+  border-radius: 6px;
+  background: var(--w-paper-2);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.wselect-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.wlevel-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+  padding: 16px 18px 14px;
+  border: 2px solid var(--w-ink);
+  border-radius: var(--w-r-md);
+  background: var(--w-paper-2);
+  color: var(--w-ink);
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 5px 0 rgba(24, 44, 71, 0.18);
+  transition: background 0.12s ease, transform 0.06s ease, box-shadow 0.12s ease;
+}
+
+.wlevel-card:hover {
+  background: var(--w-select);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 rgba(24, 44, 71, 0.22);
+}
+
+.wlevel-card:active {
+  transform: translateY(1px);
+  box-shadow: 0 3px 0 rgba(24, 44, 71, 0.2);
+}
+
+.wlevel-card:focus-visible {
+  outline: 3px solid var(--w-focus);
+  outline-offset: 3px;
+  border-color: var(--w-ink);
+  background: var(--w-select);
+}
+
+.wlevel-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.wlevel-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border: 2px solid var(--w-ink);
+  border-radius: var(--w-r-pill);
+  background: var(--w-amber);
+  color: var(--w-ink);
+  font-size: 12.5px;
+  font-weight: 900;
+}
+
+.wlevel-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--w-r-pill);
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.wlevel-status.is-cleared {
+  border: 1.5px solid #134c34;
+  background: #1f6b4a;
+  color: #fffdf6;
+}
+
+.wlevel-status.is-uncleared {
+  border: 1.5px solid #8b7d5f;
+  background: var(--w-paper-3);
+  color: var(--w-ink-2);
+}
+
+.wlevel-title {
+  margin-top: 4px;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.wlevel-desc {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--w-ink-2);
+}
+
+.wlevel-enter {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--w-focus);
+}
+
+.wselect-foot {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--w-ink-3);
+}
+
+@media (max-width: 640px) {
+  .wselect-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------------------
    减少动态效果
 --------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .wopt,
   .wbtn,
+  .wlevel-card,
   .wcg-line,
   .wlegend-toggle,
   .wdegrade-btn,
@@ -1807,6 +1994,7 @@ button {
 .w-reduced .wcg-img,
 .w-reduced .wsettle,
 .w-reduced .wsettle-card,
+.w-reduced .wselect-card,
 .w-reduced .wbrief-card,
 .w-reduced .warrive-card,
 .w-reduced .wloading-box {
