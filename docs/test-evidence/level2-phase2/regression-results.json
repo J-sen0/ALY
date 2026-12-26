@@ -1,0 +1,167 @@
+{
+  "test1_cgWaitGuardReplay": {
+    "cgCountersStart": {
+      "timeMin": 8,
+      "detourM": 0,
+      "waitMin": 0,
+      "helpCount": 0
+    },
+    "cgHud": {
+      "pauseBadgeHidden": true,
+      "hudPaused": false,
+      "cgPauseShown": true,
+      "cgHidden": false,
+      "panelHidden": true,
+      "waitHidden": true
+    },
+    "cgCountersAfter700": {
+      "timeMin": 8,
+      "detourM": 0,
+      "waitMin": 0,
+      "helpCount": 0
+    },
+    "cgPausedCountersUnchanged": true,
+    "cgAutoMs": 5096,
+    "cgAutoInRange": true,
+    "cgPlayed": [
+      "F1"
+    ],
+    "guardEarlyPress": {
+      "elapsedPressMs": 4,
+      "phaseAfter": "panel",
+      "f1Choice": null,
+      "blocked": true
+    },
+    "escClose": {
+      "phase": "playing",
+      "panelHidden": true,
+      "noAutoReopen": true
+    },
+    "reopen": {
+      "phase": "panel",
+      "cgPlayed": [
+        "F1"
+      ],
+      "cgHidden": true,
+      "panelShown": true,
+      "panelTitle": "F1 · 校门入口闸机与石墩",
+      "noCgReplay": true
+    },
+    "repeatIgnored": {
+      "before": "panel",
+      "after": "panel",
+      "ignored": true
+    },
+    "waitCardF1A": {
+      "kicker": "时间跳切 · 不用真的等",
+      "title": "等待约 1–3 分钟（本趟按 2 分钟计）",
+      "sub": "行程 +12 分钟（含额外步行 10 分钟） · 绕到正门侧无障碍坡道",
+      "button": "跳过（空格 / 点击）",
+      "foot": "约 1.5 秒后自动继续 · 期间计数器暂停",
+      "barHidden": false,
+      "mission": "正在等待「绕到正门侧无障碍坡道」：等待约 1–3 分钟（本趟按 2 分钟计）、额外步行 10 分钟。等待卡结束后会把代价（行程共 +12 分钟）计入计数器并继续下一步；可点击或按空格 / Esc 跳过，期间计数器暂停。",
+      "announce": "等待约 1–3 分钟（本趟按 2 分钟计），行程加 12 分钟，其中额外步行 10 分钟。可以按空格跳过。"
+    },
+    "waitCountersStart": {
+      "timeMin": 8,
+      "detourM": 0,
+      "waitMin": 0,
+      "helpCount": 0
+    },
+    "waitHud": {
+      "pauseBadgeHidden": false,
+      "hudPaused": true,
+      "cgPauseShown": false,
+      "cgHidden": true,
+      "panelHidden": true,
+      "waitHidden": false
+    },
+    "waitCountersAfter650": {
+      "timeMin": 8,
+      "detourM": 0,
+      "waitMin": 0,
+      "helpCount": 0
+    },
+    "waitPausedCountersUnchanged": true,
+    "waitAutoMs": 1499,
+    "waitAutoInRange": true,
+    "afterWaitCounters": {
+      "timeMin": 20,
+      "detourM": 450,
+      "waitMin": 2,
+      "helpCount": 0
+    },
+    "cgSkip": {
+      "latencyMs": 6,
+      "phase": "panel",
+      "countersPausedDuringCg": true,
+      "cgPlayed": [
+        "F1",
+        "F2"
+      ],
+      "panelTitle": "F2 · 主校道施工围挡"
+    },
+    "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": [],
+      "httpErrors": [],
+      "consoleWarnings": [
+        "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+      ],
+      "consoleAll": [
+        "debug:[vite] connecting...",
+        "debug:[vite] connected.",
+        "log:%c %c %c %c %c Phaser v3.90.0 (Canvas | Web Audio) %c https://phaser.io/v390 background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent",
+        "warning:[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+      ]
+    }
+  },
+  "test2_lazyFallbackF6": {
+    "afterLanding": {
+      "degradeHidden": false,
+      "degradeText": "部分素材加载失败（天桥台阶），已切换为简化画面"
+    },
+    "arrival": {
+      "route": "本次路线：F1 台阶 → F6 侧门天桥 → F3 B口坡道 → F5 升降平台 → 站台",
+      "stats": "行程 41 分钟 · 绕路 1500 米 · 等待 0 分钟 · 求助 0 次"
+    },
+    "settlementCounters": {
+      "timeMin": 41,
+      "detourM": 1500,
+      "waitMin": 0,
+      "helpCount": 0
+    },
+    "degradeAtEnd": {
+      "degradeHidden": false,
+      "degradeText": "部分素材加载失败（天桥台阶），已切换为简化画面"
+    },
+    "logs": {
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "pageErrors": [],
+      "requestFailed": [
+        "GET http://127.0.0.1:5173/art/prop-f6-overpass-stairs.png :: net::ERR_FAILED",
+        "GET http://127.0.0.1:5173/art/prop-f6-overpass-stairs.png :: net::ERR_FAILED",
+        "GET http://127.0.0.1:5173/art/prop-f6-overpass-stairs.png :: net::ERR_FAILED"
+      ],
+      "httpErrors": [],
+      "consoleWarnings": [
+        "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+      ],
+      "consoleAll": [
+        "debug:[vite] connecting...",
+        "debug:[vite] connected.",
+        "log:%c %c %c %c %c Phaser v3.90.0 (Canvas | Web Audio) %c https://phaser.io/v390 background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent",
+        "warning:[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content.",
+        "error:Failed to load resource: net::ERR_FAILED",
+        "error:Failed to load resource: net::ERR_FAILED",
+        "error:Failed to load resource: net::ERR_FAILED"
+      ]
+    }
+  },
+  "errors": []
+}

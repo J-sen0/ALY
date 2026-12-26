@@ -1,0 +1,421 @@
+{
+  "label": "l1-combo2",
+  "level": 1,
+  "choices": {
+    "F1": "B",
+    "F6": "B",
+    "F3": "B",
+    "F5": "A"
+  },
+  "expect": "47/600/28/3",
+  "got": "47/600/28/3",
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "durationMs": 25454,
+  "settlement": {
+    "title": "这一趟，你用了 47 分钟",
+    "lead": "如果一路无障碍，这段路只要 9 分钟；这一趟，你多花了 38 分钟。",
+    "stats": [
+      {
+        "label": "行程时间",
+        "value": "47 分钟"
+      },
+      {
+        "label": "绕路里程",
+        "value": "600 米"
+      },
+      {
+        "label": "等待时间",
+        "value": "28 分钟"
+      },
+      {
+        "label": "求助次数",
+        "value": "3 次"
+      }
+    ],
+    "stories": [
+      {
+        "code": "F1",
+        "name": "单元门台阶",
+        "text": "单元门有 3 级台阶且没有坡道：只能绕楼走无障碍入口，多走 600 米、多花 10 分钟。"
+      },
+      {
+        "code": "F6",
+        "name": "侧门天桥 / 地下通道无坡道",
+        "text": "侧门天桥只有台阶、没有坡道：请路人抬过天桥，等 5 分钟、求助 1 次；天桥还是原样。"
+      },
+      {
+        "code": "F3",
+        "name": "B 口共享单车堵坡道",
+        "text": "B 口坡道和盲道被共享单车堵死：请保安/店员挪车，等 3 分钟、求助 1 次。"
+      },
+      {
+        "code": "F5",
+        "name": "站厅→站台升降平台停运",
+        "text": "站厅升降平台停运：等工作人员启动备用平台，等 20 分钟、求助 1 次。"
+      }
+    ],
+    "quote": "不是轮椅走得慢，是这一路上的台阶、坡口、坡道和停运设备，把同一段路拉长了 38 分钟。\n对轮椅使用者来说，这不是偶然，而是每天出门都要面对的一段路。",
+    "note": "站台之后的路，这里还没做到。",
+    "hud": {
+      "time": "47′",
+      "detour": "600m",
+      "wait": "28′",
+      "help": "3 次"
+    },
+    "counters": {
+      "timeMin": 47,
+      "detourM": 600,
+      "waitMin": 28,
+      "helpCount": 3
+    },
+    "weights": {
+      "F5": 22,
+      "F1": 22,
+      "F6": 7,
+      "F3": 5
+    },
+    "topFrictionIds": [
+      "F5",
+      "F1"
+    ],
+    "extraClicks": 0,
+    "debugChosen": {
+      "F1": "B",
+      "F3": "B",
+      "F5": "A",
+      "F6": "B"
+    },
+    "route": "B",
+    "visual": {
+      "curbState": "missing",
+      "bikesState": "cleared",
+      "bikesMovedBy": "staff",
+      "aElevatorState": "out_of_service",
+      "platformLiftState": "out_of_service",
+      "bridgeState": "stairs_only"
+    },
+    "cgPlayed": [
+      "F6",
+      "F3",
+      "F5"
+    ],
+    "pointPhase": {
+      "F1": "resolved",
+      "F2": "pending",
+      "F3": "resolved",
+      "F4": "pending",
+      "F5": "resolved",
+      "F6": "resolved"
+    }
+  },
+  "snapshots": [
+    {
+      "at": "3.30s",
+      "activePoint": "F6",
+      "counters": {
+        "timeMin": 19,
+        "detourM": 600,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "visual": {
+        "curbState": "missing",
+        "bikesState": "blocked",
+        "bikesMovedBy": null,
+        "aElevatorState": "out_of_service",
+        "platformLiftState": "out_of_service",
+        "bridgeState": "stairs_only"
+      },
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "pending",
+        "F3": "pending",
+        "F4": "pending",
+        "F5": "pending",
+        "F6": "pending"
+      },
+      "extraClicks": 0,
+      "player": {
+        "x": 960,
+        "y": 835
+      },
+      "prox": {
+        "pointId": "F6",
+        "dist": 120.41594578792295,
+        "near80": false,
+        "front56": false
+      }
+    },
+    {
+      "at": "6.73s",
+      "activePoint": "F3",
+      "counters": {
+        "timeMin": 24,
+        "detourM": 600,
+        "waitMin": 5,
+        "helpCount": 1
+      },
+      "visual": {
+        "curbState": "missing",
+        "bikesState": "blocked",
+        "bikesMovedBy": null,
+        "aElevatorState": "out_of_service",
+        "platformLiftState": "out_of_service",
+        "bridgeState": "stairs_only"
+      },
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "pending",
+        "F3": "pending",
+        "F4": "pending",
+        "F5": "pending",
+        "F6": "resolved"
+      },
+      "extraClicks": 0,
+      "player": {
+        "x": 919.1192480147931,
+        "y": 887.1677903185407
+      },
+      "prox": {
+        "pointId": "F3",
+        "dist": 592.2970871109594,
+        "near80": false,
+        "front56": false
+      }
+    },
+    {
+      "at": "15.55s",
+      "activePoint": "F5",
+      "counters": {
+        "timeMin": 27,
+        "detourM": 600,
+        "waitMin": 8,
+        "helpCount": 2
+      },
+      "visual": {
+        "curbState": "missing",
+        "bikesState": "cleared",
+        "bikesMovedBy": "staff",
+        "aElevatorState": "out_of_service",
+        "platformLiftState": "out_of_service",
+        "bridgeState": "stairs_only"
+      },
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "pending",
+        "F3": "resolved",
+        "F4": "pending",
+        "F5": "pending",
+        "F6": "resolved"
+      },
+      "extraClicks": 0,
+      "player": {
+        "x": 1435.3255970617186,
+        "y": 1035.4714016324103
+      },
+      "prox": {
+        "pointId": "F5",
+        "dist": 381.2441824673449,
+        "near80": false,
+        "front56": false
+      }
+    }
+  ],
+  "panels": [
+    {
+      "point": "F1",
+      "at": "2.26s",
+      "title": "F1 · 单元门台阶",
+      "sub": "3 级台阶，无坡道",
+      "lead": "台阶就在门口。你可以：",
+      "optATitle": "等物业送临时坡道",
+      "optAHint": "物业送来临时坡道后，从台阶下去",
+      "optACosts": "等待 12 分钟\n求助 +1",
+      "optBTitle": "绕楼后无障碍入口",
+      "optBHint": "走楼侧通道，接回小区路，不求助",
+      "optBCosts": "+600m\n+10 分钟",
+      "optBAriaDisabled": "false"
+    },
+    {
+      "point": "F6",
+      "at": "5.81s",
+      "title": "F6 · 侧门天桥 / 地下通道无坡道",
+      "sub": "只有台阶 · 没有坡道",
+      "lead": "天桥只有台阶。你可以：",
+      "optATitle": "绕地面斑马线",
+      "optAHint": "沿地面斑马线绕到 B 口，天桥保持原样",
+      "optACosts": "行程 +8′\n绕路 +500m\n等待 0′\n求助 0",
+      "optBTitle": "请路人抬过天桥",
+      "optBHint": "请路人帮忙把轮椅抬过天桥台阶",
+      "optBCosts": "行程 +5′\n绕路 +0m\n等待 5′\n求助 +1",
+      "optBAriaDisabled": "false"
+    },
+    {
+      "point": "F3",
+      "at": "14.63s",
+      "title": "F3 · B 口共享单车堵坡道",
+      "sub": "单车挡住坡道与盲道",
+      "lead": "坡口被单车堵住了。你可以：",
+      "optATitle": "自己挪开占道单车",
+      "optAHint": "把堵在坡口的单车一辆辆挪到路侧",
+      "optACosts": "行程 +4′\n绕路 +0m\n等待 0′\n求助 0\n额外点击 1 次",
+      "optBTitle": "请保安 / 店员挪车",
+      "optBHint": "请附近保安或店员帮忙清出坡道",
+      "optBCosts": "行程 +3′\n绕路 +0m\n等待 3′\n求助 +1",
+      "optBAriaDisabled": "false"
+    },
+    {
+      "point": "F5",
+      "at": "22.78s",
+      "title": "F5 · 站厅→站台升降平台停运",
+      "sub": "升降平台停用 · 站台另一端可绕行",
+      "lead": "升降平台停着。你可以：",
+      "optATitle": "等工作人员启动备用升降平台",
+      "optAHint": "工作人员来开启备用平台，送你下到站台",
+      "optACosts": "行程 +20′\n绕路 +0m\n等待 20′\n求助 +1",
+      "optBTitle": "走到站台另一端",
+      "optBHint": "沿站台端部绕到另一头，从可用直梯下站台",
+      "optBCosts": "行程 +10′\n绕路 +400m\n等待 0′\n求助 0",
+      "optBAriaDisabled": "false"
+    }
+  ],
+  "waitCards": [
+    {
+      "point": "F6",
+      "at": "6.18s",
+      "kicker": "时间跳切 · 不用真的等",
+      "title": "等待5 分钟",
+      "sub": "行程 +5 分钟 / 求助 +1 · 请路人抬过天桥",
+      "button": "跳过（空格 / 点击）",
+      "foot": "约 1.5 秒后自动继续 · 期间计数器暂停",
+      "barHidden": false,
+      "pausedBadge": true,
+      "mission": "正在等待「请路人抬过天桥」：等待5 分钟、求助 +1。等待卡结束后会把代价（行程共 +5 分钟）计入计数器并继续下一步；可点击或按空格 / Esc 跳过，期间计数器暂停。"
+    },
+    {
+      "point": "F3",
+      "at": "15.00s",
+      "kicker": "时间跳切 · 不用真的等",
+      "title": "等待3 分钟",
+      "sub": "行程 +3 分钟 / 求助 +1 · 请保安 / 店员挪车",
+      "button": "跳过（空格 / 点击）",
+      "foot": "约 1.5 秒后自动继续 · 期间计数器暂停",
+      "barHidden": false,
+      "pausedBadge": true,
+      "mission": "正在等待「请保安 / 店员挪车」：等待3 分钟、求助 +1。等待卡结束后会把代价（行程共 +3 分钟）计入计数器并继续下一步；可点击或按空格 / Esc 跳过，期间计数器暂停。"
+    },
+    {
+      "point": "F5",
+      "at": "23.18s",
+      "kicker": "时间跳切 · 不用真的等",
+      "title": "等待20 分钟",
+      "sub": "行程 +20 分钟 / 求助 +1 · 等工作人员启动备用升降平台",
+      "button": "跳过（空格 / 点击）",
+      "foot": "约 1.5 秒后自动继续 · 期间计数器暂停",
+      "barHidden": false,
+      "pausedBadge": true,
+      "mission": "正在等待「等工作人员启动备用升降平台」：等待20 分钟、求助 +1。等待卡结束后会把代价（行程共 +20 分钟）计入计数器并继续下一步；可点击或按空格 / Esc 跳过，期间计数器暂停。"
+    }
+  ],
+  "actionCards": [],
+  "cgs": [
+    {
+      "point": "F6",
+      "at": "4.88s",
+      "shown": true,
+      "cls": "wcg",
+      "aria": "侧门天桥台阶无坡道",
+      "line1": "“侧门外的天桥只有台阶，没有坡道。”",
+      "line2": "“绕地面斑马线，或者请路人抬一把。”",
+      "placeholderShown": false,
+      "fallbackShown": false,
+      "imgSrc": "/art/cg-f8-overpass-stairs.jpg",
+      "naturalWidth": 2560,
+      "naturalHeight": 1440,
+      "complete": true,
+      "clip": "none"
+    },
+    {
+      "point": "F3",
+      "at": "13.69s",
+      "shown": true,
+      "cls": "wcg",
+      "aria": "B 口共享单车堵坡道近景",
+      "line1": "“B 口的坡道和盲道，被几辆共享单车堵住了。”",
+      "line2": "“自己挪开，或者请保安、店员来搭把手。”",
+      "placeholderShown": false,
+      "fallbackShown": false,
+      "imgSrc": "/art/cg-f5-bikes-closeup.jpg",
+      "naturalWidth": 2560,
+      "naturalHeight": 1440,
+      "complete": true,
+      "clip": "none"
+    },
+    {
+      "point": "F5",
+      "at": "21.81s",
+      "shown": true,
+      "cls": "wcg",
+      "aria": "站厅升降平台停运",
+      "line1": "“站厅到站台的升降平台停着。”",
+      "line2": "“等工作人员启动备用平台，或走到站台另一端。”",
+      "placeholderShown": false,
+      "fallbackShown": false,
+      "imgSrc": "/art/cg-f7-lift-stopped.jpg",
+      "naturalWidth": 2560,
+      "naturalHeight": 1440,
+      "complete": true,
+      "clip": "none"
+    }
+  ],
+  "arrivals": [
+    {
+      "at": "24.67s",
+      "title": "地铁站台",
+      "route": "本次路线：F1 台阶 → F6 侧门天桥 → F3 B口坡道 → F5 升降平台 → 站台",
+      "stats": "行程 47 分钟 · 绕路 600 米 · 等待 28 分钟 · 求助 3 次"
+    }
+  ],
+  "timeline": [
+    "1.50s briefing closed, playing",
+    "1.50s phase init -> playing (active=F1)",
+    "1.88s phase playing -> panel (active=F1)",
+    "2.61s chose F1-B",
+    "2.61s phase panel -> transition (active=F6)",
+    "3.30s phase transition -> playing (active=F6)",
+    "4.52s phase playing -> cg (active=F6)",
+    "5.43s phase cg -> panel (active=F6)",
+    "6.17s chose F6-B",
+    "6.18s phase panel -> wait (active=F6)",
+    "6.73s phase wait -> playing (active=F3)",
+    "13.34s phase playing -> cg (active=F3)",
+    "14.24s phase cg -> panel (active=F3)",
+    "15.00s chose F3-B",
+    "15.00s phase panel -> wait (active=F3)",
+    "15.55s phase wait -> playing (active=F5)",
+    "21.46s phase playing -> cg (active=F5)",
+    "22.40s phase cg -> panel (active=F5)",
+    "23.18s chose F5-A",
+    "23.18s phase panel -> wait (active=F5)",
+    "23.75s phase wait -> finishing (active=null)",
+    "24.66s phase finishing -> arrival (active=null)",
+    "25.22s phase arrival -> settlement (active=null)"
+  ],
+  "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": [],
+    "consoleWarnings": [
+      "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+    ],
+    "consoleAll": [
+      "debug:[vite] connecting...",
+      "debug:[vite] connected.",
+      "log:%c %c %c %c %c Phaser v3.90.0 (Canvas | Web Audio) %c https://phaser.io/v390 background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent",
+      "warning:[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+    ]
+  }
+}

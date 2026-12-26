@@ -1,0 +1,304 @@
+[
+  {
+    "label": "l2-B-default",
+    "expect": "62/1460/19/1",
+    "got": "62/1460/19/1",
+    "ok": true,
+    "extraClicks": 1,
+    "stories": [
+      "F1",
+      "F3",
+      "F6",
+      "F5"
+    ],
+    "top": [
+      "F5",
+      "F6"
+    ],
+    "weights": {
+      "F5": 37.4,
+      "F6": 25.2,
+      "F1": 13,
+      "F3": 9.6
+    },
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "requestFailed": 0,
+    "httpErrors": 0,
+    "durationMs": 31312
+  },
+  {
+    "label": "l2-F4B-switch",
+    "expect": "76/1660/31/1",
+    "got": "76/1660/31/1",
+    "ok": true,
+    "extraClicks": 0,
+    "stories": [
+      "F1",
+      "F2",
+      "F4",
+      "F5"
+    ],
+    "top": [
+      "F4",
+      "F2"
+    ],
+    "weights": {
+      "F4": 31.2,
+      "F2": 27,
+      "F5": 24,
+      "F1": 21
+    },
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "requestFailed": 0,
+    "httpErrors": 0,
+    "durationMs": 42434
+  },
+  {
+    "label": "l2-combo1-help",
+    "expect": "72/1830/22/1",
+    "got": "72/1830/22/1",
+    "ok": true,
+    "extraClicks": 0,
+    "stories": [
+      "F1",
+      "F2",
+      "F4",
+      "F5"
+    ],
+    "top": [
+      "F5",
+      "F4"
+    ],
+    "weights": {
+      "F5": 37.4,
+      "F4": 31.2,
+      "F1": 21,
+      "F2": 13
+    },
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "requestFailed": 0,
+    "httpErrors": 0,
+    "durationMs": 44021
+  },
+  {
+    "label": "l2-combo2-help",
+    "expect": "52/0/43/4",
+    "got": "52/0/43/4",
+    "ok": true,
+    "extraClicks": 0,
+    "stories": [
+      "F1",
+      "F3",
+      "F6",
+      "F5"
+    ],
+    "top": [
+      "F5",
+      "F1"
+    ],
+    "weights": {
+      "F5": 24,
+      "F1": 13,
+      "F6": 8,
+      "F3": 7
+    },
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "requestFailed": 0,
+    "httpErrors": 0,
+    "durationMs": 30797
+  },
+  {
+    "label": "l2-A-default",
+    "expect": "75/1000/43/2",
+    "got": "75/1000/43/2",
+    "ok": true,
+    "extraClicks": 0,
+    "stories": [
+      "F1",
+      "F2",
+      "F4",
+      "F5"
+    ],
+    "top": [
+      "F2",
+      "F5"
+    ],
+    "weights": {
+      "F2": 27,
+      "F5": 24,
+      "F1": 21,
+      "F4": 19
+    },
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "requestFailed": 0,
+    "httpErrors": 0,
+    "durationMs": 41804
+  },
+  {
+    "label": "l1-A-default",
+    "expect": "62/350/47/3",
+    "got": "62/350/47/3",
+    "ok": true,
+    "extraClicks": 0,
+    "stories": [
+      "F1",
+      "F2",
+      "F4",
+      "F5"
+    ],
+    "top": [
+      "F5",
+      "F4"
+    ],
+    "weights": {
+      "F5": 22,
+      "F4": 17,
+      "F1": 14,
+      "F2": 13
+    },
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "requestFailed": 0,
+    "httpErrors": 0,
+    "durationMs": 23264
+  },
+  {
+    "label": "l1-B-default",
+    "expect": "41/1500/0/0",
+    "got": "41/1500/0/0",
+    "ok": true,
+    "extraClicks": 1,
+    "stories": [
+      "F1",
+      "F6",
+      "F3",
+      "F5"
+    ],
+    "top": [
+      "F1",
+      "F6"
+    ],
+    "weights": {
+      "F1": 22,
+      "F6": 18,
+      "F5": 18,
+      "F3": 4
+    },
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "requestFailed": 0,
+    "httpErrors": 0,
+    "durationMs": 24407
+  },
+  {
+    "label": "l1-F4B-switch",
+    "expect": "54/700/32/2",
+    "got": "54/700/32/2",
+    "ok": true,
+    "extraClicks": 0,
+    "stories": [
+      "F1",
+      "F2",
+      "F4",
+      "F5"
+    ],
+    "top": [
+      "F5",
+      "F1"
+    ],
+    "weights": {
+      "F5": 22,
+      "F1": 14,
+      "F4": 14,
+      "F2": 13
+    },
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "requestFailed": 0,
+    "httpErrors": 0,
+    "durationMs": 22554
+  },
+  {
+    "label": "l1-combo1",
+    "expect": "41/750/15/2",
+    "got": "41/750/15/2",
+    "ok": true,
+    "extraClicks": 0,
+    "stories": [
+      "F1",
+      "F2",
+      "F4",
+      "F5"
+    ],
+    "top": [
+      "F5",
+      "F1"
+    ],
+    "weights": {
+      "F5": 18,
+      "F1": 14,
+      "F4": 14,
+      "F2": 5
+    },
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "requestFailed": 0,
+    "httpErrors": 0,
+    "durationMs": 23227
+  },
+  {
+    "label": "l1-combo2",
+    "expect": "47/600/28/3",
+    "got": "47/600/28/3",
+    "ok": true,
+    "extraClicks": 0,
+    "stories": [
+      "F1",
+      "F6",
+      "F3",
+      "F5"
+    ],
+    "top": [
+      "F5",
+      "F1"
+    ],
+    "weights": {
+      "F5": 22,
+      "F1": 22,
+      "F6": 7,
+      "F3": 5
+    },
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "requestFailed": 0,
+    "httpErrors": 0,
+    "durationMs": 25454
+  },
+  {
+    "label": "l2-B-default-1024x768",
+    "expect": "62/1460/19/1",
+    "got": "62/1460/19/1",
+    "ok": true,
+    "extraClicks": 1,
+    "stories": [
+      "F1",
+      "F3",
+      "F6",
+      "F5"
+    ],
+    "top": [
+      "F5",
+      "F6"
+    ],
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "requestFailed": 0,
+    "httpErrors": 0,
+    "durationMs": 29677
+  }
+]

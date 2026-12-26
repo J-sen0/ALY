@@ -1,0 +1,150 @@
+{
+  "r1_p2": {
+    "P2_1": {
+      "status": "已关闭（adb04e3 修复，本轮复核）",
+      "evidence": {
+        "visualScale": 0.5194805194805195,
+        "ringW": 41.6,
+        "ringH": 22.9,
+        "charFrontWidth": 39.8,
+        "labelMinPx": 12.5,
+        "labelScale": 0.88,
+        "npcBody": "13.5x20.8"
+      },
+      "screenshots": [
+        "shots/l2-spawn.jpg",
+        "shots/l2-f1-prompt.jpg"
+      ]
+    },
+    "P2_2": {
+      "status": "已关闭（adb04e3 修复，本轮复核）",
+      "evidence": {
+        "cameraPaddingLeft": 480,
+        "stageBackground": "rgb(254, 244, 232)",
+        "note": "左侧仍保留 480px 镜头安全区留边（约430px 可见纸面），但画布底色已对齐背景纸色 #FEF4E8，视觉上与背景纸面自然衔接，不再出现突兀纯色块"
+      },
+      "screenshots": [
+        "shots/l2-spawn.jpg"
+      ]
+    },
+    "P2_3": {
+      "status": "已关闭（adb04e3 修复，本轮复核）",
+      "evidence": {
+        "oldPhraseFound": false,
+        "README": "已改为“人物上身/手推圈与主障碍保留，轮椅下轮与底区前景仍会部分被裁切”",
+        "project-state": "同步更新",
+        "codeComment": "level2.ts 已注明轮椅下轮与底区前景仍会部分被裁"
+      }
+    },
+    "P2_4": {
+      "status": "仍存在（不变，非阻塞）",
+      "evidence": {
+        "F2Transition": "advance，无 landing",
+        "F2_DETOUR_LANDING": "仅注释说明，未在 LANDINGS/transitions 中引用",
+        "placePlayerGuard": "canStand 失败时正式环境静默保持原位，仅 DEV console.warn",
+        "bfs": {
+          "startStand": true,
+          "reachable": false,
+          "expanded": 4158,
+          "minGoal": 340.9,
+          "closest": [
+            930,
+            748
+          ]
+        },
+        "bfsOpen": {
+          "startStand": true,
+          "reachable": true,
+          "expanded": 11783,
+          "closest": [
+            1236,
+            604
+          ]
+        }
+      }
+    },
+    "P2_5": {
+      "status": "仍存在（不变，非阻塞）",
+      "evidence": {
+        "inTriggerRectCallers": "仅 world.ts 定义，无调用",
+        "F5Transition": "finish 过场到到达页",
+        "bfsF5ToTrigger": {
+          "startStand": true,
+          "reachable": false,
+          "expanded": 855,
+          "minGoal": 534.4,
+          "closest": [
+            1424,
+            552
+          ]
+        },
+        "bfsF5ToClassLanding": {
+          "startStand": true,
+          "reachable": false,
+          "expanded": 855,
+          "minGoal": 534.4,
+          "closest": [
+            1424,
+            552
+          ]
+        }
+      }
+    }
+  },
+  "settlement_layout": {
+    "1280x720": {
+      "cardBottom": 701.3887939453125,
+      "endBtnTop": 677.5531005859375,
+      "endBtnBottom": 719.37451171875,
+      "clippedByCardBottom": 18,
+      "cardScrollHeight": 713,
+      "cardClientHeight": 674,
+      "overflowPx": 39,
+      "scrollable": true
+    },
+    "1024x768": {
+      "cardBottom": 656.8217391967773,
+      "endBtnTop": 637.73193359375,
+      "endBtnBottom": 671.2262573242188,
+      "clippedByCardBottom": 14.4,
+      "cardScrollHeight": 713,
+      "cardClientHeight": 674,
+      "overflowPx": 39,
+      "scrollable": true
+    },
+    "note": "B 默认结算页 4 条长故事文案使 .wsettle-card 纵向滚动 39px；首屏“完成·返回标题”按钮底部被卡片下沿裁掉约 18px（1280）/ 19px（1024，含舞台 0.8 缩放），可滚动或按 Enter 触发"
+  },
+  "f3_placeholder": {
+    "status": "明显穿帮（P1，见报告）",
+    "evidence": {
+      "prop": "prop-f3-ramp-clear @ (1760,954) 400×348 depth 0.5 placeholder:true",
+      "requestCount": 0,
+      "degradeHidden": true,
+      "degradeText": "部分素材加载失败，已切换为简化画面",
+      "areaRatioOfViewport": "15.1%"
+    },
+    "screenshots": [
+      "shots/f3-before-clear.jpg",
+      "shots/f3-after-clear.jpg",
+      "shots/f6-panel.jpg",
+      "shots/f6-gated-before-resolve.jpg"
+    ]
+  },
+  "environment": {
+    "node": "v22.23.4",
+    "chrome": "157.0.8103.38",
+    "playwrightCore": "1.52.0",
+    "viewport": [
+      "1280x720",
+      "1024x768"
+    ],
+    "mode": "headless + real keyboard events",
+    "missing": [
+      "Safari/WebKit 真机",
+      "Firefox",
+      "Edge",
+      "iOS Safari/Android Chrome 真机",
+      "触屏/移动端竖屏"
+    ]
+  }
+}

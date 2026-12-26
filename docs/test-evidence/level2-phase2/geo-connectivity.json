@@ -1,0 +1,94 @@
+{
+  "F3_to_F6_preClear": {
+    "startStand": true,
+    "reachable": false,
+    "expanded": 9944,
+    "minGoal": 188,
+    "closest": [
+      1638,
+      978
+    ]
+  },
+  "F3_to_F6_postClear": {
+    "startStand": true,
+    "reachable": true,
+    "expanded": 19869,
+    "closest": [
+      1596,
+      796
+    ]
+  },
+  "F6_to_F5_postClear": {
+    "startStand": true,
+    "reachable": false,
+    "expanded": 16742,
+    "minGoal": 253.1,
+    "closest": [
+      1494,
+      730
+    ]
+  },
+  "F6_to_F5_via_detour_open": {
+    "startStand": true,
+    "reachable": false,
+    "expanded": 19080,
+    "minGoal": 253.1,
+    "closest": [
+      1494,
+      730
+    ]
+  },
+  "F2_to_F4_gateClosed": {
+    "startStand": true,
+    "reachable": false,
+    "expanded": 4158,
+    "minGoal": 340.9,
+    "closest": [
+      930,
+      748
+    ]
+  },
+  "F2_to_F4_gateOpen": {
+    "startStand": true,
+    "reachable": true,
+    "expanded": 11783,
+    "closest": [
+      1236,
+      604
+    ]
+  },
+  "F5_to_triggerCenter": {
+    "startStand": true,
+    "reachable": false,
+    "expanded": 855,
+    "minGoal": 534.4,
+    "closest": [
+      1424,
+      552
+    ]
+  },
+  "F5_to_classLanding": {
+    "startStand": true,
+    "reachable": false,
+    "expanded": 855,
+    "minGoal": 534.4,
+    "closest": [
+      1424,
+      552
+    ]
+  },
+  "F5_to_triggerFromLobby": {
+    "startStand": true,
+    "reachable": false,
+    "expanded": 855,
+    "minGoal": 534.4,
+    "closest": [
+      1424,
+      552
+    ]
+  },
+  "F6_anchor_stand": true,
+  "F4_LOBBY_LANDING_stand": true,
+  "F1B_side_entry_stand": true,
+  "F6_anchor_stand_preClear": true
+}

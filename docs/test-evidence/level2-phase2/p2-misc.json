@@ -1,0 +1,58 @@
+{
+  "briefing": {
+    "title": "从校门到教学楼",
+    "tasks": [
+      "跟着橙黄虚线、头顶方向箭头和左上角「任务指引」，走到沿途的摩擦点。",
+      "每个摩擦点有 A / B 两个办法：靠近会自动弹出面板，也可以按 E / 空格打开。",
+      "一路处理完 4 个摩擦点，最后到达教室门口，本段就完成了。"
+    ],
+    "routes": [
+      "F1 校门入口：先决定怎么进校。A 正门路线：F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯；B 侧门路线：F3 侧门坡道 → F6 侧门连廊 → F5 教学楼电梯。",
+      "处理完 F5 教学楼电梯后，你就到达教室门口，会看到「到达目的地」并查看本趟结算。"
+    ],
+    "note": "没有失败、没有倒计时。每个选择只会改变四件事：行程时间、绕路里程、等待时间、求助次数。等待与绕行按现场情况给出区间，本趟结算按基线值计。",
+    "routeBar": "● F1 校门\n→\n处理 F1 后确定路线：A 正门（F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯）或 B 侧门（F3 侧门坡道 → F6 侧门连廊 → F5 教学楼电梯），终点教室门口",
+    "meta": "《一平方米》第二关可走切片：从校门到教学楼，看见校园里的无障碍摩擦点。",
+    "docTitle": "一平方米 · 第二关：从校门到教学楼"
+  },
+  "degradeAtSpawn": {
+    "hidden": true,
+    "text": "部分素材加载失败，已切换为简化画面"
+  },
+  "propsAtSpawn": [],
+  "playerAtSpawn": {
+    "x": 210,
+    "y": 834
+  },
+  "atPrompt": {
+    "player": {
+      "x": 297.0497594665839,
+      "y": 879.8185610438358
+    },
+    "prox": {
+      "pointId": "F1",
+      "dist": 74.48710741635726,
+      "near80": true,
+      "front56": false
+    },
+    "phase": "playing"
+  },
+  "backgroundColor": "rgb(254, 244, 232)",
+  "briefingTasksHavePhase2Note": false,
+  "briefingRoutesHavePhase2Note": false,
+  "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": [],
+    "consoleWarnings": [
+      "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+    ],
+    "consoleAll": [
+      "debug:[vite] connecting...",
+      "debug:[vite] connected.",
+      "log:%c %c %c %c %c Phaser v3.90.0 (Canvas | Web Audio) %c https://phaser.io/v390 background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent",
+      "warning:[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+    ]
+  }
+}
