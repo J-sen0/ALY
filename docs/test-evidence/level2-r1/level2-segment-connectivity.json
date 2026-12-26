@@ -1,0 +1,32 @@
+{
+  "spawn_to_F1front": {
+    "visited": 3548,
+    "endDist": 2,
+    "reachable": true
+  },
+  "F1_INNER_to_F2front": {
+    "visited": 1190,
+    "endDist": 0.93,
+    "reachable": true
+  },
+  "F2_to_F4front_closed": {
+    "visited": 1190,
+    "endDist": 310.88,
+    "reachable": false
+  },
+  "F2_to_F4front_open": {
+    "visited": 3308,
+    "endDist": 0.82,
+    "reachable": true
+  },
+  "F4_LOBBY_to_F5front_closed": {
+    "visited": 214,
+    "endDist": 2.73,
+    "reachable": true
+  },
+  "F5_to_triggerCenter": {
+    "visited": 214,
+    "endDist": 534.43,
+    "reachable": false
+  }
+}

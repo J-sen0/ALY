@@ -1,0 +1,1838 @@
+{
+  "viewport": {
+    "width": 1024,
+    "height": 768
+  },
+  "startedAt": "2026-12-26T06:18:03.980Z",
+  "events": [
+    {
+      "t": "2026-12-26T06:18:07.683Z",
+      "type": "driveEnd",
+      "point": "F1",
+      "ok": true,
+      "reason": "cg",
+      "player": {
+        "x": 374.7814951062887,
+        "y": 893.0426326279835
+      },
+      "phase": "cg"
+    },
+    {
+      "type": "panelChoose",
+      "pid": "F1",
+      "choice": "A",
+      "opts": {
+        "a": "true",
+        "b": "false",
+        "aDisabled": "false",
+        "bDisabled": "true",
+        "title": "F1 · 校门入口闸机与石墩",
+        "aTitle": "绕到正门侧无障碍坡道",
+        "bTitle": "请保安开侧门",
+        "bText": "B 请保安开侧门 请保安打开侧门；侧门有门槛需慢行 1 分钟，等约 7–15 分钟（F6 侧门连廊 → F3 侧门坡道 将在二期开放，本期请选 A 走正门路线） 行程 +11′绕路 +0m等待 7–15′（按 10′ 计）求助 +1",
+        "active": "walk-opt-a"
+      },
+      "phaseAfter": "wait",
+      "counters": {
+        "timeMin": 8,
+        "detourM": 0,
+        "waitMin": 0,
+        "helpCount": 0
+      }
+    },
+    {
+      "t": "2026-12-26T06:18:18.163Z",
+      "type": "driveEnd",
+      "point": "F2",
+      "ok": true,
+      "reason": "cg",
+      "player": {
+        "x": 865.7206405691379,
+        "y": 782.7155724408599
+      },
+      "phase": "cg"
+    },
+    {
+      "type": "panelChoose",
+      "pid": "F2",
+      "choice": "A",
+      "opts": {
+        "a": "true",
+        "b": "false",
+        "aDisabled": "false",
+        "bDisabled": "false",
+        "title": "F2 · 主校道施工围挡",
+        "aTitle": "绕到下一个路口斑马线",
+        "bTitle": "请施工人员带过",
+        "bText": "B 请施工人员带过 请施工人员带你穿过围挡；围挡内通道窄需慢行 1 分钟，等约 7–15 分钟 行程 +11′绕路 +0m等待 7–15′（按 10′ 计）求助 +1",
+        "active": "walk-opt-a"
+      },
+      "phaseAfter": "wait",
+      "counters": {
+        "timeMin": 20,
+        "detourM": 450,
+        "waitMin": 2,
+        "helpCount": 0
+      }
+    },
+    {
+      "t": "2026-12-26T06:18:31.947Z",
+      "type": "driveEnd",
+      "point": "F4",
+      "ok": true,
+      "reason": "cg",
+      "player": {
+        "x": 1189.6706657439524,
+        "y": 628.9053845700028
+      },
+      "phase": "cg"
+    },
+    {
+      "type": "panelChoose",
+      "pid": "F4",
+      "choice": "A",
+      "opts": {
+        "a": "true",
+        "b": "false",
+        "aDisabled": "false",
+        "bDisabled": "true",
+        "title": "F4 · 教学楼主入口坡道门被锁",
+        "aTitle": "等楼管开侧面临时通道",
+        "bTitle": "换去侧门电梯厅入口",
+        "bText": "B 换去侧门电梯厅入口 换去侧门电梯厅入口，直接到 F5，不经过也不补算 F6、F3（换去侧门电梯厅入口的换路将在二期开放，本期请选 A 留在主入口） 行程 +18′绕路 +660m等待 2–4′（按 3′ 计）求助 0",
+        "active": "walk-opt-a"
+      },
+      "phaseAfter": "wait",
+      "counters": {
+        "timeMin": 36,
+        "detourM": 1000,
+        "waitMin": 6,
+        "helpCount": 0
+      }
+    },
+    {
+      "t": "2026-12-26T06:18:39.422Z",
+      "type": "driveEnd",
+      "point": "F5",
+      "ok": true,
+      "reason": "cg",
+      "player": {
+        "x": 1325.4069928000001,
+        "y": 498
+      },
+      "phase": "cg"
+    },
+    {
+      "type": "panelChoose",
+      "pid": "F5",
+      "choice": "A",
+      "opts": {
+        "a": "true",
+        "b": "false",
+        "aDisabled": "false",
+        "bDisabled": "false",
+        "title": "F5 · 教学楼电梯停运",
+        "aTitle": "等工作人员启动备用电梯",
+        "bTitle": "换到另一翼货梯",
+        "bText": "B 换到另一翼货梯 沿指引绕到另一翼货梯（含门禁与候梯等待），不求助 行程 +23′绕路 +720m等待 5–10′（按 7′ 计）求助 0",
+        "active": "walk-opt-a"
+      },
+      "phaseAfter": "wait",
+      "counters": {
+        "timeMin": 53,
+        "detourM": 1000,
+        "waitMin": 21,
+        "helpCount": 1
+      }
+    }
+  ],
+  "cgs": [
+    {
+      "point": "F1",
+      "t0": 1798265887685,
+      "measuredAt": 3439,
+      "metrics": {
+        "viewport": {
+          "w": 1024,
+          "h": 768
+        },
+        "stage": {
+          "x": 0,
+          "y": 96,
+          "w": 1024,
+          "h": 576,
+          "scale": 0.8
+        },
+        "uiTransform": "scale(0.8)",
+        "cgClass": "wcg is-safe-frame",
+        "cgRect": {
+          "vx": 0,
+          "vy": 96,
+          "vw": 1024,
+          "vh": 576,
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        "bgColor": "rgb(16, 26, 38)",
+        "cgOverflow": "hidden",
+        "img": {
+          "src": "http://127.0.0.1:5173/art/cg-f1-gate-turnstiles.jpg",
+          "complete": true,
+          "naturalWidth": 2560,
+          "naturalHeight": 1440,
+          "objectFit": "cover",
+          "clipPath": "inset(8% 0px 20%)",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "rect": {
+            "vx": 0,
+            "vy": 96,
+            "vw": 1024,
+            "vh": 576,
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "classes": "wcg-img"
+        },
+        "vars": {
+          "cropTop": "8%",
+          "cropBottom": "20%"
+        },
+        "visibleBandLogical": {
+          "x": 0,
+          "y": 57.6,
+          "w": 1280,
+          "h": 518.4
+        },
+        "visibleSourcePx": {
+          "top": 115.2,
+          "bottom": 1152,
+          "h": 1036.8
+        },
+        "top": {
+          "vx": 16,
+          "vy": 105.5999984741211,
+          "vw": 992,
+          "vh": 32.00000762939453,
+          "x": 20,
+          "y": 11.999998092651367,
+          "w": 1240,
+          "h": 40.000009536743164
+        },
+        "pause": {
+          "vx": 16,
+          "vy": 109.80000305175781,
+          "vw": 69.2125015258789,
+          "vh": 23.599990844726562,
+          "x": 20,
+          "y": 17.250003814697266,
+          "w": 86.51562690734863,
+          "h": 29.499988555908203
+        },
+        "skip": {
+          "vx": 860.1500244140625,
+          "vy": 105.5999984741211,
+          "vw": 147.8499755859375,
+          "vh": 32.00000762939453,
+          "x": 1075.1875305175781,
+          "y": 11.999998092651367,
+          "w": 184.81246948242188,
+          "h": 40.000009536743164
+        },
+        "lines": {
+          "vx": 51.20000076293945,
+          "vy": 556.800048828125,
+          "vw": 921.5999755859375,
+          "vh": 76.79998779296875,
+          "x": 64.00000095367432,
+          "y": 576.0000610351562,
+          "w": 1151.9999694824219,
+          "h": 95.99998474121094
+        },
+        "line1": {
+          "vx": 51.20000076293945,
+          "vy": 556.800048828125,
+          "vw": 816,
+          "vh": 33.5999755859375,
+          "x": 64.00000095367432,
+          "y": 576.0000610351562,
+          "w": 1020,
+          "h": 41.999969482421875
+        },
+        "line2": {
+          "vx": 51.20000076293945,
+          "vy": 600.1321411132812,
+          "vw": 816,
+          "vh": 33.5999755859375,
+          "x": 64.00000095367432,
+          "y": 630.1651763916016,
+          "w": 1020,
+          "h": 41.999969482421875
+        },
+        "line1Text": "“校门入口，石墩错落挡在闸机前，通道窄得轮椅过不去。”",
+        "line2Text": "“门柱上的无障碍牌，还指着这个被石墩堵住的口。”",
+        "line1In": true,
+        "line2In": true,
+        "lineOpacity": {
+          "l1": "1",
+          "l2": "0.983483"
+        },
+        "overlaps": {
+          "line1Visible": 0,
+          "line2Visible": 0,
+          "linesVisible": 0,
+          "topVisible": 0,
+          "btnBottom": 52.00000762939453,
+          "linesTop": 576.0000610351562,
+          "linesBottom": 672.0000457763672
+        },
+        "warn": true
+      },
+      "paused": true,
+      "countersA": {
+        "timeMin": 8,
+        "detourM": 0,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "countersB": {
+        "timeMin": 8,
+        "detourM": 0,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "shot": "/workspace/ALY-mlk3pylf/docs/test-evidence/level2-r1/l2-cg-F1-1024x768.png",
+      "naturalDurationMs": 5204,
+      "endPhase": "panel"
+    },
+    {
+      "point": "F2",
+      "t0": 1798265898164,
+      "measuredAt": 3464,
+      "metrics": {
+        "viewport": {
+          "w": 1024,
+          "h": 768
+        },
+        "stage": {
+          "x": 0,
+          "y": 96,
+          "w": 1024,
+          "h": 576,
+          "scale": 0.8
+        },
+        "uiTransform": "scale(0.8)",
+        "cgClass": "wcg is-safe-frame",
+        "cgRect": {
+          "vx": 0,
+          "vy": 96,
+          "vw": 1024,
+          "vh": 576,
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        "bgColor": "rgb(16, 26, 38)",
+        "cgOverflow": "hidden",
+        "img": {
+          "src": "http://127.0.0.1:5173/art/cg-f2-campus-construction.jpg",
+          "complete": true,
+          "naturalWidth": 2560,
+          "naturalHeight": 1440,
+          "objectFit": "cover",
+          "clipPath": "inset(8% 0px 20%)",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "rect": {
+            "vx": 0,
+            "vy": 96,
+            "vw": 1024,
+            "vh": 576,
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "classes": "wcg-img"
+        },
+        "vars": {
+          "cropTop": "8%",
+          "cropBottom": "20%"
+        },
+        "visibleBandLogical": {
+          "x": 0,
+          "y": 57.6,
+          "w": 1280,
+          "h": 518.4
+        },
+        "visibleSourcePx": {
+          "top": 115.2,
+          "bottom": 1152,
+          "h": 1036.8
+        },
+        "top": {
+          "vx": 16,
+          "vy": 105.5999984741211,
+          "vw": 992,
+          "vh": 32.00000762939453,
+          "x": 20,
+          "y": 11.999998092651367,
+          "w": 1240,
+          "h": 40.000009536743164
+        },
+        "pause": {
+          "vx": 16,
+          "vy": 109.80000305175781,
+          "vw": 69.2125015258789,
+          "vh": 23.599990844726562,
+          "x": 20,
+          "y": 17.250003814697266,
+          "w": 86.51562690734863,
+          "h": 29.499988555908203
+        },
+        "skip": {
+          "vx": 860.1500244140625,
+          "vy": 105.5999984741211,
+          "vw": 147.8499755859375,
+          "vh": 32.00000762939453,
+          "x": 1075.1875305175781,
+          "y": 11.999998092651367,
+          "w": 184.81246948242188,
+          "h": 40.000009536743164
+        },
+        "lines": {
+          "vx": 51.20000076293945,
+          "vy": 556.800048828125,
+          "vw": 921.5999755859375,
+          "vh": 76.79998779296875,
+          "x": 64.00000095367432,
+          "y": 576.0000610351562,
+          "w": 1151.9999694824219,
+          "h": 95.99998474121094
+        },
+        "line1": {
+          "vx": 51.20000076293945,
+          "vy": 556.800048828125,
+          "vw": 816,
+          "vh": 33.5999755859375,
+          "x": 64.00000095367432,
+          "y": 576.0000610351562,
+          "w": 1020,
+          "h": 41.999969482421875
+        },
+        "line2": {
+          "vx": 51.20000076293945,
+          "vy": 600.1324462890625,
+          "vw": 816,
+          "vh": 33.5999755859375,
+          "x": 64.00000095367432,
+          "y": 630.1655578613281,
+          "w": 1020,
+          "h": 41.999969482421875
+        },
+        "line1Text": "“主校道被施工围挡拦腰截断，围挡上还挂着直行箭头。”",
+        "line2Text": "“要么绕到下一个路口走斑马线，要么请施工人员带过。”",
+        "line1In": true,
+        "line2In": true,
+        "lineOpacity": {
+          "l1": "1",
+          "l2": "0.983449"
+        },
+        "overlaps": {
+          "line1Visible": 0,
+          "line2Visible": 0,
+          "linesVisible": 0,
+          "topVisible": 0,
+          "btnBottom": 52.00000762939453,
+          "linesTop": 576.0000610351562,
+          "linesBottom": 672.0000457763672
+        },
+        "warn": true
+      },
+      "paused": true,
+      "countersA": {
+        "timeMin": 20,
+        "detourM": 450,
+        "waitMin": 2,
+        "helpCount": 0
+      },
+      "countersB": {
+        "timeMin": 20,
+        "detourM": 450,
+        "waitMin": 2,
+        "helpCount": 0
+      },
+      "shot": "/workspace/ALY-mlk3pylf/docs/test-evidence/level2-r1/l2-cg-F2-1024x768.png",
+      "skipped": true
+    },
+    {
+      "point": "F4",
+      "t0": 1798265911948,
+      "measuredAt": 3482,
+      "metrics": {
+        "viewport": {
+          "w": 1024,
+          "h": 768
+        },
+        "stage": {
+          "x": 0,
+          "y": 96,
+          "w": 1024,
+          "h": 576,
+          "scale": 0.8
+        },
+        "uiTransform": "scale(0.8)",
+        "cgClass": "wcg is-safe-frame",
+        "cgRect": {
+          "vx": 0,
+          "vy": 96,
+          "vw": 1024,
+          "vh": 576,
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        "bgColor": "rgb(16, 26, 38)",
+        "cgOverflow": "hidden",
+        "img": {
+          "src": "http://127.0.0.1:5173/art/cg-f4-locked-ramp-door.jpg",
+          "complete": true,
+          "naturalWidth": 2560,
+          "naturalHeight": 1440,
+          "objectFit": "cover",
+          "clipPath": "inset(8% 0px 20%)",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "rect": {
+            "vx": 0,
+            "vy": 96,
+            "vw": 1024,
+            "vh": 576,
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "classes": "wcg-img"
+        },
+        "vars": {
+          "cropTop": "8%",
+          "cropBottom": "20%"
+        },
+        "visibleBandLogical": {
+          "x": 0,
+          "y": 57.6,
+          "w": 1280,
+          "h": 518.4
+        },
+        "visibleSourcePx": {
+          "top": 115.2,
+          "bottom": 1152,
+          "h": 1036.8
+        },
+        "top": {
+          "vx": 16,
+          "vy": 105.5999984741211,
+          "vw": 992,
+          "vh": 32.00000762939453,
+          "x": 20,
+          "y": 11.999998092651367,
+          "w": 1240,
+          "h": 40.000009536743164
+        },
+        "pause": {
+          "vx": 16,
+          "vy": 109.80000305175781,
+          "vw": 69.2125015258789,
+          "vh": 23.599990844726562,
+          "x": 20,
+          "y": 17.250003814697266,
+          "w": 86.51562690734863,
+          "h": 29.499988555908203
+        },
+        "skip": {
+          "vx": 860.1500244140625,
+          "vy": 105.5999984741211,
+          "vw": 147.8499755859375,
+          "vh": 32.00000762939453,
+          "x": 1075.1875305175781,
+          "y": 11.999998092651367,
+          "w": 184.81246948242188,
+          "h": 40.000009536743164
+        },
+        "lines": {
+          "vx": 51.20000076293945,
+          "vy": 556.800048828125,
+          "vw": 921.5999755859375,
+          "vh": 76.79998779296875,
+          "x": 64.00000095367432,
+          "y": 576.0000610351562,
+          "w": 1151.9999694824219,
+          "h": 95.99998474121094
+        },
+        "line1": {
+          "vx": 51.20000076293945,
+          "vy": 556.800048828125,
+          "vw": 816,
+          "vh": 33.5999755859375,
+          "x": 64.00000095367432,
+          "y": 576.0000610351562,
+          "w": 1020,
+          "h": 41.999969482421875
+        },
+        "line2": {
+          "vx": 51.20000076293945,
+          "vy": 600.1322021484375,
+          "vw": 816,
+          "vh": 33.60003662109375,
+          "x": 64.00000095367432,
+          "y": 630.1652526855469,
+          "w": 1020,
+          "h": 42.00004577636719
+        },
+        "line1Text": "“坡道明明修到了门口，尽头的双扇门却挂着铁链和大锁。”",
+        "line2Text": "“等楼管开侧面临时通道，或者换去侧门电梯厅。”",
+        "line1In": true,
+        "line2In": true,
+        "lineOpacity": {
+          "l1": "1",
+          "l2": "0.983474"
+        },
+        "overlaps": {
+          "line1Visible": 0,
+          "line2Visible": 0,
+          "linesVisible": 0,
+          "topVisible": 0,
+          "btnBottom": 52.00000762939453,
+          "linesTop": 576.0000610351562,
+          "linesBottom": 672.0000457763672
+        },
+        "warn": true
+      },
+      "paused": true,
+      "countersA": {
+        "timeMin": 36,
+        "detourM": 1000,
+        "waitMin": 6,
+        "helpCount": 0
+      },
+      "countersB": {
+        "timeMin": 36,
+        "detourM": 1000,
+        "waitMin": 6,
+        "helpCount": 0
+      },
+      "shot": "/workspace/ALY-mlk3pylf/docs/test-evidence/level2-r1/l2-cg-F4-1024x768.png",
+      "skipped": true
+    },
+    {
+      "point": "F5",
+      "t0": 1798265919423,
+      "measuredAt": 3487,
+      "metrics": {
+        "viewport": {
+          "w": 1024,
+          "h": 768
+        },
+        "stage": {
+          "x": 0,
+          "y": 96,
+          "w": 1024,
+          "h": 576,
+          "scale": 0.8
+        },
+        "uiTransform": "scale(0.8)",
+        "cgClass": "wcg is-safe-frame",
+        "cgRect": {
+          "vx": 0,
+          "vy": 96,
+          "vw": 1024,
+          "vh": 576,
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 720
+        },
+        "bgColor": "rgb(16, 26, 38)",
+        "cgOverflow": "hidden",
+        "img": {
+          "src": "http://127.0.0.1:5173/art/cg-f5-elevator-stopped.jpg",
+          "complete": true,
+          "naturalWidth": 2560,
+          "naturalHeight": 1440,
+          "objectFit": "cover",
+          "clipPath": "inset(8% 0px 20%)",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)",
+          "rect": {
+            "vx": 0,
+            "vy": 96,
+            "vw": 1024,
+            "vh": 576,
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          },
+          "classes": "wcg-img"
+        },
+        "vars": {
+          "cropTop": "8%",
+          "cropBottom": "20%"
+        },
+        "visibleBandLogical": {
+          "x": 0,
+          "y": 57.6,
+          "w": 1280,
+          "h": 518.4
+        },
+        "visibleSourcePx": {
+          "top": 115.2,
+          "bottom": 1152,
+          "h": 1036.8
+        },
+        "top": {
+          "vx": 16,
+          "vy": 105.5999984741211,
+          "vw": 992,
+          "vh": 32.00000762939453,
+          "x": 20,
+          "y": 11.999998092651367,
+          "w": 1240,
+          "h": 40.000009536743164
+        },
+        "pause": {
+          "vx": 16,
+          "vy": 109.80000305175781,
+          "vw": 69.2125015258789,
+          "vh": 23.599990844726562,
+          "x": 20,
+          "y": 17.250003814697266,
+          "w": 86.51562690734863,
+          "h": 29.499988555908203
+        },
+        "skip": {
+          "vx": 860.1500244140625,
+          "vy": 105.5999984741211,
+          "vw": 147.8499755859375,
+          "vh": 32.00000762939453,
+          "x": 1075.1875305175781,
+          "y": 11.999998092651367,
+          "w": 184.81246948242188,
+          "h": 40.000009536743164
+        },
+        "lines": {
+          "vx": 51.20000076293945,
+          "vy": 556.800048828125,
+          "vw": 921.5999755859375,
+          "vh": 76.79998779296875,
+          "x": 64.00000095367432,
+          "y": 576.0000610351562,
+          "w": 1151.9999694824219,
+          "h": 95.99998474121094
+        },
+        "line1": {
+          "vx": 51.20000076293945,
+          "vy": 556.800048828125,
+          "vw": 816,
+          "vh": 33.5999755859375,
+          "x": 64.00000095367432,
+          "y": 576.0000610351562,
+          "w": 1020,
+          "h": 41.999969482421875
+        },
+        "line2": {
+          "vx": 51.20000076293945,
+          "vy": 600.1322021484375,
+          "vw": 816,
+          "vh": 33.60003662109375,
+          "x": 64.00000095367432,
+          "y": 630.1652526855469,
+          "w": 1020,
+          "h": 42.00004577636719
+        },
+        "line1Text": "“教学楼电梯拉着维护带，琥珀灯亮着，轿厢门紧闭。”",
+        "line2Text": "“等工作人员启动备用电梯，或换到另一翼货梯。”",
+        "line1In": true,
+        "line2In": true,
+        "lineOpacity": {
+          "l1": "1",
+          "l2": "0.983474"
+        },
+        "overlaps": {
+          "line1Visible": 0,
+          "line2Visible": 0,
+          "linesVisible": 0,
+          "topVisible": 0,
+          "btnBottom": 52.00000762939453,
+          "linesTop": 576.0000610351562,
+          "linesBottom": 672.0000457763672
+        },
+        "warn": true
+      },
+      "paused": true,
+      "countersA": {
+        "timeMin": 53,
+        "detourM": 1000,
+        "waitMin": 21,
+        "helpCount": 1
+      },
+      "countersB": {
+        "timeMin": 53,
+        "detourM": 1000,
+        "waitMin": 21,
+        "helpCount": 1
+      },
+      "shot": "/workspace/ALY-mlk3pylf/docs/test-evidence/level2-r1/l2-cg-F5-1024x768.png",
+      "skipped": true
+    }
+  ],
+  "waits": [
+    {
+      "point": "F1",
+      "auto": false,
+      "card": {
+        "title": "等待约 1–3 分钟（本趟按 2 分钟计）",
+        "sub": "行程 +2 分钟 · 绕到正门侧无障碍坡道",
+        "foot": "约 1.5 秒后自动继续 · 期间计数器暂停",
+        "pauseBadgeVisible": true,
+        "hudPaused": true
+      },
+      "durationMs": 914,
+      "pausedDuringFirst500": true,
+      "countersA": {
+        "timeMin": 8,
+        "detourM": 0,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "countersMid": {
+        "timeMin": 8,
+        "detourM": 0,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "endPhase": "transition"
+    },
+    {
+      "point": "F2",
+      "auto": false,
+      "card": {
+        "title": "等待约 2–6 分钟（本趟按 4 分钟计）",
+        "sub": "行程 +4 分钟 · 绕到下一个路口斑马线",
+        "foot": "约 1.5 秒后自动继续 · 期间计数器暂停",
+        "pauseBadgeVisible": true,
+        "hudPaused": true
+      },
+      "durationMs": 949,
+      "pausedDuringFirst500": true,
+      "countersA": {
+        "timeMin": 20,
+        "detourM": 450,
+        "waitMin": 2,
+        "helpCount": 0
+      },
+      "countersMid": {
+        "timeMin": 20,
+        "detourM": 450,
+        "waitMin": 2,
+        "helpCount": 0
+      },
+      "endPhase": "playing"
+    },
+    {
+      "point": "F4",
+      "auto": true,
+      "card": {
+        "title": "等待楼管约 10–25 分钟（本趟按 15 分钟计）",
+        "sub": "本趟按 15 分钟计（临时坡道慢行 2 分钟）/ 求助 +1 · 等楼管开侧面临时通道",
+        "foot": "约 1.5 秒后自动继续 · 期间计数器暂停",
+        "pauseBadgeVisible": true,
+        "hudPaused": true
+      },
+      "durationMs": 1513,
+      "pausedDuringFirst500": true,
+      "countersA": {
+        "timeMin": 36,
+        "detourM": 1000,
+        "waitMin": 6,
+        "helpCount": 0
+      },
+      "countersMid": {
+        "timeMin": 36,
+        "detourM": 1000,
+        "waitMin": 6,
+        "helpCount": 0
+      },
+      "countersB": {
+        "timeMin": 53,
+        "detourM": 1000,
+        "waitMin": 21,
+        "helpCount": 1
+      },
+      "endPhase": "transition"
+    },
+    {
+      "point": "F5",
+      "auto": false,
+      "card": {
+        "title": "等待工作人员约 15–35 分钟（本趟按 22 分钟计）",
+        "sub": "本趟按 22 分钟计 / 求助 +1 · 等工作人员启动备用电梯",
+        "foot": "约 1.5 秒后自动继续 · 期间计数器暂停",
+        "pauseBadgeVisible": true,
+        "hudPaused": true
+      },
+      "durationMs": 949,
+      "pausedDuringFirst500": true,
+      "countersA": {
+        "timeMin": 53,
+        "detourM": 1000,
+        "waitMin": 21,
+        "helpCount": 1
+      },
+      "countersMid": {
+        "timeMin": 53,
+        "detourM": 1000,
+        "waitMin": 21,
+        "helpCount": 1
+      },
+      "endPhase": "finishing"
+    }
+  ],
+  "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": [],
+    "consoleAll": [],
+    "requests": [
+      {
+        "url": "/?level=2",
+        "status": 200,
+        "type": "document"
+      },
+      {
+        "url": "/src/main.ts",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/@vite/client",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/src/walkable/main.ts",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/node_modules/vite/dist/client/env.mjs",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/src/walkable/walkable.css",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/src/walkable/levels/index.ts",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/src/walkable/WalkApp.ts",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/src/walkable/levels/level1.ts",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/src/walkable/levels/level2.ts",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/src/walkable/state.ts",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/src/walkable/WalkScene.ts",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/src/walkable/frictions.ts",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/src/walkable/world.ts",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/node_modules/.vite/deps/phaser.js?v=b08c60c3",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/art/level2-bg-2x1.jpg",
+        "status": 200,
+        "type": "xhr"
+      },
+      {
+        "url": "/art/hero-front-2f.png",
+        "status": 200,
+        "type": "xhr"
+      },
+      {
+        "url": "/art/hero-back-2f.png",
+        "status": 200,
+        "type": "xhr"
+      },
+      {
+        "url": "/art/hero-left-2f.png",
+        "status": 200,
+        "type": "xhr"
+      },
+      {
+        "url": "/art/hero-right-2f.png",
+        "status": 200,
+        "type": "xhr"
+      },
+      {
+        "url": "/art/cg-f1-gate-turnstiles.jpg",
+        "status": 200,
+        "type": "image"
+      },
+      {
+        "url": "/art/cg-f2-campus-construction.jpg",
+        "status": 200,
+        "type": "image"
+      },
+      {
+        "url": "/art/cg-f4-locked-ramp-door.jpg",
+        "status": 200,
+        "type": "image"
+      },
+      {
+        "url": "/art/cg-f5-elevator-stopped.jpg",
+        "status": 200,
+        "type": "image"
+      },
+      {
+        "url": "/",
+        "status": 200,
+        "type": "document"
+      },
+      {
+        "url": "/src/main.ts",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/@vite/client",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/src/walkable/main.ts",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/node_modules/vite/dist/client/env.mjs",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/src/walkable/levels/index.ts",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/src/walkable/walkable.css",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/src/walkable/WalkApp.ts",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/src/walkable/levels/level1.ts",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/src/walkable/levels/level2.ts",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/src/walkable/world.ts",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/src/walkable/WalkScene.ts",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/src/walkable/frictions.ts",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/src/walkable/state.ts",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/node_modules/.vite/deps/phaser.js?v=b08c60c3",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "url": "/art/hero-front-2f.png",
+        "status": 200,
+        "type": "xhr"
+      },
+      {
+        "url": "/art/hero-back-2f.png",
+        "status": 200,
+        "type": "xhr"
+      },
+      {
+        "url": "/art/hero-left-2f.png",
+        "status": 200,
+        "type": "xhr"
+      },
+      {
+        "url": "/art/hero-right-2f.png",
+        "status": 200,
+        "type": "xhr"
+      },
+      {
+        "url": "/art/level1-bg-2x1.jpg",
+        "status": 200,
+        "type": "xhr"
+      }
+    ]
+  },
+  "checks": {
+    "title": "一平方米 · 第二关：从校门到教学楼",
+    "meta": "《一平方米》第二关可走切片：从校门到教学楼，看见校园里的无障碍摩擦点。",
+    "initial": {
+      "phase": "briefing",
+      "counters": {
+        "timeMin": 8,
+        "detourM": 0,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "extraMin": 0,
+      "activePoint": "F1",
+      "route": null,
+      "f1Choice": null,
+      "f1Resolved": false,
+      "f1AutoOpened": false,
+      "pointPhase": {
+        "F1": "pending",
+        "F2": "pending",
+        "F4": "pending",
+        "F5": "pending"
+      },
+      "chosen": {},
+      "f4SwitchedToSide": false,
+      "f3Skipped": false,
+      "extraClicks": 0,
+      "weights": {},
+      "topFrictionIds": [],
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "blocked",
+        "bikesMovedBy": null
+      },
+      "cgPlayed": [],
+      "player": {
+        "x": 210,
+        "y": 834
+      },
+      "playerScreen": {
+        "x": 640,
+        "y": 360
+      },
+      "prox": {
+        "pointId": null,
+        "dist": null,
+        "near80": false,
+        "front56": false
+      },
+      "goal": "准备出发 · 去教学楼"
+    },
+    "spawn": {
+      "phase": "playing",
+      "counters": {
+        "timeMin": 8,
+        "detourM": 0,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "extraMin": 0,
+      "activePoint": "F1",
+      "route": null,
+      "f1Choice": null,
+      "f1Resolved": false,
+      "f1AutoOpened": false,
+      "pointPhase": {
+        "F1": "pending",
+        "F2": "pending",
+        "F4": "pending",
+        "F5": "pending"
+      },
+      "chosen": {},
+      "f4SwitchedToSide": false,
+      "f3Skipped": false,
+      "extraClicks": 0,
+      "weights": {},
+      "topFrictionIds": [],
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "blocked",
+        "bikesMovedBy": null
+      },
+      "cgPlayed": [],
+      "player": {
+        "x": 210,
+        "y": 834
+      },
+      "playerScreen": {
+        "x": 640,
+        "y": 360
+      },
+      "prox": {
+        "pointId": "F1",
+        "dist": 172.66151858477326,
+        "near80": false,
+        "front56": false
+      },
+      "goal": "前往校门入口"
+    },
+    "spawnHud": {
+      "scale": 0.8,
+      "player": {
+        "x": 210,
+        "y": 834
+      },
+      "playerScreen": {
+        "x": 640,
+        "y": 360
+      },
+      "playerBox": {
+        "x": 606.4,
+        "y": 281.28,
+        "w": 67.2,
+        "h": 78.72
+      },
+      "hud": {
+        "x": 13.999999761581421,
+        "y": 13.999996185302734,
+        "w": 520,
+        "h": 281.78125381469727
+      },
+      "left": {
+        "x": 13.999999761581421,
+        "y": 13.999996185302734,
+        "w": 520,
+        "h": 287.7812385559082
+      },
+      "hudRight": 533.9999997615814,
+      "overlapHud": 0,
+      "cgClass": "wcg w-hidden"
+    },
+    "panelMovementLockF1": {
+      "before": {
+        "x": 374.7814951062887,
+        "y": 893.0426326279835
+      },
+      "after": {
+        "x": 374.7814951062887,
+        "y": 893.0426326279835
+      },
+      "moved": 0
+    },
+    "scene_F1": {
+      "hudM": {
+        "scale": 0.8,
+        "player": {
+          "x": 374.7814951062887,
+          "y": 893.0426326279835
+        },
+        "playerScreen": {
+          "x": 639.7814951062887,
+          "y": 360.0426326279835
+        },
+        "playerBox": {
+          "x": 606.1814951062887,
+          "y": 281.32263262798347,
+          "w": 67.2,
+          "h": 78.72
+        },
+        "hud": {
+          "x": 13.999999761581421,
+          "y": 13.999996185302734,
+          "w": 520,
+          "h": 300.53125381469727
+        },
+        "left": {
+          "x": 13.999999761581421,
+          "y": 13.999996185302734,
+          "w": 520,
+          "h": 306.53127670288086
+        },
+        "hudRight": 533.9999997615814,
+        "overlapHud": 0,
+        "cgClass": "wcg is-safe-frame w-hidden"
+      },
+      "prompt": {
+        "hidden": false,
+        "text": "E / 空格：查看闸机",
+        "prox": {
+          "pointId": "F1",
+          "dist": 17.34466762446706,
+          "near80": true,
+          "front56": true
+        }
+      },
+      "noReopen": true,
+      "reopenOk": true,
+      "phaseAfterReopen": "panel"
+    },
+    "scene_F2": {
+      "hudM": {
+        "scale": 0.8,
+        "player": {
+          "x": 865.7206405691379,
+          "y": 782.7155724408599
+        },
+        "playerScreen": {
+          "x": 639.7206405691379,
+          "y": 359.7155724408599
+        },
+        "playerBox": {
+          "x": 606.1206405691379,
+          "y": 280.99557244085986,
+          "w": 67.2,
+          "h": 78.72
+        },
+        "hud": {
+          "x": 13.999999761581421,
+          "y": 13.999996185302734,
+          "w": 520,
+          "h": 287.9374885559082
+        },
+        "left": {
+          "x": 13.999999761581421,
+          "y": 13.999996185302734,
+          "w": 520,
+          "h": 293.9375114440918
+        },
+        "hudRight": 533.9999997615814,
+        "overlapHud": 0,
+        "cgClass": "wcg is-safe-frame w-hidden"
+      },
+      "prompt": {
+        "hidden": false,
+        "text": "E / 空格：查看围挡"
+      },
+      "phaseClosed": "playing"
+    },
+    "f2PanelStability": {
+      "panelVisibleBefore": true,
+      "phaseAfterEsc": "playing",
+      "panelVisibleAfterEsc": false,
+      "noAutoReopen": true,
+      "prompt": {
+        "hidden": false,
+        "text": "E / 空格：查看围挡"
+      },
+      "phaseAfterE": "panel",
+      "panelVisibleAfterE": true
+    },
+    "scene_F4": {
+      "hudM": {
+        "scale": 0.8,
+        "player": {
+          "x": 1189.6706657439524,
+          "y": 628.9053845700028
+        },
+        "playerScreen": {
+          "x": 639.6706657439524,
+          "y": 359.90538457000275
+        },
+        "playerBox": {
+          "x": 606.0706657439524,
+          "y": 281.1853845700027,
+          "w": 67.2,
+          "h": 78.72
+        },
+        "hud": {
+          "x": 13.999999761581421,
+          "y": 13.999996185302734,
+          "w": 520,
+          "h": 287.9374885559082
+        },
+        "left": {
+          "x": 13.999999761581421,
+          "y": 13.999996185302734,
+          "w": 520,
+          "h": 293.9375114440918
+        },
+        "hudRight": 533.9999997615814,
+        "overlapHud": 0,
+        "cgClass": "wcg is-safe-frame w-hidden"
+      },
+      "prompt": {
+        "hidden": false,
+        "text": "E / 空格：查看坡道门",
+        "prox": {
+          "pointId": "F4",
+          "dist": 55.31387048916857,
+          "near80": true,
+          "front56": true
+        }
+      },
+      "noReopen": true,
+      "reopenOk": true,
+      "phaseAfterReopen": "panel"
+    },
+    "scene_F5": {
+      "hudM": {
+        "scale": 0.8,
+        "player": {
+          "x": 1325.4069928000001,
+          "y": 498
+        },
+        "playerScreen": {
+          "x": 640.4069928000001,
+          "y": 360
+        },
+        "playerBox": {
+          "x": 606.8069928000001,
+          "y": 281.28,
+          "w": 67.2,
+          "h": 78.72
+        },
+        "hud": {
+          "x": 13.999999761581421,
+          "y": 13.999996185302734,
+          "w": 520,
+          "h": 287.9374885559082
+        },
+        "left": {
+          "x": 13.999999761581421,
+          "y": 13.999996185302734,
+          "w": 520,
+          "h": 293.9375114440918
+        },
+        "hudRight": 533.9999997615814,
+        "overlapHud": 0,
+        "cgClass": "wcg is-safe-frame w-hidden"
+      },
+      "prompt": {
+        "hidden": false,
+        "text": "E / 空格：查看电梯",
+        "prox": {
+          "pointId": "F5",
+          "dist": 54.92173008144625,
+          "near80": true,
+          "front56": true
+        }
+      },
+      "noReopen": true,
+      "reopenOk": true,
+      "phaseAfterReopen": "panel"
+    },
+    "arrival": {
+      "title": "教学楼教室门口",
+      "route": "本次路线：F1 校门 → F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯 → 教室门口",
+      "stats": "行程 75 分钟 · 绕路 1000 米 · 等待 43 分钟 · 求助 2 次",
+      "visible": true,
+      "active": "warrive-next"
+    },
+    "arrivalDebug": {
+      "phase": "arrival",
+      "counters": {
+        "timeMin": 75,
+        "detourM": 1000,
+        "waitMin": 43,
+        "helpCount": 2
+      },
+      "extraMin": 24,
+      "activePoint": null,
+      "route": "A",
+      "f1Choice": "A",
+      "f1Resolved": true,
+      "f1AutoOpened": true,
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "resolved",
+        "F4": "resolved",
+        "F5": "resolved"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "A",
+          "title": "绕到正门侧无障碍坡道",
+          "resolvedBy": "detour_ramp",
+          "weight": 21,
+          "extraMin": 10,
+          "waitMin": 2,
+          "detourM": 450,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F2": {
+          "choice": "A",
+          "title": "绕到下一个路口斑马线",
+          "resolvedBy": "zebra_crossing",
+          "weight": 27,
+          "extraMin": 12,
+          "waitMin": 4,
+          "detourM": 550,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F4": {
+          "choice": "A",
+          "title": "等楼管开侧面临时通道",
+          "resolvedBy": "wait_staff",
+          "weight": 19,
+          "extraMin": 2,
+          "waitMin": 15,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F5": {
+          "choice": "A",
+          "title": "等工作人员启动备用电梯",
+          "resolvedBy": "wait_staff",
+          "weight": 24,
+          "extraMin": 0,
+          "waitMin": 22,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        }
+      },
+      "f4SwitchedToSide": false,
+      "f3Skipped": false,
+      "extraClicks": 0,
+      "weights": {
+        "F2": 27,
+        "F5": 24,
+        "F1": 21,
+        "F4": 19
+      },
+      "topFrictionIds": [
+        "F2",
+        "F5"
+      ],
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "blocked",
+        "bikesMovedBy": null
+      },
+      "cgPlayed": [
+        "F1",
+        "F2",
+        "F4",
+        "F5"
+      ],
+      "player": {
+        "x": 1325.4069928000001,
+        "y": 498
+      },
+      "playerScreen": {
+        "x": 640.4069928000001,
+        "y": 360
+      },
+      "prox": {
+        "pointId": null,
+        "dist": null,
+        "near80": false,
+        "front56": false
+      },
+      "goal": "已到达教学楼教室门口"
+    },
+    "settlement": {
+      "title": "这一趟，你用了 75 分钟",
+      "lead": "如果一路无障碍，这段路只要 8 分钟；这一趟，你多花了 67 分钟。",
+      "stats": [
+        {
+          "label": "行程时间",
+          "value": "75 分钟"
+        },
+        {
+          "label": "绕路里程",
+          "value": "1000 米"
+        },
+        {
+          "label": "等待时间",
+          "value": "43 分钟"
+        },
+        {
+          "label": "求助次数",
+          "value": "2 次"
+        }
+      ],
+      "stories": [
+        {
+          "code": "F1",
+          "name": "校门入口闸机与石墩",
+          "text": "校门入口被石墩和窄闸机挡住：绕到正门侧的无障碍坡道，沿校外人行道折返、过一次斑马线并刷卡进侧坡道，多走 450 米、多花 12 分钟（含过街和门禁等待约 1–3 分钟，按 2 分钟计）。"
+        },
+        {
+          "code": "F2",
+          "name": "主校道施工围挡",
+          "text": "主校道施工围挡占去人行道和坡口：退回下一个路口、往返两次走斑马线，多走 550 米、多花 16 分钟（含两次等灯约 2–6 分钟，按 4 分钟计）。"
+        },
+        {
+          "code": "F4",
+          "name": "教学楼主入口坡道门被锁",
+          "text": "教学楼主入口的坡道门锁着：等楼管打开侧面临时通道，等约 10–25 分钟（按 15 分钟计）、求助 1 次；临时坡道需慢行 2 分钟，坡道门仍锁着。"
+        },
+        {
+          "code": "F5",
+          "name": "教学楼电梯停运",
+          "text": "教学楼电梯停运：等工作人员启动备用电梯，等约 15–35 分钟（按 22 分钟计）、求助 1 次。"
+        }
+      ],
+      "quote": "不是轮椅走得慢，是校门、围挡、坡道门和停运的电梯，把同一段路拉长了 67 分钟。对轮椅使用者来说，这不是偶然，而是每天上学都要面对的一段路。",
+      "note": "教学楼之后的路，这里还没做到。",
+      "hasWeightWord": false,
+      "endBtnText": "完成 · 返回标题",
+      "active": "wsettle-end-btn"
+    },
+    "settlementDebug": {
+      "phase": "settlement",
+      "counters": {
+        "timeMin": 75,
+        "detourM": 1000,
+        "waitMin": 43,
+        "helpCount": 2
+      },
+      "extraMin": 24,
+      "activePoint": null,
+      "route": "A",
+      "f1Choice": "A",
+      "f1Resolved": true,
+      "f1AutoOpened": true,
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "resolved",
+        "F4": "resolved",
+        "F5": "resolved"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "A",
+          "title": "绕到正门侧无障碍坡道",
+          "resolvedBy": "detour_ramp",
+          "weight": 21,
+          "extraMin": 10,
+          "waitMin": 2,
+          "detourM": 450,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F2": {
+          "choice": "A",
+          "title": "绕到下一个路口斑马线",
+          "resolvedBy": "zebra_crossing",
+          "weight": 27,
+          "extraMin": 12,
+          "waitMin": 4,
+          "detourM": 550,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F4": {
+          "choice": "A",
+          "title": "等楼管开侧面临时通道",
+          "resolvedBy": "wait_staff",
+          "weight": 19,
+          "extraMin": 2,
+          "waitMin": 15,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F5": {
+          "choice": "A",
+          "title": "等工作人员启动备用电梯",
+          "resolvedBy": "wait_staff",
+          "weight": 24,
+          "extraMin": 0,
+          "waitMin": 22,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        }
+      },
+      "f4SwitchedToSide": false,
+      "f3Skipped": false,
+      "extraClicks": 0,
+      "weights": {
+        "F2": 27,
+        "F5": 24,
+        "F1": 21,
+        "F4": 19
+      },
+      "topFrictionIds": [
+        "F2",
+        "F5"
+      ],
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "blocked",
+        "bikesMovedBy": null
+      },
+      "cgPlayed": [
+        "F1",
+        "F2",
+        "F4",
+        "F5"
+      ],
+      "player": {
+        "x": 1325.4069928000001,
+        "y": 498
+      },
+      "playerScreen": {
+        "x": 640.4069928000001,
+        "y": 360
+      },
+      "prox": {
+        "pointId": null,
+        "dist": null,
+        "near80": false,
+        "front56": false
+      },
+      "goal": "任务完成 · 已到达教学楼教室门口"
+    },
+    "afterReturn": {
+      "phase": "briefing",
+      "counters": {
+        "timeMin": 9,
+        "detourM": 0,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "extraMin": 0,
+      "activePoint": "F1",
+      "route": null,
+      "f1Choice": null,
+      "f1Resolved": false,
+      "f1AutoOpened": false,
+      "pointPhase": {
+        "F1": "pending",
+        "F2": "pending",
+        "F3": "pending",
+        "F4": "pending",
+        "F5": "pending",
+        "F6": "pending"
+      },
+      "chosen": {},
+      "f4SwitchedToB": false,
+      "f3Skipped": false,
+      "extraClicks": 0,
+      "weights": {},
+      "topFrictionIds": [],
+      "visual": {
+        "curbState": "missing",
+        "bikesState": "blocked",
+        "bikesMovedBy": null,
+        "aElevatorState": "out_of_service",
+        "platformLiftState": "out_of_service",
+        "bridgeState": "stairs_only"
+      },
+      "cgPlayed": [],
+      "player": {
+        "x": 1035,
+        "y": 487
+      },
+      "playerScreen": {
+        "x": 640,
+        "y": 360
+      },
+      "prox": {
+        "pointId": null,
+        "dist": null,
+        "near80": false,
+        "front56": false
+      },
+      "goal": "准备出发 · 去地铁站台"
+    },
+    "afterReturnUrl": "http://127.0.0.1:5173/",
+    "afterReturnBrief": {
+      "briefVisible": true,
+      "title": "一平方米 · 第一关：家 → 地铁站"
+    },
+    "finalLogs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": [],
+      "httpErrors": [],
+      "cgRequests": [
+        {
+          "url": "/art/cg-f1-gate-turnstiles.jpg",
+          "status": 200,
+          "type": "image"
+        },
+        {
+          "url": "/art/cg-f2-campus-construction.jpg",
+          "status": 200,
+          "type": "image"
+        },
+        {
+          "url": "/art/cg-f4-locked-ramp-door.jpg",
+          "status": 200,
+          "type": "image"
+        },
+        {
+          "url": "/art/cg-f5-elevator-stopped.jpg",
+          "status": 200,
+          "type": "image"
+        }
+      ]
+    }
+  }
+}

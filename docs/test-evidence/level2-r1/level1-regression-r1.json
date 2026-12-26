@@ -1,0 +1,2601 @@
+{
+  "startedAt": "2026-12-26T06:22:15.830Z",
+  "cases": [
+    {
+      "id": "A-default",
+      "query": "",
+      "choices": {
+        "F1": "A",
+        "F2": "A",
+        "F4": "A",
+        "F5": "A"
+      },
+      "events": [
+        {
+          "type": "driveEnd",
+          "point": "F1",
+          "ok": true,
+          "reason": "panel",
+          "player": {
+            "x": 1035,
+            "y": 505.355179162963
+          }
+        },
+        {
+          "type": "choose",
+          "pid": "F1",
+          "choice": "A",
+          "phase": "wait",
+          "counters": {
+            "timeMin": 9,
+            "detourM": 0,
+            "waitMin": 0,
+            "helpCount": 0
+          }
+        },
+        {
+          "type": "driveEnd",
+          "point": "F2",
+          "ok": true,
+          "reason": "cg",
+          "player": {
+            "x": 1085.9296072000004,
+            "y": 678.9972000000001
+          }
+        },
+        {
+          "type": "choose",
+          "pid": "F2",
+          "choice": "A",
+          "phase": "playing",
+          "counters": {
+            "timeMin": 27,
+            "detourM": 350,
+            "waitMin": 12,
+            "helpCount": 1
+          }
+        },
+        {
+          "type": "driveEnd",
+          "point": "F4",
+          "ok": true,
+          "reason": "cg",
+          "player": {
+            "x": 1672.8539560676177,
+            "y": 860.7599211941254
+          }
+        },
+        {
+          "type": "choose",
+          "pid": "F4",
+          "choice": "A",
+          "phase": "wait",
+          "counters": {
+            "timeMin": 27,
+            "detourM": 350,
+            "waitMin": 12,
+            "helpCount": 1
+          }
+        },
+        {
+          "type": "driveEnd",
+          "point": "F5",
+          "ok": true,
+          "reason": "cg",
+          "player": {
+            "x": 1771.5675459201407,
+            "y": 926.34100588677
+          }
+        },
+        {
+          "type": "choose",
+          "pid": "F5",
+          "choice": "A",
+          "phase": "wait",
+          "counters": {
+            "timeMin": 42,
+            "detourM": 350,
+            "waitMin": 27,
+            "helpCount": 2
+          }
+        }
+      ],
+      "cgSamples": [
+        {
+          "point": "F1",
+          "cgClass": "wcg is-dialog",
+          "clipPath": "none",
+          "natural": [
+            2560,
+            1440
+          ],
+          "objectFit": "cover",
+          "hasSafeFrame": false,
+          "isDialog": true
+        },
+        {
+          "point": "F2",
+          "cgClass": "wcg",
+          "clipPath": "none",
+          "natural": [
+            2560,
+            1440
+          ],
+          "objectFit": "cover",
+          "hasSafeFrame": false,
+          "isDialog": false
+        }
+      ],
+      "waited": 3,
+      "title": "一平方米 · 第一关：家 → 地铁站",
+      "meta": "《一平方米》第一关可走切片：从家到地铁站，看见城市里的无障碍摩擦点。",
+      "arrival": {
+        "title": "地铁站台",
+        "route": "本次路线：F1 台阶 → F2 正门路缘 → F4 A口直梯 → F5 升降平台 → 站台",
+        "stats": "行程 62 分钟 · 绕路 350 米 · 等待 47 分钟 · 求助 3 次"
+      },
+      "arrivalDebug": {
+        "phase": "arrival",
+        "counters": {
+          "timeMin": 62,
+          "detourM": 350,
+          "waitMin": 47,
+          "helpCount": 3
+        },
+        "extraMin": 6,
+        "activePoint": null,
+        "route": "A",
+        "f1Choice": "A",
+        "f1Resolved": true,
+        "f1AutoOpened": true,
+        "pointPhase": {
+          "F1": "resolved",
+          "F2": "resolved",
+          "F3": "pending",
+          "F4": "resolved",
+          "F5": "resolved",
+          "F6": "pending"
+        },
+        "chosen": {
+          "F1": {
+            "choice": "A",
+            "title": "等物业送临时坡道",
+            "resolvedBy": "wait_property",
+            "weight": 14,
+            "extraMin": 0,
+            "waitMin": 12,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          },
+          "F2": {
+            "choice": "A",
+            "title": "绕到下一个路口",
+            "resolvedBy": "detour",
+            "weight": 13,
+            "extraMin": 6,
+            "waitMin": 0,
+            "detourM": 350,
+            "help": 0,
+            "extraClicks": 0
+          },
+          "F4": {
+            "choice": "A",
+            "title": "按呼叫按钮等工作人员",
+            "resolvedBy": "wait_staff",
+            "weight": 17,
+            "extraMin": 0,
+            "waitMin": 15,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          },
+          "F5": {
+            "choice": "A",
+            "title": "等工作人员启动备用升降平台",
+            "resolvedBy": "wait_staff",
+            "weight": 22,
+            "extraMin": 0,
+            "waitMin": 20,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          }
+        },
+        "f4SwitchedToB": false,
+        "f3Skipped": false,
+        "extraClicks": 0,
+        "weights": {
+          "F5": 22,
+          "F4": 17,
+          "F1": 14,
+          "F2": 13
+        },
+        "topFrictionIds": [
+          "F5",
+          "F4"
+        ],
+        "visual": {
+          "curbState": "missing",
+          "bikesState": "blocked",
+          "bikesMovedBy": null,
+          "aElevatorState": "out_of_service",
+          "platformLiftState": "out_of_service",
+          "bridgeState": "stairs_only"
+        },
+        "cgPlayed": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "player": {
+          "x": 1771.5675459201407,
+          "y": 926.34100588677
+        },
+        "playerScreen": {
+          "x": 639.5675459201407,
+          "y": 360.34100588676995
+        },
+        "prox": {
+          "pointId": null,
+          "dist": null,
+          "near80": false,
+          "front56": false
+        },
+        "goal": "已到达地铁站台"
+      },
+      "settlement": {
+        "title": "这一趟，你用了 62 分钟",
+        "lead": "如果一路无障碍，这段路只要 9 分钟；这一趟，你多花了 53 分钟。",
+        "stats": [
+          {
+            "label": "行程时间",
+            "value": "62 分钟"
+          },
+          {
+            "label": "绕路里程",
+            "value": "350 米"
+          },
+          {
+            "label": "等待时间",
+            "value": "47 分钟"
+          },
+          {
+            "label": "求助次数",
+            "value": "3 次"
+          }
+        ],
+        "stories": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "hasWeightWord": false
+      },
+      "settlementDebug": {
+        "phase": "settlement",
+        "counters": {
+          "timeMin": 62,
+          "detourM": 350,
+          "waitMin": 47,
+          "helpCount": 3
+        },
+        "extraMin": 6,
+        "activePoint": null,
+        "route": "A",
+        "f1Choice": "A",
+        "f1Resolved": true,
+        "f1AutoOpened": true,
+        "pointPhase": {
+          "F1": "resolved",
+          "F2": "resolved",
+          "F3": "pending",
+          "F4": "resolved",
+          "F5": "resolved",
+          "F6": "pending"
+        },
+        "chosen": {
+          "F1": {
+            "choice": "A",
+            "title": "等物业送临时坡道",
+            "resolvedBy": "wait_property",
+            "weight": 14,
+            "extraMin": 0,
+            "waitMin": 12,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          },
+          "F2": {
+            "choice": "A",
+            "title": "绕到下一个路口",
+            "resolvedBy": "detour",
+            "weight": 13,
+            "extraMin": 6,
+            "waitMin": 0,
+            "detourM": 350,
+            "help": 0,
+            "extraClicks": 0
+          },
+          "F4": {
+            "choice": "A",
+            "title": "按呼叫按钮等工作人员",
+            "resolvedBy": "wait_staff",
+            "weight": 17,
+            "extraMin": 0,
+            "waitMin": 15,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          },
+          "F5": {
+            "choice": "A",
+            "title": "等工作人员启动备用升降平台",
+            "resolvedBy": "wait_staff",
+            "weight": 22,
+            "extraMin": 0,
+            "waitMin": 20,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          }
+        },
+        "f4SwitchedToB": false,
+        "f3Skipped": false,
+        "extraClicks": 0,
+        "weights": {
+          "F5": 22,
+          "F4": 17,
+          "F1": 14,
+          "F2": 13
+        },
+        "topFrictionIds": [
+          "F5",
+          "F4"
+        ],
+        "visual": {
+          "curbState": "missing",
+          "bikesState": "blocked",
+          "bikesMovedBy": null,
+          "aElevatorState": "out_of_service",
+          "platformLiftState": "out_of_service",
+          "bridgeState": "stairs_only"
+        },
+        "cgPlayed": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "player": {
+          "x": 1771.5675459201407,
+          "y": 926.34100588677
+        },
+        "playerScreen": {
+          "x": 639.5675459201407,
+          "y": 360.34100588676995
+        },
+        "prox": {
+          "pointId": null,
+          "dist": null,
+          "near80": false,
+          "front56": false
+        },
+        "goal": "任务完成 · 已到达地铁站台"
+      },
+      "logs": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": [],
+        "consoleAll": [],
+        "requests": [
+          {
+            "url": "/",
+            "status": 200,
+            "type": "document"
+          },
+          {
+            "url": "/src/main.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/@vite/client",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/main.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/node_modules/vite/dist/client/env.mjs",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/walkable.css",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/levels/index.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/WalkApp.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/levels/level1.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/levels/level2.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/state.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/frictions.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/world.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/WalkScene.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/node_modules/.vite/deps/phaser.js?v=b08c60c3",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/art/level1-bg-2x1.jpg",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/hero-left-2f.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/hero-front-2f.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/hero-back-2f.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/hero-right-2f.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/cg-f2-unit-door.jpg",
+            "status": 200,
+            "type": "image"
+          },
+          {
+            "url": "/art/cg-f4-curb-closeup.jpg",
+            "status": 200,
+            "type": "image"
+          },
+          {
+            "url": "/art/prop-f5-lift-platform.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/cg-f6-subway-stairs.jpg",
+            "status": 200,
+            "type": "image"
+          },
+          {
+            "url": "/art/cg-f7-lift-stopped.jpg",
+            "status": 200,
+            "type": "image"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "B-default",
+      "query": "?mode=walkable",
+      "choices": {
+        "F1": "B",
+        "F6": "A",
+        "F3": "A",
+        "F5": "B"
+      },
+      "events": [
+        {
+          "type": "driveEnd",
+          "point": "F1",
+          "ok": true,
+          "reason": "panel",
+          "player": {
+            "x": 1035,
+            "y": 505.365844674074
+          }
+        },
+        {
+          "type": "choose",
+          "pid": "F1",
+          "choice": "B",
+          "phase": "transition",
+          "counters": {
+            "timeMin": 19,
+            "detourM": 600,
+            "waitMin": 0,
+            "helpCount": 0
+          }
+        },
+        {
+          "type": "driveEnd",
+          "point": "F6",
+          "ok": true,
+          "reason": "cg",
+          "player": {
+            "x": 904.0042002333333,
+            "y": 874.4071486666668
+          }
+        },
+        {
+          "type": "choose",
+          "pid": "F6",
+          "choice": "A",
+          "phase": "playing",
+          "counters": {
+            "timeMin": 27,
+            "detourM": 1100,
+            "waitMin": 0,
+            "helpCount": 0
+          }
+        },
+        {
+          "type": "driveEnd",
+          "point": "F3",
+          "ok": true,
+          "reason": "cg",
+          "player": {
+            "x": 1442.4723194075225,
+            "y": 1015.7970915258938
+          }
+        },
+        {
+          "type": "choose",
+          "pid": "F3",
+          "choice": "A",
+          "phase": "wait",
+          "counters": {
+            "timeMin": 27,
+            "detourM": 1100,
+            "waitMin": 0,
+            "helpCount": 0
+          }
+        },
+        {
+          "type": "driveEnd",
+          "point": "F5",
+          "ok": true,
+          "reason": "cg",
+          "player": {
+            "x": 1760.2985045918126,
+            "y": 941.2004598651131
+          }
+        },
+        {
+          "type": "choose",
+          "pid": "F5",
+          "choice": "B",
+          "phase": "finishing",
+          "counters": {
+            "timeMin": 41,
+            "detourM": 1500,
+            "waitMin": 0,
+            "helpCount": 0
+          }
+        }
+      ],
+      "cgSamples": [
+        {
+          "point": "F6",
+          "cgClass": "wcg",
+          "clipPath": "none",
+          "natural": [
+            2560,
+            1440
+          ],
+          "objectFit": "cover",
+          "hasSafeFrame": false,
+          "isDialog": false
+        },
+        {
+          "point": "F3",
+          "cgClass": "wcg",
+          "clipPath": "none",
+          "natural": [
+            2560,
+            1440
+          ],
+          "objectFit": "cover",
+          "hasSafeFrame": false,
+          "isDialog": false
+        }
+      ],
+      "waited": 1,
+      "title": "一平方米 · 第一关：家 → 地铁站",
+      "meta": "《一平方米》第一关可走切片：从家到地铁站，看见城市里的无障碍摩擦点。",
+      "arrival": {
+        "title": "地铁站台",
+        "route": "本次路线：F1 台阶 → F6 侧门天桥 → F3 B口坡道 → F5 升降平台 → 站台",
+        "stats": "行程 41 分钟 · 绕路 1500 米 · 等待 0 分钟 · 求助 0 次"
+      },
+      "arrivalDebug": {
+        "phase": "arrival",
+        "counters": {
+          "timeMin": 41,
+          "detourM": 1500,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "extraMin": 32,
+        "activePoint": null,
+        "route": "B",
+        "f1Choice": "B",
+        "f1Resolved": true,
+        "f1AutoOpened": true,
+        "pointPhase": {
+          "F1": "resolved",
+          "F2": "pending",
+          "F3": "resolved",
+          "F4": "pending",
+          "F5": "resolved",
+          "F6": "resolved"
+        },
+        "chosen": {
+          "F1": {
+            "choice": "B",
+            "title": "绕楼后无障碍入口",
+            "resolvedBy": "detour_building",
+            "weight": 22,
+            "extraMin": 10,
+            "waitMin": 0,
+            "detourM": 600,
+            "help": 0,
+            "extraClicks": 0
+          },
+          "F3": {
+            "choice": "A",
+            "title": "自己挪开占道单车",
+            "resolvedBy": "self",
+            "weight": 4,
+            "extraMin": 4,
+            "waitMin": 0,
+            "detourM": 0,
+            "help": 0,
+            "extraClicks": 1
+          },
+          "F5": {
+            "choice": "B",
+            "title": "走到站台另一端",
+            "resolvedBy": "other_end",
+            "weight": 18,
+            "extraMin": 10,
+            "waitMin": 0,
+            "detourM": 400,
+            "help": 0,
+            "extraClicks": 0
+          },
+          "F6": {
+            "choice": "A",
+            "title": "绕地面斑马线",
+            "resolvedBy": "zebra",
+            "weight": 18,
+            "extraMin": 8,
+            "waitMin": 0,
+            "detourM": 500,
+            "help": 0,
+            "extraClicks": 0
+          }
+        },
+        "f4SwitchedToB": false,
+        "f3Skipped": false,
+        "extraClicks": 1,
+        "weights": {
+          "F1": 22,
+          "F6": 18,
+          "F5": 18,
+          "F3": 4
+        },
+        "topFrictionIds": [
+          "F1",
+          "F6"
+        ],
+        "visual": {
+          "curbState": "missing",
+          "bikesState": "cleared",
+          "bikesMovedBy": "self",
+          "aElevatorState": "out_of_service",
+          "platformLiftState": "out_of_service",
+          "bridgeState": "stairs_only"
+        },
+        "cgPlayed": [
+          "F6",
+          "F3",
+          "F5"
+        ],
+        "player": {
+          "x": 1760.2985045918126,
+          "y": 941.2004598651131
+        },
+        "playerScreen": {
+          "x": 640.2985045918126,
+          "y": 360.2004598651131
+        },
+        "prox": {
+          "pointId": null,
+          "dist": null,
+          "near80": false,
+          "front56": false
+        },
+        "goal": "已到达地铁站台"
+      },
+      "settlement": {
+        "title": "这一趟，你用了 41 分钟",
+        "lead": "如果一路无障碍，这段路只要 9 分钟；这一趟，你多花了 32 分钟。",
+        "stats": [
+          {
+            "label": "行程时间",
+            "value": "41 分钟"
+          },
+          {
+            "label": "绕路里程",
+            "value": "1500 米"
+          },
+          {
+            "label": "等待时间",
+            "value": "0 分钟"
+          },
+          {
+            "label": "求助次数",
+            "value": "0 次"
+          }
+        ],
+        "stories": [
+          "F1",
+          "F6",
+          "F3",
+          "F5"
+        ],
+        "hasWeightWord": false
+      },
+      "settlementDebug": {
+        "phase": "settlement",
+        "counters": {
+          "timeMin": 41,
+          "detourM": 1500,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "extraMin": 32,
+        "activePoint": null,
+        "route": "B",
+        "f1Choice": "B",
+        "f1Resolved": true,
+        "f1AutoOpened": true,
+        "pointPhase": {
+          "F1": "resolved",
+          "F2": "pending",
+          "F3": "resolved",
+          "F4": "pending",
+          "F5": "resolved",
+          "F6": "resolved"
+        },
+        "chosen": {
+          "F1": {
+            "choice": "B",
+            "title": "绕楼后无障碍入口",
+            "resolvedBy": "detour_building",
+            "weight": 22,
+            "extraMin": 10,
+            "waitMin": 0,
+            "detourM": 600,
+            "help": 0,
+            "extraClicks": 0
+          },
+          "F3": {
+            "choice": "A",
+            "title": "自己挪开占道单车",
+            "resolvedBy": "self",
+            "weight": 4,
+            "extraMin": 4,
+            "waitMin": 0,
+            "detourM": 0,
+            "help": 0,
+            "extraClicks": 1
+          },
+          "F5": {
+            "choice": "B",
+            "title": "走到站台另一端",
+            "resolvedBy": "other_end",
+            "weight": 18,
+            "extraMin": 10,
+            "waitMin": 0,
+            "detourM": 400,
+            "help": 0,
+            "extraClicks": 0
+          },
+          "F6": {
+            "choice": "A",
+            "title": "绕地面斑马线",
+            "resolvedBy": "zebra",
+            "weight": 18,
+            "extraMin": 8,
+            "waitMin": 0,
+            "detourM": 500,
+            "help": 0,
+            "extraClicks": 0
+          }
+        },
+        "f4SwitchedToB": false,
+        "f3Skipped": false,
+        "extraClicks": 1,
+        "weights": {
+          "F1": 22,
+          "F6": 18,
+          "F5": 18,
+          "F3": 4
+        },
+        "topFrictionIds": [
+          "F1",
+          "F6"
+        ],
+        "visual": {
+          "curbState": "missing",
+          "bikesState": "cleared",
+          "bikesMovedBy": "self",
+          "aElevatorState": "out_of_service",
+          "platformLiftState": "out_of_service",
+          "bridgeState": "stairs_only"
+        },
+        "cgPlayed": [
+          "F6",
+          "F3",
+          "F5"
+        ],
+        "player": {
+          "x": 1760.2985045918126,
+          "y": 941.2004598651131
+        },
+        "playerScreen": {
+          "x": 640.2985045918126,
+          "y": 360.2004598651131
+        },
+        "prox": {
+          "pointId": null,
+          "dist": null,
+          "near80": false,
+          "front56": false
+        },
+        "goal": "任务完成 · 已到达地铁站台"
+      },
+      "logs": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": [],
+        "consoleAll": [],
+        "requests": [
+          {
+            "url": "/?mode=walkable",
+            "status": 200,
+            "type": "document"
+          },
+          {
+            "url": "/src/main.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/@vite/client",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/main.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/node_modules/vite/dist/client/env.mjs",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/walkable.css",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/levels/index.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/WalkApp.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/levels/level1.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/levels/level2.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/world.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/frictions.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/state.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/WalkScene.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/node_modules/.vite/deps/phaser.js?v=b08c60c3",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/art/level1-bg-2x1.jpg",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/hero-back-2f.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/hero-front-2f.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/hero-left-2f.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/hero-right-2f.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/prop-f6-overpass-stairs.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/cg-f8-overpass-stairs.jpg",
+            "status": 200,
+            "type": "image"
+          },
+          {
+            "url": "/art/cg-f5-bikes-closeup.jpg",
+            "status": 200,
+            "type": "image"
+          },
+          {
+            "url": "/art/prop-f5-lift-platform.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/cg-f7-lift-stopped.jpg",
+            "status": 200,
+            "type": "image"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "F4-B-switch",
+      "query": "",
+      "choices": {
+        "F1": "A",
+        "F2": "A",
+        "F4": "B",
+        "F5": "A"
+      },
+      "events": [
+        {
+          "type": "driveEnd",
+          "point": "F1",
+          "ok": true,
+          "reason": "panel",
+          "player": {
+            "x": 1035,
+            "y": 505.3584877777779
+          }
+        },
+        {
+          "type": "choose",
+          "pid": "F1",
+          "choice": "A",
+          "phase": "wait",
+          "counters": {
+            "timeMin": 9,
+            "detourM": 0,
+            "waitMin": 0,
+            "helpCount": 0
+          }
+        },
+        {
+          "type": "driveEnd",
+          "point": "F2",
+          "ok": true,
+          "reason": "cg",
+          "player": {
+            "x": 1085.8488092333334,
+            "y": 681.3322443666668
+          }
+        },
+        {
+          "type": "choose",
+          "pid": "F2",
+          "choice": "A",
+          "phase": "playing",
+          "counters": {
+            "timeMin": 27,
+            "detourM": 350,
+            "waitMin": 12,
+            "helpCount": 1
+          }
+        },
+        {
+          "type": "driveEnd",
+          "point": "F4",
+          "ok": true,
+          "reason": "cg",
+          "player": {
+            "x": 1667.96550877945,
+            "y": 865.539551521906
+          }
+        },
+        {
+          "type": "choose",
+          "pid": "F4",
+          "choice": "B",
+          "phase": "transition",
+          "counters": {
+            "timeMin": 34,
+            "detourM": 700,
+            "waitMin": 12,
+            "helpCount": 1
+          }
+        },
+        {
+          "type": "driveEnd",
+          "point": "F5",
+          "ok": true,
+          "reason": "cg",
+          "player": {
+            "x": 1761.4038817666676,
+            "y": 940
+          }
+        },
+        {
+          "type": "choose",
+          "pid": "F5",
+          "choice": "A",
+          "phase": "wait",
+          "counters": {
+            "timeMin": 34,
+            "detourM": 700,
+            "waitMin": 12,
+            "helpCount": 1
+          }
+        }
+      ],
+      "cgSamples": [
+        {
+          "point": "F1",
+          "cgClass": "wcg is-dialog",
+          "clipPath": "none",
+          "natural": [
+            2560,
+            1440
+          ],
+          "objectFit": "cover",
+          "hasSafeFrame": false,
+          "isDialog": true
+        },
+        {
+          "point": "F2",
+          "cgClass": "wcg",
+          "clipPath": "none",
+          "natural": [
+            2560,
+            1440
+          ],
+          "objectFit": "cover",
+          "hasSafeFrame": false,
+          "isDialog": false
+        }
+      ],
+      "waited": 2,
+      "title": "一平方米 · 第一关：家 → 地铁站",
+      "meta": "《一平方米》第一关可走切片：从家到地铁站，看见城市里的无障碍摩擦点。",
+      "arrival": {
+        "title": "地铁站台",
+        "route": "本次路线：F1 台阶 → F2 正门路缘 → F4 换 B 口 → F5 升降平台 → 站台",
+        "stats": "行程 54 分钟 · 绕路 700 米 · 等待 32 分钟 · 求助 2 次"
+      },
+      "arrivalDebug": {
+        "phase": "arrival",
+        "counters": {
+          "timeMin": 54,
+          "detourM": 700,
+          "waitMin": 32,
+          "helpCount": 2
+        },
+        "extraMin": 13,
+        "activePoint": null,
+        "route": "A",
+        "f1Choice": "A",
+        "f1Resolved": true,
+        "f1AutoOpened": true,
+        "pointPhase": {
+          "F1": "resolved",
+          "F2": "resolved",
+          "F3": "skipped",
+          "F4": "resolved",
+          "F5": "resolved",
+          "F6": "pending"
+        },
+        "chosen": {
+          "F1": {
+            "choice": "A",
+            "title": "等物业送临时坡道",
+            "resolvedBy": "wait_property",
+            "weight": 14,
+            "extraMin": 0,
+            "waitMin": 12,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          },
+          "F2": {
+            "choice": "A",
+            "title": "绕到下一个路口",
+            "resolvedBy": "detour",
+            "weight": 13,
+            "extraMin": 6,
+            "waitMin": 0,
+            "detourM": 350,
+            "help": 0,
+            "extraClicks": 0
+          },
+          "F4": {
+            "choice": "B",
+            "title": "换去 B 口（站前换路）",
+            "resolvedBy": "switch_b",
+            "weight": 14,
+            "extraMin": 7,
+            "waitMin": 0,
+            "detourM": 350,
+            "help": 0,
+            "extraClicks": 0
+          },
+          "F5": {
+            "choice": "A",
+            "title": "等工作人员启动备用升降平台",
+            "resolvedBy": "wait_staff",
+            "weight": 22,
+            "extraMin": 0,
+            "waitMin": 20,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          }
+        },
+        "f4SwitchedToB": true,
+        "f3Skipped": true,
+        "extraClicks": 0,
+        "weights": {
+          "F5": 22,
+          "F1": 14,
+          "F4": 14,
+          "F2": 13
+        },
+        "topFrictionIds": [
+          "F5",
+          "F1"
+        ],
+        "visual": {
+          "curbState": "missing",
+          "bikesState": "blocked",
+          "bikesMovedBy": null,
+          "aElevatorState": "out_of_service",
+          "platformLiftState": "out_of_service",
+          "bridgeState": "stairs_only"
+        },
+        "cgPlayed": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "player": {
+          "x": 1761.4038817666676,
+          "y": 940
+        },
+        "playerScreen": {
+          "x": 640.4038817666676,
+          "y": 360
+        },
+        "prox": {
+          "pointId": null,
+          "dist": null,
+          "near80": false,
+          "front56": false
+        },
+        "goal": "已到达地铁站台"
+      },
+      "settlement": {
+        "title": "这一趟，你用了 54 分钟",
+        "lead": "如果一路无障碍，这段路只要 9 分钟；这一趟，你多花了 45 分钟。",
+        "stats": [
+          {
+            "label": "行程时间",
+            "value": "54 分钟"
+          },
+          {
+            "label": "绕路里程",
+            "value": "700 米"
+          },
+          {
+            "label": "等待时间",
+            "value": "32 分钟"
+          },
+          {
+            "label": "求助次数",
+            "value": "2 次"
+          }
+        ],
+        "stories": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "hasWeightWord": false
+      },
+      "settlementDebug": {
+        "phase": "settlement",
+        "counters": {
+          "timeMin": 54,
+          "detourM": 700,
+          "waitMin": 32,
+          "helpCount": 2
+        },
+        "extraMin": 13,
+        "activePoint": null,
+        "route": "A",
+        "f1Choice": "A",
+        "f1Resolved": true,
+        "f1AutoOpened": true,
+        "pointPhase": {
+          "F1": "resolved",
+          "F2": "resolved",
+          "F3": "skipped",
+          "F4": "resolved",
+          "F5": "resolved",
+          "F6": "pending"
+        },
+        "chosen": {
+          "F1": {
+            "choice": "A",
+            "title": "等物业送临时坡道",
+            "resolvedBy": "wait_property",
+            "weight": 14,
+            "extraMin": 0,
+            "waitMin": 12,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          },
+          "F2": {
+            "choice": "A",
+            "title": "绕到下一个路口",
+            "resolvedBy": "detour",
+            "weight": 13,
+            "extraMin": 6,
+            "waitMin": 0,
+            "detourM": 350,
+            "help": 0,
+            "extraClicks": 0
+          },
+          "F4": {
+            "choice": "B",
+            "title": "换去 B 口（站前换路）",
+            "resolvedBy": "switch_b",
+            "weight": 14,
+            "extraMin": 7,
+            "waitMin": 0,
+            "detourM": 350,
+            "help": 0,
+            "extraClicks": 0
+          },
+          "F5": {
+            "choice": "A",
+            "title": "等工作人员启动备用升降平台",
+            "resolvedBy": "wait_staff",
+            "weight": 22,
+            "extraMin": 0,
+            "waitMin": 20,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          }
+        },
+        "f4SwitchedToB": true,
+        "f3Skipped": true,
+        "extraClicks": 0,
+        "weights": {
+          "F5": 22,
+          "F1": 14,
+          "F4": 14,
+          "F2": 13
+        },
+        "topFrictionIds": [
+          "F5",
+          "F1"
+        ],
+        "visual": {
+          "curbState": "missing",
+          "bikesState": "blocked",
+          "bikesMovedBy": null,
+          "aElevatorState": "out_of_service",
+          "platformLiftState": "out_of_service",
+          "bridgeState": "stairs_only"
+        },
+        "cgPlayed": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "player": {
+          "x": 1761.4038817666676,
+          "y": 940
+        },
+        "playerScreen": {
+          "x": 640.4038817666676,
+          "y": 360
+        },
+        "prox": {
+          "pointId": null,
+          "dist": null,
+          "near80": false,
+          "front56": false
+        },
+        "goal": "任务完成 · 已到达地铁站台"
+      },
+      "logs": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": [],
+        "consoleAll": [],
+        "requests": [
+          {
+            "url": "/",
+            "status": 200,
+            "type": "document"
+          },
+          {
+            "url": "/src/main.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/@vite/client",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/main.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/node_modules/vite/dist/client/env.mjs",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/walkable.css",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/levels/index.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/WalkApp.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/levels/level1.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/state.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/levels/level2.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/world.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/frictions.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/WalkScene.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/node_modules/.vite/deps/phaser.js?v=b08c60c3",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/art/level1-bg-2x1.jpg",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/hero-back-2f.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/hero-front-2f.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/hero-left-2f.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/hero-right-2f.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/cg-f2-unit-door.jpg",
+            "status": 200,
+            "type": "image"
+          },
+          {
+            "url": "/art/cg-f4-curb-closeup.jpg",
+            "status": 200,
+            "type": "image"
+          },
+          {
+            "url": "/art/prop-f5-lift-platform.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/cg-f6-subway-stairs.jpg",
+            "status": 200,
+            "type": "image"
+          },
+          {
+            "url": "/art/cg-f7-lift-stopped.jpg",
+            "status": 200,
+            "type": "image"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "combo1-F1A-F2B-F4B-F5B",
+      "query": "",
+      "choices": {
+        "F1": "A",
+        "F2": "B",
+        "F4": "B",
+        "F5": "B"
+      },
+      "events": [
+        {
+          "type": "driveEnd",
+          "point": "F1",
+          "ok": true,
+          "reason": "panel",
+          "player": {
+            "x": 1035,
+            "y": 505.366566711111
+          }
+        },
+        {
+          "type": "choose",
+          "pid": "F1",
+          "choice": "A",
+          "phase": "wait",
+          "counters": {
+            "timeMin": 9,
+            "detourM": 0,
+            "waitMin": 0,
+            "helpCount": 0
+          }
+        },
+        {
+          "type": "driveEnd",
+          "point": "F2",
+          "ok": true,
+          "reason": "cg",
+          "player": {
+            "x": 1085.0071043833327,
+            "y": 682.25645845
+          }
+        },
+        {
+          "type": "choose",
+          "pid": "F2",
+          "choice": "B",
+          "phase": "wait",
+          "counters": {
+            "timeMin": 21,
+            "detourM": 0,
+            "waitMin": 12,
+            "helpCount": 1
+          }
+        },
+        {
+          "type": "driveEnd",
+          "point": "F4",
+          "ok": true,
+          "reason": "cg",
+          "player": {
+            "x": 1673.4296451672824,
+            "y": 860.6842560678117
+          }
+        },
+        {
+          "type": "choose",
+          "pid": "F4",
+          "choice": "B",
+          "phase": "transition",
+          "counters": {
+            "timeMin": 31,
+            "detourM": 350,
+            "waitMin": 15,
+            "helpCount": 2
+          }
+        },
+        {
+          "type": "driveEnd",
+          "point": "F5",
+          "ok": true,
+          "reason": "cg",
+          "player": {
+            "x": 1761.0820893166663,
+            "y": 940.3238148666667
+          }
+        },
+        {
+          "type": "choose",
+          "pid": "F5",
+          "choice": "B",
+          "phase": "finishing",
+          "counters": {
+            "timeMin": 41,
+            "detourM": 750,
+            "waitMin": 15,
+            "helpCount": 2
+          }
+        }
+      ],
+      "cgSamples": [
+        {
+          "point": "F1",
+          "cgClass": "wcg is-dialog",
+          "clipPath": "none",
+          "natural": [
+            2560,
+            1440
+          ],
+          "objectFit": "cover",
+          "hasSafeFrame": false,
+          "isDialog": true
+        },
+        {
+          "point": "F2",
+          "cgClass": "wcg",
+          "clipPath": "none",
+          "natural": [
+            2560,
+            1440
+          ],
+          "objectFit": "cover",
+          "hasSafeFrame": false,
+          "isDialog": false
+        }
+      ],
+      "waited": 2,
+      "title": "一平方米 · 第一关：家 → 地铁站",
+      "meta": "《一平方米》第一关可走切片：从家到地铁站，看见城市里的无障碍摩擦点。",
+      "arrival": {
+        "title": "地铁站台",
+        "route": "本次路线：F1 台阶 → F2 正门路缘 → F4 换 B 口 → F5 升降平台 → 站台",
+        "stats": "行程 41 分钟 · 绕路 750 米 · 等待 15 分钟 · 求助 2 次"
+      },
+      "arrivalDebug": {
+        "phase": "arrival",
+        "counters": {
+          "timeMin": 41,
+          "detourM": 750,
+          "waitMin": 15,
+          "helpCount": 2
+        },
+        "extraMin": 17,
+        "activePoint": null,
+        "route": "A",
+        "f1Choice": "A",
+        "f1Resolved": true,
+        "f1AutoOpened": true,
+        "pointPhase": {
+          "F1": "resolved",
+          "F2": "resolved",
+          "F3": "skipped",
+          "F4": "resolved",
+          "F5": "resolved",
+          "F6": "pending"
+        },
+        "chosen": {
+          "F1": {
+            "choice": "A",
+            "title": "等物业送临时坡道",
+            "resolvedBy": "wait_property",
+            "weight": 14,
+            "extraMin": 0,
+            "waitMin": 12,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          },
+          "F2": {
+            "choice": "B",
+            "title": "请路人抬轮下路缘",
+            "resolvedBy": "helper",
+            "weight": 5,
+            "extraMin": 0,
+            "waitMin": 3,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          },
+          "F4": {
+            "choice": "B",
+            "title": "换去 B 口（站前换路）",
+            "resolvedBy": "switch_b",
+            "weight": 14,
+            "extraMin": 7,
+            "waitMin": 0,
+            "detourM": 350,
+            "help": 0,
+            "extraClicks": 0
+          },
+          "F5": {
+            "choice": "B",
+            "title": "走到站台另一端",
+            "resolvedBy": "other_end",
+            "weight": 18,
+            "extraMin": 10,
+            "waitMin": 0,
+            "detourM": 400,
+            "help": 0,
+            "extraClicks": 0
+          }
+        },
+        "f4SwitchedToB": true,
+        "f3Skipped": true,
+        "extraClicks": 0,
+        "weights": {
+          "F5": 18,
+          "F1": 14,
+          "F4": 14,
+          "F2": 5
+        },
+        "topFrictionIds": [
+          "F5",
+          "F1"
+        ],
+        "visual": {
+          "curbState": "missing",
+          "bikesState": "blocked",
+          "bikesMovedBy": null,
+          "aElevatorState": "out_of_service",
+          "platformLiftState": "out_of_service",
+          "bridgeState": "stairs_only"
+        },
+        "cgPlayed": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "player": {
+          "x": 1761.0820893166663,
+          "y": 940.3238148666667
+        },
+        "playerScreen": {
+          "x": 640.0820893166663,
+          "y": 360.3238148666667
+        },
+        "prox": {
+          "pointId": null,
+          "dist": null,
+          "near80": false,
+          "front56": false
+        },
+        "goal": "已到达地铁站台"
+      },
+      "settlement": {
+        "title": "这一趟，你用了 41 分钟",
+        "lead": "如果一路无障碍，这段路只要 9 分钟；这一趟，你多花了 32 分钟。",
+        "stats": [
+          {
+            "label": "行程时间",
+            "value": "41 分钟"
+          },
+          {
+            "label": "绕路里程",
+            "value": "750 米"
+          },
+          {
+            "label": "等待时间",
+            "value": "15 分钟"
+          },
+          {
+            "label": "求助次数",
+            "value": "2 次"
+          }
+        ],
+        "stories": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "hasWeightWord": false
+      },
+      "settlementDebug": {
+        "phase": "settlement",
+        "counters": {
+          "timeMin": 41,
+          "detourM": 750,
+          "waitMin": 15,
+          "helpCount": 2
+        },
+        "extraMin": 17,
+        "activePoint": null,
+        "route": "A",
+        "f1Choice": "A",
+        "f1Resolved": true,
+        "f1AutoOpened": true,
+        "pointPhase": {
+          "F1": "resolved",
+          "F2": "resolved",
+          "F3": "skipped",
+          "F4": "resolved",
+          "F5": "resolved",
+          "F6": "pending"
+        },
+        "chosen": {
+          "F1": {
+            "choice": "A",
+            "title": "等物业送临时坡道",
+            "resolvedBy": "wait_property",
+            "weight": 14,
+            "extraMin": 0,
+            "waitMin": 12,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          },
+          "F2": {
+            "choice": "B",
+            "title": "请路人抬轮下路缘",
+            "resolvedBy": "helper",
+            "weight": 5,
+            "extraMin": 0,
+            "waitMin": 3,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          },
+          "F4": {
+            "choice": "B",
+            "title": "换去 B 口（站前换路）",
+            "resolvedBy": "switch_b",
+            "weight": 14,
+            "extraMin": 7,
+            "waitMin": 0,
+            "detourM": 350,
+            "help": 0,
+            "extraClicks": 0
+          },
+          "F5": {
+            "choice": "B",
+            "title": "走到站台另一端",
+            "resolvedBy": "other_end",
+            "weight": 18,
+            "extraMin": 10,
+            "waitMin": 0,
+            "detourM": 400,
+            "help": 0,
+            "extraClicks": 0
+          }
+        },
+        "f4SwitchedToB": true,
+        "f3Skipped": true,
+        "extraClicks": 0,
+        "weights": {
+          "F5": 18,
+          "F1": 14,
+          "F4": 14,
+          "F2": 5
+        },
+        "topFrictionIds": [
+          "F5",
+          "F1"
+        ],
+        "visual": {
+          "curbState": "missing",
+          "bikesState": "blocked",
+          "bikesMovedBy": null,
+          "aElevatorState": "out_of_service",
+          "platformLiftState": "out_of_service",
+          "bridgeState": "stairs_only"
+        },
+        "cgPlayed": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "player": {
+          "x": 1761.0820893166663,
+          "y": 940.3238148666667
+        },
+        "playerScreen": {
+          "x": 640.0820893166663,
+          "y": 360.3238148666667
+        },
+        "prox": {
+          "pointId": null,
+          "dist": null,
+          "near80": false,
+          "front56": false
+        },
+        "goal": "任务完成 · 已到达地铁站台"
+      },
+      "logs": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": [],
+        "consoleAll": [],
+        "requests": [
+          {
+            "url": "/",
+            "status": 200,
+            "type": "document"
+          },
+          {
+            "url": "/src/main.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/@vite/client",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/main.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/node_modules/vite/dist/client/env.mjs",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/walkable.css",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/WalkApp.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/levels/index.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/frictions.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/state.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/world.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/WalkScene.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/levels/level1.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/levels/level2.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/node_modules/.vite/deps/phaser.js?v=b08c60c3",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/art/level1-bg-2x1.jpg",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/hero-front-2f.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/hero-back-2f.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/hero-left-2f.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/hero-right-2f.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/cg-f2-unit-door.jpg",
+            "status": 200,
+            "type": "image"
+          },
+          {
+            "url": "/art/cg-f4-curb-closeup.jpg",
+            "status": 200,
+            "type": "image"
+          },
+          {
+            "url": "/art/prop-f5-lift-platform.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/cg-f6-subway-stairs.jpg",
+            "status": 200,
+            "type": "image"
+          },
+          {
+            "url": "/art/cg-f7-lift-stopped.jpg",
+            "status": 200,
+            "type": "image"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "combo2-F1B-F6B-F3B-F5A",
+      "query": "?mode=walkable",
+      "choices": {
+        "F1": "B",
+        "F6": "B",
+        "F3": "B",
+        "F5": "A"
+      },
+      "events": [
+        {
+          "type": "driveEnd",
+          "point": "F1",
+          "ok": true,
+          "reason": "panel",
+          "player": {
+            "x": 1035,
+            "y": 505.3661582740741
+          }
+        },
+        {
+          "type": "choose",
+          "pid": "F1",
+          "choice": "B",
+          "phase": "transition",
+          "counters": {
+            "timeMin": 19,
+            "detourM": 600,
+            "waitMin": 0,
+            "helpCount": 0
+          }
+        },
+        {
+          "type": "driveEnd",
+          "point": "F6",
+          "ok": true,
+          "reason": "cg",
+          "player": {
+            "x": 906.3395555166665,
+            "y": 876.7421926833333
+          }
+        },
+        {
+          "type": "choose",
+          "pid": "F6",
+          "choice": "B",
+          "phase": "wait",
+          "counters": {
+            "timeMin": 19,
+            "detourM": 600,
+            "waitMin": 0,
+            "helpCount": 0
+          }
+        },
+        {
+          "type": "driveEnd",
+          "point": "F3",
+          "ok": true,
+          "reason": "cg",
+          "player": {
+            "x": 1441.8313944272168,
+            "y": 1016.6226321066016
+          }
+        },
+        {
+          "type": "choose",
+          "pid": "F3",
+          "choice": "B",
+          "phase": "wait",
+          "counters": {
+            "timeMin": 24,
+            "detourM": 600,
+            "waitMin": 5,
+            "helpCount": 1
+          }
+        },
+        {
+          "type": "driveEnd",
+          "point": "F5",
+          "ok": true,
+          "reason": "cg",
+          "player": {
+            "x": 1756.2808619138214,
+            "y": 949.3044149918611
+          }
+        },
+        {
+          "type": "choose",
+          "pid": "F5",
+          "choice": "A",
+          "phase": "wait",
+          "counters": {
+            "timeMin": 27,
+            "detourM": 600,
+            "waitMin": 8,
+            "helpCount": 2
+          }
+        }
+      ],
+      "cgSamples": [
+        {
+          "point": "F6",
+          "cgClass": "wcg",
+          "clipPath": "none",
+          "natural": [
+            2560,
+            1440
+          ],
+          "objectFit": "cover",
+          "hasSafeFrame": false,
+          "isDialog": false
+        },
+        {
+          "point": "F3",
+          "cgClass": "wcg",
+          "clipPath": "none",
+          "natural": [
+            2560,
+            1440
+          ],
+          "objectFit": "cover",
+          "hasSafeFrame": false,
+          "isDialog": false
+        }
+      ],
+      "waited": 3,
+      "title": "一平方米 · 第一关：家 → 地铁站",
+      "meta": "《一平方米》第一关可走切片：从家到地铁站，看见城市里的无障碍摩擦点。",
+      "arrival": {
+        "title": "地铁站台",
+        "route": "本次路线：F1 台阶 → F6 侧门天桥 → F3 B口坡道 → F5 升降平台 → 站台",
+        "stats": "行程 47 分钟 · 绕路 600 米 · 等待 28 分钟 · 求助 3 次"
+      },
+      "arrivalDebug": {
+        "phase": "arrival",
+        "counters": {
+          "timeMin": 47,
+          "detourM": 600,
+          "waitMin": 28,
+          "helpCount": 3
+        },
+        "extraMin": 10,
+        "activePoint": null,
+        "route": "B",
+        "f1Choice": "B",
+        "f1Resolved": true,
+        "f1AutoOpened": true,
+        "pointPhase": {
+          "F1": "resolved",
+          "F2": "pending",
+          "F3": "resolved",
+          "F4": "pending",
+          "F5": "resolved",
+          "F6": "resolved"
+        },
+        "chosen": {
+          "F1": {
+            "choice": "B",
+            "title": "绕楼后无障碍入口",
+            "resolvedBy": "detour_building",
+            "weight": 22,
+            "extraMin": 10,
+            "waitMin": 0,
+            "detourM": 600,
+            "help": 0,
+            "extraClicks": 0
+          },
+          "F3": {
+            "choice": "B",
+            "title": "请保安 / 店员挪车",
+            "resolvedBy": "staff",
+            "weight": 5,
+            "extraMin": 0,
+            "waitMin": 3,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          },
+          "F5": {
+            "choice": "A",
+            "title": "等工作人员启动备用升降平台",
+            "resolvedBy": "wait_staff",
+            "weight": 22,
+            "extraMin": 0,
+            "waitMin": 20,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          },
+          "F6": {
+            "choice": "B",
+            "title": "请路人抬过天桥",
+            "resolvedBy": "help",
+            "weight": 7,
+            "extraMin": 0,
+            "waitMin": 5,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          }
+        },
+        "f4SwitchedToB": false,
+        "f3Skipped": false,
+        "extraClicks": 0,
+        "weights": {
+          "F5": 22,
+          "F1": 22,
+          "F6": 7,
+          "F3": 5
+        },
+        "topFrictionIds": [
+          "F5",
+          "F1"
+        ],
+        "visual": {
+          "curbState": "missing",
+          "bikesState": "cleared",
+          "bikesMovedBy": "staff",
+          "aElevatorState": "out_of_service",
+          "platformLiftState": "out_of_service",
+          "bridgeState": "stairs_only"
+        },
+        "cgPlayed": [
+          "F6",
+          "F3",
+          "F5"
+        ],
+        "player": {
+          "x": 1756.2808619138214,
+          "y": 949.3044149918611
+        },
+        "playerScreen": {
+          "x": 640.2808619138214,
+          "y": 360.3044149918611
+        },
+        "prox": {
+          "pointId": null,
+          "dist": null,
+          "near80": false,
+          "front56": false
+        },
+        "goal": "已到达地铁站台"
+      },
+      "settlement": {
+        "title": "这一趟，你用了 47 分钟",
+        "lead": "如果一路无障碍，这段路只要 9 分钟；这一趟，你多花了 38 分钟。",
+        "stats": [
+          {
+            "label": "行程时间",
+            "value": "47 分钟"
+          },
+          {
+            "label": "绕路里程",
+            "value": "600 米"
+          },
+          {
+            "label": "等待时间",
+            "value": "28 分钟"
+          },
+          {
+            "label": "求助次数",
+            "value": "3 次"
+          }
+        ],
+        "stories": [
+          "F1",
+          "F6",
+          "F3",
+          "F5"
+        ],
+        "hasWeightWord": false
+      },
+      "settlementDebug": {
+        "phase": "settlement",
+        "counters": {
+          "timeMin": 47,
+          "detourM": 600,
+          "waitMin": 28,
+          "helpCount": 3
+        },
+        "extraMin": 10,
+        "activePoint": null,
+        "route": "B",
+        "f1Choice": "B",
+        "f1Resolved": true,
+        "f1AutoOpened": true,
+        "pointPhase": {
+          "F1": "resolved",
+          "F2": "pending",
+          "F3": "resolved",
+          "F4": "pending",
+          "F5": "resolved",
+          "F6": "resolved"
+        },
+        "chosen": {
+          "F1": {
+            "choice": "B",
+            "title": "绕楼后无障碍入口",
+            "resolvedBy": "detour_building",
+            "weight": 22,
+            "extraMin": 10,
+            "waitMin": 0,
+            "detourM": 600,
+            "help": 0,
+            "extraClicks": 0
+          },
+          "F3": {
+            "choice": "B",
+            "title": "请保安 / 店员挪车",
+            "resolvedBy": "staff",
+            "weight": 5,
+            "extraMin": 0,
+            "waitMin": 3,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          },
+          "F5": {
+            "choice": "A",
+            "title": "等工作人员启动备用升降平台",
+            "resolvedBy": "wait_staff",
+            "weight": 22,
+            "extraMin": 0,
+            "waitMin": 20,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          },
+          "F6": {
+            "choice": "B",
+            "title": "请路人抬过天桥",
+            "resolvedBy": "help",
+            "weight": 7,
+            "extraMin": 0,
+            "waitMin": 5,
+            "detourM": 0,
+            "help": 1,
+            "extraClicks": 0
+          }
+        },
+        "f4SwitchedToB": false,
+        "f3Skipped": false,
+        "extraClicks": 0,
+        "weights": {
+          "F5": 22,
+          "F1": 22,
+          "F6": 7,
+          "F3": 5
+        },
+        "topFrictionIds": [
+          "F5",
+          "F1"
+        ],
+        "visual": {
+          "curbState": "missing",
+          "bikesState": "cleared",
+          "bikesMovedBy": "staff",
+          "aElevatorState": "out_of_service",
+          "platformLiftState": "out_of_service",
+          "bridgeState": "stairs_only"
+        },
+        "cgPlayed": [
+          "F6",
+          "F3",
+          "F5"
+        ],
+        "player": {
+          "x": 1756.2808619138214,
+          "y": 949.3044149918611
+        },
+        "playerScreen": {
+          "x": 640.2808619138214,
+          "y": 360.3044149918611
+        },
+        "prox": {
+          "pointId": null,
+          "dist": null,
+          "near80": false,
+          "front56": false
+        },
+        "goal": "任务完成 · 已到达地铁站台"
+      },
+      "logs": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": [],
+        "consoleAll": [],
+        "requests": [
+          {
+            "url": "/?mode=walkable",
+            "status": 200,
+            "type": "document"
+          },
+          {
+            "url": "/src/main.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/@vite/client",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/main.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/node_modules/vite/dist/client/env.mjs",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/walkable.css",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/levels/index.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/WalkApp.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/levels/level1.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/levels/level2.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/state.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/world.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/frictions.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/src/walkable/WalkScene.ts",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/node_modules/.vite/deps/phaser.js?v=b08c60c3",
+            "status": 200,
+            "type": "script"
+          },
+          {
+            "url": "/art/level1-bg-2x1.jpg",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/hero-front-2f.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/hero-left-2f.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/hero-back-2f.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/hero-right-2f.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/prop-f6-overpass-stairs.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/cg-f8-overpass-stairs.jpg",
+            "status": 200,
+            "type": "image"
+          },
+          {
+            "url": "/art/cg-f5-bikes-closeup.jpg",
+            "status": 200,
+            "type": "image"
+          },
+          {
+            "url": "/art/prop-f5-lift-platform.png",
+            "status": 200,
+            "type": "xhr"
+          },
+          {
+            "url": "/art/cg-f7-lift-stopped.jpg",
+            "status": 200,
+            "type": "image"
+          }
+        ]
+      },
+      "pass": true
+    }
+  ]
+}

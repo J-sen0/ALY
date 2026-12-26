@@ -1,0 +1,93 @@
+[
+  {
+    "query": "/",
+    "title": "一平方米 · 第一关：家 → 地铁站",
+    "meta": "《一平方米》第一关可走切片：从家到地铁站，看见城市里的无障碍摩擦点。",
+    "briefTitle": "从家到地铁站",
+    "goal": "准备出发 · 去地铁站台",
+    "debugPhase": "briefing",
+    "activePoint": "F1",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": []
+  },
+  {
+    "query": "/?mode=walkable",
+    "title": "一平方米 · 第一关：家 → 地铁站",
+    "meta": "《一平方米》第一关可走切片：从家到地铁站，看见城市里的无障碍摩擦点。",
+    "briefTitle": "从家到地铁站",
+    "goal": "准备出发 · 去地铁站台",
+    "debugPhase": "briefing",
+    "activePoint": "F1",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": []
+  },
+  {
+    "query": "/?level=2",
+    "title": "一平方米 · 第二关：从校门到教学楼",
+    "meta": "《一平方米》第二关可走切片：从校门到教学楼，看见校园里的无障碍摩擦点。",
+    "briefTitle": "从校门到教学楼",
+    "goal": "准备出发 · 去教学楼",
+    "debugPhase": "briefing",
+    "activePoint": "F1",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": []
+  },
+  {
+    "query": "/?level=level2",
+    "title": "一平方米 · 第二关：从校门到教学楼",
+    "meta": "《一平方米》第二关可走切片：从校门到教学楼，看见校园里的无障碍摩擦点。",
+    "briefTitle": "从校门到教学楼",
+    "goal": "准备出发 · 去教学楼",
+    "debugPhase": "briefing",
+    "activePoint": "F1",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": []
+  },
+  {
+    "query": "/?level=1",
+    "title": "一平方米 · 第一关：家 → 地铁站",
+    "meta": "《一平方米》第一关可走切片：从家到地铁站，看见城市里的无障碍摩擦点。",
+    "briefTitle": "从家到地铁站",
+    "goal": "准备出发 · 去地铁站台",
+    "debugPhase": "briefing",
+    "activePoint": "F1",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": []
+  },
+  {
+    "query": "/?unknown=1",
+    "title": "一平方米 · 第一关：家 → 地铁站",
+    "meta": "《一平方米》第一关可走切片：从家到地铁站，看见城市里的无障碍摩擦点。",
+    "briefTitle": "从家到地铁站",
+    "goal": "准备出发 · 去地铁站台",
+    "debugPhase": "briefing",
+    "activePoint": "F1",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": []
+  },
+  {
+    "query": "/?level=3",
+    "title": "一平方米 · 第一关：家 → 地铁站",
+    "meta": "《一平方米》第一关可走切片：从家到地铁站，看见城市里的无障碍摩擦点。",
+    "briefTitle": "从家到地铁站",
+    "goal": "准备出发 · 去地铁站台",
+    "debugPhase": "briefing",
+    "activePoint": "F1",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": []
+  }
+]

@@ -1,0 +1,64 @@
+{
+  "charScaleLevel2": 0.08,
+  "charScaleLevel1": 0.154,
+  "alphaBBoxHeightSourcePx": 984,
+  "effectiveHeightLevel2Px": 78.72,
+  "effectiveHeightLevel1Px": 151.54,
+  "visibleWidthSourcePx": {
+    "front": 498,
+    "back": 510,
+    "left": 807,
+    "right": 807
+  },
+  "visibleWidthLevel2Px": {
+    "front": 39.84,
+    "back": 40.8,
+    "left": 64.56,
+    "right": 64.56
+  },
+  "at1024x768StageScale": 0.8,
+  "effectiveHeightLevel2ScreenPxAt1024": 62.98,
+  "doorHeightBackgroundPx": [
+    116,
+    130
+  ],
+  "ratioCharToDoor": [
+    0.6055,
+    0.6786
+  ],
+  "collisionBox": [
+    24,
+    16
+  ],
+  "shadowOuterLevel2": {
+    "w": 43.6,
+    "h": 10.9
+  },
+  "shadowCoreLevel2": {
+    "w": 25.95,
+    "h": 6.75
+  },
+  "arrowOffsetAboveFeetLogical": 114.72,
+  "arrowAmberPixelBBox": {
+    "x": [
+      632,
+      651
+    ],
+    "y": [
+      237,
+      249
+    ],
+    "center": [
+      642.04,
+      245.19
+    ]
+  },
+  "spriteTopLogicalAtSpawn": 281.28,
+  "arrowBottomToSpriteTopGapPx": 32.28,
+  "markerRingPx": [
+    80,
+    44
+  ],
+  "npcCueHeightPx": 71,
+  "movement": "MOVE_SPEED=140, ACCEL_TIME/DECEL_TIME/MAX_SUBSTEP/SLIDE_ANGLES unchanged"
+}

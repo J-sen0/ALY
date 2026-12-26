@@ -1,0 +1,34 @@
+{
+  "F2_DETOUR_LANDING": {
+    "x": 935,
+    "y": 525,
+    "standClosed": false,
+    "standOpen": true,
+    "referencedByCurrentTransitions": false
+  },
+  "F5_CLASS_LANDING": {
+    "x": 1930,
+    "y": 724,
+    "standClosed": true,
+    "standOpen": true,
+    "referencedByCurrentTransitions": false,
+    "note": "= triggerRect center"
+  },
+  "F1_INNER": {
+    "x": 685,
+    "y": 805,
+    "standClosed": true,
+    "referencedByCurrentTransitions": true
+  },
+  "F4_LOBBY_LANDING": {
+    "x": 1314,
+    "y": 498,
+    "standClosed": true,
+    "referencedByCurrentTransitions": true
+  },
+  "SPAWN": {
+    "x": 210,
+    "y": 834,
+    "standClosed": true
+  }
+}

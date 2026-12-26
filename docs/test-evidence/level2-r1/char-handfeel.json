@@ -1,0 +1,93 @@
+{
+  "level2": {
+    "start": {
+      "x": 685,
+      "y": 805
+    },
+    "free": [
+      {
+        "name": "D",
+        "ok": false
+      },
+      {
+        "name": "A",
+        "ok": false
+      },
+      {
+        "name": "S",
+        "ok": false
+      },
+      {
+        "name": "W",
+        "ok": false
+      },
+      {
+        "name": "D+W",
+        "ok": false
+      },
+      {
+        "name": "D+S",
+        "ok": false
+      },
+      {
+        "name": "A+W",
+        "ok": false
+      },
+      {
+        "name": "A+S",
+        "ok": false
+      }
+    ],
+    "error": "no free dir"
+  },
+  "level1": {
+    "start": {
+      "x": 1130,
+      "y": 700
+    },
+    "dir": "D",
+    "free": [
+      {
+        "name": "D",
+        "ok": true
+      },
+      {
+        "name": "A",
+        "ok": false
+      },
+      {
+        "name": "S",
+        "ok": false
+      },
+      {
+        "name": "W",
+        "ok": true
+      },
+      {
+        "name": "D+W",
+        "ok": false
+      },
+      {
+        "name": "D+S",
+        "ok": false
+      },
+      {
+        "name": "A+W",
+        "ok": true
+      },
+      {
+        "name": "A+S",
+        "ok": false
+      }
+    ],
+    "sampleCount": 46,
+    "durationMs": 1494,
+    "pathLen": 185.42820286204986,
+    "speed": 124.11526295987272,
+    "net": 183.451005465953,
+    "logs": {
+      "ce": [],
+      "pe": []
+    }
+  }
+}

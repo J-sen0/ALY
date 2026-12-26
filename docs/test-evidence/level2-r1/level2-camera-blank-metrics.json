@@ -1,0 +1,34 @@
+{
+  "spawn": {
+    "logicalBlankWidthPx": 430,
+    "widthRatio": 0.336,
+    "exactCanvasBgPixelRatio": 0.2079,
+    "scrollX": -430
+  },
+  "F1": {
+    "logicalBlankWidthPx": 265,
+    "widthRatio": 0.207,
+    "exactCanvasBgPixelRatio": 0.1258,
+    "scrollX": -265
+  },
+  "F2": {
+    "exactCanvasBgPixelRatio": 0.0012
+  },
+  "F4": {
+    "exactCanvasBgPixelRatio": 0.0013
+  },
+  "F5": {
+    "exactCanvasBgPixelRatio": 0.0015
+  },
+  "minReachableWorldX": 100,
+  "minReachableScreenX": 580,
+  "hudRightLogical": 534,
+  "minClearanceToHudPx": 13.7,
+  "hudOverlapPx2AtSpawn": 0,
+  "hudOverlapPx2AtAnchors": {
+    "F1": 0,
+    "F2": 0,
+    "F4": 0,
+    "F5": 0
+  }
+}

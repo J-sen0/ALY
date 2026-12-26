@@ -1,0 +1,705 @@
+{
+  "level2": {
+    "spawn": {
+      "x": 210,
+      "y": 834,
+      "stand": true,
+      "inPoly": true
+    },
+    "anchors": {
+      "F1": {
+        "x": 366,
+        "y": 908,
+        "standClosed": true,
+        "standOpen": true,
+        "front": {
+          "x": 0.9473145034960736,
+          "y": 0.32030490390561844
+        },
+        "front40Closed": true,
+        "front40Open": true,
+        "front56Closed": true,
+        "front56Open": true
+      },
+      "F2": {
+        "x": 855,
+        "y": 745,
+        "standClosed": true,
+        "standOpen": true,
+        "front": {
+          "x": 0.9958964844916145,
+          "y": -0.09049968053669154
+        },
+        "front40Closed": true,
+        "front40Open": true,
+        "front56Closed": true,
+        "front56Open": true
+      },
+      "F4": {
+        "x": 1238,
+        "y": 602,
+        "standClosed": true,
+        "standOpen": true,
+        "front": {
+          "x": -0.9271396360666809,
+          "y": -0.3747160194522547
+        },
+        "front40Closed": true,
+        "front40Open": true,
+        "front56Closed": false,
+        "front56Open": false
+      },
+      "F5": {
+        "x": 1380,
+        "y": 504,
+        "standClosed": true,
+        "standOpen": true,
+        "front": {
+          "x": -0.9922824913299092,
+          "y": 0.12399781207790864
+        },
+        "front40Closed": true,
+        "front40Open": true,
+        "front56Closed": false,
+        "front56Open": false
+      }
+    },
+    "landings": {
+      "F1-A": {
+        "x": 685,
+        "y": 805,
+        "standClosed": true,
+        "standOpen": true,
+        "stepsOpen": true
+      },
+      "F4-A": {
+        "x": 1314,
+        "y": 498,
+        "standClosed": true,
+        "standOpen": true,
+        "stepsOpen": true
+      },
+      "F4-B": {
+        "x": 1314,
+        "y": 498,
+        "standClosed": true,
+        "standOpen": true,
+        "stepsOpen": true
+      }
+    },
+    "trigger": {
+      "x": 1882,
+      "y": 692,
+      "w": 96,
+      "h": 64,
+      "center": {
+        "x": 1930,
+        "y": 724
+      },
+      "centerStandClosed": true,
+      "centerStandOpen": true,
+      "cornersStandClosed": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "guidePoints": {
+      "GUIDE_TO_F1": {
+        "count": 2,
+        "badClosed": [],
+        "badOpen": []
+      },
+      "GUIDE_TO_F2": {
+        "count": 2,
+        "badClosed": [],
+        "badOpen": []
+      },
+      "GUIDE_TO_F4": {
+        "count": 11,
+        "badClosed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "badOpen": []
+      },
+      "GUIDE_TO_F5_FROM_F4": {
+        "count": 2,
+        "badClosed": [],
+        "badOpen": []
+      },
+      "GUIDE_TO_F5_FROM_F4B": {
+        "count": 2,
+        "badClosed": [],
+        "badOpen": []
+      }
+    },
+    "fronts": {
+      "F1": {
+        "40": {
+          "stand": 8,
+          "total": 41
+        },
+        "50": {
+          "stand": 6,
+          "total": 41
+        },
+        "54": {
+          "stand": 6,
+          "total": 41
+        },
+        "56": {
+          "stand": 6,
+          "total": 41
+        },
+        "60": {
+          "stand": 5,
+          "total": 41
+        },
+        "80": {
+          "stand": 4,
+          "total": 41
+        }
+      },
+      "F2": {
+        "40": {
+          "stand": 19,
+          "total": 41
+        },
+        "50": {
+          "stand": 9,
+          "total": 41
+        },
+        "54": {
+          "stand": 7,
+          "total": 41
+        },
+        "56": {
+          "stand": 6,
+          "total": 41
+        },
+        "60": {
+          "stand": 5,
+          "total": 41
+        },
+        "80": {
+          "stand": 0,
+          "total": 41
+        }
+      },
+      "F4": {
+        "40": {
+          "stand": 33,
+          "total": 41
+        },
+        "50": {
+          "stand": 22,
+          "total": 41
+        },
+        "54": {
+          "stand": 20,
+          "total": 41
+        },
+        "56": {
+          "stand": 20,
+          "total": 41
+        },
+        "60": {
+          "stand": 19,
+          "total": 41
+        },
+        "80": {
+          "stand": 16,
+          "total": 41
+        }
+      },
+      "F5": {
+        "40": {
+          "stand": 9,
+          "total": 41
+        },
+        "50": {
+          "stand": 7,
+          "total": 41
+        },
+        "54": {
+          "stand": 7,
+          "total": 41
+        },
+        "56": {
+          "stand": 6,
+          "total": 41
+        },
+        "60": {
+          "stand": 6,
+          "total": 41
+        },
+        "80": {
+          "stand": 0,
+          "total": 41
+        }
+      }
+    },
+    "connectivity": {
+      "closed": {
+        "startOk": true,
+        "spawn->F1": 1,
+        "spawn->F1-front50": 0.6344580126824545,
+        "spawn->F2": 338.5764315483285,
+        "spawn->F2-front50": 363.51782583578824,
+        "spawn->F4": 609.6195534921759,
+        "spawn->F4-front50": 625.7031121199519,
+        "spawn->F5": 655.8757504283872,
+        "spawn->F5-front50": 666.6987280597345,
+        "F2->F4": 343.1413702834446,
+        "F2->F4-front50": 311.1998386895211,
+        "F2->F2detour": 202.47468977627796,
+        "F1->F2": 338.5764315483285,
+        "F4->F5": 127.5617497528158,
+        "F5->triggerCenter": 534.4623466625128
+      },
+      "gateOpen": {
+        "startOk": true,
+        "spawn->F1": 1,
+        "spawn->F1-front50": 0.6344580126824545,
+        "spawn->F2": 338.5764315483285,
+        "spawn->F2-front50": 363.51782583578824,
+        "spawn->F4": 609.6195534921759,
+        "spawn->F4-front50": 625.7031121199519,
+        "spawn->F5": 655.8757504283872,
+        "spawn->F5-front50": 666.6987280597345,
+        "F2->F4": 1.4142135623730951,
+        "F2->F4-front50": 1.4183340869098304,
+        "F2->F2detour": 1,
+        "F1->F2": 338.5764315483285,
+        "F4->F5": 127.5617497528158,
+        "F5->triggerCenter": 534.4623466625128
+      }
+    },
+    "f2Guide": {
+      "total": 11,
+      "closedBad": [
+        {
+          "x": 756,
+          "y": 753
+        },
+        {
+          "x": 750,
+          "y": 753
+        },
+        {
+          "x": 747,
+          "y": 744
+        },
+        {
+          "x": 789,
+          "y": 594
+        },
+        {
+          "x": 1008,
+          "y": 489
+        },
+        {
+          "x": 1032,
+          "y": 489
+        }
+      ],
+      "openBad": []
+    }
+  },
+  "level1": {
+    "spawn": {
+      "x": 1035,
+      "y": 487,
+      "stand": true,
+      "inPoly": true
+    },
+    "anchors": {
+      "F1": {
+        "x": 1042,
+        "y": 560,
+        "standClosed": false,
+        "standOpen": false,
+        "front": {
+          "x": -0.09545257331431295,
+          "y": -0.9954339788492635
+        },
+        "front40Closed": false,
+        "front40Open": false,
+        "front56Closed": true,
+        "front56Open": true
+      },
+      "F2": {
+        "x": 1035,
+        "y": 659,
+        "standClosed": true,
+        "standOpen": true,
+        "front": {
+          "x": 0.9181422776021254,
+          "y": 0.3962508777019699
+        },
+        "front40Closed": true,
+        "front40Open": true,
+        "front56Closed": true,
+        "front56Open": true
+      },
+      "F3": {
+        "x": 1490,
+        "y": 1045,
+        "standClosed": true,
+        "standOpen": true,
+        "front": {
+          "x": -0.9578262852211513,
+          "y": -0.2873478855663454
+        },
+        "front40Closed": true,
+        "front40Open": true,
+        "front56Closed": true,
+        "front56Open": true
+      },
+      "F4": {
+        "x": 1712,
+        "y": 900,
+        "standClosed": true,
+        "standOpen": true,
+        "front": {
+          "x": -0.9486832980505138,
+          "y": 0.3162277660168379
+        },
+        "front40Closed": true,
+        "front40Open": true,
+        "front56Closed": true,
+        "front56Open": true
+      },
+      "F5": {
+        "x": 1810,
+        "y": 965,
+        "standClosed": true,
+        "standOpen": true,
+        "front": {
+          "x": -0.996815278536125,
+          "y": -0.07974522228289
+        },
+        "front40Closed": true,
+        "front40Open": true,
+        "front56Closed": true,
+        "front56Open": true
+      },
+      "F6": {
+        "x": 880,
+        "y": 925,
+        "standClosed": true,
+        "standOpen": true,
+        "front": {
+          "x": 0.6643638388299198,
+          "y": -0.7474093186836598
+        },
+        "front40Closed": true,
+        "front40Open": true,
+        "front56Closed": true,
+        "front56Open": true
+      }
+    },
+    "landings": {
+      "F1-A": {
+        "x": 1130,
+        "y": 700,
+        "standClosed": true,
+        "standOpen": true,
+        "stepsOpen": true
+      },
+      "F1-B": {
+        "x": 960,
+        "y": 835,
+        "standClosed": true,
+        "standOpen": true,
+        "stepsOpen": true
+      },
+      "F4-B": {
+        "x": 1680,
+        "y": 940,
+        "standClosed": true,
+        "standOpen": true,
+        "stepsOpen": true
+      }
+    },
+    "trigger": {
+      "x": 1664,
+      "y": 868,
+      "w": 96,
+      "h": 64,
+      "center": {
+        "x": 1712,
+        "y": 900
+      },
+      "centerStandClosed": true,
+      "centerStandOpen": true,
+      "cornersStandClosed": [
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    "guidePoints": {
+      "GUIDE_TO_F2": {
+        "count": 3,
+        "badClosed": [],
+        "badOpen": []
+      },
+      "GUIDE_TO_F4": {
+        "count": 7,
+        "badClosed": [],
+        "badOpen": []
+      },
+      "GUIDE_TO_F5_FROM_F4": {
+        "count": 4,
+        "badClosed": [],
+        "badOpen": []
+      },
+      "GUIDE_TO_F5_FROM_F4B": {
+        "count": 3,
+        "badClosed": [],
+        "badOpen": []
+      },
+      "GUIDE_TO_F5_FROM_F3": {
+        "count": 7,
+        "badClosed": [],
+        "badOpen": []
+      },
+      "GUIDE_TO_F6": {
+        "count": 4,
+        "badClosed": [],
+        "badOpen": []
+      },
+      "GUIDE_TO_F3": {
+        "count": 5,
+        "badClosed": [],
+        "badOpen": []
+      },
+      "GUIDE_PATH": {
+        "count": 7,
+        "badClosed": [
+          1,
+          2
+        ],
+        "badOpen": [
+          1,
+          2
+        ]
+      }
+    },
+    "fronts": {
+      "F1": {
+        "40": {
+          "stand": 0,
+          "total": 41
+        },
+        "50": {
+          "stand": 12,
+          "total": 41
+        },
+        "54": {
+          "stand": 16,
+          "total": 41
+        },
+        "56": {
+          "stand": 18,
+          "total": 41
+        },
+        "60": {
+          "stand": 20,
+          "total": 41
+        },
+        "80": {
+          "stand": 15,
+          "total": 41
+        }
+      },
+      "F2": {
+        "40": {
+          "stand": 6,
+          "total": 41
+        },
+        "50": {
+          "stand": 5,
+          "total": 41
+        },
+        "54": {
+          "stand": 5,
+          "total": 41
+        },
+        "56": {
+          "stand": 5,
+          "total": 41
+        },
+        "60": {
+          "stand": 5,
+          "total": 41
+        },
+        "80": {
+          "stand": 9,
+          "total": 41
+        }
+      },
+      "F3": {
+        "40": {
+          "stand": 41,
+          "total": 41
+        },
+        "50": {
+          "stand": 41,
+          "total": 41
+        },
+        "54": {
+          "stand": 41,
+          "total": 41
+        },
+        "56": {
+          "stand": 41,
+          "total": 41
+        },
+        "60": {
+          "stand": 41,
+          "total": 41
+        },
+        "80": {
+          "stand": 41,
+          "total": 41
+        }
+      },
+      "F4": {
+        "40": {
+          "stand": 41,
+          "total": 41
+        },
+        "50": {
+          "stand": 41,
+          "total": 41
+        },
+        "54": {
+          "stand": 41,
+          "total": 41
+        },
+        "56": {
+          "stand": 41,
+          "total": 41
+        },
+        "60": {
+          "stand": 41,
+          "total": 41
+        },
+        "80": {
+          "stand": 29,
+          "total": 41
+        }
+      },
+      "F5": {
+        "40": {
+          "stand": 37,
+          "total": 41
+        },
+        "50": {
+          "stand": 31,
+          "total": 41
+        },
+        "54": {
+          "stand": 30,
+          "total": 41
+        },
+        "56": {
+          "stand": 29,
+          "total": 41
+        },
+        "60": {
+          "stand": 28,
+          "total": 41
+        },
+        "80": {
+          "stand": 22,
+          "total": 41
+        }
+      },
+      "F6": {
+        "40": {
+          "stand": 41,
+          "total": 41
+        },
+        "50": {
+          "stand": 41,
+          "total": 41
+        },
+        "54": {
+          "stand": 41,
+          "total": 41
+        },
+        "56": {
+          "stand": 41,
+          "total": 41
+        },
+        "60": {
+          "stand": 41,
+          "total": 41
+        },
+        "80": {
+          "stand": 41,
+          "total": 41
+        }
+      }
+    },
+    "connectivity": {
+      "closed": {
+        "startOk": true,
+        "spawn->F1": 46.17358552246078,
+        "spawn->F1-front50": 0.8056527961585603,
+        "spawn->F2": 144.53373308677806,
+        "spawn->F2-front50": 158.09458558832105,
+        "spawn->F3": 628.4974144736,
+        "spawn->F3-front50": 590.5553674993085,
+        "spawn->F4": 686.4765108872991,
+        "spawn->F4-front50": 656.5510274058878,
+        "spawn->F5": 804.0702705609754,
+        "spawn->F5-front50": 760.5488425959713,
+        "spawn->F6": 431.5854492449902,
+        "spawn->F6-front50": 388.29664980771327,
+        "F2->F4": 1,
+        "F2->F4-front50": 0.920244607334555,
+        "F2->F2detour": 102.88342918079667,
+        "F1->F2": null,
+        "F4->F5": 1.4142135623730951,
+        "F5->triggerCenter": 1
+      },
+      "gateOpen": {
+        "startOk": true,
+        "spawn->F1": 46.17358552246078,
+        "spawn->F1-front50": 0.8056527961585603,
+        "spawn->F2": 144.53373308677806,
+        "spawn->F2-front50": 158.09458558832105,
+        "spawn->F3": 628.4974144736,
+        "spawn->F3-front50": 590.5553674993085,
+        "spawn->F4": 686.4765108872991,
+        "spawn->F4-front50": 656.5510274058878,
+        "spawn->F5": 804.0702705609754,
+        "spawn->F5-front50": 760.5488425959713,
+        "spawn->F6": 431.5854492449902,
+        "spawn->F6-front50": 388.29664980771327,
+        "F2->F4": 1,
+        "F2->F4-front50": 0.920244607334555,
+        "F2->F2detour": 102.88342918079667,
+        "F1->F2": null,
+        "F4->F5": 1.4142135623730951,
+        "F5->triggerCenter": 1
+      }
+    },
+    "f2Guide": {
+      "total": 7,
+      "closedBad": [],
+      "openBad": []
+    }
+  }
+}

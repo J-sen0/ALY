@@ -1,0 +1,34 @@
+{
+  "title": "一平方米 · 第二关：从校门到教学楼",
+  "meta": "《一平方米》第二关可走切片：从校门到教学楼，看见校园里的无障碍摩擦点。",
+  "phase1": {
+    "briefHidden": true,
+    "debugExists": "undefined",
+    "goal": "前往校门入口"
+  },
+  "cgVisible": true,
+  "cg": {
+    "visible": true,
+    "cls": "wcg is-safe-frame",
+    "img": "http://127.0.0.1:4173/art/cg-f1-gate-turnstiles.jpg",
+    "nat": [
+      2560,
+      1440
+    ],
+    "clip": "inset(8% 0px 20%)",
+    "opacity": "0.0306625"
+  },
+  "panel": {
+    "panelVisible": true,
+    "title": "F1 · 校门入口闸机与石墩",
+    "cgHidden": true
+  },
+  "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": [],
+    "cgRequests": [],
+    "artRequests": []
+  }
+}
