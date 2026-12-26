@@ -1,8 +1,8 @@
 # 《一平方米》第二关 Phase 2：B 路线 F3/F6 与 F4-B 换路规格 v1.2
 
-> 状态：**已由负责人确认 D13（B 路线改为 F1→F3→F6→F5）并已在前端 `feat/level2-phase2` 落地**；待拍板项与实现口径见第 11 节 D12–D18 及文末「v1.2 实现修订」。
+> 状态：**已由负责人确认 D13（B 路线改为 F1→F3→F6→F5）并已合入 `main` 定稿**（来自 `feat/level2-phase2` @ `94911b6`）；待拍板项与实现口径见第 11 节 D12–D18 及文末「v1.2 实现修订」。
 > 设计基线：`docs/level2-design-v1.1` 分支的 [`level2-route-realism-v1.1.md`](level2-route-realism-v1.1.md)（A 路线四点现实口径、2–2 非支配、等待「现实区间 + 计费基线」、绕行拆解）。
-> 实现基线：`feat/level2-phase1` @ `adb04e3`（Phase 1 A 路线四点已接入真实背景与 F1/F2/F4/F5 CG）；`feat/level2-phase2` 基于此实现 F3/F6、F1-B/F4-B 与 B 路线真实空间顺序。
+> 实现基线：`feat/level2-phase1` @ `adb04e3`（Phase 1 A 路线四点已接入真实背景与 F1/F2/F4/F5 CG）；`feat/level2-phase2` 基于此实现 F3/F6、F1-B/F4-B 与 B 路线真实空间顺序，已合入 `main` 定稿。
 > 来源基线：`docs/level2-source-audit` 分支的 `docs/design/level2-source-audit.md`（F3、F6 总体状态均为「部分核实」，不是「已核实」）。
 > 范围：**B 路线 F3（侧门坡道被电动车堵）与 F6（侧门连廊只有台阶）** 的数值、权重、区间、基线、闭合表、全套文案，以及 **F4-B 换路 / F1-B 的启用顺序与 GM 验证点**；不改 A 路线 F1/F2/F4/F5 的数值与文案。本文件已按负责人 D13 决定把 B 路线顺序与故事顺序同步为 `F1→F3→F6→F5`。
 > 硬约束：沿用 v1.1；每点至少一个不求助出口；A/B 在四项代价上 2–2 非支配；所有选项通向教室门口；状态不伪装（`corridorState: stairs_only` 始终不变，仅 F3 清障后 `bikesState: cleared`）；来源仍按「部分核实」写，不把待核实写成已核实。
@@ -597,7 +597,7 @@ endAnnounce: 保安打开了侧门。行程 {time} 分钟，绕路 {detour} 米�
 
 ### 12.3 本文件未做的事 / 后续待办
 
-- 设计分支本身未改 `src/`；实现落在 `feat/level2-phase2`：已改 `src/`、`public/art/manifest.csv`、文档，并已跑 `npm run typecheck` / `npm run build` 与无头 Chrome 真实键盘验证。
+- 设计分支本身未改 `src/`；实现落在 `feat/level2-phase2` 并已合入 `main` 定稿：已改 `src/`、`public/art/manifest.csv`、文档，并已跑 `npm run typecheck` / `npm run build` 与无头 Chrome 真实键盘验证。
 - 未把 F3/F6 写成「已核实」；未分配 S 编号；未建资料来源页（`sourceIds` 仍为 `['待核实']`）。
 - F3 净版补丁图 `prop-f3-ramp-clear.png`（v2 素材侧后期返修版）已交付并接入；F3 路侧留 1–2 辆电动车小道具未绘制。
 - F6 后进入 F5 采用 fade 落位到 `F4_LOBBY_LANDING`，未开放 `SIDE_DOOR_BLOCK` 让角色直接走入。
