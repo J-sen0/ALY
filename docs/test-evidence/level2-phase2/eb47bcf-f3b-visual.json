@@ -1,0 +1,54 @@
+{
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "image/png"
+    }
+  ],
+  "errors": [],
+  "waitCard": {
+    "title": "等待保安 / 楼管约 3–7 分钟（本趟按 5 分钟计）",
+    "sub": "本趟按 5 分钟计 / 求助 +1 · 请保安 / 楼管挪车"
+  },
+  "state": {
+    "counters": {
+      "timeMin": 24,
+      "detourM": 0,
+      "waitMin": 15,
+      "helpCount": 2
+    },
+    "visual": {
+      "gateState": "narrow",
+      "roadworkState": "blocked",
+      "rampDoorState": "locked",
+      "elevatorState": "out_of_service",
+      "corridorState": "stairs_only",
+      "bikesState": "cleared",
+      "bikesMovedBy": "staff"
+    },
+    "extraClicks": 0,
+    "player": {
+      "x": 1509.137290449159,
+      "y": 1145.2807129768491
+    }
+  },
+  "degrade": {
+    "hidden": true,
+    "text": "部分素材加载失败，已切换为简化画面"
+  },
+  "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": [],
+    "consoleWarnings": [
+      "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+    ],
+    "consoleAll": [
+      "debug:[vite] connecting...",
+      "debug:[vite] connected.",
+      "log:%c %c %c %c %c Phaser v3.90.0 (Canvas | Web Audio) %c https://phaser.io/v390 background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent",
+      "warning:[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+    ]
+  }
+}

@@ -1,0 +1,1034 @@
+[
+  {
+    "label": "1x",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "responses": [
+      {
+        "url": "http://127.0.0.1:5173/art/prop-f3-ramp-clear.png",
+        "status": 200,
+        "contentType": "image/png",
+        "contentLength": "168984",
+        "at": 1798273816207
+      }
+    ],
+    "cgs": [],
+    "meta": {
+      "f3Before": {
+        "file": "v2-f3-before-1x.png",
+        "player": {
+          "x": 1537.5308687225986,
+          "y": 1179.2009179380188
+        },
+        "playerScreen": {
+          "x": 668.5308687225986,
+          "y": 459.20091793801885
+        },
+        "camera": "playing",
+        "layout": {
+          "viewport": {
+            "w": 1280,
+            "h": 720
+          },
+          "canvas": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          }
+        },
+        "takenAt": 1798273820289
+      },
+      "f3After": {
+        "file": "v2-f3-after-1x.png",
+        "player": {
+          "x": 1537.5308687225986,
+          "y": 1179.2009179380188
+        },
+        "playerScreen": {
+          "x": 639.5308687225986,
+          "y": 459.20091793801885
+        },
+        "camera": "playing",
+        "layout": {
+          "viewport": {
+            "w": 1280,
+            "h": 720
+          },
+          "canvas": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          }
+        },
+        "takenAt": 1798273821542
+      },
+      "charOnRamp": {
+        "file": "v2-char-on-ramp-1x.png",
+        "player": {
+          "x": 1704.8702312211892,
+          "y": 980.3939173710041
+        },
+        "playerScreen": {
+          "x": 806.8702312211892,
+          "y": 260.39391737100414
+        },
+        "camera": "playing",
+        "layout": {
+          "viewport": {
+            "w": 1280,
+            "h": 720
+          },
+          "canvas": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          }
+        },
+        "takenAt": 1798273827261
+      },
+      "f6View": {
+        "file": "v2-f6-view-1x.png",
+        "player": {
+          "x": 1600.3278941739243,
+          "y": 795.348973661283
+        },
+        "playerScreen": {
+          "x": 590.3278941739243,
+          "y": 354.348973661283
+        },
+        "camera": "playing",
+        "layout": {
+          "viewport": {
+            "w": 1280,
+            "h": 720
+          },
+          "canvas": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 720
+          }
+        },
+        "takenAt": 1798273836566
+      }
+    },
+    "events": [
+      "briefing closed",
+      "F1-B landed active=F3 pos={\"x\":1400,\"y\":1230}",
+      "F3 panel opened at pos={\"x\":1509.0757967118602,\"y\":1144.8968469472297}",
+      "F3 before-clear screenshot at anchor",
+      "F3 cleared screenshot at anchor, counters={\"timeMin\":25,\"detourM\":180,\"waitMin\":10,\"helpCount\":1}",
+      "character on ramp at {\"x\":1704.8702312211892,\"y\":980.3939173710041}",
+      "F6 approach: {\"reached\":true,\"interrupted\":true,\"phase\":\"cg\",\"pos\":{\"x\":1650.5608896436524,\"y\":800.8485634827417},\"prox\":{\"pointId\":\"F6\",\"dist\":55.86786332772881,\"near80\":true,\"front56\":true}}",
+      "F6 view screenshot at anchor"
+    ],
+    "errors": [],
+    "patchRequestsAtF1B": 0,
+    "resourcesAtF1B": [],
+    "responsesAtF3Panel": [
+      {
+        "url": "http://127.0.0.1:5173/art/prop-f3-ramp-clear.png",
+        "status": 200,
+        "contentType": "image/png",
+        "contentLength": "168984",
+        "at": 1798273816207
+      }
+    ],
+    "resourcesAtF3Panel": [
+      {
+        "name": "http://127.0.0.1:5173/art/prop-f3-ramp-clear.png",
+        "size": 169284
+      }
+    ],
+    "beforeDebug": {
+      "phase": "playing",
+      "counters": {
+        "timeMin": 19,
+        "detourM": 0,
+        "waitMin": 10,
+        "helpCount": 1
+      },
+      "extraMin": 1,
+      "activePoint": "F3",
+      "route": "B",
+      "f1Choice": "B",
+      "f1Resolved": true,
+      "f1AutoOpened": false,
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "pending",
+        "F3": "pending",
+        "F4": "pending",
+        "F5": "pending",
+        "F6": "pending"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "B",
+          "title": "请保安开侧门",
+          "resolvedBy": "guard_side_gate",
+          "weight": 13,
+          "extraMin": 1,
+          "waitMin": 10,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        }
+      },
+      "f4SwitchedToSide": false,
+      "f3Skipped": false,
+      "extraClicks": 0,
+      "weights": {
+        "F1": 13
+      },
+      "topFrictionIds": [
+        "F1"
+      ],
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "blocked",
+        "bikesMovedBy": null
+      },
+      "cgPlayed": [
+        "F1",
+        "F3"
+      ],
+      "player": {
+        "x": 1537.5308687225986,
+        "y": 1179.2009179380188
+      },
+      "playerScreen": {
+        "x": 668.5308687225986,
+        "y": 459.20091793801885
+      },
+      "prox": {
+        "pointId": "F3",
+        "dist": 3.732488399814063,
+        "near80": true,
+        "front56": true
+      },
+      "goal": "查看坡道"
+    },
+    "afterDebug": {
+      "phase": "playing",
+      "counters": {
+        "timeMin": 25,
+        "detourM": 180,
+        "waitMin": 10,
+        "helpCount": 1
+      },
+      "extraMin": 7,
+      "activePoint": "F6",
+      "route": "B",
+      "f1Choice": "B",
+      "f1Resolved": true,
+      "f1AutoOpened": false,
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "pending",
+        "F3": "resolved",
+        "F4": "pending",
+        "F5": "pending",
+        "F6": "pending"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "B",
+          "title": "请保安开侧门",
+          "resolvedBy": "guard_side_gate",
+          "weight": 13,
+          "extraMin": 1,
+          "waitMin": 10,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F3": {
+          "choice": "A",
+          "title": "自己挪开电动车",
+          "resolvedBy": "move_bikes_self",
+          "weight": 9.6,
+          "extraMin": 6,
+          "waitMin": 0,
+          "detourM": 180,
+          "help": 0,
+          "extraClicks": 1
+        }
+      },
+      "f4SwitchedToSide": false,
+      "f3Skipped": false,
+      "extraClicks": 1,
+      "weights": {
+        "F1": 13,
+        "F3": 9.6
+      },
+      "topFrictionIds": [
+        "F1",
+        "F3"
+      ],
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "cleared",
+        "bikesMovedBy": "self"
+      },
+      "cgPlayed": [
+        "F1",
+        "F3"
+      ],
+      "player": {
+        "x": 1537.5308687225986,
+        "y": 1179.2009179380188
+      },
+      "playerScreen": {
+        "x": 639.5308687225986,
+        "y": 459.20091793801885
+      },
+      "prox": {
+        "pointId": "F6",
+        "dist": 388.47528414841975,
+        "near80": false,
+        "front56": false
+      },
+      "goal": "前往侧门连廊"
+    },
+    "responsesAfterClear": [
+      {
+        "url": "http://127.0.0.1:5173/art/prop-f3-ramp-clear.png",
+        "status": 200,
+        "contentType": "image/png",
+        "contentLength": "168984",
+        "at": 1798273816207
+      }
+    ],
+    "resourcesAfterClear": [
+      {
+        "name": "http://127.0.0.1:5173/art/prop-f3-ramp-clear.png",
+        "size": 169284
+      }
+    ],
+    "degradeAfterClear": {
+      "hidden": true,
+      "text": "部分素材加载失败，已切换为简化画面"
+    },
+    "rampDebug": {
+      "phase": "playing",
+      "counters": {
+        "timeMin": 25,
+        "detourM": 180,
+        "waitMin": 10,
+        "helpCount": 1
+      },
+      "extraMin": 7,
+      "activePoint": "F6",
+      "route": "B",
+      "f1Choice": "B",
+      "f1Resolved": true,
+      "f1AutoOpened": false,
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "pending",
+        "F3": "resolved",
+        "F4": "pending",
+        "F5": "pending",
+        "F6": "pending"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "B",
+          "title": "请保安开侧门",
+          "resolvedBy": "guard_side_gate",
+          "weight": 13,
+          "extraMin": 1,
+          "waitMin": 10,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F3": {
+          "choice": "A",
+          "title": "自己挪开电动车",
+          "resolvedBy": "move_bikes_self",
+          "weight": 9.6,
+          "extraMin": 6,
+          "waitMin": 0,
+          "detourM": 180,
+          "help": 0,
+          "extraClicks": 1
+        }
+      },
+      "f4SwitchedToSide": false,
+      "f3Skipped": false,
+      "extraClicks": 1,
+      "weights": {
+        "F1": 13,
+        "F3": 9.6
+      },
+      "topFrictionIds": [
+        "F1",
+        "F3"
+      ],
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "cleared",
+        "bikesMovedBy": "self"
+      },
+      "cgPlayed": [
+        "F1",
+        "F3"
+      ],
+      "player": {
+        "x": 1704.8702312211892,
+        "y": 980.3939173710041
+      },
+      "playerScreen": {
+        "x": 806.8702312211892,
+        "y": 260.39391737100414
+      },
+      "prox": {
+        "pointId": "F6",
+        "dist": 215.50492408936805,
+        "near80": false,
+        "front56": false
+      },
+      "goal": "前往侧门连廊"
+    },
+    "walkOnRamp": {
+      "reached": true
+    },
+    "f6Debug": {
+      "phase": "playing",
+      "counters": {
+        "timeMin": 25,
+        "detourM": 180,
+        "waitMin": 10,
+        "helpCount": 1
+      },
+      "extraMin": 7,
+      "activePoint": "F6",
+      "route": "B",
+      "f1Choice": "B",
+      "f1Resolved": true,
+      "f1AutoOpened": false,
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "pending",
+        "F3": "resolved",
+        "F4": "pending",
+        "F5": "pending",
+        "F6": "pending"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "B",
+          "title": "请保安开侧门",
+          "resolvedBy": "guard_side_gate",
+          "weight": 13,
+          "extraMin": 1,
+          "waitMin": 10,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F3": {
+          "choice": "A",
+          "title": "自己挪开电动车",
+          "resolvedBy": "move_bikes_self",
+          "weight": 9.6,
+          "extraMin": 6,
+          "waitMin": 0,
+          "detourM": 180,
+          "help": 0,
+          "extraClicks": 1
+        }
+      },
+      "f4SwitchedToSide": false,
+      "f3Skipped": false,
+      "extraClicks": 1,
+      "weights": {
+        "F1": 13,
+        "F3": 9.6
+      },
+      "topFrictionIds": [
+        "F1",
+        "F3"
+      ],
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "cleared",
+        "bikesMovedBy": "self"
+      },
+      "cgPlayed": [
+        "F1",
+        "F3",
+        "F6"
+      ],
+      "player": {
+        "x": 1600.3278941739243,
+        "y": 795.348973661283
+      },
+      "playerScreen": {
+        "x": 590.3278941739243,
+        "y": 354.348973661283
+      },
+      "prox": {
+        "pointId": "F6",
+        "dist": 5.3393107181363355,
+        "near80": true,
+        "front56": true
+      },
+      "goal": "查看连廊"
+    },
+    "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": [],
+      "httpErrors": [],
+      "consoleWarnings": [
+        "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+      ],
+      "consoleAll": [
+        "debug:[vite] connecting...",
+        "debug:[vite] connected.",
+        "log:%c %c %c %c %c Phaser v3.90.0 (Canvas | Web Audio) %c https://phaser.io/v390 background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent",
+        "warning:[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+      ]
+    }
+  },
+  {
+    "label": "0.5x",
+    "viewport": {
+      "width": 640,
+      "height": 360
+    },
+    "responses": [
+      {
+        "url": "http://127.0.0.1:5173/art/prop-f3-ramp-clear.png",
+        "status": 200,
+        "contentType": "image/png",
+        "contentLength": "168984",
+        "at": 1798273843689
+      }
+    ],
+    "cgs": [],
+    "meta": {
+      "f3Before": {
+        "file": "v2-f3-before-0.5x.png",
+        "player": {
+          "x": 1540.8589823754767,
+          "y": 1178.999955633016
+        },
+        "playerScreen": {
+          "x": 671.8589823754767,
+          "y": 458.99995563301604
+        },
+        "camera": "playing",
+        "layout": {
+          "viewport": {
+            "w": 640,
+            "h": 360
+          },
+          "canvas": {
+            "x": 0,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          }
+        },
+        "takenAt": 1798273848171
+      },
+      "f3After": {
+        "file": "v2-f3-after-0.5x.png",
+        "player": {
+          "x": 1540.8589823754767,
+          "y": 1178.999955633016
+        },
+        "playerScreen": {
+          "x": 639.8589823754767,
+          "y": 458.99995563301604
+        },
+        "camera": "playing",
+        "layout": {
+          "viewport": {
+            "w": 640,
+            "h": 360
+          },
+          "canvas": {
+            "x": 0,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          }
+        },
+        "takenAt": 1798273849276
+      },
+      "charOnRamp": {
+        "file": "v2-char-on-ramp-0.5x.png",
+        "player": {
+          "x": 1700.4039594028247,
+          "y": 978.2964814311742
+        },
+        "playerScreen": {
+          "x": 799.4039594028247,
+          "y": 258.29648143117424
+        },
+        "camera": "playing",
+        "layout": {
+          "viewport": {
+            "w": 640,
+            "h": 360
+          },
+          "canvas": {
+            "x": 0,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          }
+        },
+        "takenAt": 1798273855093
+      },
+      "f6View": {
+        "file": "v2-f6-view-0.5x.png",
+        "player": {
+          "x": 1600.2825721590477,
+          "y": 795.1990221756156
+        },
+        "playerScreen": {
+          "x": 590.2825721590477,
+          "y": 356.1990221756156
+        },
+        "camera": "playing",
+        "layout": {
+          "viewport": {
+            "w": 640,
+            "h": 360
+          },
+          "canvas": {
+            "x": 0,
+            "y": 0,
+            "w": 640,
+            "h": 360
+          }
+        },
+        "takenAt": 1798273863687
+      }
+    },
+    "events": [
+      "briefing closed",
+      "F1-B landed active=F3 pos={\"x\":1400,\"y\":1230}",
+      "F3 panel opened at pos={\"x\":1508.921298257559,\"y\":1145.2530773317656}",
+      "F3 before-clear screenshot at anchor",
+      "F3 cleared screenshot at anchor, counters={\"timeMin\":25,\"detourM\":180,\"waitMin\":10,\"helpCount\":1}",
+      "character on ramp at {\"x\":1700.4039594028247,\"y\":978.2964814311742}",
+      "F6 approach: {\"reached\":true,\"interrupted\":true,\"phase\":\"cg\",\"pos\":{\"x\":1649.6580754118202,\"y\":798.6293150561769},\"prox\":{\"pointId\":\"F6\",\"dist\":54.7784367748954,\"near80\":true,\"front56\":true}}",
+      "F6 view screenshot at anchor"
+    ],
+    "errors": [],
+    "patchRequestsAtF1B": 0,
+    "resourcesAtF1B": [],
+    "responsesAtF3Panel": [
+      {
+        "url": "http://127.0.0.1:5173/art/prop-f3-ramp-clear.png",
+        "status": 200,
+        "contentType": "image/png",
+        "contentLength": "168984",
+        "at": 1798273843689
+      }
+    ],
+    "resourcesAtF3Panel": [
+      {
+        "name": "http://127.0.0.1:5173/art/prop-f3-ramp-clear.png",
+        "size": 169284
+      }
+    ],
+    "beforeDebug": {
+      "phase": "playing",
+      "counters": {
+        "timeMin": 19,
+        "detourM": 0,
+        "waitMin": 10,
+        "helpCount": 1
+      },
+      "extraMin": 1,
+      "activePoint": "F3",
+      "route": "B",
+      "f1Choice": "B",
+      "f1Resolved": true,
+      "f1AutoOpened": false,
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "pending",
+        "F3": "pending",
+        "F4": "pending",
+        "F5": "pending",
+        "F6": "pending"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "B",
+          "title": "请保安开侧门",
+          "resolvedBy": "guard_side_gate",
+          "weight": 13,
+          "extraMin": 1,
+          "waitMin": 10,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        }
+      },
+      "f4SwitchedToSide": false,
+      "f3Skipped": false,
+      "extraClicks": 0,
+      "weights": {
+        "F1": 13
+      },
+      "topFrictionIds": [
+        "F1"
+      ],
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "blocked",
+        "bikesMovedBy": null
+      },
+      "cgPlayed": [
+        "F1",
+        "F3"
+      ],
+      "player": {
+        "x": 1540.8589823754767,
+        "y": 1178.999955633016
+      },
+      "playerScreen": {
+        "x": 671.8589823754767,
+        "y": 458.99995563301604
+      },
+      "prox": {
+        "pointId": "F3",
+        "dist": 3.120595604247964,
+        "near80": true,
+        "front56": true
+      },
+      "goal": "查看坡道"
+    },
+    "afterDebug": {
+      "phase": "playing",
+      "counters": {
+        "timeMin": 25,
+        "detourM": 180,
+        "waitMin": 10,
+        "helpCount": 1
+      },
+      "extraMin": 7,
+      "activePoint": "F6",
+      "route": "B",
+      "f1Choice": "B",
+      "f1Resolved": true,
+      "f1AutoOpened": false,
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "pending",
+        "F3": "resolved",
+        "F4": "pending",
+        "F5": "pending",
+        "F6": "pending"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "B",
+          "title": "请保安开侧门",
+          "resolvedBy": "guard_side_gate",
+          "weight": 13,
+          "extraMin": 1,
+          "waitMin": 10,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F3": {
+          "choice": "A",
+          "title": "自己挪开电动车",
+          "resolvedBy": "move_bikes_self",
+          "weight": 9.6,
+          "extraMin": 6,
+          "waitMin": 0,
+          "detourM": 180,
+          "help": 0,
+          "extraClicks": 1
+        }
+      },
+      "f4SwitchedToSide": false,
+      "f3Skipped": false,
+      "extraClicks": 1,
+      "weights": {
+        "F1": 13,
+        "F3": 9.6
+      },
+      "topFrictionIds": [
+        "F1",
+        "F3"
+      ],
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "cleared",
+        "bikesMovedBy": "self"
+      },
+      "cgPlayed": [
+        "F1",
+        "F3"
+      ],
+      "player": {
+        "x": 1540.8589823754767,
+        "y": 1178.999955633016
+      },
+      "playerScreen": {
+        "x": 639.8589823754767,
+        "y": 458.99995563301604
+      },
+      "prox": {
+        "pointId": "F6",
+        "dist": 387.7979057648161,
+        "near80": false,
+        "front56": false
+      },
+      "goal": "前往侧门连廊"
+    },
+    "responsesAfterClear": [
+      {
+        "url": "http://127.0.0.1:5173/art/prop-f3-ramp-clear.png",
+        "status": 200,
+        "contentType": "image/png",
+        "contentLength": "168984",
+        "at": 1798273843689
+      }
+    ],
+    "resourcesAfterClear": [
+      {
+        "name": "http://127.0.0.1:5173/art/prop-f3-ramp-clear.png",
+        "size": 169284
+      }
+    ],
+    "degradeAfterClear": {
+      "hidden": true,
+      "text": "部分素材加载失败，已切换为简化画面"
+    },
+    "rampDebug": {
+      "phase": "playing",
+      "counters": {
+        "timeMin": 25,
+        "detourM": 180,
+        "waitMin": 10,
+        "helpCount": 1
+      },
+      "extraMin": 7,
+      "activePoint": "F6",
+      "route": "B",
+      "f1Choice": "B",
+      "f1Resolved": true,
+      "f1AutoOpened": false,
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "pending",
+        "F3": "resolved",
+        "F4": "pending",
+        "F5": "pending",
+        "F6": "pending"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "B",
+          "title": "请保安开侧门",
+          "resolvedBy": "guard_side_gate",
+          "weight": 13,
+          "extraMin": 1,
+          "waitMin": 10,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F3": {
+          "choice": "A",
+          "title": "自己挪开电动车",
+          "resolvedBy": "move_bikes_self",
+          "weight": 9.6,
+          "extraMin": 6,
+          "waitMin": 0,
+          "detourM": 180,
+          "help": 0,
+          "extraClicks": 1
+        }
+      },
+      "f4SwitchedToSide": false,
+      "f3Skipped": false,
+      "extraClicks": 1,
+      "weights": {
+        "F1": 13,
+        "F3": 9.6
+      },
+      "topFrictionIds": [
+        "F1",
+        "F3"
+      ],
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "cleared",
+        "bikesMovedBy": "self"
+      },
+      "cgPlayed": [
+        "F1",
+        "F3"
+      ],
+      "player": {
+        "x": 1700.4039594028247,
+        "y": 978.2964814311742
+      },
+      "playerScreen": {
+        "x": 799.4039594028247,
+        "y": 258.29648143117424
+      },
+      "prox": {
+        "pointId": "F6",
+        "dist": 211.44170535360598,
+        "near80": false,
+        "front56": false
+      },
+      "goal": "前往侧门连廊"
+    },
+    "walkOnRamp": {
+      "reached": true
+    },
+    "f6Debug": {
+      "phase": "playing",
+      "counters": {
+        "timeMin": 25,
+        "detourM": 180,
+        "waitMin": 10,
+        "helpCount": 1
+      },
+      "extraMin": 7,
+      "activePoint": "F6",
+      "route": "B",
+      "f1Choice": "B",
+      "f1Resolved": true,
+      "f1AutoOpened": false,
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "pending",
+        "F3": "resolved",
+        "F4": "pending",
+        "F5": "pending",
+        "F6": "pending"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "B",
+          "title": "请保安开侧门",
+          "resolvedBy": "guard_side_gate",
+          "weight": 13,
+          "extraMin": 1,
+          "waitMin": 10,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F3": {
+          "choice": "A",
+          "title": "自己挪开电动车",
+          "resolvedBy": "move_bikes_self",
+          "weight": 9.6,
+          "extraMin": 6,
+          "waitMin": 0,
+          "detourM": 180,
+          "help": 0,
+          "extraClicks": 1
+        }
+      },
+      "f4SwitchedToSide": false,
+      "f3Skipped": false,
+      "extraClicks": 1,
+      "weights": {
+        "F1": 13,
+        "F3": 9.6
+      },
+      "topFrictionIds": [
+        "F1",
+        "F3"
+      ],
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "cleared",
+        "bikesMovedBy": "self"
+      },
+      "cgPlayed": [
+        "F1",
+        "F3",
+        "F6"
+      ],
+      "player": {
+        "x": 1600.2825721590477,
+        "y": 795.1990221756156
+      },
+      "playerScreen": {
+        "x": 590.2825721590477,
+        "y": 356.1990221756156
+      },
+      "prox": {
+        "pointId": "F6",
+        "dist": 5.2863199337471976,
+        "near80": true,
+        "front56": true
+      },
+      "goal": "查看连廊"
+    },
+    "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": [],
+      "httpErrors": [],
+      "consoleWarnings": [
+        "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+      ],
+      "consoleAll": [
+        "debug:[vite] connecting...",
+        "debug:[vite] connected.",
+        "log:%c %c %c %c %c Phaser v3.90.0 (Canvas | Web Audio) %c https://phaser.io/v390 background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent",
+        "warning:[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+      ]
+    }
+  }
+]

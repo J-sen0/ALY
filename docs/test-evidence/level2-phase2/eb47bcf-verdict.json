@@ -1,0 +1,18 @@
+{
+  "head": "eb47bcf",
+  "p1_1": "关闭",
+  "oneLine": "P1-1 已关闭：F3 净版补丁在 F3/F6 的 1x/0.5x 下无占位空白块与接缝亮边，清障前不出现，角色层级正确，缺图降级正常；B 默认 62/1460/19/1、A 默认 75/1000/43/2 回归通过且控制台 0 报错；结论：可发布（P2-1 仍记录为非阻塞，待前端修复后复验）。",
+  "evidence": [
+    "eb47bcf-patch-visual.json",
+    "eb47bcf-seam-check.json",
+    "eb47bcf-fallback.json",
+    "eb47bcf-f3b-visual.json",
+    "f3-f6-flow.json",
+    "l2-B-default.json",
+    "l2-A-default.json"
+  ],
+  "build": {
+    "typecheck": "exit 0",
+    "build": "exit 0"
+  }
+}

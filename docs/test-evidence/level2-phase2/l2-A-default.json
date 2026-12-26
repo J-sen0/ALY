@@ -1,4 +1,5 @@
 {
+  "head": "eb47bcf",
   "label": "l2-A-default",
   "level": 2,
   "choices": {
@@ -14,7 +15,7 @@
   "warnings": [
     "stuck near 789,594 at 752.0,734.7 dist=145.5"
   ],
-  "durationMs": 41804,
+  "durationMs": 42671,
   "settlement": {
     "title": "这一趟，你用了 75 分钟",
     "lead": "如果一路无障碍，这段路只要 8 分钟；这一趟，你多花了 67 分钟。",
@@ -66,6 +67,37 @@
       "wait": "43′",
       "help": "2 次"
     },
+    "layout": {
+      "viewport": {
+        "w": 1280,
+        "h": 720
+      },
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 720
+      },
+      "card": {
+        "x": 271.1614990234375,
+        "y": 23.160125732421875,
+        "w": 737.677001953125,
+        "h": 677.8653564453125
+      },
+      "cardClientHeight": 674,
+      "cardScrollHeight": 695,
+      "cardScrollTop": 0,
+      "scrollable": true,
+      "endBtn": {
+        "x": 828.5936279296875,
+        "y": 659.094970703125,
+        "w": 151.33587646484375,
+        "h": 41.8681640625,
+        "bottom": 700.963134765625
+      },
+      "endBtnFullyVisible": true,
+      "activeElement": "wsettle-end-btn"
+    },
     "counters": {
       "timeMin": 75,
       "detourM": 1000,
@@ -116,7 +148,7 @@
   },
   "snapshots": [
     {
-      "at": "7.12s",
+      "at": "7.39s",
       "activePoint": "F2",
       "counters": {
         "timeMin": 20,
@@ -154,7 +186,7 @@
       }
     },
     {
-      "at": "12.21s",
+      "at": "12.76s",
       "activePoint": "F4",
       "counters": {
         "timeMin": 36,
@@ -181,18 +213,18 @@
       },
       "extraClicks": 0,
       "player": {
-        "x": 850.5064639203467,
-        "y": 744.6810674433056
+        "x": 849.0592236455566,
+        "y": 745.1322984288481
       },
       "prox": {
         "pointId": "F4",
-        "dist": 412.927508783654,
+        "dist": 414.4415306948883,
         "near80": false,
         "front56": false
       }
     },
     {
-      "at": "37.66s",
+      "at": "38.42s",
       "activePoint": "F5",
       "counters": {
         "timeMin": 53,
@@ -233,7 +265,7 @@
   "panels": [
     {
       "point": "F1",
-      "at": "5.57s",
+      "at": "5.85s",
       "title": "F1 · 校门入口闸机与石墩",
       "sub": "石墩挡道 · 闸机通道太窄",
       "lead": "石墩挡道、闸机通道太窄。你可以：",
@@ -247,7 +279,7 @@
     },
     {
       "point": "F2",
-      "at": "11.19s",
+      "at": "11.72s",
       "title": "F2 · 主校道施工围挡",
       "sub": "围挡占道 · 没有临时坡口",
       "lead": "主校道被施工围挡截断。你可以：",
@@ -261,7 +293,7 @@
     },
     {
       "point": "F4",
-      "at": "35.98s",
+      "at": "36.70s",
       "title": "F4 · 教学楼主入口坡道门被锁",
       "sub": "主入口只有台阶 · 坡道门锁着",
       "lead": "主入口坡道尽头的门锁着。你可以：",
@@ -275,7 +307,7 @@
     },
     {
       "point": "F5",
-      "at": "39.19s",
+      "at": "39.98s",
       "title": "F5 · 教学楼电梯停运",
       "sub": "电梯停运 · 楼梯在旁",
       "lead": "电梯停运了。你可以：",
@@ -291,7 +323,7 @@
   "waitCards": [
     {
       "point": "F1",
-      "at": "5.98s",
+      "at": "6.25s",
       "counterBefore": {
         "timeMin": 8,
         "detourM": 0,
@@ -316,7 +348,7 @@
     },
     {
       "point": "F2",
-      "at": "11.65s",
+      "at": "12.21s",
       "counterBefore": {
         "timeMin": 20,
         "detourM": 450,
@@ -341,7 +373,7 @@
     },
     {
       "point": "F4",
-      "at": "36.44s",
+      "at": "37.17s",
       "counterBefore": {
         "timeMin": 36,
         "detourM": 1000,
@@ -366,7 +398,7 @@
     },
     {
       "point": "F5",
-      "at": "39.64s",
+      "at": "40.44s",
       "counterBefore": {
         "timeMin": 53,
         "detourM": 1000,
@@ -394,7 +426,7 @@
   "cgs": [
     {
       "point": "F1",
-      "at": "4.68s",
+      "at": "4.97s",
       "shown": true,
       "cls": "wcg is-safe-frame",
       "aria": "校门入口闸机与石墩",
@@ -410,7 +442,7 @@
     },
     {
       "point": "F2",
-      "at": "10.31s",
+      "at": "10.81s",
       "shown": true,
       "cls": "wcg is-safe-frame",
       "aria": "主校道施工围挡",
@@ -426,7 +458,7 @@
     },
     {
       "point": "F4",
-      "at": "35.09s",
+      "at": "35.80s",
       "shown": true,
       "cls": "wcg is-safe-frame",
       "aria": "教学楼主入口坡道门被锁",
@@ -442,7 +474,7 @@
     },
     {
       "point": "F5",
-      "at": "38.30s",
+      "at": "39.09s",
       "shown": true,
       "cls": "wcg is-safe-frame",
       "aria": "教学楼电梯停运",
@@ -459,41 +491,41 @@
   ],
   "arrivals": [
     {
-      "at": "41.06s",
+      "at": "41.90s",
       "title": "教学楼教室门口",
       "route": "本次路线：F1 校门 → F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯 → 教室门口",
       "stats": "行程 75 分钟 · 绕路 1000 米 · 等待 43 分钟 · 求助 2 次"
     }
   ],
   "timeline": [
-    "1.53s briefing closed, playing",
-    "1.53s phase init -> playing (active=F1)",
-    "4.16s reached anchor, pressing KeyE to open F1",
-    "4.32s phase playing -> cg (active=F1)",
-    "5.19s phase cg -> panel (active=F1)",
-    "5.91s chose F1-A",
-    "5.91s phase panel -> wait (active=F1)",
-    "6.46s phase wait -> transition (active=F2)",
-    "7.12s phase transition -> playing (active=F2)",
-    "9.80s reached anchor, pressing KeyE to open F2",
-    "9.96s phase playing -> cg (active=F2)",
-    "10.80s phase cg -> panel (active=F2)",
-    "11.58s chose F2-A",
-    "11.58s phase panel -> wait (active=F2)",
-    "12.21s phase wait -> playing (active=F4)",
-    "34.73s phase playing -> cg (active=F4)",
-    "35.60s phase cg -> panel (active=F4)",
-    "36.36s chose F4-A",
-    "36.36s phase panel -> wait (active=F4)",
-    "36.99s phase wait -> transition (active=F5)",
-    "37.66s phase transition -> playing (active=F5)",
-    "37.95s phase playing -> cg (active=F5)",
-    "38.80s phase cg -> panel (active=F5)",
-    "39.56s chose F5-A",
-    "39.56s phase panel -> wait (active=F5)",
-    "40.16s phase wait -> finishing (active=null)",
-    "41.06s phase finishing -> arrival (active=null)",
-    "41.59s phase arrival -> settlement (active=null)"
+    "1.60s briefing closed, playing",
+    "1.60s phase init -> playing (active=F1)",
+    "4.44s reached anchor, pressing KeyE to open F1",
+    "4.62s phase playing -> cg (active=F1)",
+    "5.47s phase cg -> panel (active=F1)",
+    "6.18s chose F1-A",
+    "6.18s phase panel -> wait (active=F1)",
+    "6.72s phase wait -> transition (active=F2)",
+    "7.39s phase transition -> playing (active=F2)",
+    "10.30s reached anchor, pressing KeyE to open F2",
+    "10.46s phase playing -> cg (active=F2)",
+    "11.34s phase cg -> panel (active=F2)",
+    "12.13s chose F2-A",
+    "12.14s phase panel -> wait (active=F2)",
+    "12.76s phase wait -> playing (active=F4)",
+    "35.45s phase playing -> cg (active=F4)",
+    "36.31s phase cg -> panel (active=F4)",
+    "37.10s chose F4-A",
+    "37.10s phase panel -> wait (active=F4)",
+    "37.74s phase wait -> transition (active=F5)",
+    "38.42s phase transition -> playing (active=F5)",
+    "38.73s phase playing -> cg (active=F5)",
+    "39.60s phase cg -> panel (active=F5)",
+    "40.36s chose F5-A",
+    "40.37s phase panel -> wait (active=F5)",
+    "40.99s phase wait -> finishing (active=null)",
+    "41.90s phase finishing -> arrival (active=null)",
+    "42.45s phase arrival -> settlement (active=null)"
   ],
   "logs": {
     "consoleErrors": [],
@@ -509,5 +541,6 @@
       "log:%c %c %c %c %c Phaser v3.90.0 (Canvas | Web Audio) %c https://phaser.io/v390 background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent",
       "warning:[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
     ]
-  }
+  },
+  "verifiedHead": "eb47bcf"
 }

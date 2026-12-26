@@ -92,43 +92,65 @@
     }
   },
   "settlement_layout": {
-    "1280x720": {
-      "cardBottom": 701.3887939453125,
-      "endBtnTop": 677.5531005859375,
-      "endBtnBottom": 719.37451171875,
+    "1280x720 B default (eb47bcf)": {
+      "cardBottom": 701.0252685546875,
+      "endBtnTop": 677.1629028320312,
+      "endBtnBottom": 719.0310668945312,
       "clippedByCardBottom": 18,
       "cardScrollHeight": 713,
       "cardClientHeight": 674,
       "overflowPx": 39,
       "scrollable": true
     },
-    "1024x768": {
-      "cardBottom": 656.8217391967773,
-      "endBtnTop": 637.73193359375,
-      "endBtnBottom": 671.2262573242188,
-      "clippedByCardBottom": 14.4,
-      "cardScrollHeight": 713,
+    "1280x720 A default (eb47bcf)": {
+      "cardBottom": 701.0254821777344,
+      "endBtnTop": 659.094970703125,
+      "endBtnBottom": 700.963134765625,
+      "clippedByCardBottom": 0,
+      "cardScrollHeight": 695,
       "cardClientHeight": 674,
-      "overflowPx": 39,
+      "overflowPx": 21,
       "scrollable": true
     },
-    "note": "B 默认结算页 4 条长故事文案使 .wsettle-card 纵向滚动 39px；首屏“完成·返回标题”按钮底部被卡片下沿裁掉约 18px（1280）/ 19px（1024，含舞台 0.8 缩放），可滚动或按 Enter 触发"
+    "note": "P2-1 仍记录：B 默认结算页卡片 39px 纵向滚动，首屏“完成·返回标题”按钮底部被卡片下沿裁约 18px；A 默认按钮完全在卡片内。可滚动或按 Enter 触发。1024×768 首验同 CSS 测得裁约 14.4 CSS px（≈18 逻辑 px），沿用。"
   },
   "f3_placeholder": {
-    "status": "明显穿帮（P1，见报告）",
+    "status": "已关闭（eb47bcf 接入 prop-f3-ramp-clear.png v2 后补验）",
     "evidence": {
-      "prop": "prop-f3-ramp-clear @ (1760,954) 400×348 depth 0.5 placeholder:true",
-      "requestCount": 0,
-      "degradeHidden": true,
-      "degradeText": "部分素材加载失败，已切换为简化画面",
-      "areaRatioOfViewport": "15.1%"
-    },
-    "screenshots": [
-      "shots/f3-before-clear.jpg",
-      "shots/f3-after-clear.jpg",
-      "shots/f6-panel.jpg",
-      "shots/f6-gated-before-resolve.jpg"
-    ]
+      "asset": {
+        "file": "public/art/prop-f3-ramp-clear.png",
+        "width": 400,
+        "height": 348,
+        "pixFmt": "rgba",
+        "bytes": 168984,
+        "sha256": "213d389c5aa78862f621633860b7c6e8f28efee44012ba97cbbaef98a4304027"
+      },
+      "request": {
+        "status": 200,
+        "contentType": "image/png",
+        "triggerRadius": 360,
+        "requestsAtF1BLanding": 0,
+        "requestsAtF3": 1
+      },
+      "visuals": {
+        "before": "车堆正常、补丁不显示",
+        "after1x": "F3/F6 视图无空白块/接缝亮边",
+        "after05x": "同 1x",
+        "f3b": "F3-B 清障后同样显示正式补丁"
+      },
+      "layering": "角色在补丁范围内 (1704.9,980.4) 显示在补丁之上（角色 depth≈y+0.01 > 补丁 depth 0.5）",
+      "fallback": "拦截请求失败时显示「部分素材加载失败（F3 坡道净版补丁），已切换为简化画面」+重试，清障后回退车堆底图且可走完 B 默认 62/1460/19/1",
+      "degradeFalsePositive": false,
+      "screenshots": [
+        "shots/v2-f3-before-1x.jpg",
+        "shots/v2-f3-after-1x.jpg",
+        "shots/v2-f6-view-1x.jpg",
+        "shots/v2-f3-after-0.5x.jpg",
+        "shots/v2-f6-view-0.5x.jpg",
+        "shots/v2-char-on-ramp-1x.jpg",
+        "shots/v2-f3-fallback-after.jpg"
+      ]
+    }
   },
   "environment": {
     "node": "v22.23.4",
@@ -146,5 +168,6 @@
       "iOS Safari/Android Chrome 真机",
       "触屏/移动端竖屏"
     ]
-  }
+  },
+  "head": "eb47bcf"
 }

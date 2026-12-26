@@ -25,7 +25,8 @@
     "pageErrors": 0,
     "requestFailed": 0,
     "httpErrors": 0,
-    "durationMs": 31312
+    "durationMs": 31312,
+    "head": "eb47bcf"
   },
   {
     "label": "l2-F4B-switch",
@@ -137,7 +138,8 @@
     "pageErrors": 0,
     "requestFailed": 0,
     "httpErrors": 0,
-    "durationMs": 41804
+    "durationMs": 41804,
+    "head": "eb47bcf"
   },
   {
     "label": "l1-A-default",

@@ -1,0 +1,117 @@
+{
+  "responses": [],
+  "errors": [],
+  "degradeAtF1B": {
+    "hidden": true,
+    "text": "部分素材加载失败，已切换为简化画面"
+  },
+  "degradeAtF3Panel": {
+    "hidden": false,
+    "text": "部分素材加载失败（F3 坡道净版补丁），已切换为简化画面",
+    "retryVisible": true
+  },
+  "before": {
+    "player": {
+      "x": 1540.8335280854506,
+      "y": 1179.0719565694142
+    },
+    "degrade": {
+      "hidden": false,
+      "text": "部分素材加载失败（F3 坡道净版补丁），已切换为简化画面",
+      "retryVisible": true
+    }
+  },
+  "after": {
+    "player": {
+      "x": 1540.8335280854506,
+      "y": 1179.0719565694142
+    },
+    "counters": {
+      "timeMin": 25,
+      "detourM": 180,
+      "waitMin": 10,
+      "helpCount": 1
+    },
+    "visual": {
+      "gateState": "narrow",
+      "roadworkState": "blocked",
+      "rampDoorState": "locked",
+      "elevatorState": "out_of_service",
+      "corridorState": "stairs_only",
+      "bikesState": "cleared",
+      "bikesMovedBy": "self"
+    }
+  },
+  "degradeAfterClear": {
+    "hidden": false,
+    "text": "部分素材加载失败（F3 坡道净版补丁），已切换为简化画面"
+  },
+  "arrival": {
+    "route": "本次路线：F1 校门 → F3 侧门坡道 → F6 侧门连廊 → F5 教学楼电梯 → 教室门口",
+    "stats": "行程 62 分钟 · 绕路 1460 米 · 等待 19 分钟 · 求助 1 次"
+  },
+  "settlement": {
+    "title": "这一趟，你用了 62 分钟",
+    "stats": [
+      {
+        "label": "行程时间",
+        "value": "62 分钟"
+      },
+      {
+        "label": "绕路里程",
+        "value": "1460 米"
+      },
+      {
+        "label": "等待时间",
+        "value": "19 分钟"
+      },
+      {
+        "label": "求助次数",
+        "value": "1 次"
+      }
+    ],
+    "stories": [
+      "F1",
+      "F3",
+      "F6",
+      "F5"
+    ]
+  },
+  "counters": {
+    "timeMin": 62,
+    "detourM": 1460,
+    "waitMin": 19,
+    "helpCount": 1
+  },
+  "extraClicks": 1,
+  "degradeAtSettlement": {
+    "hidden": false,
+    "text": "部分素材加载失败（F3 坡道净版补丁），已切换为简化画面"
+  },
+  "logs": {
+    "consoleErrors": [
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED",
+      "Failed to load resource: net::ERR_FAILED"
+    ],
+    "pageErrors": [],
+    "requestFailed": [
+      "GET http://127.0.0.1:5173/art/prop-f3-ramp-clear.png :: net::ERR_FAILED",
+      "GET http://127.0.0.1:5173/art/prop-f3-ramp-clear.png :: net::ERR_FAILED",
+      "GET http://127.0.0.1:5173/art/prop-f3-ramp-clear.png :: net::ERR_FAILED"
+    ],
+    "httpErrors": [],
+    "consoleWarnings": [
+      "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+    ],
+    "consoleAll": [
+      "debug:[vite] connecting...",
+      "debug:[vite] connected.",
+      "log:%c %c %c %c %c Phaser v3.90.0 (Canvas | Web Audio) %c https://phaser.io/v390 background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent",
+      "warning:[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content.",
+      "error:Failed to load resource: net::ERR_FAILED",
+      "error:Failed to load resource: net::ERR_FAILED",
+      "error:Failed to load resource: net::ERR_FAILED"
+    ]
+  }
+}
