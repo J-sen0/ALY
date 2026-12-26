@@ -1700,6 +1700,10 @@ export class WalkApp implements WalkHost {
       .map((id) => list.find((x) => x.pointId === id))
       .filter((x): x is (typeof list)[number] => x !== undefined);
     const storyList = ordered.length > 0 ? ordered : list;
+    // 第二关 B 路线故事更长：启用紧凑结算布局，确保 1280×720 / 1024×768 首屏完整显示确认按钮
+    const compactSettlement =
+      this.level.id === 'level2' && storyList.some((x) => x.pointId === 'F3' || x.pointId === 'F6');
+    this.el.settle.classList.toggle('is-compact', compactSettlement);
 
     const storyRows = storyList
       .map((x) => {
