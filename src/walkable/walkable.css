@@ -1716,6 +1716,69 @@ button {
   color: var(--w-ink-3);
 }
 
+/* 第二关 B 路线：F3/F6 故事更长，收紧结算页纵向留白，保证确认按钮在首屏内无需滚动 */
+.wsettle.is-compact {
+  padding: 14px;
+}
+
+.wsettle.is-compact .wsettle-card {
+  padding: 14px 22px 12px;
+}
+
+.wsettle.is-compact .wsettle-title {
+  margin: 2px 0 4px;
+  font-size: 28px;
+}
+
+.wsettle.is-compact .wsettle-lead {
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.wsettle.is-compact .wstat {
+  padding: 6px 8px;
+}
+
+.wsettle.is-compact .wstat strong {
+  font-size: 21px;
+}
+
+.wsettle.is-compact .wsettle-frictions {
+  margin-top: 8px;
+  padding: 6px 10px;
+}
+
+.wsettle.is-compact .wsettle-subhead {
+  margin-bottom: 4px;
+}
+
+.wsettle.is-compact .wstory-list {
+  gap: 4px;
+}
+
+.wsettle.is-compact .wstory-item {
+  padding: 4px 9px;
+}
+
+.wsettle.is-compact .wstory-text {
+  line-height: 1.4;
+}
+
+.wsettle.is-compact .wsettle-quote {
+  margin-top: 6px;
+  padding-top: 6px;
+  line-height: 1.5;
+}
+
+.wsettle.is-compact .wsettle-note {
+  margin-top: 6px;
+}
+
+.wsettle.is-compact .wsettle-foot {
+  margin-top: 8px;
+}
+
 /* ---------------------------------------------------------------------------
    减少动态效果
 --------------------------------------------------------------------------- */
