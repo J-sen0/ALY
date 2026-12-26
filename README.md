@@ -85,11 +85,11 @@ npm run preview      # 本地预览构建产物（默认 http://localhost:4173/�
 | 求助组合 2 | F1-B / F3-B / F6-B / F5-A | **52′** | **0m** | **43′** | **4** | F5-A 24.0、F1-B 13.0 |
 
 - 第二关六点（F1/F2/F3/F4/F5/F6）A/B 单项、5 条标准场景与 B 路线 8 组 / A 路线 8 组闭合按 `docs/design/level2-b-route-spec-v1.2.md` 落盘，结算故事顺序 A 路线 `F1→F2→F4→F5`、B 路线 `F1→F3→F6→F5`。等待区间（如 F3-B 3–7′、F6-A 1–4′、F4-A 10–25′、F5-A 15–35′）只用于展示，计数器与权重按基线计算。
-- **F3 清障画面**：净版补丁图 `prop-f3-ramp-clear.png` 尚未出图，当前 `prop-f3-ramp-clear` 用矢量羽化占位（清障前隐藏、清障后覆盖车堆）；`lazyImage.placeholder: true` 时不请求图片，出图后只改该字段即可接入真实图，图片加载失败会隐藏补丁回退堵车底图并提示降级。**F6 后进入 F5** 采用 0.8s fade 落位到 `F4_LOBBY_LANDING` 再走到 F5，台阶与侧门保持原样。
+- **F3 清障画面**：净版补丁图 `prop-f3-ramp-clear.png`（v2 素材侧后期返修版，400×348，直通 alpha，四边 28px 羽化已烘焙）已交付并接入：清障前隐藏（显示背景车堆），清障后以中心锚点 (200,174) 叠在背景 (1560,780) 覆盖车堆；按懒加载半径 360 请求，加载/解码失败仍回退车堆底图并提示降级。**F6 后进入 F5** 采用 0.8s fade 落位到 `F4_LOBBY_LANDING` 再走到 F5，台阶与侧门保持原样。
 
 ## 美术资源与比例
 
-- `public/art/`：第一关 `level1-bg-2x1.jpg`、`hero-front/back/left/right-2f.png`、`cg-f2-unit-door.jpg`、`cg-f4-curb-closeup.jpg`、`cg-f5-bikes-closeup.jpg`、`cg-f6-subway-stairs.jpg`、`cg-f7-lift-stopped.jpg`、`cg-f8-overpass-stairs.jpg`、`prop-f5-lift-platform.png`、`prop-f6-overpass-stairs.png`；第二关 `level2-bg-2x1.jpg`、`cg-f1-gate-turnstiles.jpg`、`cg-f2-campus-construction.jpg`（第一轮原图，未改动）、`cg-f3-side-ramp-ebikes.jpg`、`cg-f4-locked-ramp-door.jpg`、`cg-f5-elevator-stopped.jpg`、`cg-f6-side-corridor-stairs.jpg`（F3/F6 CG 已接入 B 路线；`prop-f3-ramp-clear.png` 待出图，当前代码矢量占位）；以及 `style-guide.md`、`manifest.csv`。来源 / 作者 / 许可证见 `manifest.csv`（AI 生成素材，商用前需确认平台条款）。
+- `public/art/`：第一关 `level1-bg-2x1.jpg`、`hero-front/back/left/right-2f.png`、`cg-f2-unit-door.jpg`、`cg-f4-curb-closeup.jpg`、`cg-f5-bikes-closeup.jpg`、`cg-f6-subway-stairs.jpg`、`cg-f7-lift-stopped.jpg`、`cg-f8-overpass-stairs.jpg`、`prop-f5-lift-platform.png`、`prop-f6-overpass-stairs.png`；第二关 `level2-bg-2x1.jpg`、`cg-f1-gate-turnstiles.jpg`、`cg-f2-campus-construction.jpg`（第一轮原图，未改动）、`cg-f3-side-ramp-ebikes.jpg`、`cg-f4-locked-ramp-door.jpg`、`cg-f5-elevator-stopped.jpg`、`cg-f6-side-corridor-stairs.jpg`、`prop-f3-ramp-clear.png`（F3 清障净版补丁 v2）；以及 `style-guide.md`、`manifest.csv`。来源 / 作者 / 许可证见 `manifest.csv`（AI 生成素材，商用前需确认平台条款）。
 - 第二关六张 r1 重出图按负责人决定「用，不再重出」接入：原图留档 `/home/trae/aly-art-raw/level2-regen-r1/`，验收报告见 `art/level2-assets @ 9002daa` 的 `docs/art/level2-art-regen-r1-review.md`。转码参数：`ffmpeg -q:v 1 -pix_fmt yuvj444p`、不缩放、2560×1440；F2 CG 保持第一轮原图（`cg-f2-campus-construction.jpg`，未重新转码）。
 - F6 CG 已知偏差（约 14–15 级与道具 9 级不一致、顶棚上沿裁切、底部元素进入独白区）按已接受处理、不阻塞。
 - 背景按整图使用 + 屏幕空间多边形定义可行走区域，不做 2:1 网格对齐。
@@ -136,9 +136,9 @@ npm run preview      # 本地预览构建产物（默认 http://localhost:4173/�
 
 - 已实现：
   - 第一关完整可走切片（开场任务说明、F1–F6、A/B 路线与 F4-B 换路、A/B 各选项、等待卡与 CG、碰撞与滑动、任务指引与路线步骤条、方向箭头、到达目的地页、简洁结算、素材降级与重试、减少动态效果、键盘可达）。
-  - 第二关（`?level=2`）：A 路线 F1/F2/F4/F5、B 路线 F1/F3/F6/F5（F3→F6→F5 真实空间顺序）与 F4-B 换路；v1.2 现实口径、六点 2–2 非支配与闭合表、等待「区间 + 按基线计」展示、F3/F6 替换故事与全套文案、真实背景 `level2-bg-2x1.jpg` 与 F1–F6 真实 CG（F2 沿用原图）、r1 重测几何 + B 路线坡道/连廊可走多边形与三条新引导线、F3 清障 `rampBlocker` + `setRampOpen` 与 `prop-f3-ramp-clear` 矢量占位/失败回退、F6 后 fade 落位 `F4_LOBBY_LANDING`、`defaultWaitCard` 补 `extraMin` 并覆盖 F1-B/F3-B/F6-B 卡片、第二关角色缩放 0.08（碰撞盒 24×16 不变）、标记环/标签/NPC/轮辐/阴影同步缩放、CG 顶部 8%/底部 10% 安全区裁切、画布底色 `#FEF4E8`、关卡标题/meta 切换、320ms 防误触；第一关 5 组闭合回归不变。F2 绕行落点、F5 教室落点与终点 `triggerRect` 仍未接线。
+  - 第二关（`?level=2`）：A 路线 F1/F2/F4/F5、B 路线 F1/F3/F6/F5（F3→F6→F5 真实空间顺序）与 F4-B 换路；v1.2 现实口径、六点 2–2 非支配与闭合表、等待「区间 + 按基线计」展示、F3/F6 替换故事与全套文案、真实背景 `level2-bg-2x1.jpg` 与 F1–F6 真实 CG（F2 沿用原图）、r1 重测几何 + B 路线坡道/连廊可走多边形与三条新引导线、F3 清障 `rampBlocker` + `setRampOpen` 与 `prop-f3-ramp-clear` v2 正式补丁/失败回退、F6 后 fade 落位 `F4_LOBBY_LANDING`、`defaultWaitCard` 补 `extraMin` 并覆盖 F1-B/F3-B/F6-B 卡片、第二关角色缩放 0.08（碰撞盒 24×16 不变）、标记环/标签/NPC/轮辐/阴影同步缩放、CG 顶部 8%/底部 10% 安全区裁切、画布底色 `#FEF4E8`、关卡标题/meta 切换、320ms 防误触；第一关 5 组闭合回归不变。F2 绕行落点、F5 教室落点与终点 `triggerRect` 仍未接线。
 - 占位 / 待办：
-  - 第二关 F3 净版补丁图 `prop-f3-ramp-clear.png` 尚未出图，当前为矢量羽化占位；出图后只改 `lazyImage.placeholder` 接入。F3 清障后「路侧仍留 1–2 辆电动车」的小道具按规格另议，尚未绘制。F6 后进入 F5 采用 fade 落位而非直接走通侧门。
+  - 第二关 F3 清障后「路侧仍留 1–2 辆电动车」的小道具按规格另议，尚未绘制。F6 后进入 F5 采用 fade 落位而非直接走通侧门。
   - 第一关结算页暂未加「进入第二关 →」入口。
   - 第二关已知偏差按负责人决定接受、不阻塞（见「第二关美术已知偏差」）；其余 r1 验收未通过项待后续正式美术轮次再评估。
   - 无正式音频；无暂停 / 存档 / 重玩流程；无资料来源页；第二关来源仍「待核实」；Safari 真机与移动端触屏未验证。

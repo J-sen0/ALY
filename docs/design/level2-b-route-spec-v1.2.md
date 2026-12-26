@@ -14,7 +14,7 @@
 | 改动点 | F3、F6；F4-B 启用；F1-B 启用 |
 | 核心改法 | F3/F6 按 v1.1 拆「路缘 / 过街 / 门禁 / 绕远 / 慢行」；等待改「现实区间 + 计费基线」；两点统一 2–2 非支配；修 B 默认与求助组合 2 的新口径；补可达组合上限 |
 | 硬约束 | 每点至少一个不求助出口；不出现四项全面更优；状态不伪装；F3/F6 不写成「已核实」 |
-| 未做 / 待验证 | 已改代码、已跑 typecheck/build/真实键盘验证（见第 7、8、12 节）；待办：F3 净版补丁图 `prop-f3-ramp-clear.png` 出图（当前矢量占位）、路侧 1–2 辆电动车小道具、来源页与 S 编号（F3/F6 仍「部分核实」、`sourceIds` 仍「待核实」） |
+| 未做 / 待验证 | 已改代码、已跑 typecheck/build/真实键盘验证（见第 7、8、12 节）；待办：路侧 1–2 辆电动车小道具、来源页与 S 编号（F3/F6 仍「部分核实」、`sourceIds` 仍「待核实」） |
 
 ---
 
@@ -49,7 +49,7 @@
 
 1. **F3 不再是「4′ / 3′」随手整数**：A 自己挪车拆成折返 180m + 清障慢行，B 等保安/楼管给 3–7′（按 5′ 计）；A 赢等待/求助，B 赢时间/绕路，2–2。
 2. **F6 不再是「500m/8′ / 等 5′」**：A 绕地面通道拆成路缘、过街等灯、绕远，共 560m/14′；B 请同学抬过给 4–8′（按 6′ 计）；A 赢等待/求助，B 赢时间/绕路，2–2。
-3. **负责人已拍板 D13（2026-12-26）**：B 路线按真实空间顺序改为 **校门 → 侧门坡道 F3 → 侧门连廊 F6 → F5**，不再用设计里的 F6→F3（新背景上坡道在校外、连廊在门内）；本关尚未上线，F1-B 与 F4-B 一并放开、不再保留禁用态。F3 清障后用局部净版补丁（当前矢量占位）覆盖车堆，F6 处理完后 fade 落位到电梯厅 F4_LOBBY_LANDING。
+3. **负责人已拍板 D13（2026-12-26）**：B 路线按真实空间顺序改为 **校门 → 侧门坡道 F3 → 侧门连廊 F6 → F5**，不再用设计里的 F6→F3（新背景上坡道在校外、连廊在门内）；本关尚未上线，F1-B 与 F4-B 一并放开、不再保留禁用态。F3 清障后用局部净版补丁（v2 素材侧后期返修版，400×348，已交付）覆盖车堆，F6 处理完后 fade 落位到电梯厅 F4_LOBBY_LANDING。
 
 ---
 
@@ -426,7 +426,7 @@ endAnnounce: 保安打开了侧门。行程 {time} 分钟，绕路 {detour} 米�
 - F3-A/B 的 `stateUpdates`：`{ bikesState: 'cleared', bikesMovedBy: 'self' }` / `{ bikesState: 'cleared', bikesMovedBy: 'staff' }`；F6 不改 `corridorState`（保持 `stairs_only`）。
 - F3 的 `resolveEffects`：A/B 都先 `{ kind: 'setRampOpen' }`，再按选择加 `npc` / `dashedPolyline` / 清障视觉；F6-A 加地面绕行 `dashedPolyline`，F6-B 加 `npc`（同学），不改台阶状态。
 - `cg`：F3 `cg-f3-side-ramp-ebikes.jpg`、F6 `cg-f6-side-corridor-stairs.jpg`，`placeholder: false`，`dialog: false`，`timing: 'prePanel'`；两张资产已在 `public/art/` 与 manifest 中（已由「Phase 2 预留」改为 Phase 2 已接入）。
-- F3 清障视觉：`scene.props` 新增 `prop-f3-ramp-clear`（x=1760,y=954,depth=0.5,visible=false,lazyImage key/file=prop-f3-ramp-clear.png,400×348,anchor 200,174,scale 1,radius 360）包裹矢量羽化占位 shapes；`lazyImage.placeholder: true` 表示净版图未入库时不请求图片、直接显示占位；出图后删除该字段即可接入真实图，加载失败时隐藏道具回退堵车底图。
+- F3 清障视觉：`scene.props` 新增 `prop-f3-ramp-clear`（x=1760,y=954,depth=0.5,visible=false,lazyImage key/file=prop-f3-ramp-clear.png,400×348,anchor 200,174,scale 1,radius 360，直通 alpha，不预乘/不加遮罩）；v2 素材侧后期返修版已交付，关闭 `lazyImage.placeholder` 走正常懒加载；加载/解码失败时隐藏道具回退堵车底图并提示降级。
 - B 路线几何：`F3_BIKES_BLOCK` 移入 `world.rampBlocker`；新增 `F3_RAMP_NET`（坡道上半段）与 `SIDE_RAMP_LANDING`（坡顶接驳）可走多边形；`routes.alternate.pointIds` 改为 `['F1','F3','F6','F5']`；引导线为 `GUIDE_TO_F3_FROM_F1B`、`GUIDE_TO_F6_FROM_F3`、`GUIDE_TO_F5_FROM_F6`，F1-B 落点为 `F1B_SIDE_ENTRY (1400,1230)`，F6-A/B 以 fade 落位到 `F4_LOBBY_LANDING (1314,498)`。
 
 ### 7.2 阻挡与场景（实现记录）
@@ -434,7 +434,7 @@ endAnnounce: 保安打开了侧门。行程 {time} 分钟，绕路 {detour} 米�
 | 项 | 实现 | 验证 |
 | --- | --- | --- |
 | F3 清障阻挡 | `F3_BIKES_BLOCK` 从 `world.blockers` 移入 `world.rampBlocker`；F3-A/B `resolveEffects` 均含 `setRampOpen`；新增 `F3_RAMP_NET` + `SIDE_RAMP_LANDING` 可走多边形，清障后坡道接校内广场与 F6 | 清障前真实键盘无法通过坡口到 F6；清障后可沿 `GUIDE_TO_F6_FROM_F3` 上行到 F6；回头不重复计费 |
-| F3 清障后画面 | `prop-f3-ramp-clear`（位置/尺寸/锚点/depth/懒加载半径按净版补丁美术单）；净版图未出，当前 `lazyImage.placeholder: true` 显示矢量羽化占位；出图后只改该字段接入真实图；加载失败隐藏道具回退堵车底图并提示降级 | 清障前车堆原图；清障后占位覆盖车堆；`bikesState: cleared`、`bikesMovedBy: self/staff`；`corridorState` 保持 `stairs_only` |
+| F3 清障后画面 | `prop-f3-ramp-clear`（位置/尺寸/锚点/depth/懒加载半径按净版补丁美术单）；v2 素材侧后期返修版已交付并正常懒加载（400×348，直通 alpha，不预乘/不加遮罩）；加载/解码失败隐藏道具回退堵车底图并提示降级 | 清障前车堆原图；清障后净版补丁覆盖车堆；`bikesState: cleared`、`bikesMovedBy: self/staff`；`corridorState` 保持 `stairs_only` |
 | F6 后进入 F5 | F6-A/B 均以 `fade` 转场，落点 `F4_LOBBY_LANDING (1314,498)`（已可站），引导 `GUIDE_TO_F5_FROM_F6` 到 F5；`SIDE_DOOR_BLOCK` 与台阶保持原样 | 真实键盘 F3→F6→F5 全程无死路、不穿墙；F6 后不重复计费 |
 | B 路线引导/落点 | 已补 `GUIDE_TO_F3_FROM_F1B`（落点 `F1B_SIDE_ENTRY (1400,1230)`）、`GUIDE_TO_F6_FROM_F3`、`GUIDE_TO_F5_FROM_F6`；引导线按 24×16 脚底盒与 `canStand` 复核 | F1-B 落点可站；F3/F6 正面 56px 可自动触发、80px 可提示；步骤条与故事顺序 F1→F3→F6→F5 |
 
@@ -568,7 +568,7 @@ endAnnounce: 保安打开了侧门。行程 {time} 分钟，绕路 {detour} 米�
 | --- | --- | --- | --- |
 | D12 | F3-A「折返挪车 180m」是否计入绕路 | 计入（F3 做到 2–2；权重 9.6） | 不计入则 F3 为 2–1–1（A 赢等待/求助、B 赢时间、绕路并列 0），不满足「四点 2–2」；需改口径或接受 2–1–1 |
 | D13 | B 路线空间顺序：设计 `F1-B→F3→F6→F5` vs r1 几何 `F3 校外坡道→F6 校内连廊` | 先拍板再开发；若保留设计顺序，需补 F1-B 直达 F6 的落点/引导并解释 F3 在 F6 之后；若以美术为准，改为 `F1-B→F3→F6→F5` | 改顺序会改 B 路线步骤条、故事顺序与 B 路线 8 组标签，但各点代价与总和不变（F3/F6 相加可交换）；不影响 A 路线与 F4-B；**不拍板不放开 F1-B** |
-| D14 | F3 清障后画面：同图局部净版补丁 vs 处理后接驳落点 | **实现采用局部净版补丁 `prop-f3-ramp-clear.png`；图未出前用矢量羽化占位** | 清障后显示占位/补丁覆盖车堆；加载失败回退堵车底图并提示降级；出图后只改 `placeholder` 字段 |
+| D14 | F3 清障后画面：同图局部净版补丁 vs 处理后接驳落点 | **实现采用局部净版补丁 `prop-f3-ramp-clear.png`；v2 素材侧后期返修版已交付并接入** | 清障后显示净版补丁覆盖车堆；加载/解码失败回退堵车底图并提示降级 |
 | D15 | F6 后进入 F5 的侧门/室内连通：开放 `SIDE_DOOR_BLOCK` vs 转场落点 | **实现采用 F6-A/B `fade` 落位到 `F4_LOBBY_LANDING`，再沿 `GUIDE_TO_F5_FROM_F6` 到 F5** | 台阶与侧门保持原样；不改变数值与状态不伪装 |
 | D16 | B 默认 `62′/1460m/19′/1` 是否接受 | 接受（与 A 默认 75′ 同一量级；单局仍 5–8 分钟） | 若过重，整体下调 10–15% 重跑第 5 节；结构不变 |
 | D17 | F6-B 等待基线 6′（区间 4–8′）是否接受 | 接受（与 F3-B 5′、F1/F2-B 10′ 形成梯度） | 可改 4–10′ / 基线 7′；求助组合 2 变 `53′/0m/44′/4`，需同步表与故事 |
@@ -583,7 +583,7 @@ endAnnounce: 保安打开了侧门。行程 {time} 分钟，绕路 {detour} 米�
 | 版本 | 日期 | 变更 |
 | --- | --- | --- |
 | v1.2 | 2026-12-26 | 基于 v1.1 定稿 F3/F6 数值、权重、区间、基线、全套文案与闭合表；补 B 路线 8 组可达组合、A 路线 8 组可达组合、F4-B 4 组可达组合与组合上限 16/32 口径；明确 F4-B→F6/F3 内部 GM→F1-B 启用顺序与 GM 验证点；对齐来源清单「部分核实」；列出前端改动清单与 D12–D18 |
-| v1.2 实现修订 | 2026-12-26 | 负责人拍板 D13：B 路线顺序与故事顺序改为 F1→F3→F6→F5；F1-B/F4-B 同步放开；F3 用 rampBlocker+setRampOpen 与 `prop-f3-ramp-clear` 占位/回退；F6→F5 用 fade 落位；`defaultWaitCard` 补 `extraMin`；来源仍为「部分核实 / 待核实」 |
+| v1.2 实现修订 | 2026-12-26 | 负责人拍板 D13：B 路线顺序与故事顺序改为 F1→F3→F6→F5；F1-B/F4-B 同步放开；F3 用 rampBlocker+setRampOpen 与 `prop-f3-ramp-clear`（后接入 v2 正式补丁/失败回退）；F6→F5 用 fade 落位；`defaultWaitCard` 补 `extraMin`；来源仍为「部分核实 / 待核实」 |
 
 ### 12.2 附录：关键算式
 
@@ -599,5 +599,5 @@ endAnnounce: 保安打开了侧门。行程 {time} 分钟，绕路 {detour} 米�
 
 - 设计分支本身未改 `src/`；实现落在 `feat/level2-phase2`：已改 `src/`、`public/art/manifest.csv`、文档，并已跑 `npm run typecheck` / `npm run build` 与无头 Chrome 真实键盘验证。
 - 未把 F3/F6 写成「已核实」；未分配 S 编号；未建资料来源页（`sourceIds` 仍为 `['待核实']`）。
-- F3 净版补丁图 `prop-f3-ramp-clear.png` 仍待负责人出图（当前矢量羽化占位，出图后只改 `lazyImage.placeholder`）；F3 路侧留 1–2 辆电动车小道具未绘制。
+- F3 净版补丁图 `prop-f3-ramp-clear.png`（v2 素材侧后期返修版）已交付并接入；F3 路侧留 1–2 辆电动车小道具未绘制。
 - F6 后进入 F5 采用 fade 落位到 `F4_LOBBY_LANDING`，未开放 `SIDE_DOOR_BLOCK` 让角色直接走入。
