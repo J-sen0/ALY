@@ -2,8 +2,8 @@
 // F4-B 换路直接到 F5（不补算 F3/F6）。
 // 坐标、可行走多边形、阻挡多边形与引导线采用美术 r1 重测几何（art/level2-assets @ 9002daa），
 // 并按负责人决定把 B 路线空间顺序改为 校门 → 侧门坡道 F3 → 侧门连廊 F6 → F5（与背景坡道在校外、连廊在门内一致）。
-// 背景与 F1–F6 CG 已接入真实资产（F2 沿用原图不改动）；F3 清障净版补丁 prop-f3-ramp-clear.png 尚未出图，
-// 当前用矢量羽化占位，加载失败回退堵车底图，出图后只换资源不改逻辑。
+// 背景与 F1–F6 CG 已接入真实资产（F2 沿用原图不改动）；F3 清障净版补丁 prop-f3-ramp-clear.png（v2 素材侧后期返修版）
+// 已接入并按半径 360 懒加载，加载/解码失败时隐藏补丁回退堵车底图并提示降级。
 import type { FrictionPointConfig, LevelConfig, Point } from './types';
 
 const DEST_TEAL = 0x57aeb3;
@@ -1121,70 +1121,14 @@ export const level2: LevelConfig = {
     occluders: [],
     props: [
       {
-        // F3 清障净版局部补丁：清障前隐藏（背景保留车堆），清障后覆盖车堆露出净版坡道。
-        // prop-f3-ramp-clear.png 尚未出图：placeholder=true 时不请求图片，显示矢量羽化占位；
-        // 出图后把 placeholder 删除/改 false 即接入真实补丁；若图片加载失败，场景隐藏本道具回退堵车底图。
+        // F3 清障净版局部补丁 v2（400×348，直通 alpha，四边 28px 羽化已烘焙）：清障前隐藏（背景保留车堆），
+        // 清障后覆盖车堆露出净版坡道。center 锚点 (200,174) ↔ 世界 (1760,954)，左上角 (0,0) ↔ (1560,780)；
+        // depth 0.5 位于背景之上、角色/引导线/标记与 UI 之下；懒加载半径 360；失败时隐藏本道具回退堵车底图。
         id: 'prop-f3-ramp-clear',
         x: 1760,
         y: 954,
         depth: 0.5,
         visible: false,
-        shapes: [
-          {
-            kind: 'roundedRect',
-            x: -200,
-            y: -174,
-            width: 400,
-            height: 348,
-            radius: 36,
-            fill: { color: 0xf3dabf, alpha: 0.16 },
-          },
-          {
-            kind: 'roundedRect',
-            x: -190,
-            y: -164,
-            width: 380,
-            height: 328,
-            radius: 32,
-            fill: { color: 0xf3dabf, alpha: 0.24 },
-          },
-          {
-            kind: 'roundedRect',
-            x: -180,
-            y: -154,
-            width: 360,
-            height: 308,
-            radius: 28,
-            fill: { color: 0xf5deb9, alpha: 0.36 },
-          },
-          {
-            kind: 'roundedRect',
-            x: -170,
-            y: -144,
-            width: 340,
-            height: 288,
-            radius: 24,
-            fill: { color: 0xf5deb9, alpha: 0.54 },
-          },
-          {
-            kind: 'roundedRect',
-            x: -160,
-            y: -134,
-            width: 320,
-            height: 268,
-            radius: 20,
-            fill: { color: 0xf7debb, alpha: 0.8 },
-          },
-          {
-            kind: 'roundedRect',
-            x: -154,
-            y: -128,
-            width: 308,
-            height: 254,
-            radius: 16,
-            fill: { color: 0xf7debb, alpha: 0.96 },
-          },
-        ],
         lazyImage: {
           key: 'prop-f3-ramp-clear',
           file: 'prop-f3-ramp-clear.png',
@@ -1195,7 +1139,6 @@ export const level2: LevelConfig = {
           scale: 1,
           radius: 360,
           overlayShapes: [],
-          placeholder: true,
         },
       },
     ],
