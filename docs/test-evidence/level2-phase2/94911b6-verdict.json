@@ -1,0 +1,20 @@
+{
+  "head": "94911b6",
+  "date": "2026-12-26",
+  "oneLine": "P2-1 已关闭，可发布：新 head 94911b6 下 B 默认结算页在 1280×720 / 1024×768 / 640×360 三视口按钮首屏完整可见、卡片无需滚动（overflow=0），A 默认与 F4-B 保持原布局无退化，B 默认 62′/1460m/19′/1 与 A 默认 75′/1000m/43′/2 复跑一致且控制台 0 报错；P0=0、P1=0、P2-1 已关闭（原 r1 遗留 P2-4/P2-5 仍为非阻塞待接线）。",
+  "status": {
+    "P0": 0,
+    "P1": 0,
+    "P2_1": "已关闭（94911b6）",
+    "legacy_P2": [
+      "原 r1 P2-4 F2 落点未接线（非阻塞待办）",
+      "原 r1 P2-5 triggerRect/F5_CLASS_LANDING 未接线（非阻塞待办）"
+    ]
+  },
+  "verification": "94911b6-settlement-verification.json",
+  "build": {
+    "typecheck": "exit 0",
+    "build": "exit 0"
+  },
+  "preview": "http://localhost:5173/?level=2&rev=94911b6"
+}

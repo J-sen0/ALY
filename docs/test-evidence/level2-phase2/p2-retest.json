@@ -92,27 +92,150 @@
     }
   },
   "settlement_layout": {
-    "1280x720 B default (eb47bcf)": {
-      "cardBottom": 701.0252685546875,
-      "endBtnTop": 677.1629028320312,
-      "endBtnBottom": 719.0310668945312,
-      "clippedByCardBottom": 18,
-      "cardScrollHeight": 713,
-      "cardClientHeight": 674,
-      "overflowPx": 39,
-      "scrollable": true
-    },
-    "1280x720 A default (eb47bcf)": {
-      "cardBottom": 701.0254821777344,
-      "endBtnTop": 659.094970703125,
-      "endBtnBottom": 700.963134765625,
+    "status": "P2-1 已关闭（94911b6）",
+    "B默认_1280x720": {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "isCompact": true,
+      "cardPadding": "14px 22px 12px",
+      "titleFontSize": "28px",
+      "cardClientHeight": 616,
+      "cardScrollHeight": 616,
+      "cardScrollTop": 0,
+      "noScroll": true,
+      "overflowPx": 0,
+      "endBtn": {
+        "x": 833.1875,
+        "y": 613.828125,
+        "w": 151.8125,
+        "h": 42,
+        "bottom": 655.828125
+      },
+      "btnInsideCard": true,
+      "btnInsideStage": true,
+      "cardInsideStage": true,
+      "btnBottomGapInCard": 15,
       "clippedByCardBottom": 0,
-      "cardScrollHeight": 695,
-      "cardClientHeight": 674,
-      "overflowPx": 21,
-      "scrollable": true
+      "clippedByViewportBottom": 0,
+      "pass": true
     },
-    "note": "P2-1 仍记录：B 默认结算页卡片 39px 纵向滚动，首屏“完成·返回标题”按钮底部被卡片下沿裁约 18px；A 默认按钮完全在卡片内。可滚动或按 Enter 触发。1024×768 首验同 CSS 测得裁约 14.4 CSS px（≈18 逻辑 px），沿用。"
+    "B默认_1024x768": {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "isCompact": true,
+      "cardPadding": "14px 22px 12px",
+      "titleFontSize": "28px",
+      "cardClientHeight": 616,
+      "cardScrollHeight": 616,
+      "cardScrollTop": 0,
+      "noScroll": true,
+      "overflowPx": 0,
+      "endBtn": {
+        "x": 666.5499877929688,
+        "y": 587.0625,
+        "w": 121.45001220703125,
+        "h": 33.60003662109375,
+        "bottom": 620.6625366210938
+      },
+      "btnInsideCard": true,
+      "btnInsideStage": true,
+      "cardInsideStage": true,
+      "btnBottomGapInCard": 12,
+      "clippedByCardBottom": 0,
+      "clippedByViewportBottom": 0,
+      "pass": true
+    },
+    "B默认_640x360": {
+      "viewport": {
+        "width": 640,
+        "height": 360
+      },
+      "isCompact": true,
+      "cardPadding": "14px 22px 12px",
+      "titleFontSize": "28px",
+      "cardClientHeight": 616,
+      "cardScrollHeight": 616,
+      "cardScrollTop": 0,
+      "noScroll": true,
+      "overflowPx": 0,
+      "endBtn": {
+        "x": 416.59375,
+        "y": 306.9140625,
+        "w": 75.90625,
+        "h": 21,
+        "bottom": 327.9140625
+      },
+      "btnInsideCard": true,
+      "btnInsideStage": true,
+      "cardInsideStage": true,
+      "btnBottomGapInCard": 7.5,
+      "clippedByCardBottom": 0,
+      "clippedByViewportBottom": 0,
+      "pass": true
+    },
+    "A默认_1280x720": {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "isCompact": false,
+      "cardPadding": "20px 26px 18px",
+      "titleFontSize": "30px",
+      "cardClientHeight": 674,
+      "cardScrollHeight": 695,
+      "cardScrollTop": 0,
+      "noScroll": false,
+      "overflowPx": 21,
+      "endBtn": {
+        "x": 829.1875,
+        "y": 657.9375,
+        "w": 151.8125,
+        "h": 42,
+        "bottom": 699.9375
+      },
+      "btnInsideCard": true,
+      "btnInsideStage": true,
+      "cardInsideStage": true,
+      "btnBottomGapInCard": 0.06,
+      "clippedByCardBottom": 0,
+      "clippedByViewportBottom": 0,
+      "pass": true,
+      "originalLayoutPreserved": true
+    },
+    "F4B换路_1280x720": {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "isCompact": false,
+      "cardPadding": "20px 26px 18px",
+      "titleFontSize": "30px",
+      "cardClientHeight": 674,
+      "cardScrollHeight": 695,
+      "cardScrollTop": 0,
+      "noScroll": false,
+      "overflowPx": 21,
+      "endBtn": {
+        "x": 829.1875,
+        "y": 657.9375,
+        "w": 151.8125,
+        "h": 42,
+        "bottom": 699.9375
+      },
+      "btnInsideCard": true,
+      "btnInsideStage": true,
+      "cardInsideStage": true,
+      "btnBottomGapInCard": 0.06,
+      "clippedByCardBottom": 0,
+      "clippedByViewportBottom": 0,
+      "pass": true,
+      "originalLayoutPreserved": true
+    },
+    "note": "B 默认命中 .is-compact（padding 14px 22px 12px、标题 28px），三视口 clientHeight=scrollHeight=616、overflow 0、按钮完整在卡片与舞台内；A 默认与 F4-B 未命中 is-compact（padding 20px 26px 18px、标题 30px），保持 eb47bcf 原布局，卡片 740×680、按钮完整可见（原布局存在 21px 底部留白溢出，与基线一致，非本次退化）"
   },
   "f3_placeholder": {
     "status": "已关闭（eb47bcf 接入 prop-f3-ramp-clear.png v2 后补验）",
@@ -169,5 +292,5 @@
       "触屏/移动端竖屏"
     ]
   },
-  "head": "eb47bcf"
+  "head": "94911b6"
 }

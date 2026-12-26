@@ -1,0 +1,112 @@
+{
+  "head": "94911b6",
+  "label": "final-A-1280x720",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "choices": {
+    "F1": "A",
+    "F2": "A",
+    "F4": "A",
+    "F5": "A"
+  },
+  "expect": "75/1000/43/2",
+  "got": "75/1000/43/2",
+  "ok": true,
+  "extraClicks": 0,
+  "stories": [
+    "F1",
+    "F2",
+    "F4",
+    "F5"
+  ],
+  "stats": [
+    {
+      "label": "行程时间",
+      "value": "75 分钟"
+    },
+    {
+      "label": "绕路里程",
+      "value": "1000 米"
+    },
+    {
+      "label": "等待时间",
+      "value": "43 分钟"
+    },
+    {
+      "label": "求助次数",
+      "value": "2 次"
+    }
+  ],
+  "layout": {
+    "viewport": {
+      "w": 1280,
+      "h": 720
+    },
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720
+    },
+    "card": {
+      "x": 270,
+      "y": 20,
+      "w": 740,
+      "h": 680
+    },
+    "cardClientHeight": 674,
+    "cardScrollHeight": 695,
+    "cardScrollTop": 0,
+    "scrollable": true,
+    "endBtn": {
+      "x": 829.1875,
+      "y": 657.9375,
+      "w": 151.8125,
+      "h": 42,
+      "bottom": 699.9375
+    },
+    "endBtnFullyVisible": true,
+    "activeElement": "wsettle-end-btn",
+    "isCompact": false,
+    "settlePadding": "20px",
+    "cardPadding": "20px 26px 18px",
+    "titleFontSize": "30px",
+    "storyCount": 4
+  },
+  "layoutVerdict": {
+    "noScroll": false,
+    "overflowPx": 21,
+    "btnInsideCard": true,
+    "btnInsideStage": true,
+    "cardInsideStage": true,
+    "btnBottomGapInCard": 0.06,
+    "clippedByCardBottom": 0,
+    "clippedByViewportBottom": 0,
+    "pass": true,
+    "originalLayoutPreserved": true,
+    "preExistingOverflowNote": "原布局（eb47bcf 基线）即 cardScrollHeight 695 > clientHeight 674（21px，底部留白），按钮本来完整可见；本轮未启用紧凑样式，保持一致"
+  },
+  "errors": [],
+  "warnings": [
+    "stuck near 789,594 at 752.0,734.6 dist=145.4"
+  ],
+  "durationMs": 44091,
+  "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": [],
+    "consoleWarnings": [
+      "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+    ],
+    "consoleAll": [
+      "debug:[vite] connecting...",
+      "debug:[vite] connected.",
+      "log:%c %c %c %c %c Phaser v3.90.0 (Canvas | Web Audio) %c https://phaser.io/v390 background: #ff0000 background: #ffff00 background: #00ff00 background: #00ffff color: #ffffff; background: #000000 background: transparent",
+      "warning:[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+    ]
+  },
+  "verification": "原布局保留：未命中 is-compact，与 eb47bcf 基线一致"
+}

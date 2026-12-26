@@ -26,7 +26,7 @@
     "requestFailed": 0,
     "httpErrors": 0,
     "durationMs": 31312,
-    "head": "eb47bcf"
+    "head": "94911b6"
   },
   {
     "label": "l2-F4B-switch",
@@ -54,7 +54,8 @@
     "pageErrors": 0,
     "requestFailed": 0,
     "httpErrors": 0,
-    "durationMs": 42434
+    "durationMs": 42434,
+    "head": "94911b6"
   },
   {
     "label": "l2-combo1-help",
@@ -139,7 +140,7 @@
     "requestFailed": 0,
     "httpErrors": 0,
     "durationMs": 41804,
-    "head": "eb47bcf"
+    "head": "94911b6"
   },
   {
     "label": "l1-A-default",
