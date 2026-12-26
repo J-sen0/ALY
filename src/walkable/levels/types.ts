@@ -358,6 +358,8 @@ export interface LazyImageConfig {
   radius: number;
   /** 未处理态矢量叠加（道具局部坐标） */
   overlayShapes: readonly SceneShape[];
+  /** 成图尚未入库：不请求图片，直接显示 fallback 矢量占位；出图后删除/置 false 即可接入真实资源 */
+  placeholder?: boolean;
 }
 
 export interface ScenePropConfig {

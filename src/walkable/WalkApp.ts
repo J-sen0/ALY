@@ -163,15 +163,18 @@ function waitRangeText(opt: FrictionOptionConfig): string {
 
 function defaultWaitCard(opt: FrictionOptionConfig): CardCopy {
   const range = waitRangeText(opt);
+  const totalMin = opt.extraMin + opt.waitMin;
+  const extraNote = opt.extraMin > 0 ? `（含额外步行 ${opt.extraMin} 分钟）` : '';
+  const extraNoteComma = opt.extraMin > 0 ? `，其中额外步行 ${opt.extraMin} 分钟` : '';
   return {
     kicker: '时间跳切 · 不用真的等',
     title: `等待${range}`,
-    sub: `行程 +${opt.waitMin} 分钟${opt.help > 0 ? ' / 求助 +1' : ''} · ${opt.title}`,
+    sub: `行程 +${totalMin} 分钟${extraNote}${opt.help > 0 ? ' / 求助 +1' : ''} · ${opt.title}`,
     button: '跳过（空格 / 点击）',
     foot: '约 1.5 秒后自动继续 · 期间计数器暂停',
     showBar: true,
-    announce: `等待${range}，行程加 ${opt.waitMin} 分钟${opt.help > 0 ? '，求助加 1 次' : ''}。可以按空格跳过。`,
-    missionDetail: `正在等待「${opt.title}」：等待${range}${opt.help > 0 ? '、求助 +1' : ''}。等待卡结束后会把代价计入计数器并继续下一步；可点击或按空格 / Esc 跳过，期间计数器暂停。`,
+    announce: `等待${range}，行程加 ${totalMin} 分钟${extraNoteComma}${opt.help > 0 ? '，求助加 1 次' : ''}。可以按空格跳过。`,
+    missionDetail: `正在等待「${opt.title}」：等待${range}${opt.extraMin > 0 ? `、额外步行 ${opt.extraMin} 分钟` : ''}${opt.help > 0 ? '、求助 +1' : ''}。等待卡结束后会把代价（行程共 +${totalMin} 分钟）计入计数器并继续下一步；可点击或按空格 / Esc 跳过，期间计数器暂停。`,
   };
 }
 

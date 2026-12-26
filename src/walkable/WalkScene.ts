@@ -141,6 +141,8 @@ interface PropView {
   overlay?: Phaser.GameObjects.Graphics;
   label?: Phaser.GameObjects.Text;
   resolved: boolean;
+  /** 懒加载底图失败：隐藏后不再被 setPropVisible 重新显示（回退原背景） */
+  failed?: boolean;
 }
 
 interface Hub {
@@ -255,6 +257,11 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       this.host.onLoadProgress(value);
     });
     this.load.on('loaderror', (file: Phaser.Loader.File) => {
+      const isProp = [...this.propViews.values()].some((v) => v.config.lazyImage?.key === file.key);
+      if (isProp) {
+        this.markPropLoadFailed(file.key);
+        return;
+      }
       this.loadFailed.push(file.key);
       if (this.sceneReady) this.host.onLoadDegraded([...new Set(this.loadFailed)]);
     });
@@ -604,17 +611,17 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
           ease: p.ease,
         });
       }
-      if (config.lazyImage && this.textures.exists(config.lazyImage.key)) {
+      if (config.lazyImage && config.lazyImage.placeholder !== true && this.textures.exists(config.lazyImage.key)) {
         this.attachLazyProp(config.id);
       }
     }
   }
 
-  /** 接近懒加载半径内才请求对应底图，避免首屏预加载大图 */
+  /** 接近懒加载半径内才请求对应底图，避免首屏预加载大图；成图未入库的占位道具不请求图片 */
   private updateLazyProps(): void {
     for (const view of this.propViews.values()) {
       const lazy = view.config.lazyImage;
-      if (!lazy) continue;
+      if (!lazy || lazy.placeholder === true) continue;
       const dx = this.player.x - view.config.x;
       const dy = this.player.y - view.config.y;
       if (dx * dx + dy * dy <= lazy.radius * lazy.radius) {
@@ -627,14 +634,32 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     if (this.requestedPropKeys.has(key) || this.textures.exists(key)) return;
     this.requestedPropKeys.add(key);
     this.load.image(key, `${ART_BASE}${filename}`);
+    // 图片解码/处理失败不会触发 loaderror：整批加载 complete 后若纹理仍不存在，按失败回退原背景
+    this.load.once('complete', () => {
+      if (!this.textures.exists(key)) this.markPropLoadFailed(key);
+    });
     if (!this.load.isLoading()) this.load.start();
+  }
+
+  /** 懒加载道具底图失败：隐藏整个道具回退原背景（如 F3 净版补丁失败回退堵车底图）并提示降级 */
+  private markPropLoadFailed(key: string): void {
+    for (const view of this.propViews.values()) {
+      if (view.config.lazyImage?.key === key) {
+        view.failed = true;
+        view.container.setVisible(false);
+      }
+    }
+    if (!this.loadFailed.includes(key)) {
+      this.loadFailed.push(key);
+      if (this.sceneReady) this.host.onLoadDegraded([...new Set(this.loadFailed)]);
+    }
   }
 
   /** 底图加载完成后替换矢量回退，并叠加未处理态矢量层（若已处理则保持隐藏） */
   private attachLazyProp(propId: string): void {
     const view = this.propViews.get(propId);
     const lazy = view?.config.lazyImage;
-    if (!view || !lazy || view.overlay || !this.textures.exists(lazy.key)) return;
+    if (!view || !lazy || lazy.placeholder === true || view.overlay || !this.textures.exists(lazy.key)) return;
     for (const g of view.fallbackLayers) g.destroy();
     view.fallbackLayers = [];
     const base = this.add
@@ -875,9 +900,11 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       case 'openGate':
         this.openGates.add(effect.gate);
         break;
-      case 'setPropVisible':
-        this.propViews.get(effect.propId)?.container.setVisible(effect.visible);
+      case 'setPropVisible': {
+        const view = this.propViews.get(effect.propId);
+        if (view && !(effect.visible && view.failed)) view.container.setVisible(effect.visible);
         break;
+      }
       case 'resolveProp': {
         const view = this.propViews.get(effect.propId);
         if (view) {

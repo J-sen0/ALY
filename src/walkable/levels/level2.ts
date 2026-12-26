@@ -1,8 +1,9 @@
-// 第二关「校门 → 教学楼」首期配置：只做 A 路线四个摩擦点（F1 → F2 → F4 → F5）。
-// 坐标、可行走多边形、阻挡多边形与引导线采用美术 r1 重测几何（art/level2-assets @ 9002daa，
-// docs/art/level2-geometry.json 与 level2-geometry-r1.snippet.ts），已用真实 24×16 脚底盒复核。
-// 背景与 F1/F2/F4/F5 CG 已接入真实资产（F2 沿用原图不改动）；B 侧门路线（F6/F3）与 F4-B 换路属后续 Phase，
-// 本期 F1-B 在面板中禁用并标明二期开放。
+// 第二关「校门 → 教学楼」配置：A 路线（F1 → F2 → F4 → F5）与 B 路线（F1 → F3 → F6 → F5）均已开放，
+// F4-B 换路直接到 F5（不补算 F3/F6）。
+// 坐标、可行走多边形、阻挡多边形与引导线采用美术 r1 重测几何（art/level2-assets @ 9002daa），
+// 并按负责人决定把 B 路线空间顺序改为 校门 → 侧门坡道 F3 → 侧门连廊 F6 → F5（与背景坡道在校外、连廊在门内一致）。
+// 背景与 F1–F6 CG 已接入真实资产（F2 沿用原图不改动）；F3 清障净版补丁 prop-f3-ramp-clear.png 尚未出图，
+// 当前用矢量羽化占位，加载失败回退堵车底图，出图后只换资源不改逻辑。
 import type { FrictionPointConfig, LevelConfig, Point } from './types';
 
 const DEST_TEAL = 0x57aeb3;
@@ -25,6 +26,16 @@ const OUT_FRONT = poly([[115, 765], [1215, 1268], [1225, 1345], [70, 795]]);
 const OUT_RIGHT = poly([[1185, 1295], [1490, 1142], [1550, 1190], [1228, 1352]]);
 const F1_GATE = poly([[350, 865], [720, 1052], [680, 1095], [315, 908]]);
 const F3_RAMP = poly([[1475, 1175], [1645, 1088], [1688, 1135], [1515, 1228]]);
+// F3 清障后开放的上半坡道与坡顶接驳段：把 F3 下口 → 坡顶 → 侧门内广场接通（清障前被 rampBlocker 封住）
+const F3_RAMP_NET = poly([[1470, 1160], [1734, 835], [1905, 885], [1905, 910], [1620, 1220], [1480, 1210]]);
+const SIDE_RAMP_LANDING = poly([
+  [1640, 805],
+  [1705, 792],
+  [1905, 850],
+  [1905, 900],
+  [1734, 850],
+  [1650, 830],
+]);
 const SIDE_INNER = poly([[1285, 875], [1585, 730], [1705, 792], [1390, 948]]);
 const F6_CORRIDOR = poly([[1520, 805], [1650, 738], [1730, 772], [1600, 842]]);
 const MAIN_A = poly([[665, 792], [865, 692], [968, 744], [768, 848]]);
@@ -62,25 +73,30 @@ const SPAWN: Point = { x: 210, y: 834 };
 
 const F1_ANCHOR: Point = { x: 366, y: 908 };
 const F2_ANCHOR: Point = { x: 855, y: 745 };
+const F3_ANCHOR: Point = { x: 1540, y: 1182 };
 const F4_ANCHOR: Point = { x: 1238, y: 602 };
 const F5_ANCHOR: Point = { x: 1380, y: 504 };
+const F6_ANCHOR: Point = { x: 1595, y: 795 };
 
 const F1_FRONT = normalize({ x: 0.9473, y: 0.3203 });
 const F2_FRONT = normalize({ x: 0.9959, y: -0.0905 });
+const F3_FRONT = normalize({ x: 0.6191, y: -0.7853 });
 const F4_FRONT = normalize({ x: -0.9271, y: -0.3747 });
 const F5_FRONT = normalize({ x: -0.9923, y: 0.124 });
+const F6_FRONT = normalize({ x: 0.678, y: -0.7351 });
 
-// 本期实际被转场引用的落点（r1 实测）：F1-A 落到 F1_INNER，F4-A 落到 F4_LOBBY_LANDING。
+// 转场实际引用的落点：F1-A → F1_INNER，F1-B → 坡道外通道（可站，距 F3 约 148px），F4/F6 → F4_LOBBY_LANDING。
 const LANDINGS = {
   F1_INNER: { x: 685, y: 805 },
+  F1B_SIDE_ENTRY: { x: 1400, y: 1230 },
   F4_LOBBY_LANDING: { x: 1314, y: 498 },
 } as const;
 
-// Phase 2 预留（本期未接线，勿当作已生效）：
-// - F2 绕行落点 (935,525)：位于 f2DetourOpen 门控段内，仅在门控开启后可站；本期 F2 为 advance 原地沿
-//   GUIDE_TO_F4 继续走，不落点。二期若把 F2 改成 fade 转场，先开 f2DetourOpen 再落到该点。
-// - 终点落点 (1930,724) 与 world.triggerRect (1882,692,96,64)：本期 F5 以 finish 过场直接进入到达页，
-//   不使用触发框；二期若改为走到教室门口触发，再接入该落点与触发框。
+// 预留（当前未接线，勿当作已生效）：
+// - F2 绕行落点 (935,525)：位于 f2DetourOpen 门控段内，仅在门控开启后可站；当前 F2 为 advance 原地沿
+//   GUIDE_TO_F4 继续走，不落点。
+// - 终点落点 (1930,724) 与 world.triggerRect (1882,692,96,64)：当前 F5 以 finish 过场直接进入到达页，
+//   不使用触发框；若以后改为走到教室门口触发，再接入该落点与触发框。
 
 // 引导路径（美术按真实 canStand 图 BFS 生成并以 0.5px 步长复核）
 const GUIDE_TO_F1: readonly Point[] = [
@@ -117,6 +133,31 @@ const GUIDE_TO_F5_FROM_F4B: readonly Point[] = [
   { x: 1380, y: 504 },
 ];
 
+// B 路线引导（F1-B 落点 → F3 坡道口 → 清障后沿坡道上行 → F6 连廊前坪 → F5 电梯厅）
+const GUIDE_TO_F3_FROM_F1B: readonly Point[] = [
+  { x: 1400, y: 1230 },
+  { x: 1490, y: 1170 },
+  // 从坡口正面扇区切近，保证 56px 正面自动触发
+  { x: 1570, y: 1135 },
+  { x: 1540, y: 1182 },
+];
+
+const GUIDE_TO_F6_FROM_F3: readonly Point[] = [
+  { x: 1540, y: 1182 },
+  { x: 1610, y: 1148 },
+  { x: 1668, y: 1085 },
+  { x: 1705, y: 975 },
+  { x: 1760, y: 850 },
+  { x: 1730, y: 815 },
+  { x: 1650, y: 802 },
+  { x: 1595, y: 795 },
+];
+
+const GUIDE_TO_F5_FROM_F6: readonly Point[] = [
+  { x: 1314, y: 498 },
+  { x: 1380, y: 504 },
+];
+
 // ---------------------------------------------------------------------------
 // 简化矢量背景降级（背景图加载失败时使用；与 r1 几何同坐标，仅用于降级可玩）
 // ---------------------------------------------------------------------------
@@ -129,6 +170,8 @@ const FALLBACK_GROUND = {
     { points: OUT_RIGHT, fill: '#FBE9D1', stroke: '#182C47', width: 3 },
     { points: F1_GATE, fill: '#FBE9D1', stroke: '#8993A4', width: 2 },
     { points: F3_RAMP, fill: '#F3E6CE', stroke: '#8993A4', width: 2 },
+    { points: F3_RAMP_NET, fill: '#F3E6CE', stroke: '#8993A4', width: 2 },
+    { points: SIDE_RAMP_LANDING, fill: '#F3E6CE', stroke: '#8993A4', width: 2 },
     { points: SIDE_INNER, fill: '#F3E6CE', stroke: '#8993A4', width: 2 },
     { points: F6_CORRIDOR, fill: '#EFE2CC', stroke: '#9AA1AA', width: 2 },
     { points: MAIN_A, fill: '#C5B097', stroke: '#182C47', width: 3 },
@@ -167,15 +210,17 @@ const FALLBACK_GROUND = {
     { text: 'F2 主校道施工围挡', x: 900, y: 690, size: 22, weight: 'bold', color: '#182C47' },
     { text: 'F4 主入口坡道门', x: 1150, y: 470, size: 22, weight: 'bold', color: '#182C47' },
     { text: 'F5 教学楼电梯', x: 1330, y: 360, size: 22, weight: 'bold', color: '#182C47' },
-    { text: 'F3 / F6 二期区域（未开放）', x: 1180, y: 1140, size: 20, weight: '600', color: '#6B5B45' },
+    { text: 'F3 侧门坡道', x: 1450, y: 1250, size: 22, weight: 'bold', color: '#182C47' },
+    { text: 'F6 侧门连廊', x: 1520, y: 720, size: 22, weight: 'bold', color: '#182C47' },
   ],
 };
 
 // ---------------------------------------------------------------------------
-// 四个摩擦点（只做 A 路线；F1-B 侧门路线与 F4-B 换路在面板中禁用并标二期）
+// 六个摩擦点：A 路线 F1 → F2 → F4 → F5；B 路线 F1 → F3 → F6 → F5
+// 来源一律「待核实」，不写成已核实
 // ---------------------------------------------------------------------------
 
-const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
+const points: Record<'F1' | 'F2' | 'F3' | 'F4' | 'F5' | 'F6', FrictionPointConfig> = {
   F1: {
     id: 'F1',
     name: '校门入口闸机与石墩',
@@ -218,7 +263,13 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
         help: 1,
         extraClicks: 0,
         resolvedBy: 'guard_side_gate',
-        unavailable: 'F6 侧门连廊 → F3 侧门坡道 将在二期开放，本期请选 A 走正门路线',
+        waitCard: {
+          title: '等待保安约 7–15 分钟（本趟按 10 分钟计）',
+          sub: '本趟按 10 分钟计（门槛慢行 1 分钟）/ 求助 +1 · 请保安开侧门',
+          announce: '等待保安约 7–15 分钟，本趟按 10 分钟计，行程加 11 分钟，求助加 1 次。可以按空格跳过。',
+          missionDetail:
+            '正在等待保安打开侧门：等待约 7–15 分钟（本趟按 10 分钟计）、门槛慢行 1 分钟、求助 +1。等待卡结束后沿侧门外通道前往 F3 侧门坡道；可点击或按空格 / Esc 跳过，期间计数器暂停。',
+        },
       },
     },
     cg: {
@@ -237,7 +288,7 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
         '你坐轮椅从校门出发，要去教学楼教室门口。先沿橙黄虚线和箭头走到校门入口，处理挡住轮椅的石墩和窄闸机；靠近会自动弹出选项，也可按 E / 空格打开。',
       near: '已到校门入口，石墩挡道、闸机通道太窄：按 E / 空格 / Enter 打开选择面板。',
       panelOutcome:
-        '选 A 走正门路线：绕正门侧无障碍坡道（+450m、约 12 分钟，含过街/门禁等待 1–3 分钟，按 2 分钟计），再走 F2 主校道围挡 → F4 主入口坡道 → F5 教学楼电梯；B 侧门路线：请保安开侧门（等待约 7–15 分钟，按 10 分钟计；求助 1 次；门槛慢行 1 分钟；后续 F6 侧门连廊 → F3 侧门坡道 → F5 教学楼电梯）将在二期开放。',
+        '选 A 走正门路线：绕正门侧无障碍坡道（+450m、约 12 分钟，含过街/门禁等待 1–3 分钟，按 2 分钟计），再走 F2 主校道围挡 → F4 主入口坡道 → F5 教学楼电梯；选 B 走侧门路线：请保安开侧门（等待约 7–15 分钟，按 10 分钟计；求助 1 次；门槛慢行 1 分钟），再走 F3 侧门坡道 → F6 侧门连廊 → F5 教学楼电梯。',
     },
     settlementStory: {
       A: '校门入口被石墩和窄闸机挡住：绕到正门侧的无障碍坡道，沿校外人行道折返、过一次斑马线并刷卡进侧坡道，多走 450 米、多花 12 分钟（含过街和门禁等待约 1–3 分钟，按 2 分钟计）。',
@@ -271,11 +322,19 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
           '已过街刷卡进侧坡道。行程 {time} 分钟，绕路 {detour} 米，等待 {wait} 分钟，求助 {help} 次。',
       },
       B: {
-        // 侧门路线属二期，选项已禁用；保留目标配置以便二期接入 F6
         kind: 'fade',
-        target: 'F6',
+        target: 'F3',
+        guideId: 'GUIDE_TO_F3_FROM_F1B',
         route: 'B',
-        toast: '保安打开了侧门（有门槛，需慢行） · 下一步：前往侧门连廊',
+        landing: LANDINGS.F1B_SIDE_ENTRY,
+        facing: 'right',
+        preAnnounce:
+          '请保安开侧门：等待约 7–15 分钟（本趟按 10 分钟计）、求助 1 次；侧门有门槛需慢行 1 分钟。闸机与石墩保持原样。',
+        toast: '保安打开了侧门（有门槛，需慢行） · 下一步：前往侧门坡道',
+        missionDetail:
+          '正在从保安打开的侧门进入校园侧通道：等待约 7–15 分钟（本趟按 10 分钟计）、求助 +1、门槛慢行 1 分钟；闸机与石墩保持原样。接下来沿侧门外通道前往 F3 侧门坡道。',
+        endAnnounce:
+          '保安打开了侧门。行程 {time} 分钟，绕路 {detour} 米，等待 {wait} 分钟，求助 {help} 次。',
       },
     },
   },
@@ -396,6 +455,143 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
       },
     },
   },
+  F3: {
+    id: 'F3',
+    name: '侧门坡道被电动车堵住',
+    sub: '电动车堵住坡道口',
+    lead: '侧门坡道的坡口被电动车堵死了。你可以：',
+    promptVerb: '查看坡道',
+    goalLabel: '侧门坡道',
+    viewGoal: '查看坡道',
+    travelGoal: '前往侧门坡道',
+    activeMarkerLabel: 'F3 · 电动车堵坡道',
+    routeStepLabel: 'F3 侧门坡道',
+    promptOffsetY: 98,
+    anchor: F3_ANCHOR,
+    front: F3_FRONT,
+    markerLabelOffset: { x: 0, y: 46 },
+    panelOptsAriaLabel: '处理侧门坡道被电动车堵住的两个选择',
+    sourceIds: ['待核实'],
+    options: {
+      A: {
+        key: 'A',
+        title: '自己挪开电动车',
+        hint: '把堵在坡口的电动车一辆辆推到路侧停放区，再折返坡口；额外点击 1 次，不求助',
+        extraMin: 6,
+        waitMin: 0,
+        detourM: 180,
+        help: 0,
+        extraClicks: 1,
+        resolvedBy: 'move_bikes_self',
+        stateUpdates: { bikesState: 'cleared', bikesMovedBy: 'self' },
+        actionCard: {
+          kicker: '清障操作 · 额外点击不计权重',
+          title: '自己挪开电动车',
+          sub: '额外点击 1 次 · 行程 +6 分钟 / 折返 180 米',
+          button: '挪开电动车（空格 / 点击 · 额外点击 +1）',
+          foot: '需要额外点击 1 次 · 期间计数器暂停',
+          showBar: false,
+          announce: '自己挪开电动车，需要额外点击 1 次，行程加 6 分钟、绕路 180 米。按空格或点击执行。',
+          missionDetail:
+            '正在挪开侧门坡口的电动车：按空格或点击完成额外点击，随后坡道清出，继续前往侧门连廊 F6。期间计数器暂停。',
+        },
+      },
+      B: {
+        key: 'B',
+        title: '请保安 / 楼管挪车',
+        hint: '请侧门岗亭的保安或楼管过来挪车；在坡口等候，不折返，等约 3–7 分钟',
+        extraMin: 0,
+        waitMin: 5,
+        waitRange: [3, 7],
+        detourM: 0,
+        help: 1,
+        extraClicks: 0,
+        resolvedBy: 'move_bikes_staff',
+        stateUpdates: { bikesState: 'cleared', bikesMovedBy: 'staff' },
+        waitCard: {
+          kicker: '时间跳切 · 不用真的等',
+          title: '等待保安 / 楼管约 3–7 分钟（本趟按 5 分钟计）',
+          sub: '本趟按 5 分钟计 / 求助 +1 · 请保安 / 楼管挪车',
+          button: '跳过（空格 / 点击）',
+          foot: '约 1.5 秒后自动继续 · 期间计数器暂停',
+          showBar: true,
+          announce: '等待保安或楼管约 3–7 分钟，本趟按 5 分钟计，行程加 5 分钟，求助加 1 次。可以按空格跳过。',
+          missionDetail:
+            '正在等待保安 / 楼管挪车：等待约 3–7 分钟（本趟按 5 分钟计）、求助 +1。等待卡结束后坡道清出，继续前往侧门连廊 F6；可点击或按空格 / Esc 跳过，期间计数器暂停。',
+        },
+      },
+    },
+    cg: {
+      asset: 'cg-f3-side-ramp-ebikes.jpg',
+      placeholder: false,
+      ariaLabel: '侧门坡道被电动车堵住',
+      lines: [
+        '“侧门坡道的坡口被电动车堵死了，轮椅根本上不去。”',
+        '“要么自己一辆辆挪开，要么请保安 / 楼管来挪。”',
+      ],
+      dialog: false,
+      timing: 'prePanel',
+    },
+    mission: {
+      travel:
+        '沿橙黄虚线和箭头走到侧门坡道口，处理堵在坡道上的电动车。清开后沿坡道上行，继续前往侧门连廊 F6。',
+      near: '已到侧门坡道口，坡道被电动车堵住：按 E / 空格打开选择面板。',
+      panelOutcome:
+        '两种选择都会清开侧门坡道；坡道露出后，路侧仍留 1–2 辆电动车。之后沿坡道上行，前往侧门连廊 F6。',
+      panelAnnounce:
+        'F3 侧门坡道被电动车堵住。A 自己挪开电动车：行程加 6 分钟，绕路 180 米，额外点击 1 次。B 请保安 / 楼管挪车：行程加 5 分钟，等待约 3–7 分钟（本趟按 5 分钟计），求助 1 次。',
+    },
+    settlementStory: {
+      A: '侧门坡道被电动车堵死：自己把车一辆辆推到路侧停放区再折返，多走 180 米、多花 6 分钟（含清障慢行 2 分钟）、额外点击 1 次；坡道清出。',
+      B: '侧门坡道被电动车堵死：请保安 / 楼管挪车，等约 3–7 分钟（按 5 分钟计）、求助 1 次；坡道清出，路侧仍留 1–2 辆电动车。',
+    },
+    resolvedText: {
+      A: {
+        markerLabel: 'F3 · 自己挪开 · 坡道清出',
+        toast: '自己挪开了堵坡道的电动车 · 坡道清出，路侧留 1–2 辆',
+      },
+      B: {
+        markerLabel: 'F3 · 保安楼管挪开 · 坡道清出',
+        toast: '保安 / 楼管挪走了电动车 · 坡道清出，路侧留 1–2 辆',
+      },
+    },
+    resolveEffects: {
+      A: [
+        { kind: 'setRampOpen' },
+        { kind: 'setPropVisible', propId: 'prop-f3-ramp-clear', visible: true },
+        {
+          kind: 'dashedPolyline',
+          points: GUIDE_TO_F6_FROM_F3,
+          color: DEST_TEAL,
+          alpha: 0.5,
+          width: 3,
+          dash: 8,
+          gap: 9,
+        },
+      ],
+      B: [
+        { kind: 'setRampOpen' },
+        { kind: 'setPropVisible', propId: 'prop-f3-ramp-clear', visible: true },
+        { kind: 'npc', label: '保安 / 楼管', x: 1470, y: 1140, color: 0x5b8fb9 },
+      ],
+    },
+    transitions: {
+      A: {
+        kind: 'advance',
+        target: 'F6',
+        guideId: 'GUIDE_TO_F6_FROM_F3',
+        toast: '自己挪开了电动车 · 下一步：前往侧门连廊',
+        appendNextStep: false,
+      },
+      B: {
+        kind: 'advance',
+        target: 'F6',
+        guideId: 'GUIDE_TO_F6_FROM_F3',
+        toast: '保安 / 楼管挪走了电动车 · 下一步：前往侧门连廊',
+        appendNextStep: false,
+      },
+    },
+  },
   F4: {
     id: 'F4',
     name: '教学楼主入口坡道门被锁',
@@ -444,7 +640,6 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
         help: 0,
         extraClicks: 0,
         resolvedBy: 'switch_side_lobby',
-        unavailable: '换去侧门电梯厅入口的换路将在二期开放，本期请选 A 留在主入口',
       },
     },
     cg: {
@@ -463,7 +658,7 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
         '继续沿橙黄虚线和箭头走到教学楼主入口。主入口只有台阶，侧面的坡道门锁着：可以等楼管开侧面临时通道，或换去侧门电梯厅入口。',
       near: '已到教学楼主入口，坡道门锁着：按 E / 空格打开选择面板。',
       panelOutcome:
-        '选 A 留在主入口等楼管开侧面临时通道（等待约 10–25 分钟，按 15 分钟计；求助 1 次；临时坡道慢行 2 分钟）；B 换去侧门电梯厅入口（+660m、约 18 分钟，含内部道路/门禁等待 2–4 分钟，按 3 分钟计；直接到 F5，不经过也不补算 F6、F3）将在二期开放。',
+        '选 A 留在主入口等楼管开侧面临时通道（等待约 10–25 分钟，按 15 分钟计；求助 1 次；临时坡道慢行 2 分钟）；选 B 换去侧门电梯厅入口（+660m、约 18 分钟，含内部道路/门禁等待 2–4 分钟，按 3 分钟计），直接到 F5，不经过也不补算 F6、F3。',
     },
     settlementStory: {
       A: '教学楼主入口的坡道门锁着：等楼管打开侧面临时通道，等约 10–25 分钟（按 15 分钟计）、求助 1 次；临时坡道需慢行 2 分钟，坡道门仍锁着。',
@@ -616,6 +811,148 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
       },
     },
   },
+  F6: {
+    id: 'F6',
+    name: '侧门连廊只有台阶',
+    sub: '只有台阶 · 没有坡道',
+    lead: '侧门连廊中段只有台阶，没有坡道。你可以：',
+    promptVerb: '查看连廊',
+    goalLabel: '侧门连廊',
+    viewGoal: '查看连廊',
+    travelGoal: '前往侧门连廊',
+    activeMarkerLabel: 'F6 · 侧门连廊',
+    routeStepLabel: 'F6 侧门连廊',
+    promptOffsetY: 98,
+    anchor: F6_ANCHOR,
+    front: F6_FRONT,
+    markerLabelOffset: { x: 0, y: 46 },
+    panelOptsAriaLabel: '处理侧门连廊台阶的两个选择',
+    sourceIds: ['待核实'],
+    options: {
+      A: {
+        key: 'A',
+        title: '绕地面通道',
+        hint: '退回侧门内广场，绕楼侧地面通道并过一次斑马线到连廊另一端；连廊保持原样，不求助',
+        extraMin: 12,
+        waitMin: 2,
+        waitRange: [1, 4],
+        detourM: 560,
+        help: 0,
+        extraClicks: 0,
+        resolvedBy: 'ground_detour',
+      },
+      B: {
+        key: 'B',
+        title: '请同学抬过连廊',
+        hint: '请路过的同学帮忙把轮椅抬过连廊台阶；连廊保持原样，等约 4–8 分钟',
+        extraMin: 0,
+        waitMin: 6,
+        waitRange: [4, 8],
+        detourM: 0,
+        help: 1,
+        extraClicks: 0,
+        resolvedBy: 'classmate_carry',
+        waitCard: {
+          kicker: '时间跳切 · 不用真的等',
+          title: '等待同学帮忙约 4–8 分钟（本趟按 6 分钟计）',
+          sub: '本趟按 6 分钟计 / 求助 +1 · 请同学抬过连廊',
+          button: '跳过（空格 / 点击）',
+          foot: '约 1.5 秒后自动继续 · 期间计数器暂停',
+          showBar: true,
+          announce: '等待路过的同学帮忙约 4–8 分钟，本趟按 6 分钟计，行程加 6 分钟，求助加 1 次。可以按空格跳过。',
+          missionDetail:
+            '正在等待路过的同学帮忙抬轮椅过连廊台阶：等待约 4–8 分钟（本趟按 6 分钟计）、求助 +1。等待卡结束后继续前往教学楼电梯 F5；可点击或按空格 / Esc 跳过，期间计数器暂停。',
+        },
+      },
+    },
+    cg: {
+      asset: 'cg-f6-side-corridor-stairs.jpg',
+      placeholder: false,
+      ariaLabel: '侧门连廊只有台阶',
+      lines: [
+        '“侧门连廊中段只有台阶，没有坡道，轮椅过不去。”',
+        '“要么绕楼侧地面通道，要么请路过的同学帮忙抬过。”',
+      ],
+      dialog: false,
+      timing: 'prePanel',
+    },
+    mission: {
+      travel:
+        '你从侧门坡道上来，沿橙黄虚线和箭头走到侧门连廊前。连廊只有台阶、没有坡道：处理完就可以前往教学楼电梯 F5。',
+      near: '已到侧门连廊前，只有台阶没有坡道：按 E / 空格打开选择面板。',
+      panelOutcome:
+        '选 A 绕地面通道，连廊保持原样；选 B 请同学抬过连廊，连廊也保持原样。之后前往教学楼电梯 F5。',
+      panelAnnounce:
+        'F6 侧门连廊只有台阶。A 绕地面通道：行程加 14 分钟，绕路 560 米，等待约 1–4 分钟（本趟按 2 分钟计）。B 请同学抬过连廊：行程加 6 分钟，等待约 4–8 分钟（本趟按 6 分钟计），求助 1 次。',
+    },
+    settlementStory: {
+      A: '侧门连廊只有台阶、没有坡道：退回侧门内广场、绕楼侧地面通道并过一次斑马线，多走 560 米、多花 14 分钟（含等灯约 1–4 分钟，按 2 分钟计）。',
+      B: '侧门连廊只有台阶、没有坡道：请路过的同学抬轮椅过连廊，等约 4–8 分钟（按 6 分钟计）、求助 1 次；连廊还是原样。',
+    },
+    resolvedText: {
+      A: {
+        markerLabel: 'F6 · 已绕地面通道 · 连廊原样',
+        toast: '绕地面通道前往教学楼电梯 · 连廊保持原样',
+      },
+      B: {
+        markerLabel: 'F6 · 同学抬过连廊 · 连廊原样',
+        toast: '同学帮忙抬过连廊 · 连廊保持原样',
+      },
+    },
+    resolveEffects: {
+      A: [
+        {
+          kind: 'dashedPolyline',
+          points: [
+            { x: 1595, y: 795 },
+            { x: 1520, y: 850 },
+            { x: 1440, y: 860 },
+            { x: 1390, y: 800 },
+            { x: 1430, y: 700 },
+            { x: 1500, y: 650 },
+            { x: 1560, y: 610 },
+            { x: 1572, y: 594 },
+          ],
+          color: DEST_TEAL,
+          alpha: 0.55,
+          width: 3,
+          dash: 8,
+          gap: 9,
+        },
+      ],
+      B: [{ kind: 'npc', label: '同学', x: 1650, y: 760, color: 0x759ebb }],
+    },
+    transitions: {
+      A: {
+        kind: 'fade',
+        target: 'F5',
+        guideId: 'GUIDE_TO_F5_FROM_F6',
+        landing: LANDINGS.F4_LOBBY_LANDING,
+        facing: 'right',
+        preAnnounce:
+          '沿地面通道绕过连廊台阶：绕路 560 米，行程加 14 分钟（含等灯约 1–4 分钟，本趟按 2 分钟计）。',
+        toast: '绕地面通道前往教学楼电梯 · 连廊保持原样',
+        missionDetail:
+          '正在沿地面通道绕过连廊台阶前往教学楼侧门：绕路 +560 米、行程 +14 分钟（含等灯约 1–4 分钟，本趟按 2 分钟计）；连廊保持原样。接下来前往 F5 教学楼电梯。',
+        endAnnounce:
+          '已沿地面通道绕到教学楼侧门。行程 {time} 分钟，绕路 {detour} 米，等待 {wait} 分钟，求助 {help} 次。',
+      },
+      B: {
+        kind: 'fade',
+        target: 'F5',
+        guideId: 'GUIDE_TO_F5_FROM_F6',
+        landing: LANDINGS.F4_LOBBY_LANDING,
+        facing: 'right',
+        preAnnounce:
+          '请路过的同学帮忙抬轮椅过连廊台阶：等待约 4–8 分钟（本趟按 6 分钟计）。',
+        toast: '同学帮忙抬过连廊 · 连廊保持原样',
+        missionDetail:
+          '正在请路过的同学帮忙抬轮椅过连廊台阶：等待约 4–8 分钟（本趟按 6 分钟计）、求助 +1；连廊保持原样。接下来前往 F5 教学楼电梯。',
+        endAnnounce:
+          '同学帮忙抬过连廊台阶。行程 {time} 分钟，绕路 {detour} 米，等待 {wait} 分钟，求助 {help} 次。',
+      },
+    },
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -643,6 +980,8 @@ export const level2: LevelConfig = {
       OUT_RIGHT,
       F1_GATE,
       F3_RAMP,
+      F3_RAMP_NET,
+      SIDE_RAMP_LANDING,
       SIDE_INNER,
       F6_CORRIDOR,
       MAIN_B,
@@ -661,7 +1000,6 @@ export const level2: LevelConfig = {
     blockers: [
       F1_GATE_BLOCK,
       F2_HOARD_BLOCK,
-      F3_BIKES_BLOCK,
       F6_STAIRS_BLOCK,
       F4_LOBBY_RAIL_BLOCK,
       F4_LOBBY_RAIL_L_BLOCK,
@@ -675,28 +1013,32 @@ export const level2: LevelConfig = {
       PERIM_FENCE_EAST,
       F2_TRENCH_BLOCK,
     ],
-    rampBlocker: [],
-    // Phase 2 预留：本期 F5 以 finish 过场进入到达页，不消费该触发框（见文件头「Phase 2 预留」）
+    // F3 清障前封坡口（F3_BIKES_BLOCK 从 blockers 移入），F3-A/B resolveEffects 的 setRampOpen 放行
+    rampBlocker: F3_BIKES_BLOCK,
+    // F5 以 finish 过场进入到达页，终点触发框暂未由引擎消费
     triggerRect: { x: 1882, y: 692, w: 96, h: 64 },
     guidePaths: {
       GUIDE_TO_F1,
       GUIDE_TO_F2,
+      GUIDE_TO_F3_FROM_F1B,
       GUIDE_TO_F4,
       GUIDE_TO_F5_FROM_F4,
       GUIDE_TO_F5_FROM_F4B,
+      GUIDE_TO_F6_FROM_F3,
+      GUIDE_TO_F5_FROM_F6,
     },
     initialGuideId: 'GUIDE_TO_F1',
   },
   initialPoint: 'F1',
-  pointOrder: ['F1', 'F2', 'F4', 'F5'],
+  pointOrder: ['F1', 'F2', 'F3', 'F4', 'F5', 'F6'],
   routes: {
     primary: { key: 'A', pointIds: ['F1', 'F2', 'F4', 'F5'] },
-    // Phase 2 侧门路线（F6/F3 尚未接入）；本期 F1-B 已禁用，不会进入 alternate
-    alternate: { key: 'B', pointIds: ['F1', 'F6', 'F3', 'F5'] },
+    // 负责人决定：B 路线按真实空间顺序 校门 → 侧门坡道 F3 → 侧门连廊 F6 → F5
+    alternate: { key: 'B', pointIds: ['F1', 'F3', 'F6', 'F5'] },
     destinationLabel: '教室门口',
     pendingHintHtml:
-      '处理 F1 后确定路线：A 正门（F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯）；B 侧门路线（F6 侧门连廊 → F3 侧门坡道 → F5 教学楼电梯）将在二期开放',
-    pendingAriaLabel: '本段路线：先处理 F1 校门入口闸机与石墩，之后走 A 正门路线到教室门口',
+      '处理 F1 后确定路线：A 正门（F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯）或 B 侧门（F3 侧门坡道 → F6 侧门连廊 → F5 教学楼电梯），终点教室门口',
+    pendingAriaLabel: '本段路线：先处理 F1 校门入口闸机与石墩，之后按选择走 A 正门或 B 侧门路线到教室门口',
   },
   points,
   briefing: {
@@ -706,12 +1048,12 @@ export const level2: LevelConfig = {
     tasksTitle: '你的任务',
     tasks: [
       '跟着橙黄虚线、头顶方向箭头和左上角「任务指引」，走到沿途的摩擦点。',
-      '每个摩擦点有 A / B 两个办法：靠近会自动弹出面板，也可以按 E / 空格打开（F1-B、F4-B 本期暂未开放）。',
+      '每个摩擦点有 A / B 两个办法：靠近会自动弹出面板，也可以按 E / 空格打开。',
       '一路处理完 4 个摩擦点，最后到达教室门口，本段就完成了。',
     ],
     routeTitle: '这一路会怎么走',
     routeBullets: [
-      '<b>F1 校门入口</b>：先决定怎么进校。A 正门路线：F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯；<br/>B 侧门路线：F6 侧门连廊 → F3 侧门坡道 → F5 教学楼电梯（本期先开放 A 正门路线，B 侧门路线将在二期开放）。',
+      '<b>F1 校门入口</b>：先决定怎么进校。A 正门路线：F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯；<br/>B 侧门路线：F3 侧门坡道 → F6 侧门连廊 → F5 教学楼电梯。',
       '处理完 <b>F5 教学楼电梯</b>后，你就到达教室门口，会看到「到达目的地」并查看本趟结算。',
     ],
     noteHtml:
@@ -777,7 +1119,86 @@ export const level2: LevelConfig = {
     backgroundPlaceholder: false,
     fallbackBackground: FALLBACK_GROUND,
     occluders: [],
-    props: [],
+    props: [
+      {
+        // F3 清障净版局部补丁：清障前隐藏（背景保留车堆），清障后覆盖车堆露出净版坡道。
+        // prop-f3-ramp-clear.png 尚未出图：placeholder=true 时不请求图片，显示矢量羽化占位；
+        // 出图后把 placeholder 删除/改 false 即接入真实补丁；若图片加载失败，场景隐藏本道具回退堵车底图。
+        id: 'prop-f3-ramp-clear',
+        x: 1760,
+        y: 954,
+        depth: 0.5,
+        visible: false,
+        shapes: [
+          {
+            kind: 'roundedRect',
+            x: -200,
+            y: -174,
+            width: 400,
+            height: 348,
+            radius: 36,
+            fill: { color: 0xf3dabf, alpha: 0.16 },
+          },
+          {
+            kind: 'roundedRect',
+            x: -190,
+            y: -164,
+            width: 380,
+            height: 328,
+            radius: 32,
+            fill: { color: 0xf3dabf, alpha: 0.24 },
+          },
+          {
+            kind: 'roundedRect',
+            x: -180,
+            y: -154,
+            width: 360,
+            height: 308,
+            radius: 28,
+            fill: { color: 0xf5deb9, alpha: 0.36 },
+          },
+          {
+            kind: 'roundedRect',
+            x: -170,
+            y: -144,
+            width: 340,
+            height: 288,
+            radius: 24,
+            fill: { color: 0xf5deb9, alpha: 0.54 },
+          },
+          {
+            kind: 'roundedRect',
+            x: -160,
+            y: -134,
+            width: 320,
+            height: 268,
+            radius: 20,
+            fill: { color: 0xf7debb, alpha: 0.8 },
+          },
+          {
+            kind: 'roundedRect',
+            x: -154,
+            y: -128,
+            width: 308,
+            height: 254,
+            radius: 16,
+            fill: { color: 0xf7debb, alpha: 0.96 },
+          },
+        ],
+        lazyImage: {
+          key: 'prop-f3-ramp-clear',
+          file: 'prop-f3-ramp-clear.png',
+          srcW: 400,
+          srcH: 348,
+          anchorX: 200,
+          anchorY: 174,
+          scale: 1,
+          radius: 360,
+          overlayShapes: [],
+          placeholder: true,
+        },
+      },
+    ],
     // 背景门扇净高约 116–130px（0.08–0.09H），角色按门高收小到有效高约 78.7px（比值约 0.61–0.68）；
     // 脚底碰撞盒仍为 24×16，不随视觉缩放变化。
     characterScale: 0.08,
@@ -799,7 +1220,7 @@ export const level2: LevelConfig = {
   degradationLabels: {
     background: '背景',
     character: '角色',
-    props: {},
+    props: { 'prop-f3-ramp-clear': 'F3 坡道净版补丁' },
   },
   debugCompat: {
     initialChoiceKey: 'f1Choice',
