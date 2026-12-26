@@ -1,7 +1,8 @@
 // 第二关「校门 → 教学楼」首期配置：只做 A 路线四个摩擦点（F1 → F2 → F4 → F5）。
-// 坐标、可行走多边形与阻挡多边形按 docs/art/level2-art-brief.md 的建议值落盘，等成图入库后再重校。
-// 美术成图尚未出库：背景用 fallbackBackground 画简化矢量占位，F1/F2/F4/F5 的 CG 均为 placeholder 文字占位。
-// B 侧门路线（F6 侧门连廊、F3 侧门坡道）与 F4-B 换路属后续 Phase；本期 F1-B 在面板中禁用并标明二期开放。
+// 坐标、可行走多边形、阻挡多边形与引导线采用美术 r1 重测几何（art/level2-assets @ 9002daa，
+// docs/art/level2-geometry.json 与 level2-geometry-r1.snippet.ts），已用真实 24×16 脚底盒复核。
+// 背景与 F1/F2/F4/F5 CG 已接入真实资产（F2 沿用原图不改动）；B 侧门路线（F6/F3）与 F4-B 换路属后续 Phase，
+// 本期 F1-B 在面板中禁用并标明二期开放。
 import type { FrictionPointConfig, LevelConfig, Point } from './types';
 
 const DEST_TEAL = 0x57aeb3;
@@ -17,170 +18,153 @@ function poly(points: readonly PtTuple[]): Point[] {
 }
 
 // ---------------------------------------------------------------------------
-// 生图单建议多边形（屏幕像素；出图后按成图重描）
+// r1 重测几何（2560×1440 背景原图像素 = 世界坐标；美术实测 + 24×16 脚底盒验证）
 // ---------------------------------------------------------------------------
 
-const OUT_FRONT = poly([[205, 693], [1386, 1283], [1284, 1334], [103, 744]]);
-const OUT_RIGHT = poly([[1544, 1108], [1651, 1162], [1335, 1320], [1227, 1266]]);
-const F1_GATE = poly([[448, 673], [606, 752], [414, 848], [256, 769]]);
-const F3_RAMP = poly([[1306, 973], [1578, 1108], [1453, 1170], [1182, 1035]]);
-const SIDE_INNER = poly([[1239, 848], [1431, 944], [1177, 1072], [984, 976]]);
-const F6_CORRIDOR = poly([[1662, 642], [1821, 721], [1340, 961], [1182, 882]]);
-const MAIN_A = poly([[532, 642], [1052, 902], [883, 987], [363, 727]]);
-const MAIN_B = poly([[1182, 628], [1391, 733], [922, 967], [713, 863]]);
-const DETOUR_WEST = poly([[1069, 549], [1194, 611], [708, 854], [583, 792]]);
-const DETOUR_NORTH = poly([[1080, 543], [1357, 682], [1278, 721], [1001, 583]]);
-const F4_RAMP = poly([[1442, 515], [1600, 594], [1318, 735], [1160, 656]]);
-const LOBBY = poly([[1713, 362], [2109, 560], [1838, 696], [1442, 498]]);
-const MAIN_ENTRY = poly([[1504, 512], [1606, 563], [1538, 597], [1436, 546]]);
-const SIDE_ENTRY = poly([[1742, 631], [1843, 682], [1770, 718], [1668, 668]]);
-const CLASS_CORRIDOR = poly([[2177, 594], [2318, 665], [2058, 795], [1917, 724]]);
+const OUT_FRONT = poly([[115, 765], [1215, 1268], [1225, 1345], [70, 795]]);
+const OUT_RIGHT = poly([[1185, 1295], [1490, 1142], [1550, 1190], [1228, 1352]]);
+const F1_GATE = poly([[350, 865], [720, 1052], [680, 1095], [315, 908]]);
+const F3_RAMP = poly([[1475, 1175], [1645, 1088], [1688, 1135], [1515, 1228]]);
+const SIDE_INNER = poly([[1285, 875], [1585, 730], [1705, 792], [1390, 948]]);
+const F6_CORRIDOR = poly([[1520, 805], [1650, 738], [1730, 772], [1600, 842]]);
+const MAIN_A = poly([[665, 792], [865, 692], [968, 744], [768, 848]]);
+const MAIN_B = poly([[1145, 892], [1495, 715], [1660, 790], [1310, 968]]);
+const F4_RAMP = poly([[1010, 668], [1116, 722], [1328, 602], [1222, 548]]);
+const LOBBY = poly([[1290, 438], [1452, 512], [1432, 572], [1302, 510]]);
+const MAIN_ENTRY = poly([[1145, 570], [1305, 645], [1255, 685], [1095, 610]]);
+const SIDE_ENTRY = poly([[965, 552], [1125, 632], [1085, 672], [925, 592]]);
+const CLASS_CORRIDOR = poly([[1828, 678], [1990, 678], [1990, 800], [1828, 800]]);
+const F1_INNER_AREA = poly([[675, 782], [865, 878], [815, 915], [635, 822]]);
 
-const F1_GATE_BLOCK = poly([[306, 721], [510, 823], [476, 840], [273, 738]]);
-const F2_HOARD_BLOCK = poly([[1018, 699], [1278, 829], [1210, 863], [951, 733]]);
-const F3_BIKES_BLOCK = poly([[1476, 1029], [1544, 1063], [1363, 1154], [1295, 1120]]);
-const F6_STAIRS_BLOCK = poly([[1357, 750], [1606, 874], [1538, 908], [1290, 783]]);
-const F4_DOOR_BLOCK = poly([[1383, 465], [1700, 624], [1659, 644], [1343, 486]]);
-const SIDE_DOOR_BLOCK = poly([[1677, 612], [1881, 714], [1840, 734], [1636, 633]]);
-const F5_ELEV_BLOCK = poly([[1838, 396], [2075, 515], [2032, 537], [1795, 418]]);
-const CORE_WALL_BLOCK = poly([[2137, 546], [2205, 580], [1883, 741], [1815, 707]]);
-const CLASS_DOOR_BLOCK = poly([[2216, 586], [2352, 653], [2312, 673], [2177, 605]]);
+// F2 绕行门控段：仅在 f2DetourOpen 打开后可走
+const DETOUR_WEST = poly([[754, 588], [1072, 432], [1094, 462], [776, 618]]);
+const DETOUR_CROSS_WEST = poly([[766, 568], [814, 564], [748, 790], [712, 776]]);
+const DETOUR_CROSS_BACK = poly([[1015, 472], [1072, 444], [1085, 698], [1035, 670]]);
 
-// 出生点沿校外人行道后移到 (200,740)：距 F1 锚点约 155px，开局不会直接进入 80px 提示/自动触发范围，
-// 同时为左侧 HUD 留出画面空间（见 world.cameraPadding）；24×16 脚底盒在 OUT_FRONT 内可站立。
-const SPAWN: Point = { x: 200, y: 740 };
+const F1_GATE_BLOCK = poly([[428, 862], [706, 1004], [690, 1048], [412, 906]]);
+const F2_HOARD_BLOCK = poly([[812, 624], [1188, 812], [1172, 854], [796, 666]]);
+const F3_BIKES_BLOCK = poly([[1615, 858], [1888, 992], [1825, 1072], [1598, 938]]);
+const F6_STAIRS_BLOCK = poly([[1638, 644], [1782, 716], [1722, 752], [1605, 682]]);
+const F4_LOBBY_RAIL_BLOCK = poly([[1318, 517], [1450, 580], [1444, 594], [1326, 529]]);
+const F4_LOBBY_RAIL_L_BLOCK = poly([[1248, 558], [1318, 517], [1326, 529], [1256, 570]]);
+const F4_DOOR_BLOCK = poly([[944, 476], [1048, 426], [1052, 444], [948, 494]]);
+const SIDE_DOOR_BLOCK = poly([[1526, 586], [1618, 632], [1608, 648], [1516, 602]]);
+const F5_ELEV_BLOCK = poly([[1300, 442], [1440, 505], [1442, 518], [1302, 455]]);
+const CORE_WALL_BLOCK = poly([[1462, 372], [1552, 418], [1515, 515], [1432, 468]]);
+const CLASS_DOOR_BLOCK = poly([[2008, 648], [2070, 680], [2066, 692], [2004, 660]]);
+const GATEHOUSE_BLOCK = poly([[300, 655], [492, 752], [468, 858], [285, 762]]);
+const PERIM_FENCE_WEST = poly([[782, 1012], [1238, 1242], [1230, 1258], [774, 1028]]);
+const PERIM_FENCE_EAST = poly([[1948, 1008], [2375, 805], [2388, 830], [1960, 1034]]);
+const F2_TRENCH_BLOCK = poly([[1182, 842], [1382, 944], [1340, 976], [1168, 872]]);
 
-const F1_ANCHOR: Point = { x: 340, y: 806 };
-const F2_ANCHOR: Point = { x: 1013, y: 809 };
-const F4_ANCHOR: Point = { x: 1459, y: 586 };
-const F5_ANCHOR: Point = { x: 1855, y: 507 };
+// 出生点：校外人行道起点，距 F1 锚点约 172.7px（GUIDE_TO_F1 全程可站），开局不进入 80px 提示范围。
+const SPAWN: Point = { x: 210, y: 834 };
 
-const F1_FRONT = normalize({ x: 0.898, y: -0.44 });
-const F2_FRONT = normalize({ x: 0.892, y: -0.452 });
-const F4_FRONT = normalize({ x: 0.894, y: -0.447 });
-const F5_FRONT = normalize({ x: 0.89, y: -0.457 });
+const F1_ANCHOR: Point = { x: 366, y: 908 };
+const F2_ANCHOR: Point = { x: 855, y: 745 };
+const F4_ANCHOR: Point = { x: 1238, y: 602 };
+const F5_ANCHOR: Point = { x: 1380, y: 504 };
 
-// 转场落点（生图单建议值）
-const F1_INNER: Point = { x: 482, y: 735 };
-const F4_LOBBY_LANDING: Point = { x: 1595, y: 518 };
+const F1_FRONT = normalize({ x: 0.9473, y: 0.3203 });
+const F2_FRONT = normalize({ x: 0.9959, y: -0.0905 });
+const F4_FRONT = normalize({ x: -0.9271, y: -0.3747 });
+const F5_FRONT = normalize({ x: -0.9923, y: 0.124 });
 
-// 引导路径（按 24×16 脚底盒与阻挡在建议多边形上验证过；成图后重校）
-// 每条路径都让玩家在约 50–56px 处从正面 160° 扇区进入触发区，且尽量居中于可行走路面。
+// 转场落点（r1 实测）：F1_INNER / F4_LOBBY_LANDING 为当前转场落点；
+// F2_DETOUR_LANDING 位于 f2DetourOpen 门控段内（仅门控开启后可站，当前 F2 为 advance 未引用）；
+// F5_CLASS_LANDING 位于终点 triggerRect 中心（当前 F5 为 finish 未引用）。
+const LANDINGS = {
+  F1_INNER: { x: 685, y: 805 },
+  F2_DETOUR_LANDING: { x: 935, y: 525 },
+  F4_LOBBY_LANDING: { x: 1314, y: 498 },
+  F5_CLASS_LANDING: { x: 1930, y: 724 },
+} as const;
+
+// 引导路径（美术按真实 canStand 图 BFS 生成并以 0.5px 步长复核）
 const GUIDE_TO_F1: readonly Point[] = [
-  { x: 200, y: 740 },
-  { x: 372, y: 852 },
-  { x: 385, y: 839 },
-  { x: 340, y: 806 },
+  { x: 210, y: 834 },
+  { x: 366, y: 908 },
 ];
 
 const GUIDE_TO_F2: readonly Point[] = [
-  { x: 482, y: 735 },
-  { x: 700, y: 815 },
-  { x: 840, y: 835 },
-  { x: 1014, y: 852 },
-  { x: 1047, y: 855 },
-  { x: 1070, y: 858 },
-  { x: 1063, y: 834 },
-  { x: 1013, y: 809 },
+  { x: 685, y: 805 },
+  { x: 855, y: 745 },
 ];
 
 const GUIDE_TO_F4: readonly Point[] = [
-  { x: 1013, y: 809 },
-  { x: 812, y: 812 },
-  { x: 812, y: 768 },
-  { x: 1128, y: 624 },
-  { x: 1328, y: 644 },
-  { x: 1430, y: 642 },
-  { x: 1470, y: 638 },
-  { x: 1482, y: 633 },
-  { x: 1490, y: 628 },
-  { x: 1504, y: 605 },
-  { x: 1459, y: 586 },
+  { x: 855, y: 745 },
+  { x: 756, y: 753 },
+  { x: 750, y: 753 },
+  { x: 747, y: 744 },
+  { x: 789, y: 594 },
+  { x: 1008, y: 489 },
+  { x: 1032, y: 489 },
+  { x: 1068, y: 621 },
+  { x: 1086, y: 627 },
+  { x: 1218, y: 624 },
+  { x: 1238, y: 602 },
 ];
 
 const GUIDE_TO_F5_FROM_F4: readonly Point[] = [
-  { x: 1595, y: 518 },
-  { x: 1850, y: 555 },
-  { x: 1890, y: 555 },
-  { x: 1908, y: 519 },
-  { x: 1855, y: 507 },
+  { x: 1314, y: 498 },
+  { x: 1380, y: 504 },
 ];
 
 const GUIDE_TO_F5_FROM_F4B: readonly Point[] = [
-  { x: 1595, y: 518 },
-  { x: 1850, y: 555 },
-  { x: 1890, y: 555 },
-  { x: 1908, y: 519 },
-  { x: 1855, y: 507 },
+  { x: 1314, y: 498 },
+  { x: 1380, y: 504 },
 ];
 
 // ---------------------------------------------------------------------------
-// 简化矢量背景占位（平涂地面 + 必要构筑物轮廓；成图入库后关掉 backgroundPlaceholder 即可）
+// 简化矢量背景降级（背景图加载失败时使用；与 r1 几何同坐标，仅用于降级可玩）
 // ---------------------------------------------------------------------------
 
-const PLACEHOLDER_GROUND = {
+const FALLBACK_GROUND = {
   background: '#FAF5E3',
   polygons: [
-    // 地台裙边与地台顶面
-    {
-      points: poly([[1318, 114], [2414, 662], [1600, 1069], [1725, 1131], [1295, 1346], [75, 735]]),
-      fill: '#465770',
-      stroke: '#182C47',
-      width: 5,
-    },
-    {
-      points: poly([[1325, 122], [2398, 665], [1588, 1064], [1712, 1125], [1293, 1334], [90, 734]]),
-      fill: '#F4E8CF',
-      stroke: '#182C47',
-      width: 4,
-    },
-    // 教学楼剖切占地轮廓
-    {
-      points: poly([[1702, 340], [2346, 662], [2041, 814], [1397, 492]]),
-      fill: '#E2D2B6',
-      stroke: '#182C47',
-      width: 4,
-    },
-    // 教室门口走廊 / 二期侧门连廊与坡道
-    { points: CLASS_CORRIDOR, fill: '#F2E4CC', stroke: '#8993A4', width: 2 },
-    { points: F6_CORRIDOR, fill: '#EFE2CC', stroke: '#9AA1AA', width: 2 },
+    // 可走区域
+    { points: OUT_FRONT, fill: '#FBE9D1', stroke: '#182C47', width: 3 },
+    { points: OUT_RIGHT, fill: '#FBE9D1', stroke: '#182C47', width: 3 },
+    { points: F1_GATE, fill: '#FBE9D1', stroke: '#8993A4', width: 2 },
     { points: F3_RAMP, fill: '#F3E6CE', stroke: '#8993A4', width: 2 },
     { points: SIDE_INNER, fill: '#F3E6CE', stroke: '#8993A4', width: 2 },
-    // 绕行步道（F2-A 绕行时高亮）
-    { points: DETOUR_WEST, fill: '#E9D9BE', stroke: '#8993A4', width: 2 },
-    { points: DETOUR_NORTH, fill: '#E9D9BE', stroke: '#8993A4', width: 2 },
-    // 校外出发人行道与主校道
-    { points: OUT_RIGHT, fill: '#FBE9D1', stroke: '#182C47', width: 3 },
-    { points: OUT_FRONT, fill: '#FBE9D1', stroke: '#182C47', width: 3 },
+    { points: F6_CORRIDOR, fill: '#EFE2CC', stroke: '#9AA1AA', width: 2 },
     { points: MAIN_A, fill: '#C5B097', stroke: '#182C47', width: 3 },
     { points: MAIN_B, fill: '#C5B097', stroke: '#182C47', width: 3 },
-    { points: F1_GATE, fill: '#FBE9D1', stroke: '#8993A4', width: 2 },
-    // 主入口坡道、电梯厅与入口连接段
-    { points: MAIN_ENTRY, fill: '#F9ECD8', stroke: '#8993A4', width: 2 },
-    { points: SIDE_ENTRY, fill: '#F9ECD8', stroke: '#8993A4', width: 2 },
     { points: F4_RAMP, fill: '#EED8CA', stroke: '#182C47', width: 3 },
     { points: LOBBY, fill: '#F9ECD8', stroke: '#182C47', width: 4 },
-    // 障碍与构筑物轮廓（未处理态保持原样）
-    { points: F2_HOARD_BLOCK, fill: '#FFC42F', stroke: '#3D4158', width: 4 },
+    { points: MAIN_ENTRY, fill: '#F9ECD8', stroke: '#8993A4', width: 2 },
+    { points: SIDE_ENTRY, fill: '#F9ECD8', stroke: '#8993A4', width: 2 },
+    { points: CLASS_CORRIDOR, fill: '#F2E4CC', stroke: '#8993A4', width: 2 },
+    { points: F1_INNER_AREA, fill: '#F9ECD8', stroke: '#8993A4', width: 2 },
+    // F2 绕行门控段
+    { points: DETOUR_WEST, fill: '#E9D9BE', stroke: '#8993A4', width: 2 },
+    { points: DETOUR_CROSS_WEST, fill: '#E9D9BE', stroke: '#8993A4', width: 2 },
+    { points: DETOUR_CROSS_BACK, fill: '#E9D9BE', stroke: '#8993A4', width: 2 },
+    // 障碍与构筑物
     { points: F1_GATE_BLOCK, fill: '#8993A4', stroke: '#182C47', width: 3 },
+    { points: F2_HOARD_BLOCK, fill: '#FFC42F', stroke: '#3D4158', width: 4 },
     { points: F3_BIKES_BLOCK, fill: '#9AA1AA', stroke: '#182C47', width: 2 },
     { points: F6_STAIRS_BLOCK, fill: '#B8B2A6', stroke: '#182C47', width: 2 },
+    { points: F4_LOBBY_RAIL_BLOCK, fill: '#8993A4', stroke: '#182C47', width: 2 },
+    { points: F4_LOBBY_RAIL_L_BLOCK, fill: '#8993A4', stroke: '#182C47', width: 2 },
     { points: F4_DOOR_BLOCK, fill: '#3D4158', stroke: '#182C47', width: 3 },
     { points: SIDE_DOOR_BLOCK, fill: '#6F7785', stroke: '#182C47', width: 2 },
     { points: F5_ELEV_BLOCK, fill: '#8C8C95', stroke: '#182C47', width: 3 },
-    // 电梯停运琥珀灯带（只做轮廓提示）
-    { points: poly([[1845, 392], [2065, 510], [2060, 522], [1840, 404]]), fill: '#FFC532', stroke: '#182C47', width: 2 },
     { points: CORE_WALL_BLOCK, fill: '#6B7280', stroke: '#182C47', width: 3 },
     { points: CLASS_DOOR_BLOCK, fill: '#57AEB3', stroke: '#182C47', width: 2 },
+    { points: GATEHOUSE_BLOCK, fill: '#C9B79C', stroke: '#182C47', width: 3 },
+    { points: PERIM_FENCE_WEST, fill: '#9AA1AA', stroke: '#182C47', width: 2 },
+    { points: PERIM_FENCE_EAST, fill: '#9AA1AA', stroke: '#182C47', width: 2 },
+    { points: F2_TRENCH_BLOCK, fill: '#7C6A55', stroke: '#182C47', width: 2 },
   ],
   texts: [
-    { text: '第二关背景占位 · 简化矢量', x: 310, y: 565, size: 30, weight: 'bold', color: '#182C47' },
-    { text: '（成图后替换）', x: 310, y: 600, size: 22, weight: '600', color: '#5B6B7C' },
-    { text: '校园总图占位（简化矢量）', x: 1780, y: 250, size: 26, weight: '600', color: '#5B6B7C' },
-    { text: 'F1 校门闸机 / 石墩（占位）', x: 330, y: 930, size: 22, weight: 'bold', color: '#182C47' },
-    { text: 'F2 主校道施工围挡（占位）', x: 1000, y: 668, size: 22, weight: 'bold', color: '#182C47' },
-    { text: 'F4 主入口坡道门（占位）', x: 1420, y: 470, size: 22, weight: 'bold', color: '#182C47' },
-    { text: 'F5 教学楼电梯（占位）', x: 1780, y: 318, size: 22, weight: 'bold', color: '#182C47' },
+    { text: '第二关背景降级示意 · 简化矢量', x: 310, y: 565, size: 30, weight: 'bold', color: '#182C47' },
+    { text: '（背景图加载失败时使用）', x: 310, y: 600, size: 22, weight: '600', color: '#5B6B7C' },
+    { text: 'F1 校门闸机 / 石墩', x: 330, y: 930, size: 22, weight: 'bold', color: '#182C47' },
+    { text: 'F2 主校道施工围挡', x: 900, y: 690, size: 22, weight: 'bold', color: '#182C47' },
+    { text: 'F4 主入口坡道门', x: 1150, y: 470, size: 22, weight: 'bold', color: '#182C47' },
+    { text: 'F5 教学楼电梯', x: 1330, y: 360, size: 22, weight: 'bold', color: '#182C47' },
     { text: 'F3 / F6 二期区域（未开放）', x: 1180, y: 1140, size: 20, weight: '600', color: '#6B5B45' },
   ],
 };
@@ -237,7 +221,7 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
     },
     cg: {
       asset: 'cg-f1-gate-turnstiles.jpg',
-      placeholder: true,
+      placeholder: false,
       ariaLabel: '校门入口闸机与石墩',
       lines: [
         '“校门入口，石墩错落挡在闸机前，通道窄得轮椅过不去。”',
@@ -245,7 +229,6 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
       ],
       dialog: false,
       timing: 'prePanel',
-      skipAnnounce: '正在播放校门入口占位 CG（文字占位，正式画面待美术出图）。可随时按空格、Esc 或点击跳过。',
     },
     mission: {
       travel:
@@ -267,7 +250,7 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
     },
     resolveEffects: {
       A: [],
-      B: [{ kind: 'npc', label: '保安', x: 420, y: 770, color: 0x5b8fb9 }],
+      B: [{ kind: 'npc', label: '保安', x: 430, y: 860, color: 0x5b8fb9 }],
     },
     transitions: {
       A: {
@@ -275,7 +258,7 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
         target: 'F2',
         guideId: 'GUIDE_TO_F2',
         route: 'A',
-        landing: F1_INNER,
+        landing: LANDINGS.F1_INNER,
         facing: 'right',
         preAnnounce:
           '绕到正门侧无障碍坡道：绕路 450 米，行程加 12 分钟（含过街和门禁等待约 1–3 分钟，本趟按 2 分钟计）。',
@@ -339,7 +322,7 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
     },
     cg: {
       asset: 'cg-f2-campus-construction.jpg',
-      placeholder: true,
+      placeholder: false,
       ariaLabel: '主校道施工围挡',
       lines: [
         '“主校道被施工围挡拦腰截断，围挡上还挂着直行箭头。”',
@@ -347,7 +330,6 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
       ],
       dialog: false,
       timing: 'prePanel',
-      skipAnnounce: '正在播放主校道施工围挡占位 CG（文字占位，正式画面待美术出图）。可随时按空格、Esc 或点击跳过。',
     },
     mission: {
       travel:
@@ -379,8 +361,8 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
         {
           kind: 'rotatedRects',
           rects: Array.from({ length: 5 }, (_, i) => ({
-            cx: 840 + i * 20,
-            cy: 795 + i * 9,
+            cx: 682 + i * 20,
+            cy: 731 + i * 9,
             w: 12,
             h: 58,
             angle: -0.42,
@@ -392,7 +374,7 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
       B: [
         // 施工人员带过：围挡本身保持原样，角色沿绕行步道走到主入口
         { kind: 'openGate', gate: 'f2DetourOpen' },
-        { kind: 'npc', label: '施工人员', x: 1066, y: 770, color: 0x759ebb },
+        { kind: 'npc', label: '施工人员', x: 908, y: 706, color: 0x759ebb },
       ],
     },
     transitions: {
@@ -465,7 +447,7 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
     },
     cg: {
       asset: 'cg-f4-locked-ramp-door.jpg',
-      placeholder: true,
+      placeholder: false,
       ariaLabel: '教学楼主入口坡道门被锁',
       lines: [
         '“坡道明明修到了门口，尽头的双扇门却挂着铁链和大锁。”',
@@ -473,7 +455,6 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
       ],
       dialog: false,
       timing: 'prePanel',
-      skipAnnounce: '正在播放教学楼主入口坡道门占位 CG（文字占位，正式画面待美术出图）。可随时按空格、Esc 或点击跳过。',
     },
     mission: {
       travel:
@@ -494,18 +475,14 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
       A: [
         {
           kind: 'dashedPolyline',
-          points: [
-            { x: 1459, y: 586 },
-            { x: 1520, y: 558 },
-            { x: 1595, y: 518 },
-          ],
+          points: [F4_ANCHOR, { x: 1276, y: 552 }, LANDINGS.F4_LOBBY_LANDING],
           color: DEST_TEAL,
           alpha: 0.55,
           width: 3,
           dash: 8,
           gap: 9,
         },
-        { kind: 'npc', label: '楼管', x: 1492, y: 560, color: 0x5b8fb9 },
+        { kind: 'npc', label: '楼管', x: 1296, y: 548, color: 0x5b8fb9 },
       ],
       B: [],
     },
@@ -514,7 +491,7 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
         kind: 'fade',
         target: 'F5',
         guideId: 'GUIDE_TO_F5_FROM_F4',
-        landing: F4_LOBBY_LANDING,
+        landing: LANDINGS.F4_LOBBY_LANDING,
         facing: 'right',
         preAnnounce: '等待楼管约 10–25 分钟（本趟按 15 分钟计），楼管打开了侧面临时通道。',
         toast: '楼管打开了侧面临时通道（坡道需慢行） · 下一步：前往教学楼电梯',
@@ -527,7 +504,7 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
         kind: 'fade',
         target: 'F5',
         guideId: 'GUIDE_TO_F5_FROM_F4B',
-        landing: F4_LOBBY_LANDING,
+        landing: LANDINGS.F4_LOBBY_LANDING,
         facing: 'right',
         skipPoints: ['F6', 'F3'],
         setsRouteSwitch: true,
@@ -594,7 +571,7 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
     },
     cg: {
       asset: 'cg-f5-elevator-stopped.jpg',
-      placeholder: true,
+      placeholder: false,
       ariaLabel: '教学楼电梯停运',
       lines: [
         '“教学楼电梯拉着维护带，琥珀灯亮着，轿厢门紧闭。”',
@@ -602,7 +579,6 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
       ],
       dialog: false,
       timing: 'prePanel',
-      skipAnnounce: '正在播放教学楼电梯停运占位 CG（文字占位，正式画面待美术出图）。可随时按空格、Esc 或点击跳过。',
     },
     mission: {
       travel:
@@ -622,7 +598,7 @@ const points: Record<'F1' | 'F2' | 'F4' | 'F5', FrictionPointConfig> = {
       B: { markerLabel: 'F5 · 已从另一翼货梯上楼', toast: '已从另一翼货梯上楼 · 即将抵达教室门口' },
     },
     resolveEffects: {
-      A: [{ kind: 'npc', label: '工作人员', x: 1806, y: 538, color: 0x57aeb3 }],
+      A: [{ kind: 'npc', label: '工作人员', x: 1331, y: 535, color: 0x57aeb3 }],
       B: [],
     },
     transitions: {
@@ -653,7 +629,7 @@ export const level2: LevelConfig = {
     width: 2560,
     height: 1440,
     spawn: SPAWN,
-    // 左侧留出 HUD 安全区：镜头可左移到世界外，让出生点/F1 的角色与占位标注落在 HUD 右侧
+    // 左侧留出 HUD 安全区：镜头可左移到世界外，让出生点/F1 的角色落在左上 HUD 右侧（F1 锚点镜头居中时在屏幕中心）
     cameraPadding: { left: 480 },
     // 基础可走多边形：沿用第一关四个基础段位承载主区域，其余用 extraWalkPolys 追加
     platformPoly: LOBBY,
@@ -671,25 +647,33 @@ export const level2: LevelConfig = {
       MAIN_ENTRY,
       SIDE_ENTRY,
       CLASS_CORRIDOR,
+      F1_INNER_AREA,
     ],
-    // F2-A 绕行 / F2-B 带过后打开西侧绕行步道；围挡本体阻挡始终保留
+    // F2-A 绕行 / F2-B 带过后打开西侧绕行步道与两条连接段；围挡本体阻挡始终保留
     gatedWalkPolys: [
       { gate: 'f2DetourOpen', points: DETOUR_WEST },
-      { gate: 'f2DetourOpen', points: DETOUR_NORTH },
+      { gate: 'f2DetourOpen', points: DETOUR_CROSS_WEST },
+      { gate: 'f2DetourOpen', points: DETOUR_CROSS_BACK },
     ],
     blockers: [
       F1_GATE_BLOCK,
       F2_HOARD_BLOCK,
       F3_BIKES_BLOCK,
       F6_STAIRS_BLOCK,
+      F4_LOBBY_RAIL_BLOCK,
+      F4_LOBBY_RAIL_L_BLOCK,
       F4_DOOR_BLOCK,
       SIDE_DOOR_BLOCK,
       F5_ELEV_BLOCK,
       CORE_WALL_BLOCK,
       CLASS_DOOR_BLOCK,
+      GATEHOUSE_BLOCK,
+      PERIM_FENCE_WEST,
+      PERIM_FENCE_EAST,
+      F2_TRENCH_BLOCK,
     ],
     rampBlocker: [],
-    triggerRect: { x: 2111, y: 627, w: 96, h: 64 },
+    triggerRect: { x: 1882, y: 692, w: 96, h: 64 },
     guidePaths: {
       GUIDE_TO_F1,
       GUIDE_TO_F2,
@@ -786,10 +770,15 @@ export const level2: LevelConfig = {
   },
   scene: {
     backgroundAsset: 'level2-bg-2x1.jpg',
-    backgroundPlaceholder: true,
-    fallbackBackground: PLACEHOLDER_GROUND,
+    backgroundPlaceholder: false,
+    fallbackBackground: FALLBACK_GROUND,
     occluders: [],
     props: [],
+    // 背景门扇净高约 116–130px（0.08–0.09H），角色按门高收小到有效高约 78.7px（比值约 0.61–0.68）；
+    // 脚底碰撞盒仍为 24×16，不随视觉缩放变化。
+    characterScale: 0.08,
+    // CG 顶部 8% / 底部 20% 为 UI 安全区：裁掉后以深色带承载跳过条与独白，不拉伸、不切掉人物整体
+    cgSafeArea: { top: 0.08, bottom: 0.2 },
   },
   initialVisualState: {
     gateState: 'narrow',

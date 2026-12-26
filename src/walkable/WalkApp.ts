@@ -390,6 +390,8 @@ export class WalkApp implements WalkHost {
           };
         }
         const k = this.level.debugCompat;
+        const player = this.scene?.getPlayerPosition() ?? null;
+        const playerScreen = player && this.scene ? this.scene.worldToScreen(player.x, player.y) : null;
         return {
           phase: this.phase,
           counters: { ...this.counters },
@@ -408,7 +410,8 @@ export class WalkApp implements WalkHost {
           topFrictionIds: settlement.top.map((c) => c.pointId),
           visual: { ...this.visualState },
           cgPlayed: [...this.cgPlayed],
-          player: this.scene?.getPlayerPosition() ?? null,
+          player,
+          playerScreen,
           prox: { ...this.prox },
           goal: this.goalText,
         };
@@ -1302,6 +1305,7 @@ export class WalkApp implements WalkHost {
     if (trans.markOwnResolved !== false) {
       this.scene?.setMarker(id, 'resolved', texts.markerLabel);
     }
+    // 先落场景效果（含 openGate），再进入转场/落点：保证 F2 绕行等门控落点在放置角色前已开启
     this.scene?.resolvePointVisual(id, choice, opt.resolvedBy);
 
     this.runTransition(id, choice, trans, texts.toast);
@@ -1437,8 +1441,18 @@ export class WalkApp implements WalkHost {
     placeholder?: boolean;
   }): void {
     const placeholder = cfg.placeholder === true;
+    const safeArea = this.level.scene.cgSafeArea;
+    const useSafeArea = safeArea !== undefined && safeArea.top >= 0 && safeArea.bottom >= 0 && safeArea.top + safeArea.bottom < 1;
     this.el.cg.classList.toggle('is-dialog', cfg.dialog === true);
     this.el.cg.classList.toggle('is-placeholder', placeholder);
+    this.el.cg.classList.toggle('is-safe-frame', useSafeArea);
+    if (useSafeArea && safeArea) {
+      this.el.cg.style.setProperty('--wcg-crop-top', `${safeArea.top * 100}%`);
+      this.el.cg.style.setProperty('--wcg-crop-bottom', `${safeArea.bottom * 100}%`);
+    } else {
+      this.el.cg.style.removeProperty('--wcg-crop-top');
+      this.el.cg.style.removeProperty('--wcg-crop-bottom');
+    }
     this.el.cg.setAttribute('aria-label', placeholder ? `${cfg.ariaLabel}（占位 CG）` : cfg.ariaLabel);
     this.el.cgFallback.classList.add('w-hidden');
     this.el.cgPlaceholder.classList.toggle('w-hidden', !placeholder);
@@ -1543,6 +1557,12 @@ export class WalkApp implements WalkHost {
   private completeAfterCg(id: FrictionId, trans: TransitionConfig, toast: string): void {
     if (id === this.level.initialPoint) this.initialResolved = true;
     this.pointPhase[id] = 'resolved';
+    const chosenChoice = this.chosen[id]?.choice;
+    if (chosenChoice) {
+      const opt = this.level.points[id].options[chosenChoice];
+      // 与 applyAndResolve 同序：先落场景效果（含 openGate），再放置落点
+      this.scene?.resolvePointVisual(id, chosenChoice, opt.resolvedBy);
+    }
     if (trans.openSteps) this.scene?.setStepsOpen(true);
     if (trans.hideOwnMarker) this.scene?.setMarker(id, 'hidden', '');
     if (trans.route) this.route = trans.route;

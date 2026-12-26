@@ -39,7 +39,8 @@ const CHAR_FRAME_W = 840;
 const CHAR_FRAME_H = 1040;
 const CHAR_ANCHOR_X = 420;
 const CHAR_ANCHOR_Y = 1000;
-const CHAR_SCALE = 0.154; // 约 960px 角色高 → 场景内约 152px（四方向统一）
+const BASE_CHAR_SCALE = 0.154; // 默认缩放：约 960px 角色高 → 场景内约 152px（四方向统一，第一关）
+const CHAR_ART_HEIGHT = 984; // 精灵 A 帧 alpha 有效高（y 16→1000），随关卡缩放用于头顶箭头高度
 const CHAR_WALK_FPS = 9; // 行走 A/B 帧交替（约 8–10fps）
 
 // 移动手感
@@ -148,20 +149,20 @@ interface Hub {
 /** 各方向车轮毂位置（840 宽 A 帧内源坐标 → 相对锚点、缩放后像素）：用于引擎轮辐旋转叠加 */
 const SPOKE_HUBS: Record<Facing, readonly Hub[]> = {
   front: [
-    { x: (255 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (770 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 35, ry: 35 },
-    { x: (622 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (770 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 35, ry: 35 },
+    { x: (255 - CHAR_ANCHOR_X) * BASE_CHAR_SCALE, y: (770 - CHAR_ANCHOR_Y) * BASE_CHAR_SCALE, rx: 35, ry: 35 },
+    { x: (622 - CHAR_ANCHOR_X) * BASE_CHAR_SCALE, y: (770 - CHAR_ANCHOR_Y) * BASE_CHAR_SCALE, rx: 35, ry: 35 },
   ],
   back: [
-    { x: (227 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (787 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 8, ry: 33 },
-    { x: (633 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (787 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 8, ry: 33 },
+    { x: (227 - CHAR_ANCHOR_X) * BASE_CHAR_SCALE, y: (787 - CHAR_ANCHOR_Y) * BASE_CHAR_SCALE, rx: 8, ry: 33 },
+    { x: (633 - CHAR_ANCHOR_X) * BASE_CHAR_SCALE, y: (787 - CHAR_ANCHOR_Y) * BASE_CHAR_SCALE, rx: 8, ry: 33 },
   ],
   left: [
-    { x: (620 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (787 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 35, ry: 35 },
-    { x: (309 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (923 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 9, ry: 9 },
+    { x: (620 - CHAR_ANCHOR_X) * BASE_CHAR_SCALE, y: (787 - CHAR_ANCHOR_Y) * BASE_CHAR_SCALE, rx: 35, ry: 35 },
+    { x: (309 - CHAR_ANCHOR_X) * BASE_CHAR_SCALE, y: (923 - CHAR_ANCHOR_Y) * BASE_CHAR_SCALE, rx: 9, ry: 9 },
   ],
   right: [
-    { x: (220 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (787 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 35, ry: 35 },
-    { x: (531 - CHAR_ANCHOR_X) * CHAR_SCALE, y: (923 - CHAR_ANCHOR_Y) * CHAR_SCALE, rx: 9, ry: 9 },
+    { x: (220 - CHAR_ANCHOR_X) * BASE_CHAR_SCALE, y: (787 - CHAR_ANCHOR_Y) * BASE_CHAR_SCALE, rx: 35, ry: 35 },
+    { x: (531 - CHAR_ANCHOR_X) * BASE_CHAR_SCALE, y: (923 - CHAR_ANCHOR_Y) * BASE_CHAR_SCALE, rx: 9, ry: 9 },
   ],
 };
 
@@ -184,6 +185,10 @@ interface MarkerView {
 export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   private readonly host: WalkHost;
   private readonly level: LevelConfig;
+  /** 角色精灵视觉缩放（关卡可覆盖；碰撞盒仍固定 24×16） */
+  private readonly charScale: number;
+  /** 角色在场景内的视觉有效高度（px） */
+  private readonly charHeight: number;
 
   private player: Point;
   private facing: Facing = 'front';
@@ -226,6 +231,8 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     super('WalkScene');
     this.host = host;
     this.level = level;
+    this.charScale = level.scene.characterScale ?? BASE_CHAR_SCALE;
+    this.charHeight = CHAR_ART_HEIGHT * this.charScale;
     this.player = { x: level.world.spawn.x, y: level.world.spawn.y };
     this.camCenter = { x: level.world.spawn.x, y: level.world.spawn.y };
   }
@@ -598,13 +605,14 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
 
   private createCharacter(): void {
     this.charRoot = this.add.container(this.player.x, this.player.y);
-    // 脚底接触阴影：硬边椭圆 + 更深一档的接触核心，落在轮椅中心正下方略偏右下（左上主光）
-    const shadowOuter = this.add.ellipse(3, 1, 84, 21, INK, 0.2);
-    const shadowCore = this.add.ellipse(2, 2, 50, 13, INK, 0.28);
+    const k = this.charScale / BASE_CHAR_SCALE;
+    // 脚底接触阴影：硬边椭圆 + 更深一档的接触核心，落在轮椅中心正下方略偏右下（左上主光）；随角色缩放
+    const shadowOuter = this.add.ellipse(3 * k, 1 * k, 84 * k, 21 * k, INK, 0.2);
+    const shadowCore = this.add.ellipse(2 * k, 2 * k, 50 * k, 13 * k, INK, 0.28);
     this.charSprite = this.add.image(0, 0, 'hero-front', 0);
     // 锚点：A 帧 (420,1000)、B 帧 (1260,1000) → 帧内局部锚点均为 (420,1000)
     this.charSprite.setOrigin(CHAR_ANCHOR_X / CHAR_FRAME_W, CHAR_ANCHOR_Y / CHAR_FRAME_H);
-    this.charSprite.setScale(CHAR_SCALE);
+    this.charSprite.setScale(this.charScale);
     this.charDir = 'front';
     this.charFrame = 0;
     this.spokes = this.add.graphics();
@@ -849,6 +857,14 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   }
 
   placePlayer(x: number, y: number, facing: Facing, snapCamera = true): void {
+    // 落点必须落在当前门控/台阶状态下可站的位置（如 F2 绕行落点需 f2DetourOpen 先打开）；
+    // 不可站时保持原位，避免把角色放进阻挡区落地卡死。
+    if (!canStand(this.level.world, x, y, this.stepsOpen, this.rampOpen, this.openGates)) {
+      if (import.meta.env.DEV) {
+        console.warn(`[walk] 落点 (${x}, ${y}) 当前不可站，保持原位`);
+      }
+      return;
+    }
     this.player.x = x;
     this.player.y = y;
     this.facing = facing;
@@ -1075,8 +1091,8 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     }
     const bob = this.host.isReducedMotion() ? 0 : Math.sin(this.t * 4.2) * 2.2;
     arrow.setVisible(true);
-    // 浮在角色头顶上方，避免与角色、道具和地面标签互相遮挡
-    arrow.setPosition(this.player.x, this.player.y - 188 + bob);
+    // 浮在角色头顶上方（随角色缩放），避免与角色、道具和地面标签互相遮挡
+    arrow.setPosition(this.player.x, this.player.y - (this.charHeight + 36) + bob);
     arrow.setRotation(Math.atan2(dy, dx));
   }
 
@@ -1234,12 +1250,17 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     // 轮辐旋转保留，但降低透明度/线宽，避免抢角色与背景
     const alpha = 0.1 + 0.14 * ratio;
     this.spokes.lineStyle(1, 0x212f3b, alpha);
+    const spokeScale = this.charScale / BASE_CHAR_SCALE;
     for (const hub of SPOKE_HUBS[this.facing]) {
+      const hx = hub.x * spokeScale;
+      const hy = hub.y * spokeScale;
+      const rx = hub.rx * spokeScale;
+      const ry = hub.ry * spokeScale;
       for (let k = 0; k < 4; k++) {
         const ang = this.wheelAngle + (k * Math.PI) / 4;
-        const ex = Math.cos(ang) * hub.rx;
-        const ey = Math.sin(ang) * hub.ry;
-        this.spokes.lineBetween(hub.x - ex, hub.y - ey, hub.x + ex, hub.y + ey);
+        const ex = Math.cos(ang) * rx;
+        const ey = Math.sin(ang) * ry;
+        this.spokes.lineBetween(hx - ex, hy - ey, hx + ex, hy + ey);
       }
     }
   }

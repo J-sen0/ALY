@@ -394,6 +394,12 @@ export interface FallbackBgConfig {
   texts: readonly { text: string; x: number; y: number; size: number; weight: string; color: string }[];
 }
 
+/** CG 上下安全区裁切比例（0–1）：裁掉顶部/底部后以深色带承载跳过条与独白，不拉伸画面 */
+export interface CgSafeArea {
+  top: number;
+  bottom: number;
+}
+
 export interface SceneConfig {
   backgroundAsset: string;
   /** 美术成图尚未入库时的简化矢量占位：跳过背景图加载，直接用 fallbackBackground 绘制且不报降级 */
@@ -401,6 +407,10 @@ export interface SceneConfig {
   fallbackBackground: FallbackBgConfig;
   occluders: readonly OccluderConfig[];
   props: readonly ScenePropConfig[];
+  /** 可选：角色精灵缩放（默认 0.154 ≈ 152px 高）；脚底 24×16 碰撞盒不随视觉缩放变化 */
+  characterScale?: number;
+  /** 可选：CG 上下安全区裁切（按比例裁掉并以深色带承载 UI，不拉伸） */
+  cgSafeArea?: CgSafeArea;
 }
 
 /** 兼容旧调试字段命名（仅开发环境 __walkDebug 使用） */

@@ -8,6 +8,7 @@ export type {
   BriefingConfig,
   CardCopy,
   CgConfig,
+  CgSafeArea,
   ChoiceKey,
   CostTag,
   DebugCompatConfig,
