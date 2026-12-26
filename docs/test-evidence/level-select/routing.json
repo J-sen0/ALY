@@ -1,0 +1,556 @@
+{
+  "routing": [
+    {
+      "name": "无参数",
+      "path": "/",
+      "expect": "select",
+      "actual": "select",
+      "level": null,
+      "info": {
+        "url": "http://127.0.0.1:5173/",
+        "title": "一平方米 · 选择关卡",
+        "selectVisible": true,
+        "cards": [
+          {
+            "level": "level1",
+            "label": "第一关 家 → 地铁站，未通关，进入关卡",
+            "text": "第一关 未通关 家 → 地铁站 从家门口的单元门到地铁站台，6 个摩擦点、A / B 两条路线。 进入关卡 →"
+          },
+          {
+            "level": "level2",
+            "label": "第二关 校门 → 教学楼，未通关，进入关卡",
+            "text": "第二关 未通关 校门 → 教学楼 从校门到教学楼教室门口，A / B 两条路线与 F4-B 换路。 进入关卡 →"
+          }
+        ],
+        "hasStage": false,
+        "hasCanvas": false,
+        "debugPhase": null,
+        "hudTime": null,
+        "docTitle": "一平方米 · 选择关卡",
+        "levelGuess": null
+      },
+      "pass": true
+    },
+    {
+      "name": "?mode=walkable",
+      "path": "/?mode=walkable",
+      "expect": "level1",
+      "actual": "level",
+      "level": "level1",
+      "info": {
+        "url": "http://127.0.0.1:5173/?mode=walkable",
+        "title": "一平方米 · 第一关：家 → 地铁站",
+        "selectVisible": false,
+        "cards": [],
+        "hasStage": true,
+        "hasCanvas": true,
+        "debugPhase": "briefing",
+        "hudTime": "9′",
+        "docTitle": "一平方米 · 第一关：家 → 地铁站",
+        "levelGuess": "正在加载场景…"
+      },
+      "pass": true
+    },
+    {
+      "name": "?level=1",
+      "path": "/?level=1",
+      "expect": "level1",
+      "actual": "level",
+      "level": "level1",
+      "info": {
+        "url": "http://127.0.0.1:5173/?level=1",
+        "title": "一平方米 · 第一关：家 → 地铁站",
+        "selectVisible": false,
+        "cards": [],
+        "hasStage": true,
+        "hasCanvas": true,
+        "debugPhase": "briefing",
+        "hudTime": "9′",
+        "docTitle": "一平方米 · 第一关：家 → 地铁站",
+        "levelGuess": "正在加载场景…"
+      },
+      "pass": true
+    },
+    {
+      "name": "?level=level1",
+      "path": "/?level=level1",
+      "expect": "level1",
+      "actual": "level",
+      "level": "level1",
+      "info": {
+        "url": "http://127.0.0.1:5173/?level=level1",
+        "title": "一平方米 · 第一关：家 → 地铁站",
+        "selectVisible": false,
+        "cards": [],
+        "hasStage": true,
+        "hasCanvas": true,
+        "debugPhase": "briefing",
+        "hudTime": "9′",
+        "docTitle": "一平方米 · 第一关：家 → 地铁站",
+        "levelGuess": "正在加载场景…"
+      },
+      "pass": true
+    },
+    {
+      "name": "?level=2",
+      "path": "/?level=2",
+      "expect": "level2",
+      "actual": "level",
+      "level": "level2",
+      "info": {
+        "url": "http://127.0.0.1:5173/?level=2",
+        "title": "一平方米 · 第二关：从校门到教学楼",
+        "selectVisible": false,
+        "cards": [],
+        "hasStage": true,
+        "hasCanvas": true,
+        "debugPhase": "briefing",
+        "hudTime": "8′",
+        "docTitle": "一平方米 · 第二关：从校门到教学楼",
+        "levelGuess": "正在加载场景…"
+      },
+      "pass": true
+    },
+    {
+      "name": "?level=level2",
+      "path": "/?level=level2",
+      "expect": "level2",
+      "actual": "level",
+      "level": "level2",
+      "info": {
+        "url": "http://127.0.0.1:5173/?level=level2",
+        "title": "一平方米 · 第二关：从校门到教学楼",
+        "selectVisible": false,
+        "cards": [],
+        "hasStage": true,
+        "hasCanvas": true,
+        "debugPhase": "briefing",
+        "hudTime": "8′",
+        "docTitle": "一平方米 · 第二关：从校门到教学楼",
+        "levelGuess": "正在加载场景…"
+      },
+      "pass": true
+    },
+    {
+      "name": "?level=3（未知值）",
+      "path": "/?level=3",
+      "expect": "level1-fallback",
+      "actual": "level",
+      "level": "level1",
+      "info": {
+        "url": "http://127.0.0.1:5173/?level=3",
+        "title": "一平方米 · 第一关：家 → 地铁站",
+        "selectVisible": false,
+        "cards": [],
+        "hasStage": true,
+        "hasCanvas": true,
+        "debugPhase": "briefing",
+        "hudTime": "9′",
+        "docTitle": "一平方米 · 第一关：家 → 地铁站",
+        "levelGuess": "正在加载场景…"
+      },
+      "pass": true
+    },
+    {
+      "name": "?level=2&mode=walkable",
+      "path": "/?level=2&mode=walkable",
+      "expect": "level2-priority",
+      "actual": "level",
+      "level": "level2",
+      "info": {
+        "url": "http://127.0.0.1:5173/?level=2&mode=walkable",
+        "title": "一平方米 · 第二关：从校门到教学楼",
+        "selectVisible": false,
+        "cards": [],
+        "hasStage": true,
+        "hasCanvas": true,
+        "debugPhase": "briefing",
+        "hudTime": "8′",
+        "docTitle": "一平方米 · 第二关：从校门到教学楼",
+        "levelGuess": "正在加载场景…"
+      },
+      "pass": true
+    },
+    {
+      "name": "?mode=walkable&level=2",
+      "path": "/?mode=walkable&level=2",
+      "expect": "level2-priority",
+      "actual": "level",
+      "level": "level2",
+      "info": {
+        "url": "http://127.0.0.1:5173/?mode=walkable&level=2",
+        "title": "一平方米 · 第二关：从校门到教学楼",
+        "selectVisible": false,
+        "cards": [],
+        "hasStage": true,
+        "hasCanvas": true,
+        "debugPhase": "briefing",
+        "hudTime": "8′",
+        "docTitle": "一平方米 · 第二关：从校门到教学楼",
+        "levelGuess": "正在加载场景…"
+      },
+      "pass": true
+    },
+    {
+      "name": "?mode=walkable&foo=bar",
+      "path": "/?mode=walkable&foo=bar",
+      "expect": "level1",
+      "actual": "level",
+      "level": "level1",
+      "info": {
+        "url": "http://127.0.0.1:5173/?mode=walkable&foo=bar",
+        "title": "一平方米 · 第一关：家 → 地铁站",
+        "selectVisible": false,
+        "cards": [],
+        "hasStage": true,
+        "hasCanvas": true,
+        "debugPhase": "briefing",
+        "hudTime": "9′",
+        "docTitle": "一平方米 · 第一关：家 → 地铁站",
+        "levelGuess": "正在加载场景…"
+      },
+      "pass": true
+    },
+    {
+      "name": "?level=",
+      "path": "/?level=",
+      "expect": "level1-empty-fallback",
+      "actual": "level",
+      "level": "level1",
+      "info": {
+        "url": "http://127.0.0.1:5173/?level=",
+        "title": "一平方米 · 第一关：家 → 地铁站",
+        "selectVisible": false,
+        "cards": [],
+        "hasStage": true,
+        "hasCanvas": true,
+        "debugPhase": "briefing",
+        "hudTime": "9′",
+        "docTitle": "一平方米 · 第一关：家 → 地铁站",
+        "levelGuess": "正在加载场景…"
+      },
+      "pass": true
+    },
+    {
+      "name": "?mode=other",
+      "path": "/?mode=other",
+      "expect": "select",
+      "actual": "select",
+      "level": null,
+      "info": {
+        "url": "http://127.0.0.1:5173/?mode=other",
+        "title": "一平方米 · 选择关卡",
+        "selectVisible": true,
+        "cards": [
+          {
+            "level": "level1",
+            "label": "第一关 家 → 地铁站，未通关，进入关卡",
+            "text": "第一关 未通关 家 → 地铁站 从家门口的单元门到地铁站台，6 个摩擦点、A / B 两条路线。 进入关卡 →"
+          },
+          {
+            "level": "level2",
+            "label": "第二关 校门 → 教学楼，未通关，进入关卡",
+            "text": "第二关 未通关 校门 → 教学楼 从校门到教学楼教室门口，A / B 两条路线与 F4-B 换路。 进入关卡 →"
+          }
+        ],
+        "hasStage": false,
+        "hasCanvas": false,
+        "debugPhase": null,
+        "hudTime": null,
+        "docTitle": "一平方米 · 选择关卡",
+        "levelGuess": null
+      },
+      "pass": true
+    }
+  ],
+  "select": {
+    "initial": {
+      "activeTag": "BODY",
+      "activeId": "",
+      "cards": [
+        {
+          "level": "level1",
+          "status": "未通关",
+          "ariaLabel": "第一关 家 → 地铁站，未通关，进入关卡",
+          "rect": {
+            "x": 263,
+            "y": 310.625,
+            "width": 370,
+            "height": 179.5,
+            "top": 310.625,
+            "right": 633,
+            "bottom": 490.125,
+            "left": 263
+          }
+        },
+        {
+          "level": "level2",
+          "status": "未通关",
+          "ariaLabel": "第二关 校门 → 教学楼，未通关，进入关卡",
+          "rect": {
+            "x": 647,
+            "y": 310.625,
+            "width": 370,
+            "height": 179.5,
+            "top": 310.625,
+            "right": 1017,
+            "bottom": 490.125,
+            "left": 647
+          }
+        }
+      ],
+      "title": "一平方米 · 选择关卡",
+      "canvas": false,
+      "phaserScriptLoaded": true,
+      "scrollHeight": 720,
+      "viewport": {
+        "w": 1280,
+        "h": 720
+      }
+    },
+    "tabSeq": [
+      {
+        "tag": "BUTTON",
+        "level": "level1",
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(11, 95, 165)",
+        "outlineOffset": "3px",
+        "bg": "rgb(255, 244, 209)",
+        "cardClass": "wlevel-card"
+      },
+      {
+        "tag": "BUTTON",
+        "level": "level2",
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(11, 95, 165)",
+        "outlineOffset": "3px",
+        "bg": "rgb(255, 246, 218)",
+        "cardClass": "wlevel-card"
+      },
+      {
+        "tag": "BODY",
+        "level": null,
+        "focusVisible": false,
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(0, 0, 0)",
+        "outlineOffset": "0px",
+        "bg": "rgb(7, 13, 19)",
+        "cardClass": ""
+      },
+      {
+        "tag": "BUTTON",
+        "level": "level1",
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(11, 95, 165)",
+        "outlineOffset": "3px",
+        "bg": "rgb(255, 246, 218)",
+        "cardClass": "wlevel-card"
+      }
+    ],
+    "shiftTabSeq": [
+      {
+        "tag": "BUTTON",
+        "level": "level2",
+        "focusVisible": true
+      },
+      {
+        "tag": "BUTTON",
+        "level": "level1",
+        "focusVisible": true
+      },
+      {
+        "tag": "BODY",
+        "level": null,
+        "focusVisible": false
+      }
+    ],
+    "beforeEnter": {
+      "active": "level1"
+    },
+    "afterEnter": {
+      "url": "http://127.0.0.1:5173/?level=1",
+      "title": "一平方米 · 第一关：家 → 地铁站",
+      "phase": "briefing",
+      "counters": {
+        "timeMin": 9,
+        "detourM": 0,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "activePoint": "F1"
+    },
+    "afterBack": {
+      "url": "http://127.0.0.1:5173/",
+      "selectVisible": true,
+      "statuses": [
+        "未通关",
+        "未通关"
+      ],
+      "phase": null
+    },
+    "beforeEnter2": {
+      "active": "level2"
+    },
+    "afterEnter2": {
+      "url": "http://127.0.0.1:5173/?level=2",
+      "title": "一平方米 · 第二关：从校门到教学楼",
+      "phase": "briefing",
+      "counters": {
+        "timeMin": 8,
+        "detourM": 0,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "activePoint": "F1"
+    },
+    "contrastUncleared": {
+      ".wselect-kicker": {
+        "color": "rgb(71, 85, 105)",
+        "bg": "rgb(250, 245, 227)",
+        "fontSize": "13px",
+        "fontWeight": "800",
+        "text": "《一平方米》 · 可走切片",
+        "ratio": 6.94
+      },
+      ".wselect-title": {
+        "color": "rgb(24, 44, 71)",
+        "bg": "rgb(250, 245, 227)",
+        "fontSize": "32px",
+        "fontWeight": "900",
+        "text": "选择关卡",
+        "ratio": 12.91
+      },
+      ".wselect-lead": {
+        "color": "rgb(51, 65, 85)",
+        "bg": "rgb(250, 245, 227)",
+        "fontSize": "15px",
+        "fontWeight": "600",
+        "text": "两段日常的路：从家到地铁站，从校门到教学楼。按 Tab 切换卡片、Enter 进入关卡。",
+        "ratio": 9.48
+      },
+      ".wlevel-badge": {
+        "color": "rgb(24, 44, 71)",
+        "bg": "rgb(255, 196, 47)",
+        "fontSize": "12.5px",
+        "fontWeight": "900",
+        "text": "第一关",
+        "ratio": 8.85
+      },
+      ".wlevel-status.is-uncleared": {
+        "color": "rgb(51, 65, 85)",
+        "bg": "rgb(239, 230, 207)",
+        "fontSize": "12.5px",
+        "fontWeight": "800",
+        "text": "未通关",
+        "ratio": 8.33
+      },
+      ".wlevel-title": {
+        "color": "rgb(24, 44, 71)",
+        "bg": "rgb(255, 243, 207)",
+        "fontSize": "24px",
+        "fontWeight": "900",
+        "text": "家 → 地铁站",
+        "ratio": 12.73
+      },
+      ".wlevel-desc": {
+        "color": "rgb(51, 65, 85)",
+        "bg": "rgb(255, 243, 207)",
+        "fontSize": "13.5px",
+        "fontWeight": "600",
+        "text": "从家门口的单元门到地铁站台，6 个摩擦点、A / B 两条路线。",
+        "ratio": 9.36
+      },
+      ".wlevel-enter": {
+        "color": "rgb(11, 95, 165)",
+        "bg": "rgb(255, 243, 207)",
+        "fontSize": "14px",
+        "fontWeight": "800",
+        "text": "进入关卡 →",
+        "ratio": 5.94
+      },
+      ".wselect-foot": {
+        "color": "rgb(71, 85, 105)",
+        "bg": "rgb(250, 245, 227)",
+        "fontSize": "12.5px",
+        "fontWeight": "600",
+        "text": "通关标记只保存在本机浏览器；没有失败，也没有倒计时。",
+        "ratio": 6.94
+      }
+    }
+  },
+  "logs": {
+    "/": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": []
+    },
+    "/?mode=walkable": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": []
+    },
+    "/?level=1": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": []
+    },
+    "/?level=level1": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": []
+    },
+    "/?level=2": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": []
+    },
+    "/?level=level2": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": []
+    },
+    "/?level=3": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": []
+    },
+    "/?level=2&mode=walkable": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": []
+    },
+    "/?mode=walkable&level=2": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": []
+    },
+    "/?mode=walkable&foo=bar": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": []
+    },
+    "/?level=": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": []
+    },
+    "/?mode=other": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": []
+    },
+    "select": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": [],
+      "httpErrors": []
+    }
+  }
+}

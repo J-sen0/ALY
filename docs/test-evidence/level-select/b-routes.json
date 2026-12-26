@@ -1,0 +1,638 @@
+{
+  "l1B": {
+    "steps": [
+      {
+        "point": "F1",
+        "choice": "B",
+        "before": {
+          "phase": "playing",
+          "player": {
+            "x": 1035,
+            "y": 487
+          },
+          "counters": {
+            "timeMin": 9,
+            "detourM": 0,
+            "waitMin": 0,
+            "helpCount": 0
+          }
+        },
+        "walk": {
+          "reason": "phase:panel",
+          "ms": 212,
+          "end": {
+            "phase": "panel",
+            "activePoint": "F1",
+            "player": {
+              "x": 1044.4946642686125,
+              "y": 504.1249293116382
+            }
+          }
+        },
+        "ePress": 0,
+        "modal": [
+          "panel-B-0"
+        ],
+        "after": {
+          "phase": "playing",
+          "activePoint": "F6",
+          "counters": {
+            "timeMin": 19,
+            "detourM": 600,
+            "waitMin": 0,
+            "helpCount": 0
+          },
+          "cgPlayed": []
+        }
+      },
+      {
+        "point": "F6",
+        "choice": "A",
+        "before": {
+          "phase": "playing",
+          "player": {
+            "x": 960,
+            "y": 835
+          },
+          "counters": {
+            "timeMin": 19,
+            "detourM": 600,
+            "waitMin": 0,
+            "helpCount": 0
+          }
+        },
+        "walk": {
+          "reason": "phase:cg",
+          "ms": 566,
+          "end": {
+            "phase": "cg",
+            "activePoint": "F6",
+            "player": {
+              "x": 923.5725428171789,
+              "y": 890.758571566448
+            }
+          }
+        },
+        "ePress": 0,
+        "modal": [
+          "cg-skip",
+          "panel-A-0"
+        ],
+        "after": {
+          "phase": "playing",
+          "activePoint": "F3",
+          "counters": {
+            "timeMin": 27,
+            "detourM": 1100,
+            "waitMin": 0,
+            "helpCount": 0
+          },
+          "cgPlayed": [
+            "F6"
+          ]
+        }
+      },
+      {
+        "point": "F3",
+        "choice": "A",
+        "before": {
+          "phase": "playing",
+          "player": {
+            "x": 923.5725428171789,
+            "y": 890.758571566448
+          },
+          "counters": {
+            "timeMin": 27,
+            "detourM": 1100,
+            "waitMin": 0,
+            "helpCount": 0
+          }
+        },
+        "walk": {
+          "reason": "phase:cg",
+          "ms": 4934,
+          "end": {
+            "phase": "cg",
+            "activePoint": "F3",
+            "player": {
+              "x": 1434.0690989967218,
+              "y": 1042.9416871691383
+            }
+          }
+        },
+        "ePress": 0,
+        "modal": [
+          "cg-skip",
+          "panel-A-0",
+          "wait-skip"
+        ],
+        "after": {
+          "phase": "playing",
+          "activePoint": "F5",
+          "counters": {
+            "timeMin": 31,
+            "detourM": 1100,
+            "waitMin": 0,
+            "helpCount": 0
+          },
+          "cgPlayed": [
+            "F6",
+            "F3"
+          ]
+        }
+      },
+      {
+        "point": "F5",
+        "choice": "B",
+        "before": {
+          "phase": "playing",
+          "player": {
+            "x": 1434.0690989967218,
+            "y": 1042.9416871691383
+          },
+          "counters": {
+            "timeMin": 31,
+            "detourM": 1100,
+            "waitMin": 0,
+            "helpCount": 0
+          }
+        },
+        "walk": {
+          "reason": "phase:cg",
+          "ms": 3442,
+          "end": {
+            "phase": "cg",
+            "activePoint": "F5",
+            "player": {
+              "x": 1758.1912931321779,
+              "y": 946.1916497630091
+            }
+          }
+        },
+        "ePress": 0,
+        "modal": [
+          "cg-skip",
+          "panel-B-0"
+        ],
+        "after": {
+          "phase": "arrival",
+          "activePoint": null,
+          "counters": {
+            "timeMin": 41,
+            "detourM": 1500,
+            "waitMin": 0,
+            "helpCount": 0
+          },
+          "cgPlayed": [
+            "F6",
+            "F3",
+            "F5"
+          ]
+        }
+      }
+    ],
+    "settlement": {
+      "url": "http://127.0.0.1:5173/?mode=walkable",
+      "counters": {
+        "timeMin": 41,
+        "detourM": 1500,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "weights": {
+        "F1": 22,
+        "F6": 18,
+        "F5": 18,
+        "F3": 4
+      },
+      "topFrictionIds": [
+        "F1",
+        "F6"
+      ],
+      "extraClicks": 1,
+      "route": "B",
+      "visual": {
+        "curbState": "missing",
+        "bikesState": "cleared",
+        "bikesMovedBy": "self",
+        "aElevatorState": "out_of_service",
+        "platformLiftState": "out_of_service",
+        "bridgeState": "stairs_only"
+      },
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "pending",
+        "F3": "resolved",
+        "F4": "pending",
+        "F5": "resolved",
+        "F6": "resolved"
+      },
+      "chosenOrder": [
+        "F1",
+        "F3",
+        "F5",
+        "F6"
+      ],
+      "title": "这一趟，你用了 41 分钟",
+      "lead": "如果一路无障碍，这段路只要 9 分钟；这一趟，你多花了 32 分钟。",
+      "stats": [
+        "行程时间:41 分钟",
+        "绕路里程:1500 米",
+        "等待时间:0 分钟",
+        "求助次数:0 次"
+      ],
+      "storyCodes": [
+        "F1",
+        "F6",
+        "F3",
+        "F5"
+      ],
+      "buttons": [
+        {
+          "id": "wsettle-select-btn",
+          "text": "回到关卡选择",
+          "focused": false
+        },
+        {
+          "id": "wsettle-next-btn",
+          "text": "继续，去学校",
+          "focused": true
+        }
+      ],
+      "activeId": "wsettle-next-btn",
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level1\":true}}"
+      },
+      "compact": false
+    },
+    "selectAfter": {
+      "url": "http://127.0.0.1:5173/",
+      "cards": [
+        {
+          "level": "level1",
+          "status": "✓ 已通关"
+        },
+        {
+          "level": "level2",
+          "status": "未通关"
+        }
+      ],
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level1\":true}}"
+      }
+    },
+    "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": [],
+      "httpErrors": []
+    }
+  },
+  "l2B": {
+    "steps": [
+      {
+        "point": "F1",
+        "choice": "B",
+        "before": {
+          "phase": "playing",
+          "player": {
+            "x": 210,
+            "y": 834
+          },
+          "counters": {
+            "timeMin": 8,
+            "detourM": 0,
+            "waitMin": 0,
+            "helpCount": 0
+          }
+        },
+        "walk": {
+          "reason": "phase:cg",
+          "ms": 1460,
+          "end": {
+            "phase": "cg",
+            "activePoint": "F1",
+            "player": {
+              "x": 366.43558562678396,
+              "y": 907.1080653842914
+            }
+          }
+        },
+        "ePress": 0,
+        "modal": [
+          "cg-skip",
+          "panel-B-0",
+          "wait-skip"
+        ],
+        "after": {
+          "phase": "playing",
+          "activePoint": "F3",
+          "counters": {
+            "timeMin": 19,
+            "detourM": 0,
+            "waitMin": 10,
+            "helpCount": 1
+          },
+          "cgPlayed": [
+            "F1"
+          ]
+        }
+      },
+      {
+        "point": "F3",
+        "choice": "A",
+        "before": {
+          "phase": "playing",
+          "player": {
+            "x": 1400,
+            "y": 1230
+          },
+          "counters": {
+            "timeMin": 19,
+            "detourM": 0,
+            "waitMin": 10,
+            "helpCount": 1
+          }
+        },
+        "walk": {
+          "reason": "phase:cg",
+          "ms": 1098,
+          "end": {
+            "phase": "cg",
+            "activePoint": "F3",
+            "player": {
+              "x": 1511.7001171740346,
+              "y": 1150.0980359963198
+            }
+          }
+        },
+        "ePress": 0,
+        "modal": [
+          "cg-skip",
+          "panel-A-0",
+          "wait-skip"
+        ],
+        "after": {
+          "phase": "playing",
+          "activePoint": "F6",
+          "counters": {
+            "timeMin": 25,
+            "detourM": 180,
+            "waitMin": 10,
+            "helpCount": 1
+          },
+          "cgPlayed": [
+            "F1",
+            "F3"
+          ]
+        }
+      },
+      {
+        "point": "F6",
+        "choice": "A",
+        "before": {
+          "phase": "playing",
+          "player": {
+            "x": 1511.7001171740346,
+            "y": 1150.0980359963198
+          },
+          "counters": {
+            "timeMin": 25,
+            "detourM": 180,
+            "waitMin": 10,
+            "helpCount": 1
+          }
+        },
+        "walk": {
+          "reason": "phase:cg",
+          "ms": 4660,
+          "end": {
+            "phase": "cg",
+            "activePoint": "F6",
+            "player": {
+              "x": 1648.658141086708,
+              "y": 801.3152923603403
+            }
+          }
+        },
+        "ePress": 0,
+        "modal": [
+          "cg-skip",
+          "panel-A-0",
+          "wait-skip"
+        ],
+        "after": {
+          "phase": "playing",
+          "activePoint": "F5",
+          "counters": {
+            "timeMin": 39,
+            "detourM": 740,
+            "waitMin": 12,
+            "helpCount": 1
+          },
+          "cgPlayed": [
+            "F1",
+            "F3",
+            "F6"
+          ]
+        }
+      },
+      {
+        "point": "F5",
+        "choice": "B",
+        "before": {
+          "phase": "playing",
+          "player": {
+            "x": 1314,
+            "y": 498
+          },
+          "counters": {
+            "timeMin": 39,
+            "detourM": 740,
+            "waitMin": 12,
+            "helpCount": 1
+          }
+        },
+        "walk": {
+          "reason": "phase:cg",
+          "ms": 136,
+          "end": {
+            "phase": "cg",
+            "activePoint": "F5",
+            "player": {
+              "x": 1324.5896033378935,
+              "y": 506.737468766208
+            }
+          }
+        },
+        "ePress": 0,
+        "modal": [
+          "cg-skip",
+          "panel-B-0",
+          "wait-skip"
+        ],
+        "after": {
+          "phase": "arrival",
+          "activePoint": null,
+          "counters": {
+            "timeMin": 62,
+            "detourM": 1460,
+            "waitMin": 19,
+            "helpCount": 1
+          },
+          "cgPlayed": [
+            "F1",
+            "F3",
+            "F6",
+            "F5"
+          ]
+        }
+      }
+    ],
+    "settlement": {
+      "url": "http://127.0.0.1:5173/?level=2",
+      "counters": {
+        "timeMin": 62,
+        "detourM": 1460,
+        "waitMin": 19,
+        "helpCount": 1
+      },
+      "weights": {
+        "F5": 37.4,
+        "F6": 25.2,
+        "F1": 13,
+        "F3": 9.6
+      },
+      "topFrictionIds": [
+        "F5",
+        "F6"
+      ],
+      "extraClicks": 1,
+      "route": "B",
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "cleared",
+        "bikesMovedBy": "self"
+      },
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "pending",
+        "F3": "resolved",
+        "F4": "pending",
+        "F5": "resolved",
+        "F6": "resolved"
+      },
+      "chosenOrder": [
+        "F1",
+        "F3",
+        "F5",
+        "F6"
+      ],
+      "title": "这一趟，你用了 62 分钟",
+      "lead": "如果一路无障碍，这段路只要 8 分钟；这一趟，你多花了 54 分钟。",
+      "stats": [
+        "行程时间:62 分钟",
+        "绕路里程:1460 米",
+        "等待时间:19 分钟",
+        "求助次数:1 次"
+      ],
+      "storyCodes": [
+        "F1",
+        "F3",
+        "F6",
+        "F5"
+      ],
+      "buttons": [
+        {
+          "id": "wsettle-restart-btn",
+          "text": "重新开始",
+          "focused": false
+        },
+        {
+          "id": "wsettle-select-btn",
+          "text": "回到关卡选择",
+          "focused": true
+        }
+      ],
+      "activeId": "wsettle-select-btn",
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level2\":true}}"
+      },
+      "compact": true
+    },
+    "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": [],
+      "httpErrors": []
+    }
+  },
+  "bfcache": {
+    "before": {
+      "statuses": [
+        "未通关",
+        "未通关"
+      ],
+      "storage": {}
+    },
+    "afterSettle": {
+      "url": "http://127.0.0.1:5173/?level=1",
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level1\":true}}"
+      },
+      "statuses": []
+    },
+    "afterBack": {
+      "url": "http://127.0.0.1:5173/",
+      "selectVisible": true,
+      "statuses": [
+        "✓ 已通关",
+        "未通关"
+      ],
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level1\":true}}"
+      },
+      "navType": "back_forward"
+    },
+    "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": []
+    }
+  },
+  "storageEdge": {
+    "partial": {
+      "statuses": [
+        "未通关",
+        "✓ 已通关"
+      ],
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level1\":\"yes\",\"level2\":true,\"bogus\":1}}"
+      }
+    },
+    "broken": {
+      "statuses": [
+        "未通关",
+        "✓ 已通关"
+      ],
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level1\":\"yes\",\"level2\":true,\"bogus\":1}}"
+      }
+    },
+    "logs": {
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    "blocked": {
+      "statuses": [
+        "未通关",
+        "未通关"
+      ],
+      "cards": 2
+    }
+  }
+}

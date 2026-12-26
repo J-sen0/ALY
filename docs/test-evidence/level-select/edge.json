@@ -1,0 +1,50 @@
+{
+  "broken": {
+    "broken": {
+      "statuses": [
+        "未通关",
+        "未通关"
+      ],
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{broken json"
+      }
+    },
+    "nullCleared": {
+      "statuses": [
+        "未通关",
+        "未通关"
+      ]
+    },
+    "logs": {
+      "consoleErrors": [],
+      "pageErrors": []
+    }
+  },
+  "bfcacheTrue": {
+    "afterBack": {
+      "url": "http://127.0.0.1:5173/",
+      "selectVisible": true,
+      "statuses": [
+        "未通关",
+        "未通关"
+      ],
+      "marker": "snapshot",
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level1\":true}}"
+      },
+      "navType": "navigate"
+    },
+    "afterReload": {
+      "statuses": [
+        "✓ 已通关",
+        "未通关"
+      ]
+    },
+    "logs": {
+      "consoleErrors": [
+        "WebSocket connection to 'ws://127.0.0.1:5173/?token=9HEebNss5uLP' failed: Page entered Back-Forward Cache."
+      ],
+      "pageErrors": []
+    }
+  }
+}

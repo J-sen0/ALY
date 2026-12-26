@@ -1,0 +1,1927 @@
+{
+  "steps": [
+    {
+      "level": "level1",
+      "point": "F1",
+      "choice": "A",
+      "before": {
+        "phase": "playing",
+        "activePoint": "F1",
+        "player": {
+          "x": 1035,
+          "y": 487
+        },
+        "counters": {
+          "timeMin": 9,
+          "detourM": 0,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "prox": {
+          "pointId": "F1",
+          "dist": 73.3348484691964,
+          "near80": true,
+          "front56": false
+        }
+      },
+      "walk": {
+        "reason": "phase:panel",
+        "ms": 200,
+        "end": {
+          "phase": "panel",
+          "activePoint": "F1",
+          "player": {
+            "x": 1044.4892420273284,
+            "y": 504.1189838440292
+          }
+        }
+      },
+      "ePress": 0,
+      "modal": {
+        "events": [
+          "panel-A-0",
+          "wait-skip",
+          "cg-skip"
+        ],
+        "end": {
+          "phase": "playing",
+          "activePoint": "F2",
+          "counters": {
+            "timeMin": 21,
+            "detourM": 0,
+            "waitMin": 12,
+            "helpCount": 1
+          }
+        }
+      },
+      "after": {
+        "phase": "playing",
+        "activePoint": "F2",
+        "counters": {
+          "timeMin": 21,
+          "detourM": 0,
+          "waitMin": 12,
+          "helpCount": 1
+        },
+        "player": {
+          "x": 1130,
+          "y": 700
+        },
+        "cgPlayed": [
+          "F1"
+        ]
+      }
+    },
+    {
+      "level": "level1",
+      "point": "F2",
+      "choice": "A",
+      "before": {
+        "phase": "playing",
+        "activePoint": "F2",
+        "player": {
+          "x": 1130,
+          "y": 700
+        },
+        "counters": {
+          "timeMin": 21,
+          "detourM": 0,
+          "waitMin": 12,
+          "helpCount": 1
+        },
+        "prox": {
+          "pointId": "F2",
+          "dist": 103.4698023579827,
+          "near80": false,
+          "front56": false
+        }
+      },
+      "walk": {
+        "reason": "phase:cg",
+        "ms": 464,
+        "end": {
+          "phase": "cg",
+          "activePoint": "F2",
+          "player": {
+            "x": 1083.7531058976274,
+            "y": 685.3263506687308
+          }
+        }
+      },
+      "ePress": 0,
+      "modal": {
+        "events": [
+          "cg-skip",
+          "panel-A-0"
+        ],
+        "end": {
+          "phase": "playing",
+          "activePoint": "F4",
+          "counters": {
+            "timeMin": 27,
+            "detourM": 350,
+            "waitMin": 12,
+            "helpCount": 1
+          }
+        }
+      },
+      "after": {
+        "phase": "playing",
+        "activePoint": "F4",
+        "counters": {
+          "timeMin": 27,
+          "detourM": 350,
+          "waitMin": 12,
+          "helpCount": 1
+        },
+        "player": {
+          "x": 1083.7531058976274,
+          "y": 685.3263506687308
+        },
+        "cgPlayed": [
+          "F1",
+          "F2"
+        ]
+      }
+    },
+    {
+      "level": "level1",
+      "point": "F4",
+      "choice": "A",
+      "before": {
+        "phase": "playing",
+        "activePoint": "F4",
+        "player": {
+          "x": 1083.7531058976274,
+          "y": 685.3263506687308
+        },
+        "counters": {
+          "timeMin": 27,
+          "detourM": 350,
+          "waitMin": 12,
+          "helpCount": 1
+        },
+        "prox": {
+          "pointId": "F4",
+          "dist": 663.9118432943357,
+          "near80": false,
+          "front56": false
+        }
+      },
+      "walk": {
+        "reason": "phase:cg",
+        "ms": 5848,
+        "end": {
+          "phase": "cg",
+          "activePoint": "F4",
+          "player": {
+            "x": 1668.55667357468,
+            "y": 865.4283253896803
+          }
+        }
+      },
+      "ePress": 0,
+      "modal": {
+        "events": [
+          "cg-skip",
+          "panel-A-0",
+          "wait-skip"
+        ],
+        "end": {
+          "phase": "playing",
+          "activePoint": "F5",
+          "counters": {
+            "timeMin": 42,
+            "detourM": 350,
+            "waitMin": 27,
+            "helpCount": 2
+          }
+        }
+      },
+      "after": {
+        "phase": "playing",
+        "activePoint": "F5",
+        "counters": {
+          "timeMin": 42,
+          "detourM": 350,
+          "waitMin": 27,
+          "helpCount": 2
+        },
+        "player": {
+          "x": 1668.55667357468,
+          "y": 865.4283253896803
+        },
+        "cgPlayed": [
+          "F1",
+          "F2",
+          "F4"
+        ]
+      }
+    },
+    {
+      "level": "level1",
+      "point": "F5",
+      "choice": "A",
+      "before": {
+        "phase": "playing",
+        "activePoint": "F5",
+        "player": {
+          "x": 1668.55667357468,
+          "y": 865.4283253896803
+        },
+        "counters": {
+          "timeMin": 42,
+          "detourM": 350,
+          "waitMin": 27,
+          "helpCount": 2
+        },
+        "prox": {
+          "pointId": "F5",
+          "dist": 172.97610521387926,
+          "near80": false,
+          "front56": false
+        }
+      },
+      "walk": {
+        "reason": "phase:cg",
+        "ms": 1001,
+        "end": {
+          "phase": "cg",
+          "activePoint": "F5",
+          "player": {
+            "x": 1768.6959733662734,
+            "y": 929.414068369284
+          }
+        }
+      },
+      "ePress": 0,
+      "modal": {
+        "events": [
+          "cg-skip",
+          "panel-A-0",
+          "wait-skip"
+        ],
+        "end": {
+          "phase": "finishing",
+          "activePoint": null,
+          "counters": {
+            "timeMin": 62,
+            "detourM": 350,
+            "waitMin": 47,
+            "helpCount": 3
+          }
+        }
+      },
+      "after": {
+        "phase": "arrival",
+        "activePoint": null,
+        "counters": {
+          "timeMin": 62,
+          "detourM": 350,
+          "waitMin": 47,
+          "helpCount": 3
+        },
+        "player": {
+          "x": 1768.6959733662734,
+          "y": 929.414068369284
+        },
+        "cgPlayed": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ]
+      }
+    },
+    {
+      "level": "level2",
+      "point": "F1",
+      "choice": "A",
+      "before": {
+        "phase": "playing",
+        "activePoint": "F1",
+        "player": {
+          "x": 210,
+          "y": 834
+        },
+        "counters": {
+          "timeMin": 8,
+          "detourM": 0,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "prox": {
+          "pointId": null,
+          "dist": null,
+          "near80": false,
+          "front56": false
+        }
+      },
+      "walk": {
+        "reason": "phase:cg",
+        "ms": 1403,
+        "end": {
+          "phase": "cg",
+          "activePoint": "F1",
+          "player": {
+            "x": 365.5821179232574,
+            "y": 908.8373558740393
+          }
+        }
+      },
+      "ePress": 0,
+      "modal": {
+        "events": [
+          "cg-skip",
+          "panel-A-0",
+          "wait-skip"
+        ],
+        "end": {
+          "phase": "transition",
+          "activePoint": "F2",
+          "counters": {
+            "timeMin": 20,
+            "detourM": 450,
+            "waitMin": 2,
+            "helpCount": 0
+          }
+        }
+      },
+      "after": {
+        "phase": "playing",
+        "activePoint": "F2",
+        "counters": {
+          "timeMin": 20,
+          "detourM": 450,
+          "waitMin": 2,
+          "helpCount": 0
+        },
+        "player": {
+          "x": 685,
+          "y": 805
+        },
+        "cgPlayed": [
+          "F1"
+        ]
+      }
+    },
+    {
+      "level": "level2",
+      "point": "F2",
+      "choice": "A",
+      "before": {
+        "phase": "playing",
+        "activePoint": "F2",
+        "player": {
+          "x": 685,
+          "y": 805
+        },
+        "counters": {
+          "timeMin": 20,
+          "detourM": 450,
+          "waitMin": 2,
+          "helpCount": 0
+        },
+        "prox": {
+          "pointId": "F2",
+          "dist": 180.2775637731995,
+          "near80": false,
+          "front56": false
+        }
+      },
+      "walk": {
+        "reason": "phase:cg",
+        "ms": 1470,
+        "end": {
+          "phase": "cg",
+          "activePoint": "F2",
+          "player": {
+            "x": 856.0347810192718,
+            "y": 744.177520524837
+          }
+        }
+      },
+      "ePress": 0,
+      "modal": {
+        "events": [
+          "cg-skip",
+          "panel-A-0",
+          "wait-skip"
+        ],
+        "end": {
+          "phase": "playing",
+          "activePoint": "F4",
+          "counters": {
+            "timeMin": 36,
+            "detourM": 1000,
+            "waitMin": 6,
+            "helpCount": 0
+          }
+        }
+      },
+      "after": {
+        "phase": "playing",
+        "activePoint": "F4",
+        "counters": {
+          "timeMin": 36,
+          "detourM": 1000,
+          "waitMin": 6,
+          "helpCount": 0
+        },
+        "player": {
+          "x": 856.0347810192718,
+          "y": 744.177520524837
+        },
+        "cgPlayed": [
+          "F1",
+          "F2"
+        ]
+      }
+    },
+    {
+      "level": "level2",
+      "point": "F4",
+      "choice": "A",
+      "before": {
+        "phase": "playing",
+        "activePoint": "F4",
+        "player": {
+          "x": 856.0347810192718,
+          "y": 744.177520524837
+        },
+        "counters": {
+          "timeMin": 36,
+          "detourM": 1000,
+          "waitMin": 6,
+          "helpCount": 0
+        },
+        "prox": {
+          "pointId": "F4",
+          "dist": 407.56824686619797,
+          "near80": false,
+          "front56": false
+        }
+      },
+      "walk": {
+        "reason": "phase:cg",
+        "ms": 6504,
+        "end": {
+          "phase": "cg",
+          "activePoint": "F4",
+          "player": {
+            "x": 1189.0143429585394,
+            "y": 625.3215969469946
+          }
+        }
+      },
+      "ePress": 0,
+      "modal": {
+        "events": [
+          "cg-skip",
+          "panel-A-0",
+          "wait-skip"
+        ],
+        "end": {
+          "phase": "transition",
+          "activePoint": "F5",
+          "counters": {
+            "timeMin": 53,
+            "detourM": 1000,
+            "waitMin": 21,
+            "helpCount": 1
+          }
+        }
+      },
+      "after": {
+        "phase": "playing",
+        "activePoint": "F5",
+        "counters": {
+          "timeMin": 53,
+          "detourM": 1000,
+          "waitMin": 21,
+          "helpCount": 1
+        },
+        "player": {
+          "x": 1314,
+          "y": 498
+        },
+        "cgPlayed": [
+          "F1",
+          "F2",
+          "F4"
+        ]
+      }
+    },
+    {
+      "level": "level2",
+      "point": "F5",
+      "choice": "A",
+      "before": {
+        "phase": "playing",
+        "activePoint": "F5",
+        "player": {
+          "x": 1314,
+          "y": 498
+        },
+        "counters": {
+          "timeMin": 53,
+          "detourM": 1000,
+          "waitMin": 21,
+          "helpCount": 1
+        },
+        "prox": {
+          "pointId": "F5",
+          "dist": 66.27216610312357,
+          "near80": true,
+          "front56": false
+        }
+      },
+      "walk": {
+        "reason": "phase:cg",
+        "ms": 149,
+        "end": {
+          "phase": "cg",
+          "activePoint": "F5",
+          "player": {
+            "x": 1324.5898825505867,
+            "y": 506.7356261980991
+          }
+        }
+      },
+      "ePress": 0,
+      "modal": {
+        "events": [
+          "cg-skip",
+          "panel-A-0",
+          "wait-skip"
+        ],
+        "end": {
+          "phase": "finishing",
+          "activePoint": null,
+          "counters": {
+            "timeMin": 75,
+            "detourM": 1000,
+            "waitMin": 43,
+            "helpCount": 2
+          }
+        }
+      },
+      "after": {
+        "phase": "arrival",
+        "activePoint": null,
+        "counters": {
+          "timeMin": 75,
+          "detourM": 1000,
+          "waitMin": 43,
+          "helpCount": 2
+        },
+        "player": {
+          "x": 1324.5898825505867,
+          "y": 506.7356261980991
+        },
+        "cgPlayed": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ]
+      }
+    },
+    {
+      "level": "level2",
+      "point": "F1",
+      "choice": "A",
+      "before": {
+        "phase": "playing",
+        "activePoint": "F1",
+        "player": {
+          "x": 210,
+          "y": 834
+        },
+        "counters": {
+          "timeMin": 8,
+          "detourM": 0,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "prox": {
+          "pointId": null,
+          "dist": null,
+          "near80": false,
+          "front56": false
+        }
+      },
+      "walk": {
+        "reason": "phase:cg",
+        "ms": 1409,
+        "end": {
+          "phase": "cg",
+          "activePoint": "F1",
+          "player": {
+            "x": 367.23095354417205,
+            "y": 907.087492067655
+          }
+        }
+      },
+      "ePress": 0,
+      "modal": {
+        "events": [
+          "cg-skip",
+          "panel-A-0",
+          "wait-skip"
+        ],
+        "end": {
+          "phase": "transition",
+          "activePoint": "F2",
+          "counters": {
+            "timeMin": 20,
+            "detourM": 450,
+            "waitMin": 2,
+            "helpCount": 0
+          }
+        }
+      },
+      "after": {
+        "phase": "playing",
+        "activePoint": "F2",
+        "counters": {
+          "timeMin": 20,
+          "detourM": 450,
+          "waitMin": 2,
+          "helpCount": 0
+        },
+        "player": {
+          "x": 685,
+          "y": 805
+        },
+        "cgPlayed": [
+          "F1"
+        ]
+      }
+    },
+    {
+      "level": "level2",
+      "point": "F2",
+      "choice": "A",
+      "before": {
+        "phase": "playing",
+        "activePoint": "F2",
+        "player": {
+          "x": 685,
+          "y": 805
+        },
+        "counters": {
+          "timeMin": 20,
+          "detourM": 450,
+          "waitMin": 2,
+          "helpCount": 0
+        },
+        "prox": {
+          "pointId": "F2",
+          "dist": 180.2775637731995,
+          "near80": false,
+          "front56": false
+        }
+      },
+      "walk": {
+        "reason": "phase:cg",
+        "ms": 1441,
+        "end": {
+          "phase": "cg",
+          "activePoint": "F2",
+          "player": {
+            "x": 855.4529547796213,
+            "y": 743.0782206460375
+          }
+        }
+      },
+      "ePress": 0,
+      "modal": {
+        "events": [
+          "cg-skip",
+          "panel-A-0",
+          "wait-skip"
+        ],
+        "end": {
+          "phase": "playing",
+          "activePoint": "F4",
+          "counters": {
+            "timeMin": 36,
+            "detourM": 1000,
+            "waitMin": 6,
+            "helpCount": 0
+          }
+        }
+      },
+      "after": {
+        "phase": "playing",
+        "activePoint": "F4",
+        "counters": {
+          "timeMin": 36,
+          "detourM": 1000,
+          "waitMin": 6,
+          "helpCount": 0
+        },
+        "player": {
+          "x": 855.4529547796213,
+          "y": 743.0782206460375
+        },
+        "cgPlayed": [
+          "F1",
+          "F2"
+        ]
+      }
+    },
+    {
+      "level": "level2",
+      "point": "F4",
+      "choice": "A",
+      "before": {
+        "phase": "playing",
+        "activePoint": "F4",
+        "player": {
+          "x": 855.4529547796213,
+          "y": 743.0782206460375
+        },
+        "counters": {
+          "timeMin": 36,
+          "detourM": 1000,
+          "waitMin": 6,
+          "helpCount": 0
+        },
+        "prox": {
+          "pointId": "F4",
+          "dist": 407.73190474562386,
+          "near80": false,
+          "front56": false
+        }
+      },
+      "walk": {
+        "reason": "phase:cg",
+        "ms": 6545,
+        "end": {
+          "phase": "cg",
+          "activePoint": "F4",
+          "player": {
+            "x": 1187.2694486565606,
+            "y": 624.9638376236489
+          }
+        }
+      },
+      "ePress": 0,
+      "modal": {
+        "events": [
+          "cg-skip",
+          "panel-A-0",
+          "wait-skip"
+        ],
+        "end": {
+          "phase": "transition",
+          "activePoint": "F5",
+          "counters": {
+            "timeMin": 53,
+            "detourM": 1000,
+            "waitMin": 21,
+            "helpCount": 1
+          }
+        }
+      },
+      "after": {
+        "phase": "playing",
+        "activePoint": "F5",
+        "counters": {
+          "timeMin": 53,
+          "detourM": 1000,
+          "waitMin": 21,
+          "helpCount": 1
+        },
+        "player": {
+          "x": 1314,
+          "y": 498
+        },
+        "cgPlayed": [
+          "F1",
+          "F2",
+          "F4"
+        ]
+      }
+    },
+    {
+      "level": "level2",
+      "point": "F5",
+      "choice": "A",
+      "before": {
+        "phase": "playing",
+        "activePoint": "F5",
+        "player": {
+          "x": 1314,
+          "y": 498
+        },
+        "counters": {
+          "timeMin": 53,
+          "detourM": 1000,
+          "waitMin": 21,
+          "helpCount": 1
+        },
+        "prox": {
+          "pointId": "F5",
+          "dist": 66.27216610312357,
+          "near80": true,
+          "front56": false
+        }
+      },
+      "walk": {
+        "reason": "phase:cg",
+        "ms": 133,
+        "end": {
+          "phase": "cg",
+          "activePoint": "F5",
+          "player": {
+            "x": 1324.588677736455,
+            "y": 506.73546996222865
+          }
+        }
+      },
+      "ePress": 0,
+      "modal": {
+        "events": [
+          "cg-skip",
+          "panel-A-0",
+          "wait-skip"
+        ],
+        "end": {
+          "phase": "finishing",
+          "activePoint": null,
+          "counters": {
+            "timeMin": 75,
+            "detourM": 1000,
+            "waitMin": 43,
+            "helpCount": 2
+          }
+        }
+      },
+      "after": {
+        "phase": "arrival",
+        "activePoint": null,
+        "counters": {
+          "timeMin": 75,
+          "detourM": 1000,
+          "waitMin": 43,
+          "helpCount": 2
+        },
+        "player": {
+          "x": 1324.588677736455,
+          "y": 506.73546996222865
+        },
+        "cgPlayed": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ]
+      }
+    }
+  ],
+  "captures": {
+    "level1Start": {
+      "url": "http://127.0.0.1:5173/?mode=walkable",
+      "title": "一平方米 · 第一关：家 → 地铁站",
+      "metaDesc": "《一平方米》第一关可走切片：从家到地铁站，看见城市里的无障碍摩擦点。",
+      "debug": {
+        "phase": "briefing",
+        "counters": {
+          "timeMin": 9,
+          "detourM": 0,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "extraMin": 0,
+        "activePoint": "F1",
+        "route": null,
+        "f1Choice": null,
+        "f1Resolved": false,
+        "f1AutoOpened": false,
+        "pointPhase": {
+          "F1": "pending",
+          "F2": "pending",
+          "F3": "pending",
+          "F4": "pending",
+          "F5": "pending",
+          "F6": "pending"
+        },
+        "chosen": {},
+        "f4SwitchedToB": false,
+        "f3Skipped": false,
+        "extraClicks": 0,
+        "weights": {},
+        "topFrictionIds": [],
+        "visual": {
+          "curbState": "missing",
+          "bikesState": "blocked",
+          "bikesMovedBy": null,
+          "aElevatorState": "out_of_service",
+          "platformLiftState": "out_of_service",
+          "bridgeState": "stairs_only"
+        },
+        "cgPlayed": [],
+        "player": {
+          "x": 1035,
+          "y": 487
+        },
+        "playerScreen": {
+          "x": 640,
+          "y": 360
+        },
+        "prox": {
+          "pointId": null,
+          "dist": null,
+          "near80": false,
+          "front56": false
+        },
+        "goal": "准备出发 · 去地铁站台"
+      },
+      "dom": {
+        "hud": {
+          "time": "9′",
+          "detour": "0m",
+          "wait": "0′",
+          "help": "0 次",
+          "aria": "行程状态：行程 9 分钟，绕路 0 米，等待 0 分钟，求助 0 次"
+        },
+        "goal": "准备出发 · 去地铁站台",
+        "missionDetail": "先看清楚这趟任务：你坐轮椅从单元门口出发，要去地铁站台。点击「开始出发」或按 Enter / 空格，开始这一段路。",
+        "missionDest": "最终目的地：地铁站台",
+        "routeHtml": "<span class=\"wstep is-current\">● F1 台阶</span><span class=\"wroute-arrow\" aria-hidden=\"true\">→</span><span class=\"wroute-hint\">处理 F1 后确定路线：A 正门（F2 正门路缘 → F4 A口直梯 → F5 升降平台）或 B 绕楼（F6 侧门天桥 → F3 B口坡道 → F5 升降平台），终点站台</span>",
+        "routeAria": "本段路线：先处理 F1 单元门台阶，之后按选择走 A 正门或 B 绕楼路线到站台",
+        "panelVisible": false,
+        "waitVisible": false,
+        "cgVisible": false,
+        "briefVisible": true,
+        "arriveVisible": false,
+        "settleVisible": false,
+        "fadeVisible": false,
+        "pauseBadgeVisible": false,
+        "briefTitle": "从家到地铁站",
+        "briefStart": "开始出发 · 去地铁站",
+        "settleTitle": "这一趟，你用了 9 分钟",
+        "settleFrictionsHtmlLen": 0,
+        "settleButtons": [
+          {
+            "id": "wsettle-select-btn",
+            "text": "回到关卡选择"
+          },
+          {
+            "id": "wsettle-next-btn",
+            "text": "继续，去学校"
+          }
+        ],
+        "activeElement": {
+          "tag": "BUTTON",
+          "id": "wbrief-start",
+          "level": null,
+          "text": "开始出发 · 去地铁站"
+        }
+      },
+      "storage": {}
+    },
+    "l1Arrival": {
+      "url": "http://127.0.0.1:5173/?mode=walkable",
+      "phase": "arrival",
+      "counters": {
+        "timeMin": 62,
+        "detourM": 350,
+        "waitMin": 47,
+        "helpCount": 3
+      },
+      "title": "地铁站台",
+      "route": "本次路线：F1 台阶 → F2 正门路缘 → F4 A口直梯 → F5 升降平台 → 站台",
+      "stats": "行程 62 分钟 · 绕路 350 米 · 等待 47 分钟 · 求助 3 次",
+      "activeElement": {
+        "id": "warrive-next",
+        "text": "查看本趟结算"
+      },
+      "storage": {}
+    },
+    "l1Settlement": {
+      "url": "http://127.0.0.1:5173/?mode=walkable",
+      "phase": "settlement",
+      "counters": {
+        "timeMin": 62,
+        "detourM": 350,
+        "waitMin": 47,
+        "helpCount": 3
+      },
+      "weights": {
+        "F5": 22,
+        "F4": 17,
+        "F1": 14,
+        "F2": 13
+      },
+      "topFrictionIds": [
+        "F5",
+        "F4"
+      ],
+      "extraMin": 6,
+      "extraClicks": 0,
+      "chosenOrder": [
+        "F1",
+        "F2",
+        "F4",
+        "F5"
+      ],
+      "chosen": {
+        "F1": {
+          "choice": "A",
+          "title": "等物业送临时坡道",
+          "resolvedBy": "wait_property",
+          "weight": 14,
+          "extraMin": 0,
+          "waitMin": 12,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F2": {
+          "choice": "A",
+          "title": "绕到下一个路口",
+          "resolvedBy": "detour",
+          "weight": 13,
+          "extraMin": 6,
+          "waitMin": 0,
+          "detourM": 350,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F4": {
+          "choice": "A",
+          "title": "按呼叫按钮等工作人员",
+          "resolvedBy": "wait_staff",
+          "weight": 17,
+          "extraMin": 0,
+          "waitMin": 15,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F5": {
+          "choice": "A",
+          "title": "等工作人员启动备用升降平台",
+          "resolvedBy": "wait_staff",
+          "weight": 22,
+          "extraMin": 0,
+          "waitMin": 20,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        }
+      },
+      "route": "A",
+      "visual": {
+        "curbState": "missing",
+        "bikesState": "blocked",
+        "bikesMovedBy": null,
+        "aElevatorState": "out_of_service",
+        "platformLiftState": "out_of_service",
+        "bridgeState": "stairs_only"
+      },
+      "settle": {
+        "visible": true,
+        "title": "这一趟，你用了 62 分钟",
+        "lead": "如果一路无障碍，这段路只要 9 分钟；这一趟，你多花了 53 分钟。",
+        "stats": [
+          {
+            "label": "行程时间",
+            "value": "62 分钟"
+          },
+          {
+            "label": "绕路里程",
+            "value": "350 米"
+          },
+          {
+            "label": "等待时间",
+            "value": "47 分钟"
+          },
+          {
+            "label": "求助次数",
+            "value": "3 次"
+          }
+        ],
+        "storyCodes": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "stories": [
+          "F1 单元门台阶 单元门有 3 级台阶且没有坡道：等物业送临时坡道 12 分钟，求助 1 次。",
+          "F2 小区正门缘石坡道 小区正门路缘没有坡口：绕到下一个路口，多走 350 米、多花 6 分钟。",
+          "F4 A 口直梯停运 A 口直梯停运：等工作人员开侧门，等 15 分钟、求助 1 次；直梯仍停运。",
+          "F5 站厅→站台升降平台停运 站厅升降平台停运：等工作人员启动备用平台，等 20 分钟、求助 1 次。"
+        ],
+        "quote": "不是轮椅走得慢，是这一路上的台阶、坡口、坡道和停运设备，把同一段路拉长了 53 分钟。对轮椅使用者来说，这不是偶然，而是每天出门都要面对的一段路。",
+        "note": "站台之后的路，这里还没做到。",
+        "footer": "这一段走完了 · 谢谢你走这一段",
+        "buttons": [
+          {
+            "id": "wsettle-select-btn",
+            "text": "回到关卡选择",
+            "cls": "wbtn",
+            "focused": false
+          },
+          {
+            "id": "wsettle-next-btn",
+            "text": "继续，去学校",
+            "cls": "wbtn wbtn-primary",
+            "focused": true
+          }
+        ],
+        "fullText": "任务完成 · 这一趟走完了 这一趟，你用了 62 分钟 如果一路无障碍，这段路只要 9 分钟；这一趟，你多花了 53 分钟。 行程时间 62 分钟 绕路里程 350 米 等待时间 47 分钟 求助次数 3 次 这一路，卡在哪 F1 单元门台阶 单元门有 3 级台阶且没有坡道：等物业送临时坡道 12 分钟，求助 1 次。 F2 小区正门缘石坡道 小区正门路缘没有坡口：绕到下一个路口，多走 350 米、多花 6 分钟。 F4 A 口直梯停运 A 口直梯停运：等工作人员开侧门，等 15 分钟、求助 1 次；直梯仍停运。 F5 站厅→站台升降平台停运 站厅升降平台停运：等工作人员启动备用平台，等 20 分钟、求助 1 次。 不是轮椅走得慢，是这一路上的台阶、坡口、坡道和停运设备，把同一段路拉长了 53 分钟。对轮椅使用者来说，这不是偶然，而是每天出门都要面对的一段路。 站台之后的路，这里还没做到。 这一段走完了 · 谢谢你走这一段 回到关卡选择 继续，去学校",
+        "compact": false
+      },
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level1\":true}}"
+      },
+      "activeElement": {
+        "tag": "BUTTON",
+        "id": "wsettle-next-btn",
+        "text": "继续，去学校"
+      }
+    },
+    "l1SettlementTab": [
+      {
+        "id": "",
+        "text": "行程62′\n                \n                绕路350m\n                \n                等待47′\n                \n                求助3 次\n              \n              \n                目标\n                任务完成 · 已到达地铁站台\n                收起图例 ▴\n              \n              \n                \n                  任务指引\n                  最终目的地：地铁站台\n                  重看任务\n                \n                任务完成：你已到达地铁站台。这一页记录了这一趟多花的时间，以及一路上让你停下来、绕路或求助的地方。\n                \n                  本段路线\n                  ✓ F1 台阶→✓ F2 正门路缘→✓ F4 A口直梯→✓ F5 升降平台→✓ 站台\n                \n              \n              \n                WASD / 方向键 移动\n                E / 空格 / Enter 交互 · Esc 关闭\n                橙黄虚线/箭头＝前往当前目标的路线\n                脉冲圆环＝当前目标点\n              \n            \n            \n              \n              计数器暂停\n            \n          \n\n          \n          工作人员启动备用升降平台 · 已下到站台\n\n          \n            部分素材加载失败，已切换为简化画面\n            重试\n          \n\n          \n            \n              正在加载场景…\n              \n                \n              \n              100%\n            \n          \n\n          \n            \n              《一平方米》第一关 · 数字原型\n              从家到地铁站\n              你坐轮椅，独自出门去地铁站。这段路从单元门口开始，到地铁站站台结束。\n              \n                \n                  你的任务\n                  \n                    跟着橙黄虚线、头顶方向箭头和左上角「任务指引」，走到沿途的摩擦点。\n                    每个摩擦点有 A / B 两个办法：靠近会自动弹出面板，也可以按 E / 空格打开。\n                    一路处理完 4 个摩擦点，最后到达地铁站台，本段就完成了。\n                  \n                \n                \n                  这一路会怎么走\n                  \n                    F1 单元门台阶：先决定怎么下台阶。A 正门路线：F2 正门路缘 → F4 A口直梯 → F5 升降平台；B 绕楼路线：F6 侧门天桥 → F3 B口坡道 → F5 升降平台。\n                    处理完 F5 站厅升降平台后，你就到达地铁站台，会看到「到达目的地」并查看本趟结算。\n                  \n                \n              \n              \n                没有失败、没有倒计时。每个选择只会改变四件事：行程时间、绕路里程、等待时间、求助次数。\n              \n              \n                WASD / 方向键 移动\n                E / 空格 交互\n                ↑ / ↓ + Enter 选择\n                Esc 关闭面板\n              \n              开始出发 · 去地铁站\n            \n          \n\n          \n            \n              F5 · 站厅→站台升降平台停运\n              升降平台停用 · 站台另一端可绕行\n            \n            升降平台停着。你可以：\n            \n              \n                A\n                \n                  等工作人员启动备用升降平台\n                  工作人员来开启备用平台，送你下到站台\n                  行程 +20′绕路 +0m等待 20′求助 +1\n                \n              \n              \n                B\n                \n                  走到站台另一端\n                  沿站台端部绕到另一头，从可用直梯下站台\n                  行程 +10′绕路 +400m等待 0′求助 0\n                \n              \n            \n            ↑ / ↓ 选择 · Enter 确认 · Esc 关闭\n          \n\n          \n            \n              时间跳切 · 不用真的等\n              等待20 分钟\n              行程 +20 分钟 / 求助 +1 · 等工作人员启动备用升降平台\n              \n              跳过（空格 / 点击）\n              约 1.5 秒后自动继续 · 期间计数器暂停\n            \n          \n\n          \n            \n            画面暂时没加载出来\n            \n              占位 CG · 文字占位\n              \n              正式画面待美术出图；当前为简化文字占位，流程与计时与正式 CG 一致。\n            \n            \n            \n              计数器暂停\n              跳过（空格 / Esc / 点击）\n            \n            \n              “站厅到站台的升降平台停着。”\n              “等工作人员启动备用平台，或走到站台另一端。”\n            \n          \n\n          \n\n          \n            \n              ✓\n              抵达目的地\n              地铁站台\n              升降平台把你送到了站台。从家门口的单元门到地铁站台，这一趟走完了。\n              本次路线：F1 台阶 → F2 正门路缘 → F4 A口直梯 → F5 升降平台 → 站台\n              行程 62 分钟 · 绕路 350 米 · 等待 47 分钟 · 求助 3 次\n              接下来看看这一趟多花了多少时间、卡在了哪里。\n              查看本趟结算\n            \n          \n\n          \n            \n              任务完成 · 这一趟走完了\n              这一趟，你用了 62 分钟\n              如果一路无障碍，这段路只要 9 分钟；这一趟，你多花了 53 分钟。\n              \n          \n            行程时间\n            62 分钟\n          \n          \n            绕路里程\n            350 米\n          \n          \n            等待时间\n            47 分钟\n          \n          \n            求助次数\n            3 次\n          \n              \n      这一路，卡在哪\n      \n          \n            F1\n            \n              单元门台阶\n              单元门有 3 级台阶且没有坡道：等物业送临时坡道 12 分钟，求助 1 次。\n            \n          \n          \n            F2\n            \n              小区正门缘石坡道\n              小区正门路缘没有坡口：绕到下一个路口，多走 350 米、多花 6 分钟。\n            \n          \n          \n            F4\n            \n              A 口直梯停运\n              A 口直梯停运：等工作人员开侧门，等 15 分钟、求助 1 次；直梯仍停运。\n            \n          \n          \n            F5\n            \n              站厅→站台升降平台停运\n              站厅升降平台停运：等工作人员启动备用平台，等 20 分钟、求助 1 次。\n            \n          \n      不是轮椅走得慢，是这一路上的台阶、坡口、坡道和停运设备，把同一段路拉长了 53 分钟。对轮椅使用者来说，这不是偶然，而是每天出门都要面对的一段路。\n    \n              站台之后的路，这里还没做到。\n              \n                这一段走完了 · 谢谢你走这一段\n                回到关卡选择\n                继续，去学校\n              \n            \n          \n\n          任务完成，已到达 地铁站台。这一趟用了 62 分钟，比无障碍直达多花 53 分钟，绕路 350 米，等待 47 分钟，求助 3 次，共经过 4 个摩擦点。"
+      },
+      {
+        "id": "wsettle-next-btn",
+        "text": "继续，去学校"
+      },
+      {
+        "id": "wsettle-select-btn",
+        "text": "回到关卡选择"
+      }
+    ],
+    "beforeContinue": {
+      "activeId": "wsettle-next-btn",
+      "activeText": "继续，去学校",
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level1\":true}}"
+      }
+    },
+    "level2AfterContinue": {
+      "url": "http://127.0.0.1:5173/?level=2",
+      "title": "一平方米 · 第二关：从校门到教学楼",
+      "metaDesc": "《一平方米》第二关可走切片：从校门到教学楼，看见校园里的无障碍摩擦点。",
+      "debug": {
+        "phase": "briefing",
+        "counters": {
+          "timeMin": 8,
+          "detourM": 0,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "extraMin": 0,
+        "activePoint": "F1",
+        "route": null,
+        "f1Choice": null,
+        "f1Resolved": false,
+        "f1AutoOpened": false,
+        "pointPhase": {
+          "F1": "pending",
+          "F2": "pending",
+          "F3": "pending",
+          "F4": "pending",
+          "F5": "pending",
+          "F6": "pending"
+        },
+        "chosen": {},
+        "f4SwitchedToSide": false,
+        "f3Skipped": false,
+        "extraClicks": 0,
+        "weights": {},
+        "topFrictionIds": [],
+        "visual": {
+          "gateState": "narrow",
+          "roadworkState": "blocked",
+          "rampDoorState": "locked",
+          "elevatorState": "out_of_service",
+          "corridorState": "stairs_only",
+          "bikesState": "blocked",
+          "bikesMovedBy": null
+        },
+        "cgPlayed": [],
+        "player": {
+          "x": 210,
+          "y": 834
+        },
+        "playerScreen": {
+          "x": 640,
+          "y": 360
+        },
+        "prox": {
+          "pointId": null,
+          "dist": null,
+          "near80": false,
+          "front56": false
+        },
+        "goal": "准备出发 · 去教学楼"
+      },
+      "dom": {
+        "hud": {
+          "time": "8′",
+          "detour": "0m",
+          "wait": "0′",
+          "help": "0 次",
+          "aria": "行程状态：行程 8 分钟，绕路 0 米，等待 0 分钟，求助 0 次"
+        },
+        "goal": "准备出发 · 去教学楼",
+        "missionDetail": "先看清楚这趟任务：你坐轮椅从校门出发，要去教学楼教室门口。点击「开始出发 · 去教学楼」或按 Enter / 空格，开始这一段路。",
+        "missionDest": "最终目的地：教学楼教室门口",
+        "routeHtml": "<span class=\"wstep is-current\">● F1 校门</span><span class=\"wroute-arrow\" aria-hidden=\"true\">→</span><span class=\"wroute-hint\">处理 F1 后确定路线：A 正门（F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯）或 B 侧门（F3 侧门坡道 → F6 侧门连廊 → F5 教学楼电梯），终点教室门口</span>",
+        "routeAria": "本段路线：先处理 F1 校门入口闸机与石墩，之后按选择走 A 正门或 B 侧门路线到教室门口",
+        "panelVisible": false,
+        "waitVisible": false,
+        "cgVisible": false,
+        "briefVisible": true,
+        "arriveVisible": false,
+        "settleVisible": false,
+        "fadeVisible": false,
+        "pauseBadgeVisible": false,
+        "briefTitle": "从校门到教学楼",
+        "briefStart": "开始出发 · 去教学楼",
+        "settleTitle": "这一趟，你用了 8 分钟",
+        "settleFrictionsHtmlLen": 0,
+        "settleButtons": [
+          {
+            "id": "wsettle-restart-btn",
+            "text": "重新开始"
+          },
+          {
+            "id": "wsettle-select-btn",
+            "text": "回到关卡选择"
+          }
+        ],
+        "activeElement": {
+          "tag": "BUTTON",
+          "id": "wbrief-start",
+          "level": null,
+          "text": "开始出发 · 去教学楼"
+        }
+      },
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level1\":true}}"
+      }
+    },
+    "l2Arrival": {
+      "url": "http://127.0.0.1:5173/?level=2",
+      "phase": "arrival",
+      "counters": {
+        "timeMin": 75,
+        "detourM": 1000,
+        "waitMin": 43,
+        "helpCount": 2
+      },
+      "title": "教学楼教室门口",
+      "route": "本次路线：F1 校门 → F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯 → 教室门口",
+      "stats": "行程 75 分钟 · 绕路 1000 米 · 等待 43 分钟 · 求助 2 次",
+      "activeElement": {
+        "id": "warrive-next",
+        "text": "查看本趟结算"
+      },
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level1\":true}}"
+      }
+    },
+    "l2SettlementRun1": {
+      "url": "http://127.0.0.1:5173/?level=2",
+      "phase": "settlement",
+      "counters": {
+        "timeMin": 75,
+        "detourM": 1000,
+        "waitMin": 43,
+        "helpCount": 2
+      },
+      "weights": {
+        "F2": 27,
+        "F5": 24,
+        "F1": 21,
+        "F4": 19
+      },
+      "topFrictionIds": [
+        "F2",
+        "F5"
+      ],
+      "extraMin": 24,
+      "extraClicks": 0,
+      "chosenOrder": [
+        "F1",
+        "F2",
+        "F4",
+        "F5"
+      ],
+      "chosen": {
+        "F1": {
+          "choice": "A",
+          "title": "绕到正门侧无障碍坡道",
+          "resolvedBy": "detour_ramp",
+          "weight": 21,
+          "extraMin": 10,
+          "waitMin": 2,
+          "detourM": 450,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F2": {
+          "choice": "A",
+          "title": "绕到下一个路口斑马线",
+          "resolvedBy": "zebra_crossing",
+          "weight": 27,
+          "extraMin": 12,
+          "waitMin": 4,
+          "detourM": 550,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F4": {
+          "choice": "A",
+          "title": "等楼管开侧面临时通道",
+          "resolvedBy": "wait_staff",
+          "weight": 19,
+          "extraMin": 2,
+          "waitMin": 15,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F5": {
+          "choice": "A",
+          "title": "等工作人员启动备用电梯",
+          "resolvedBy": "wait_staff",
+          "weight": 24,
+          "extraMin": 0,
+          "waitMin": 22,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        }
+      },
+      "route": "A",
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "blocked",
+        "bikesMovedBy": null
+      },
+      "settle": {
+        "visible": true,
+        "title": "这一趟，你用了 75 分钟",
+        "lead": "如果一路无障碍，这段路只要 8 分钟；这一趟，你多花了 67 分钟。",
+        "stats": [
+          {
+            "label": "行程时间",
+            "value": "75 分钟"
+          },
+          {
+            "label": "绕路里程",
+            "value": "1000 米"
+          },
+          {
+            "label": "等待时间",
+            "value": "43 分钟"
+          },
+          {
+            "label": "求助次数",
+            "value": "2 次"
+          }
+        ],
+        "storyCodes": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "stories": [
+          "F1 校门入口闸机与石墩 校门入口被石墩和窄闸机挡住：绕到正门侧的无障碍坡道，沿校外人行道折返、过一次斑马线并刷卡进侧坡道，多走 450 米、多花 12 分钟（含过街和门禁等待约 1–3 分钟，按 2 分钟计）。",
+          "F2 主校道施工围挡 主校道施工围挡占去人行道和坡口：退回下一个路口、往返两次走斑马线，多走 550 米、多花 16 分钟（含两次等灯约 2–6 分钟，按 4 分钟计）。",
+          "F4 教学楼主入口坡道门被锁 教学楼主入口的坡道门锁着：等楼管打开侧面临时通道，等约 10–25 分钟（按 15 分钟计）、求助 1 次；临时坡道需慢行 2 分钟，坡道门仍锁着。",
+          "F5 教学楼电梯停运 教学楼电梯停运：等工作人员启动备用电梯，等约 15–35 分钟（按 22 分钟计）、求助 1 次。"
+        ],
+        "quote": "不是轮椅走得慢，是校门、围挡、坡道门和停运的电梯，把同一段路拉长了 67 分钟。对轮椅使用者来说，这不是偶然，而是每天上学都要面对的一段路。",
+        "note": "教学楼之后的路，这里还没做到。",
+        "footer": "这一段走完了 · 谢谢你走这一段",
+        "buttons": [
+          {
+            "id": "wsettle-restart-btn",
+            "text": "重新开始",
+            "cls": "wbtn",
+            "focused": false
+          },
+          {
+            "id": "wsettle-select-btn",
+            "text": "回到关卡选择",
+            "cls": "wbtn wbtn-primary",
+            "focused": true
+          }
+        ],
+        "fullText": "任务完成 · 这一趟走完了 这一趟，你用了 75 分钟 如果一路无障碍，这段路只要 8 分钟；这一趟，你多花了 67 分钟。 行程时间 75 分钟 绕路里程 1000 米 等待时间 43 分钟 求助次数 2 次 这一路，卡在哪 F1 校门入口闸机与石墩 校门入口被石墩和窄闸机挡住：绕到正门侧的无障碍坡道，沿校外人行道折返、过一次斑马线并刷卡进侧坡道，多走 450 米、多花 12 分钟（含过街和门禁等待约 1–3 分钟，按 2 分钟计）。 F2 主校道施工围挡 主校道施工围挡占去人行道和坡口：退回下一个路口、往返两次走斑马线，多走 550 米、多花 16 分钟（含两次等灯约 2–6 分钟，按 4 分钟计）。 F4 教学楼主入口坡道门被锁 教学楼主入口的坡道门锁着：等楼管打开侧面临时通道，等约 10–25 分钟（按 15 分钟计）、求助 1 次；临时坡道需慢行 2 分钟，坡道门仍锁着。 F5 教学楼电梯停运 教学楼电梯停运：等工作人员启动备用电梯，等约 15–35 分钟（按 22 分钟计）、求助 1 次。 不是轮椅走得慢，是校门、围挡、坡道门和停运的电梯，把同一段路拉长了 67 分钟。对轮椅使用者来说，这不是偶然，而是每天上学都要面对的一段路。 教学楼之后的路，这里还没做到。 这一段走完了 · 谢谢你走这一段 重新开始 回到关卡选择",
+        "compact": false
+      },
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level1\":true,\"level2\":true}}"
+      },
+      "activeElement": {
+        "tag": "BUTTON",
+        "id": "wsettle-select-btn",
+        "text": "回到关卡选择"
+      }
+    },
+    "l2SettlementTab": [
+      {
+        "key": null,
+        "id": "",
+        "text": "行程75′\n                \n                绕路1000m\n                \n                等待43′\n                \n                求助2 次\n              \n              \n                目标\n                任务完成 · 已到达教学楼教室门口\n                收起图例 ▴\n              \n              \n                \n                  任务指引\n                  最终目的地：教学楼教室门口\n                  重看任务\n                \n                任务完成：你已到达教学楼教室门口。这一页记录了这一趟多花的时间，以及一路上让你停下来、绕路或求助的地方。\n                \n                  本段路线\n                  ✓ F1 校门→✓ F2 施工围挡→✓ F4 主入口坡道→✓ F5 教学楼电梯→✓ 教室门口\n                \n              \n              \n                WASD / 方向键 移动\n                E / 空格 / Enter 交互 · Esc 关闭\n                橙黄虚线/箭头＝前往当前目标的路线\n                脉冲圆环＝当前目标点\n              \n            \n            \n              \n              计数器暂停\n            \n          \n\n          \n          工作人员启动了备用电梯 · 即将抵达教室门口\n\n          \n            部分素材加载失败，已切换为简化画面\n            重试\n          \n\n          \n            \n              正在加载场景…\n              \n                \n              \n              100%\n            \n          \n\n          \n            \n              《一平方米》第二关\n              从校门到教学楼\n              你坐轮椅，独自去教学楼上课。这段路从校门开始，到教学楼教室门口结束。\n              \n                \n                  你的任务\n                  \n                    跟着橙黄虚线、头顶方向箭头和左上角「任务指引」，走到沿途的摩擦点。\n                    每个摩擦点有 A / B 两个办法：靠近会自动弹出面板，也可以按 E / 空格打开。\n                    一路处理完 4 个摩擦点，最后到达教室门口，本段就完成了。\n                  \n                \n                \n                  这一路会怎么走\n                  \n                    F1 校门入口：先决定怎么进校。A 正门路线：F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯；B 侧门路线：F3 侧门坡道 → F6 侧门连廊 → F5 教学楼电梯。\n                    处理完 F5 教学楼电梯后，你就到达教室门口，会看到「到达目的地」并查看本趟结算。\n                  \n                \n              \n              \n                没有失败、没有倒计时。每个选择只会改变四件事：行程时间、绕路里程、等待时间、求助次数。等待与绕行按现场情况给出区间，本趟结算按基线值计。\n              \n              \n                WASD / 方向键 移动\n                E / 空格 交互\n                ↑ / ↓ + Enter 选择\n                Esc 关闭面板\n              \n              开始出发 · 去教学楼\n            \n          \n\n          \n            \n              F5 · 教学楼电梯停运\n              电梯停运 · 楼梯在旁\n            \n            电梯停运了。你可以：\n            \n              \n                A\n                \n                  等工作人员启动备用电梯\n                  等工作人员到场检查、切换并试运行备用电梯，送你到教室所在楼层\n                  行程 +22′绕路 +0m等待 15–35′（按 22′ 计）求助 +1\n                \n              \n              \n                B\n                \n                  换到另一翼货梯\n                  沿指引绕到另一翼货梯（含门禁与候梯等待），不求助\n                  行程 +23′绕路 +720m等待 5–10′（按 7′ 计）求助 0\n                \n              \n            \n            ↑ / ↓ 选择 · Enter 确认 · Esc 关闭\n          \n\n          \n            \n              时间跳切 · 不用真的等\n              等待工作人员约 15–35 分钟（本趟按 22 分钟计）\n              本趟按 22 分钟计 / 求助 +1 · 等工作人员启动备用电梯\n              \n              跳过（空格 / 点击）\n              约 1.5 秒后自动继续 · 期间计数器暂停\n            \n          \n\n          \n            \n            画面暂时没加载出来\n            \n              占位 CG · 文字占位\n              \n              正式画面待美术出图；当前为简化文字占位，流程与计时与正式 CG 一致。\n            \n            \n            \n              计数器暂停\n              跳过（空格 / Esc / 点击）\n            \n            \n              “教学楼电梯拉着维护带，琥珀灯亮着，轿厢门紧闭。”\n              “等工作人员启动备用电梯，或换到另一翼货梯。”\n            \n          \n\n          \n\n          \n            \n              ✓\n              抵达目的地\n              教学楼教室门口\n              电梯把你送到教室所在楼层。从校门到教室门口，这一趟走完了。\n              本次路线：F1 校门 → F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯 → 教室门口\n              行程 75 分钟 · 绕路 1000 米 · 等待 43 分钟 · 求助 2 次\n              接下来看看这一趟多花了多少时间、卡在了哪里。\n              查看本趟结算\n            \n          \n\n          \n            \n              任务完成 · 这一趟走完了\n              这一趟，你用了 75 分钟\n              如果一路无障碍，这段路只要 8 分钟；这一趟，你多花了 67 分钟。\n              \n          \n            行程时间\n            75 分钟\n          \n          \n            绕路里程\n            1000 米\n          \n          \n            等待时间\n            43 分钟\n          \n          \n            求助次数\n            2 次\n          \n              \n      这一路，卡在哪\n      \n          \n            F1\n            \n              校门入口闸机与石墩\n              校门入口被石墩和窄闸机挡住：绕到正门侧的无障碍坡道，沿校外人行道折返、过一次斑马线并刷卡进侧坡道，多走 450 米、多花 12 分钟（含过街和门禁等待约 1–3 分钟，按 2 分钟计）。\n            \n          \n          \n            F2\n            \n              主校道施工围挡\n              主校道施工围挡占去人行道和坡口：退回下一个路口、往返两次走斑马线，多走 550 米、多花 16 分钟（含两次等灯约 2–6 分钟，按 4 分钟计）。\n            \n          \n          \n            F4\n            \n              教学楼主入口坡道门被锁\n              教学楼主入口的坡道门锁着：等楼管打开侧面临时通道，等约 10–25 分钟（按 15 分钟计）、求助 1 次；临时坡道需慢行 2 分钟，坡道门仍锁着。\n            \n          \n          \n            F5\n            \n              教学楼电梯停运\n              教学楼电梯停运：等工作人员启动备用电梯，等约 15–35 分钟（按 22 分钟计）、求助 1 次。\n            \n          \n      不是轮椅走得慢，是校门、围挡、坡道门和停运的电梯，把同一段路拉长了 67 分钟。对轮椅使用者来说，这不是偶然，而是每天上学都要面对的一段路。\n    \n              教学楼之后的路，这里还没做到。\n              \n                这一段走完了 · 谢谢你走这一段\n                重新开始\n                回到关卡选择\n              \n            \n          \n\n          任务完成，已到达 教学楼教室门口。这一趟用了 75 分钟，比无障碍直达多花 67 分钟，绕路 1000 米，等待 43 分钟，求助 2 次，共经过 4 个摩擦点。"
+      },
+      {
+        "key": null,
+        "id": "wsettle-select-btn",
+        "text": "回到关卡选择"
+      },
+      {
+        "key": null,
+        "id": "wsettle-restart-btn",
+        "text": "重新开始"
+      },
+      {
+        "key": null,
+        "id": "wsettle-select-btn",
+        "text": "回到关卡选择"
+      }
+    ],
+    "afterRestart": {
+      "url": "http://127.0.0.1:5173/?level=2",
+      "title": "一平方米 · 第二关：从校门到教学楼",
+      "metaDesc": "《一平方米》第二关可走切片：从校门到教学楼，看见校园里的无障碍摩擦点。",
+      "debug": {
+        "phase": "briefing",
+        "counters": {
+          "timeMin": 8,
+          "detourM": 0,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "extraMin": 0,
+        "activePoint": "F1",
+        "route": null,
+        "f1Choice": null,
+        "f1Resolved": false,
+        "f1AutoOpened": false,
+        "pointPhase": {
+          "F1": "pending",
+          "F2": "pending",
+          "F3": "pending",
+          "F4": "pending",
+          "F5": "pending",
+          "F6": "pending"
+        },
+        "chosen": {},
+        "f4SwitchedToSide": false,
+        "f3Skipped": false,
+        "extraClicks": 0,
+        "weights": {},
+        "topFrictionIds": [],
+        "visual": {
+          "gateState": "narrow",
+          "roadworkState": "blocked",
+          "rampDoorState": "locked",
+          "elevatorState": "out_of_service",
+          "corridorState": "stairs_only",
+          "bikesState": "blocked",
+          "bikesMovedBy": null
+        },
+        "cgPlayed": [],
+        "player": {
+          "x": 210,
+          "y": 834
+        },
+        "playerScreen": {
+          "x": 640,
+          "y": 360
+        },
+        "prox": {
+          "pointId": null,
+          "dist": null,
+          "near80": false,
+          "front56": false
+        },
+        "goal": "准备出发 · 去教学楼"
+      },
+      "dom": {
+        "hud": {
+          "time": "8′",
+          "detour": "0m",
+          "wait": "0′",
+          "help": "0 次",
+          "aria": "行程状态：行程 8 分钟，绕路 0 米，等待 0 分钟，求助 0 次"
+        },
+        "goal": "准备出发 · 去教学楼",
+        "missionDetail": "先看清楚这趟任务：你坐轮椅从校门出发，要去教学楼教室门口。点击「开始出发 · 去教学楼」或按 Enter / 空格，开始这一段路。",
+        "missionDest": "最终目的地：教学楼教室门口",
+        "routeHtml": "<span class=\"wstep is-current\">● F1 校门</span><span class=\"wroute-arrow\" aria-hidden=\"true\">→</span><span class=\"wroute-hint\">处理 F1 后确定路线：A 正门（F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯）或 B 侧门（F3 侧门坡道 → F6 侧门连廊 → F5 教学楼电梯），终点教室门口</span>",
+        "routeAria": "本段路线：先处理 F1 校门入口闸机与石墩，之后按选择走 A 正门或 B 侧门路线到教室门口",
+        "panelVisible": false,
+        "waitVisible": false,
+        "cgVisible": false,
+        "briefVisible": true,
+        "arriveVisible": false,
+        "settleVisible": false,
+        "fadeVisible": false,
+        "pauseBadgeVisible": false,
+        "briefTitle": "从校门到教学楼",
+        "briefStart": "开始出发 · 去教学楼",
+        "settleTitle": "这一趟，你用了 8 分钟",
+        "settleFrictionsHtmlLen": 0,
+        "settleButtons": [
+          {
+            "id": "wsettle-restart-btn",
+            "text": "重新开始"
+          },
+          {
+            "id": "wsettle-select-btn",
+            "text": "回到关卡选择"
+          }
+        ],
+        "activeElement": {
+          "tag": "BUTTON",
+          "id": "wbrief-start",
+          "level": null,
+          "text": "开始出发 · 去教学楼"
+        }
+      },
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level1\":true,\"level2\":true}}"
+      }
+    },
+    "beforeRestart": {
+      "activeId": "wsettle-restart-btn",
+      "activeText": "重新开始",
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level1\":true,\"level2\":true}}"
+      }
+    },
+    "l2SettlementRun2": {
+      "url": "http://127.0.0.1:5173/?level=2",
+      "phase": "settlement",
+      "counters": {
+        "timeMin": 75,
+        "detourM": 1000,
+        "waitMin": 43,
+        "helpCount": 2
+      },
+      "weights": {
+        "F2": 27,
+        "F5": 24,
+        "F1": 21,
+        "F4": 19
+      },
+      "topFrictionIds": [
+        "F2",
+        "F5"
+      ],
+      "extraMin": 24,
+      "extraClicks": 0,
+      "chosenOrder": [
+        "F1",
+        "F2",
+        "F4",
+        "F5"
+      ],
+      "chosen": {
+        "F1": {
+          "choice": "A",
+          "title": "绕到正门侧无障碍坡道",
+          "resolvedBy": "detour_ramp",
+          "weight": 21,
+          "extraMin": 10,
+          "waitMin": 2,
+          "detourM": 450,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F2": {
+          "choice": "A",
+          "title": "绕到下一个路口斑马线",
+          "resolvedBy": "zebra_crossing",
+          "weight": 27,
+          "extraMin": 12,
+          "waitMin": 4,
+          "detourM": 550,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F4": {
+          "choice": "A",
+          "title": "等楼管开侧面临时通道",
+          "resolvedBy": "wait_staff",
+          "weight": 19,
+          "extraMin": 2,
+          "waitMin": 15,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F5": {
+          "choice": "A",
+          "title": "等工作人员启动备用电梯",
+          "resolvedBy": "wait_staff",
+          "weight": 24,
+          "extraMin": 0,
+          "waitMin": 22,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        }
+      },
+      "route": "A",
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "blocked",
+        "bikesMovedBy": null
+      },
+      "settle": {
+        "visible": true,
+        "title": "这一趟，你用了 75 分钟",
+        "lead": "如果一路无障碍，这段路只要 8 分钟；这一趟，你多花了 67 分钟。",
+        "stats": [
+          {
+            "label": "行程时间",
+            "value": "75 分钟"
+          },
+          {
+            "label": "绕路里程",
+            "value": "1000 米"
+          },
+          {
+            "label": "等待时间",
+            "value": "43 分钟"
+          },
+          {
+            "label": "求助次数",
+            "value": "2 次"
+          }
+        ],
+        "storyCodes": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "stories": [
+          "F1 校门入口闸机与石墩 校门入口被石墩和窄闸机挡住：绕到正门侧的无障碍坡道，沿校外人行道折返、过一次斑马线并刷卡进侧坡道，多走 450 米、多花 12 分钟（含过街和门禁等待约 1–3 分钟，按 2 分钟计）。",
+          "F2 主校道施工围挡 主校道施工围挡占去人行道和坡口：退回下一个路口、往返两次走斑马线，多走 550 米、多花 16 分钟（含两次等灯约 2–6 分钟，按 4 分钟计）。",
+          "F4 教学楼主入口坡道门被锁 教学楼主入口的坡道门锁着：等楼管打开侧面临时通道，等约 10–25 分钟（按 15 分钟计）、求助 1 次；临时坡道需慢行 2 分钟，坡道门仍锁着。",
+          "F5 教学楼电梯停运 教学楼电梯停运：等工作人员启动备用电梯，等约 15–35 分钟（按 22 分钟计）、求助 1 次。"
+        ],
+        "quote": "不是轮椅走得慢，是校门、围挡、坡道门和停运的电梯，把同一段路拉长了 67 分钟。对轮椅使用者来说，这不是偶然，而是每天上学都要面对的一段路。",
+        "note": "教学楼之后的路，这里还没做到。",
+        "footer": "这一段走完了 · 谢谢你走这一段",
+        "buttons": [
+          {
+            "id": "wsettle-restart-btn",
+            "text": "重新开始",
+            "cls": "wbtn",
+            "focused": false
+          },
+          {
+            "id": "wsettle-select-btn",
+            "text": "回到关卡选择",
+            "cls": "wbtn wbtn-primary",
+            "focused": true
+          }
+        ],
+        "fullText": "任务完成 · 这一趟走完了 这一趟，你用了 75 分钟 如果一路无障碍，这段路只要 8 分钟；这一趟，你多花了 67 分钟。 行程时间 75 分钟 绕路里程 1000 米 等待时间 43 分钟 求助次数 2 次 这一路，卡在哪 F1 校门入口闸机与石墩 校门入口被石墩和窄闸机挡住：绕到正门侧的无障碍坡道，沿校外人行道折返、过一次斑马线并刷卡进侧坡道，多走 450 米、多花 12 分钟（含过街和门禁等待约 1–3 分钟，按 2 分钟计）。 F2 主校道施工围挡 主校道施工围挡占去人行道和坡口：退回下一个路口、往返两次走斑马线，多走 550 米、多花 16 分钟（含两次等灯约 2–6 分钟，按 4 分钟计）。 F4 教学楼主入口坡道门被锁 教学楼主入口的坡道门锁着：等楼管打开侧面临时通道，等约 10–25 分钟（按 15 分钟计）、求助 1 次；临时坡道需慢行 2 分钟，坡道门仍锁着。 F5 教学楼电梯停运 教学楼电梯停运：等工作人员启动备用电梯，等约 15–35 分钟（按 22 分钟计）、求助 1 次。 不是轮椅走得慢，是校门、围挡、坡道门和停运的电梯，把同一段路拉长了 67 分钟。对轮椅使用者来说，这不是偶然，而是每天上学都要面对的一段路。 教学楼之后的路，这里还没做到。 这一段走完了 · 谢谢你走这一段 重新开始 回到关卡选择",
+        "compact": false
+      },
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level1\":true,\"level2\":true}}"
+      },
+      "activeElement": {
+        "tag": "BUTTON",
+        "id": "wsettle-select-btn",
+        "text": "回到关卡选择"
+      }
+    },
+    "beforeSelect": {
+      "activeId": "wsettle-select-btn",
+      "activeText": "回到关卡选择",
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level1\":true,\"level2\":true}}"
+      }
+    },
+    "selectAfterBoth": {
+      "url": "http://127.0.0.1:5173/",
+      "title": "一平方米 · 选择关卡",
+      "cards": [
+        {
+          "level": "level1",
+          "status": "✓ 已通关",
+          "cls": "wlevel-card is-cleared",
+          "ariaLabel": "第一关 家 → 地铁站，已通关，进入关卡"
+        },
+        {
+          "level": "level2",
+          "status": "✓ 已通关",
+          "cls": "wlevel-card is-cleared",
+          "ariaLabel": "第二关 校门 → 教学楼，已通关，进入关卡"
+        }
+      ],
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level1\":true,\"level2\":true}}"
+      },
+      "canvas": false
+    },
+    "selectAfterReload": {
+      "url": "http://127.0.0.1:5173/",
+      "cards": [
+        {
+          "level": "level1",
+          "status": "✓ 已通关"
+        },
+        {
+          "level": "level2",
+          "status": "✓ 已通关"
+        }
+      ],
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level1\":true,\"level2\":true}}"
+      }
+    },
+    "level2FromSelect": {
+      "url": "http://127.0.0.1:5173/?level=2",
+      "title": "一平方米 · 第二关：从校门到教学楼",
+      "metaDesc": "《一平方米》第二关可走切片：从校门到教学楼，看见校园里的无障碍摩擦点。",
+      "debug": {
+        "phase": "briefing",
+        "counters": {
+          "timeMin": 8,
+          "detourM": 0,
+          "waitMin": 0,
+          "helpCount": 0
+        },
+        "extraMin": 0,
+        "activePoint": "F1",
+        "route": null,
+        "f1Choice": null,
+        "f1Resolved": false,
+        "f1AutoOpened": false,
+        "pointPhase": {
+          "F1": "pending",
+          "F2": "pending",
+          "F3": "pending",
+          "F4": "pending",
+          "F5": "pending",
+          "F6": "pending"
+        },
+        "chosen": {},
+        "f4SwitchedToSide": false,
+        "f3Skipped": false,
+        "extraClicks": 0,
+        "weights": {},
+        "topFrictionIds": [],
+        "visual": {
+          "gateState": "narrow",
+          "roadworkState": "blocked",
+          "rampDoorState": "locked",
+          "elevatorState": "out_of_service",
+          "corridorState": "stairs_only",
+          "bikesState": "blocked",
+          "bikesMovedBy": null
+        },
+        "cgPlayed": [],
+        "player": {
+          "x": 210,
+          "y": 834
+        },
+        "playerScreen": {
+          "x": 640,
+          "y": 360
+        },
+        "prox": {
+          "pointId": null,
+          "dist": null,
+          "near80": false,
+          "front56": false
+        },
+        "goal": "准备出发 · 去教学楼"
+      },
+      "dom": {
+        "hud": {
+          "time": "8′",
+          "detour": "0m",
+          "wait": "0′",
+          "help": "0 次",
+          "aria": "行程状态：行程 8 分钟，绕路 0 米，等待 0 分钟，求助 0 次"
+        },
+        "goal": "准备出发 · 去教学楼",
+        "missionDetail": "先看清楚这趟任务：你坐轮椅从校门出发，要去教学楼教室门口。点击「开始出发 · 去教学楼」或按 Enter / 空格，开始这一段路。",
+        "missionDest": "最终目的地：教学楼教室门口",
+        "routeHtml": "<span class=\"wstep is-current\">● F1 校门</span><span class=\"wroute-arrow\" aria-hidden=\"true\">→</span><span class=\"wroute-hint\">处理 F1 后确定路线：A 正门（F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯）或 B 侧门（F3 侧门坡道 → F6 侧门连廊 → F5 教学楼电梯），终点教室门口</span>",
+        "routeAria": "本段路线：先处理 F1 校门入口闸机与石墩，之后按选择走 A 正门或 B 侧门路线到教室门口",
+        "panelVisible": false,
+        "waitVisible": false,
+        "cgVisible": false,
+        "briefVisible": true,
+        "arriveVisible": false,
+        "settleVisible": false,
+        "fadeVisible": false,
+        "pauseBadgeVisible": false,
+        "briefTitle": "从校门到教学楼",
+        "briefStart": "开始出发 · 去教学楼",
+        "settleTitle": "这一趟，你用了 8 分钟",
+        "settleFrictionsHtmlLen": 0,
+        "settleButtons": [
+          {
+            "id": "wsettle-restart-btn",
+            "text": "重新开始"
+          },
+          {
+            "id": "wsettle-select-btn",
+            "text": "回到关卡选择"
+          }
+        ],
+        "activeElement": {
+          "tag": "BUTTON",
+          "id": "wbrief-start",
+          "level": null,
+          "text": "开始出发 · 去教学楼"
+        }
+      },
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level1\":true,\"level2\":true}}"
+      }
+    },
+    "selectAfterRoundTrips": {
+      "url": "http://127.0.0.1:5173/",
+      "cards": [
+        {
+          "level": "level1",
+          "status": "✓ 已通关"
+        },
+        {
+          "level": "level2",
+          "status": "✓ 已通关"
+        }
+      ],
+      "storage": {
+        "yipingfangmi.level-progress.v1": "{\"cleared\":{\"level1\":true,\"level2\":true}}"
+      }
+    }
+  },
+  "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": [],
+    "consoleAllCount": 28,
+    "consoleNonDebug": [
+      {
+        "type": "warning",
+        "text": "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+      },
+      {
+        "type": "warning",
+        "text": "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+      },
+      {
+        "type": "warning",
+        "text": "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+      },
+      {
+        "type": "warning",
+        "text": "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+      },
+      {
+        "type": "warning",
+        "text": "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+      },
+      {
+        "type": "warning",
+        "text": "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+      },
+      {
+        "type": "warning",
+        "text": "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+      },
+      {
+        "type": "warning",
+        "text": "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+      }
+    ]
+  }
+}

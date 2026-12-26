@@ -1,0 +1,50 @@
+{
+  "select": {
+    "url": "http://127.0.0.1:4173/",
+    "title": "一平方米 · 选择关卡",
+    "cards": [
+      {
+        "level": "level1",
+        "status": "未通关"
+      },
+      {
+        "level": "level2",
+        "status": "未通关"
+      }
+    ],
+    "debugExposed": "undefined",
+    "canvas": false
+  },
+  "enterLevel1": {
+    "url": "http://127.0.0.1:4173/?level=1",
+    "title": "一平方米 · 第一关：家 → 地铁站",
+    "briefTitle": "从家到地铁站",
+    "hud": "9′",
+    "debugExposed": "undefined",
+    "canvas": true
+  },
+  "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": []
+  },
+  "level2": {
+    "url": "http://127.0.0.1:4173/?level=2",
+    "title": "一平方米 · 第二关：从校门到教学楼",
+    "briefTitle": "从校门到教学楼",
+    "hud": "8′",
+    "settleTitle": "这一趟，你用了 8 分钟"
+  },
+  "modeWalkable": {
+    "url": "http://127.0.0.1:4173/?mode=walkable",
+    "title": "一平方米 · 第一关：家 → 地铁站",
+    "briefTitle": "从家到地铁站"
+  },
+  "logs2": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": []
+  }
+}
