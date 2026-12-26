@@ -350,13 +350,15 @@ export class WalkApp implements WalkHost {
     this.syncReducedMotion();
     this.phase = 'loading';
 
+    const backgroundColor = this.level.scene.backgroundColor ?? '#FAF5E3';
+    this.el.stage.style.background = backgroundColor;
     const scene = new WalkScene(this, this.level);
     new Phaser.Game({
       type: Phaser.CANVAS,
       parent: this.el.game,
       width: VIEW_W,
       height: VIEW_H,
-      backgroundColor: '#FAF5E3',
+      backgroundColor,
       scale: {
         mode: Phaser.Scale.FIT,
         autoCenter: Phaser.Scale.CENTER_BOTH,

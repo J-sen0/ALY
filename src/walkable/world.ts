@@ -147,6 +147,7 @@ export function getPointProximity(
   };
 }
 
+// 供二期「走到终点触发框」使用；当前两关均由 finish 过场进入到达页，引擎尚未调用
 export function inTriggerRect(world: WorldConfig, x: number, y: number): boolean {
   const r = world.triggerRect;
   return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;

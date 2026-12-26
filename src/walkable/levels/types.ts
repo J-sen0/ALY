@@ -204,6 +204,7 @@ export interface WorldConfig {
   gatedWalkPolys?: readonly GatedWalkPolyConfig[];
   blockers: readonly (readonly Point[])[];
   rampBlocker: readonly Point[];
+  /** 终点触发框：当前两关均未由引擎消费（保留给二期「走到终点触发」）；本期第二关 F5 用 finish 过场进入到达页 */
   triggerRect: TriggerRect;
   /** 引导路径按 key 引用（transitions.guideId） */
   guidePaths: Record<string, readonly Point[]>;
@@ -402,6 +403,8 @@ export interface CgSafeArea {
 
 export interface SceneConfig {
   backgroundAsset: string;
+  /** 可选：画布底色（默认 #FAF5E3）；用于镜头安全区留边时与背景图边缘纸色对齐，避免出现突兀空白 */
+  backgroundColor?: string;
   /** 美术成图尚未入库时的简化矢量占位：跳过背景图加载，直接用 fallbackBackground 绘制且不报降级 */
   backgroundPlaceholder?: boolean;
   fallbackBackground: FallbackBgConfig;

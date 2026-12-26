@@ -1,0 +1,1014 @@
+{
+  "level2": {
+    "1280x720": {
+      "label": "level2-1280x720",
+      "arrival": {
+        "title": "教学楼教室门口",
+        "route": "本次路线：F1 校门 → F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯 → 教室门口",
+        "stats": "行程 75 分钟 · 绕路 1000 米 · 等待 43 分钟 · 求助 2 次"
+      },
+      "settle": {
+        "title": "这一趟，你用了 75 分钟",
+        "lead": "如果一路无障碍，这段路只要 8 分钟；这一趟，你多花了 67 分钟。",
+        "stats": [
+          "行程时间 75 分钟",
+          "绕路里程 1000 米",
+          "等待时间 43 分钟",
+          "求助次数 2 次"
+        ],
+        "codes": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "frictionsText": "这一路，卡在哪 F1 校门入口闸机与石墩 校门入口被石墩和窄闸机挡住：绕到正门侧的无障碍坡道，沿校外人行道折返、过一次斑马线并刷卡进侧坡道，多走 450 米、多花 12 分钟（含过街和门禁等待约 1–3 分钟，按 2 分钟计）。 F2 主校道施工围挡 主校道施工围挡占去人行道和坡口：退回下一个路口、往返两次走斑马线，多走 550 米、多花 16 分钟（含两次等灯约 2–6 分钟，按 4 分钟计）。 F4 教学楼主入口坡道门被锁 教学楼主入口的坡道门锁着：等楼管打开侧面临时通道，等约 10–25 分钟（按 15 分钟计）、求助 1 次；临时坡道需慢行 2 分钟，坡道门仍锁着。 F5 教学楼电梯停运 教学楼电梯停运：等工作人员启动备用电梯，等约 15–35 分钟（按 22 分钟计）、求助 1 次。 不是轮椅走得慢，是校门、围挡、坡道门和停运的电梯，把同一段路拉长了 67 分钟。对轮椅使用者来说，这不是偶然，而是每天上学都要面对的一段路。",
+        "note": "教学楼之后的路，这里还没做到。"
+      },
+      "counters": {
+        "timeMin": 75,
+        "detourM": 1000,
+        "waitMin": 43,
+        "helpCount": 2
+      },
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "resolved",
+        "F4": "resolved",
+        "F5": "resolved"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "A",
+          "title": "绕到正门侧无障碍坡道",
+          "resolvedBy": "detour_ramp",
+          "weight": 21,
+          "extraMin": 10,
+          "waitMin": 2,
+          "detourM": 450,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F2": {
+          "choice": "A",
+          "title": "绕到下一个路口斑马线",
+          "resolvedBy": "zebra_crossing",
+          "weight": 27,
+          "extraMin": 12,
+          "waitMin": 4,
+          "detourM": 550,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F4": {
+          "choice": "A",
+          "title": "等楼管开侧面临时通道",
+          "resolvedBy": "wait_staff",
+          "weight": 19,
+          "extraMin": 2,
+          "waitMin": 15,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F5": {
+          "choice": "A",
+          "title": "等工作人员启动备用电梯",
+          "resolvedBy": "wait_staff",
+          "weight": 24,
+          "extraMin": 0,
+          "waitMin": 22,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        }
+      },
+      "weights": {
+        "F2": 27,
+        "F5": 24,
+        "F1": 21,
+        "F4": 19
+      },
+      "topFrictionIds": [
+        "F2",
+        "F5"
+      ],
+      "cgChecks": [
+        {
+          "id": "F1",
+          "cls": "wcg is-safe-frame",
+          "clip": "inset(8% 0px 10%)",
+          "topPct": 8,
+          "bottomPct": 10,
+          "visibleTop": 57.6,
+          "visibleBottom": 648,
+          "linesTop": 650.8444213867188,
+          "linesBottom": 726,
+          "skipBottom": 52,
+          "linesFontSize": "22px",
+          "linesOverlapVisiblePx": 0,
+          "line1": {
+            "x": 64,
+            "y": 650.8444213867188,
+            "w": 1020,
+            "h": 29.6875
+          },
+          "line2": {
+            "x": 64,
+            "y": 696.3125,
+            "w": 1020,
+            "h": 29.6875
+          },
+          "skip": {
+            "x": 1075.1875,
+            "y": 12,
+            "w": 184.8125,
+            "h": 40
+          }
+        },
+        {
+          "id": "F2",
+          "cls": "wcg is-safe-frame",
+          "clip": "inset(8% 0px 10%)",
+          "topPct": 8,
+          "bottomPct": 10,
+          "visibleTop": 57.6,
+          "visibleBottom": 648,
+          "linesTop": 650.7904052734375,
+          "linesBottom": 726,
+          "skipBottom": 52,
+          "linesFontSize": "22px",
+          "linesOverlapVisiblePx": 0,
+          "line1": {
+            "x": 64,
+            "y": 650.7904052734375,
+            "w": 1020,
+            "h": 29.6875
+          },
+          "line2": {
+            "x": 64,
+            "y": 696.3125,
+            "w": 1020,
+            "h": 29.6875
+          },
+          "skip": {
+            "x": 1075.1875,
+            "y": 12,
+            "w": 184.8125,
+            "h": 40
+          }
+        },
+        {
+          "id": "F4",
+          "cls": "wcg is-safe-frame",
+          "clip": "inset(8% 0px 10%)",
+          "topPct": 8,
+          "bottomPct": 10,
+          "visibleTop": 57.6,
+          "visibleBottom": 648,
+          "linesTop": 652.5999755859375,
+          "linesBottom": 726,
+          "skipBottom": 52,
+          "linesFontSize": "22px",
+          "linesOverlapVisiblePx": 0,
+          "line1": {
+            "x": 64,
+            "y": 652.5999755859375,
+            "w": 1020,
+            "h": 29.6875
+          },
+          "line2": {
+            "x": 64,
+            "y": 696.3125,
+            "w": 1020,
+            "h": 29.6875
+          },
+          "skip": {
+            "x": 1075.1875,
+            "y": 12,
+            "w": 184.8125,
+            "h": 40
+          }
+        },
+        {
+          "id": "F5",
+          "cls": "wcg is-safe-frame",
+          "clip": "inset(8% 0px 10%)",
+          "topPct": 8,
+          "bottomPct": 10,
+          "visibleTop": 57.6,
+          "visibleBottom": 648,
+          "linesTop": 652.3748168945312,
+          "linesBottom": 726,
+          "skipBottom": 52,
+          "linesFontSize": "22px",
+          "linesOverlapVisiblePx": 0,
+          "line1": {
+            "x": 64,
+            "y": 652.3748168945312,
+            "w": 1020,
+            "h": 29.6875
+          },
+          "line2": {
+            "x": 64,
+            "y": 696.3125,
+            "w": 1020,
+            "h": 29.6875
+          },
+          "skip": {
+            "x": 1075.1875,
+            "y": 12,
+            "w": 184.8125,
+            "h": 40
+          }
+        }
+      ],
+      "logs": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": []
+      }
+    },
+    "1024x768": {
+      "label": "level2-1024x768",
+      "arrival": {
+        "title": "教学楼教室门口",
+        "route": "本次路线：F1 校门 → F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯 → 教室门口",
+        "stats": "行程 75 分钟 · 绕路 1000 米 · 等待 43 分钟 · 求助 2 次"
+      },
+      "settle": {
+        "title": "这一趟，你用了 75 分钟",
+        "lead": "如果一路无障碍，这段路只要 8 分钟；这一趟，你多花了 67 分钟。",
+        "stats": [
+          "行程时间 75 分钟",
+          "绕路里程 1000 米",
+          "等待时间 43 分钟",
+          "求助次数 2 次"
+        ],
+        "codes": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "frictionsText": "这一路，卡在哪 F1 校门入口闸机与石墩 校门入口被石墩和窄闸机挡住：绕到正门侧的无障碍坡道，沿校外人行道折返、过一次斑马线并刷卡进侧坡道，多走 450 米、多花 12 分钟（含过街和门禁等待约 1–3 分钟，按 2 分钟计）。 F2 主校道施工围挡 主校道施工围挡占去人行道和坡口：退回下一个路口、往返两次走斑马线，多走 550 米、多花 16 分钟（含两次等灯约 2–6 分钟，按 4 分钟计）。 F4 教学楼主入口坡道门被锁 教学楼主入口的坡道门锁着：等楼管打开侧面临时通道，等约 10–25 分钟（按 15 分钟计）、求助 1 次；临时坡道需慢行 2 分钟，坡道门仍锁着。 F5 教学楼电梯停运 教学楼电梯停运：等工作人员启动备用电梯，等约 15–35 分钟（按 22 分钟计）、求助 1 次。 不是轮椅走得慢，是校门、围挡、坡道门和停运的电梯，把同一段路拉长了 67 分钟。对轮椅使用者来说，这不是偶然，而是每天上学都要面对的一段路。",
+        "note": "教学楼之后的路，这里还没做到。"
+      },
+      "counters": {
+        "timeMin": 75,
+        "detourM": 1000,
+        "waitMin": 43,
+        "helpCount": 2
+      },
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "resolved",
+        "F4": "resolved",
+        "F5": "resolved"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "A",
+          "title": "绕到正门侧无障碍坡道",
+          "resolvedBy": "detour_ramp",
+          "weight": 21,
+          "extraMin": 10,
+          "waitMin": 2,
+          "detourM": 450,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F2": {
+          "choice": "A",
+          "title": "绕到下一个路口斑马线",
+          "resolvedBy": "zebra_crossing",
+          "weight": 27,
+          "extraMin": 12,
+          "waitMin": 4,
+          "detourM": 550,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F4": {
+          "choice": "A",
+          "title": "等楼管开侧面临时通道",
+          "resolvedBy": "wait_staff",
+          "weight": 19,
+          "extraMin": 2,
+          "waitMin": 15,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F5": {
+          "choice": "A",
+          "title": "等工作人员启动备用电梯",
+          "resolvedBy": "wait_staff",
+          "weight": 24,
+          "extraMin": 0,
+          "waitMin": 22,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        }
+      },
+      "weights": {
+        "F2": 27,
+        "F5": 24,
+        "F1": 21,
+        "F4": 19
+      },
+      "topFrictionIds": [
+        "F2",
+        "F5"
+      ],
+      "cgChecks": [
+        {
+          "id": "F1",
+          "cls": "wcg is-safe-frame",
+          "clip": "inset(8% 0px 10%)",
+          "topPct": 8,
+          "bottomPct": 10,
+          "visibleTop": 57.6,
+          "visibleBottom": 648,
+          "linesTop": 650.7903289794922,
+          "linesBottom": 725.9999847412109,
+          "skipBottom": 52.00000762939453,
+          "linesFontSize": "22px",
+          "linesOverlapVisiblePx": 0,
+          "line1": {
+            "x": 64.00000095367432,
+            "y": 650.7903289794922,
+            "w": 1020,
+            "h": 29.6875
+          },
+          "line2": {
+            "x": 64.00000095367432,
+            "y": 696.3124847412109,
+            "w": 1020,
+            "h": 29.6875
+          },
+          "skip": {
+            "x": 1075.1875305175781,
+            "y": 11.999998092651367,
+            "w": 184.81246948242188,
+            "h": 40.000009536743164
+          }
+        },
+        {
+          "id": "F4",
+          "cls": "wcg is-safe-frame",
+          "clip": "inset(8% 0px 10%)",
+          "topPct": 8,
+          "bottomPct": 10,
+          "visibleTop": 57.6,
+          "visibleBottom": 648,
+          "linesTop": 652.1674346923828,
+          "linesBottom": 725.9999847412109,
+          "skipBottom": 52.00000762939453,
+          "linesFontSize": "22px",
+          "linesOverlapVisiblePx": 0,
+          "line1": {
+            "x": 64.00000095367432,
+            "y": 652.1674346923828,
+            "w": 1020,
+            "h": 29.6875
+          },
+          "line2": {
+            "x": 64.00000095367432,
+            "y": 696.3124847412109,
+            "w": 1020,
+            "h": 29.6875
+          },
+          "skip": {
+            "x": 1075.1875305175781,
+            "y": 11.999998092651367,
+            "w": 184.81246948242188,
+            "h": 40.000009536743164
+          }
+        },
+        {
+          "id": "F5",
+          "cls": "wcg is-safe-frame",
+          "clip": "inset(8% 0px 10%)",
+          "topPct": 8,
+          "bottomPct": 10,
+          "visibleTop": 57.6,
+          "visibleBottom": 648,
+          "linesTop": 652.3747253417969,
+          "linesBottom": 725.9999847412109,
+          "skipBottom": 52.00000762939453,
+          "linesFontSize": "22px",
+          "linesOverlapVisiblePx": 0,
+          "line1": {
+            "x": 64.00000095367432,
+            "y": 652.3747253417969,
+            "w": 1020,
+            "h": 29.6875
+          },
+          "line2": {
+            "x": 64.00000095367432,
+            "y": 696.3124847412109,
+            "w": 1020,
+            "h": 29.6875
+          },
+          "skip": {
+            "x": 1075.1875305175781,
+            "y": 11.999998092651367,
+            "w": 184.81246948242188,
+            "h": 40.000009536743164
+          }
+        }
+      ],
+      "logs": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": []
+      }
+    }
+  },
+  "level1": [
+    {
+      "label": "level1-A-default",
+      "arrival": {
+        "title": "地铁站台",
+        "route": "本次路线：F1 台阶 → F2 正门路缘 → F4 A口直梯 → F5 升降平台 → 站台",
+        "stats": "行程 62 分钟 · 绕路 350 米 · 等待 47 分钟 · 求助 3 次"
+      },
+      "settle": {
+        "title": "这一趟，你用了 62 分钟",
+        "lead": "如果一路无障碍，这段路只要 9 分钟；这一趟，你多花了 53 分钟。",
+        "stats": [
+          "行程时间 62 分钟",
+          "绕路里程 350 米",
+          "等待时间 47 分钟",
+          "求助次数 3 次"
+        ],
+        "codes": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "frictionsText": "这一路，卡在哪 F1 单元门台阶 单元门有 3 级台阶且没有坡道：等物业送临时坡道 12 分钟，求助 1 次。 F2 小区正门缘石坡道 小区正门路缘没有坡口：绕到下一个路口，多走 350 米、多花 6 分钟。 F4 A 口直梯停运 A 口直梯停运：等工作人员开侧门，等 15 分钟、求助 1 次；直梯仍停运。 F5 站厅→站台升降平台停运 站厅升降平台停运：等工作人员启动备用平台，等 20 分钟、求助 1 次。 不是轮椅走得慢，是这一路上的台阶、坡口、坡道和停运设备，把同一段路拉长了 53 分钟。对轮椅使用者来说，这不是偶然，而是每天出门都要面对的一段路。",
+        "note": "站台之后的路，这里还没做到。"
+      },
+      "counters": {
+        "timeMin": 62,
+        "detourM": 350,
+        "waitMin": 47,
+        "helpCount": 3
+      },
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "resolved",
+        "F3": "pending",
+        "F4": "resolved",
+        "F5": "resolved",
+        "F6": "pending"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "A",
+          "title": "等物业送临时坡道",
+          "resolvedBy": "wait_property",
+          "weight": 14,
+          "extraMin": 0,
+          "waitMin": 12,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F2": {
+          "choice": "A",
+          "title": "绕到下一个路口",
+          "resolvedBy": "detour",
+          "weight": 13,
+          "extraMin": 6,
+          "waitMin": 0,
+          "detourM": 350,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F4": {
+          "choice": "A",
+          "title": "按呼叫按钮等工作人员",
+          "resolvedBy": "wait_staff",
+          "weight": 17,
+          "extraMin": 0,
+          "waitMin": 15,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F5": {
+          "choice": "A",
+          "title": "等工作人员启动备用升降平台",
+          "resolvedBy": "wait_staff",
+          "weight": 22,
+          "extraMin": 0,
+          "waitMin": 20,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        }
+      },
+      "weights": {
+        "F5": 22,
+        "F4": 17,
+        "F1": 14,
+        "F2": 13
+      },
+      "topFrictionIds": [
+        "F5",
+        "F4"
+      ],
+      "cgChecks": [],
+      "logs": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": []
+      },
+      "expect": [
+        62,
+        350,
+        47,
+        3
+      ],
+      "expectCodes": [
+        "F1",
+        "F2",
+        "F4",
+        "F5"
+      ],
+      "pass": true
+    },
+    {
+      "label": "level1-B-default",
+      "arrival": {
+        "title": "地铁站台",
+        "route": "本次路线：F1 台阶 → F6 侧门天桥 → F3 B口坡道 → F5 升降平台 → 站台",
+        "stats": "行程 41 分钟 · 绕路 1500 米 · 等待 0 分钟 · 求助 0 次"
+      },
+      "settle": {
+        "title": "这一趟，你用了 41 分钟",
+        "lead": "如果一路无障碍，这段路只要 9 分钟；这一趟，你多花了 32 分钟。",
+        "stats": [
+          "行程时间 41 分钟",
+          "绕路里程 1500 米",
+          "等待时间 0 分钟",
+          "求助次数 0 次"
+        ],
+        "codes": [
+          "F1",
+          "F6",
+          "F3",
+          "F5"
+        ],
+        "frictionsText": "这一路，卡在哪 F1 单元门台阶 单元门有 3 级台阶且没有坡道：只能绕楼走无障碍入口，多走 600 米、多花 10 分钟。 F6 侧门天桥 / 地下通道无坡道 侧门天桥只有台阶、没有坡道：绕地面斑马线，多走 500 米、多花 8 分钟。 F3 B 口共享单车堵坡道 B 口坡道和盲道被共享单车堵死：自己挪车花 4 分钟，额外点击 1 次。 F5 站厅→站台升降平台停运 站厅升降平台停运：走到站台另一端，多走 400 米、多花 10 分钟。 不是轮椅走得慢，是这一路上的台阶、坡口、坡道和停运设备，把同一段路拉长了 32 分钟。对轮椅使用者来说，这不是偶然，而是每天出门都要面对的一段路。",
+        "note": "站台之后的路，这里还没做到。"
+      },
+      "counters": {
+        "timeMin": 41,
+        "detourM": 1500,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "pending",
+        "F3": "resolved",
+        "F4": "pending",
+        "F5": "resolved",
+        "F6": "resolved"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "B",
+          "title": "绕楼后无障碍入口",
+          "resolvedBy": "detour_building",
+          "weight": 22,
+          "extraMin": 10,
+          "waitMin": 0,
+          "detourM": 600,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F3": {
+          "choice": "A",
+          "title": "自己挪开占道单车",
+          "resolvedBy": "self",
+          "weight": 4,
+          "extraMin": 4,
+          "waitMin": 0,
+          "detourM": 0,
+          "help": 0,
+          "extraClicks": 1
+        },
+        "F5": {
+          "choice": "B",
+          "title": "走到站台另一端",
+          "resolvedBy": "other_end",
+          "weight": 18,
+          "extraMin": 10,
+          "waitMin": 0,
+          "detourM": 400,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F6": {
+          "choice": "A",
+          "title": "绕地面斑马线",
+          "resolvedBy": "zebra",
+          "weight": 18,
+          "extraMin": 8,
+          "waitMin": 0,
+          "detourM": 500,
+          "help": 0,
+          "extraClicks": 0
+        }
+      },
+      "weights": {
+        "F1": 22,
+        "F6": 18,
+        "F5": 18,
+        "F3": 4
+      },
+      "topFrictionIds": [
+        "F1",
+        "F6"
+      ],
+      "cgChecks": [],
+      "logs": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": []
+      },
+      "expect": [
+        41,
+        1500,
+        0,
+        0
+      ],
+      "expectCodes": [
+        "F1",
+        "F6",
+        "F3",
+        "F5"
+      ],
+      "pass": true
+    },
+    {
+      "label": "level1-F4B-switch",
+      "arrival": {
+        "title": "地铁站台",
+        "route": "本次路线：F1 台阶 → F2 正门路缘 → F4 换 B 口 → F5 升降平台 → 站台",
+        "stats": "行程 54 分钟 · 绕路 700 米 · 等待 32 分钟 · 求助 2 次"
+      },
+      "settle": {
+        "title": "这一趟，你用了 54 分钟",
+        "lead": "如果一路无障碍，这段路只要 9 分钟；这一趟，你多花了 45 分钟。",
+        "stats": [
+          "行程时间 54 分钟",
+          "绕路里程 700 米",
+          "等待时间 32 分钟",
+          "求助次数 2 次"
+        ],
+        "codes": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "frictionsText": "这一路，卡在哪 F1 单元门台阶 单元门有 3 级台阶且没有坡道：等物业送临时坡道 12 分钟，求助 1 次。 F2 小区正门缘石坡道 小区正门路缘没有坡口：绕到下一个路口，多走 350 米、多花 6 分钟。 F4 A 口直梯停运 A 口直梯停运：站前换去 B 口，多走 350 米、多花 7 分钟（不经过 F3）。 F5 站厅→站台升降平台停运 站厅升降平台停运：等工作人员启动备用平台，等 20 分钟、求助 1 次。 不是轮椅走得慢，是这一路上的台阶、坡口、坡道和停运设备，把同一段路拉长了 45 分钟。对轮椅使用者来说，这不是偶然，而是每天出门都要面对的一段路。",
+        "note": "站台之后的路，这里还没做到。"
+      },
+      "counters": {
+        "timeMin": 54,
+        "detourM": 700,
+        "waitMin": 32,
+        "helpCount": 2
+      },
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "resolved",
+        "F3": "skipped",
+        "F4": "resolved",
+        "F5": "resolved",
+        "F6": "pending"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "A",
+          "title": "等物业送临时坡道",
+          "resolvedBy": "wait_property",
+          "weight": 14,
+          "extraMin": 0,
+          "waitMin": 12,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F2": {
+          "choice": "A",
+          "title": "绕到下一个路口",
+          "resolvedBy": "detour",
+          "weight": 13,
+          "extraMin": 6,
+          "waitMin": 0,
+          "detourM": 350,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F4": {
+          "choice": "B",
+          "title": "换去 B 口（站前换路）",
+          "resolvedBy": "switch_b",
+          "weight": 14,
+          "extraMin": 7,
+          "waitMin": 0,
+          "detourM": 350,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F5": {
+          "choice": "A",
+          "title": "等工作人员启动备用升降平台",
+          "resolvedBy": "wait_staff",
+          "weight": 22,
+          "extraMin": 0,
+          "waitMin": 20,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        }
+      },
+      "weights": {
+        "F5": 22,
+        "F1": 14,
+        "F4": 14,
+        "F2": 13
+      },
+      "topFrictionIds": [
+        "F5",
+        "F1"
+      ],
+      "cgChecks": [],
+      "logs": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": []
+      },
+      "expect": [
+        54,
+        700,
+        32,
+        2
+      ],
+      "expectCodes": [
+        "F1",
+        "F2",
+        "F4",
+        "F5"
+      ],
+      "pass": true
+    },
+    {
+      "label": "level1-help-combo1",
+      "arrival": {
+        "title": "地铁站台",
+        "route": "本次路线：F1 台阶 → F2 正门路缘 → F4 换 B 口 → F5 升降平台 → 站台",
+        "stats": "行程 41 分钟 · 绕路 750 米 · 等待 15 分钟 · 求助 2 次"
+      },
+      "settle": {
+        "title": "这一趟，你用了 41 分钟",
+        "lead": "如果一路无障碍，这段路只要 9 分钟；这一趟，你多花了 32 分钟。",
+        "stats": [
+          "行程时间 41 分钟",
+          "绕路里程 750 米",
+          "等待时间 15 分钟",
+          "求助次数 2 次"
+        ],
+        "codes": [
+          "F1",
+          "F2",
+          "F4",
+          "F5"
+        ],
+        "frictionsText": "这一路，卡在哪 F1 单元门台阶 单元门有 3 级台阶且没有坡道：等物业送临时坡道 12 分钟，求助 1 次。 F2 小区正门缘石坡道 小区正门路缘没有坡口：请路人抬轮下路缘，等 3 分钟、求助 1 次；路缘还是原样。 F4 A 口直梯停运 A 口直梯停运：站前换去 B 口，多走 350 米、多花 7 分钟（不经过 F3）。 F5 站厅→站台升降平台停运 站厅升降平台停运：走到站台另一端，多走 400 米、多花 10 分钟。 不是轮椅走得慢，是这一路上的台阶、坡口、坡道和停运设备，把同一段路拉长了 32 分钟。对轮椅使用者来说，这不是偶然，而是每天出门都要面对的一段路。",
+        "note": "站台之后的路，这里还没做到。"
+      },
+      "counters": {
+        "timeMin": 41,
+        "detourM": 750,
+        "waitMin": 15,
+        "helpCount": 2
+      },
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "resolved",
+        "F3": "skipped",
+        "F4": "resolved",
+        "F5": "resolved",
+        "F6": "pending"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "A",
+          "title": "等物业送临时坡道",
+          "resolvedBy": "wait_property",
+          "weight": 14,
+          "extraMin": 0,
+          "waitMin": 12,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F2": {
+          "choice": "B",
+          "title": "请路人抬轮下路缘",
+          "resolvedBy": "helper",
+          "weight": 5,
+          "extraMin": 0,
+          "waitMin": 3,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F4": {
+          "choice": "B",
+          "title": "换去 B 口（站前换路）",
+          "resolvedBy": "switch_b",
+          "weight": 14,
+          "extraMin": 7,
+          "waitMin": 0,
+          "detourM": 350,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F5": {
+          "choice": "B",
+          "title": "走到站台另一端",
+          "resolvedBy": "other_end",
+          "weight": 18,
+          "extraMin": 10,
+          "waitMin": 0,
+          "detourM": 400,
+          "help": 0,
+          "extraClicks": 0
+        }
+      },
+      "weights": {
+        "F5": 18,
+        "F1": 14,
+        "F4": 14,
+        "F2": 5
+      },
+      "topFrictionIds": [
+        "F5",
+        "F1"
+      ],
+      "cgChecks": [],
+      "logs": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": []
+      },
+      "expect": [
+        41,
+        750,
+        15,
+        2
+      ],
+      "expectCodes": [
+        "F1",
+        "F2",
+        "F4",
+        "F5"
+      ],
+      "pass": true
+    },
+    {
+      "label": "level1-help-combo2",
+      "arrival": {
+        "title": "地铁站台",
+        "route": "本次路线：F1 台阶 → F6 侧门天桥 → F3 B口坡道 → F5 升降平台 → 站台",
+        "stats": "行程 47 分钟 · 绕路 600 米 · 等待 28 分钟 · 求助 3 次"
+      },
+      "settle": {
+        "title": "这一趟，你用了 47 分钟",
+        "lead": "如果一路无障碍，这段路只要 9 分钟；这一趟，你多花了 38 分钟。",
+        "stats": [
+          "行程时间 47 分钟",
+          "绕路里程 600 米",
+          "等待时间 28 分钟",
+          "求助次数 3 次"
+        ],
+        "codes": [
+          "F1",
+          "F6",
+          "F3",
+          "F5"
+        ],
+        "frictionsText": "这一路，卡在哪 F1 单元门台阶 单元门有 3 级台阶且没有坡道：只能绕楼走无障碍入口，多走 600 米、多花 10 分钟。 F6 侧门天桥 / 地下通道无坡道 侧门天桥只有台阶、没有坡道：请路人抬过天桥，等 5 分钟、求助 1 次；天桥还是原样。 F3 B 口共享单车堵坡道 B 口坡道和盲道被共享单车堵死：请保安/店员挪车，等 3 分钟、求助 1 次。 F5 站厅→站台升降平台停运 站厅升降平台停运：等工作人员启动备用平台，等 20 分钟、求助 1 次。 不是轮椅走得慢，是这一路上的台阶、坡口、坡道和停运设备，把同一段路拉长了 38 分钟。对轮椅使用者来说，这不是偶然，而是每天出门都要面对的一段路。",
+        "note": "站台之后的路，这里还没做到。"
+      },
+      "counters": {
+        "timeMin": 47,
+        "detourM": 600,
+        "waitMin": 28,
+        "helpCount": 3
+      },
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "pending",
+        "F3": "resolved",
+        "F4": "pending",
+        "F5": "resolved",
+        "F6": "resolved"
+      },
+      "chosen": {
+        "F1": {
+          "choice": "B",
+          "title": "绕楼后无障碍入口",
+          "resolvedBy": "detour_building",
+          "weight": 22,
+          "extraMin": 10,
+          "waitMin": 0,
+          "detourM": 600,
+          "help": 0,
+          "extraClicks": 0
+        },
+        "F3": {
+          "choice": "B",
+          "title": "请保安 / 店员挪车",
+          "resolvedBy": "staff",
+          "weight": 5,
+          "extraMin": 0,
+          "waitMin": 3,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F5": {
+          "choice": "A",
+          "title": "等工作人员启动备用升降平台",
+          "resolvedBy": "wait_staff",
+          "weight": 22,
+          "extraMin": 0,
+          "waitMin": 20,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        },
+        "F6": {
+          "choice": "B",
+          "title": "请路人抬过天桥",
+          "resolvedBy": "help",
+          "weight": 7,
+          "extraMin": 0,
+          "waitMin": 5,
+          "detourM": 0,
+          "help": 1,
+          "extraClicks": 0
+        }
+      },
+      "weights": {
+        "F5": 22,
+        "F1": 22,
+        "F6": 7,
+        "F3": 5
+      },
+      "topFrictionIds": [
+        "F5",
+        "F1"
+      ],
+      "cgChecks": [],
+      "logs": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "requestFailed": [],
+        "httpErrors": []
+      },
+      "expect": [
+        47,
+        600,
+        28,
+        3
+      ],
+      "expectCodes": [
+        "F1",
+        "F6",
+        "F3",
+        "F5"
+      ],
+      "pass": true
+    }
+  ]
+}

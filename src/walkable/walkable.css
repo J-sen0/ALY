@@ -1057,14 +1057,25 @@ button {
     rgba(8, 14, 22, 0) 8%,
     rgba(8, 14, 22, 0.14) 12%,
     rgba(8, 14, 22, 0) 20%,
-    rgba(8, 14, 22, 0) 66%,
-    rgba(8, 14, 22, 0.16) 80%,
+    rgba(8, 14, 22, 0) 78%,
+    rgba(8, 14, 22, 0.16) 90%,
     rgba(8, 14, 22, 0) 100%
   );
 }
 
+/* 第二关安全区 CG：底部裁切压到 10%，独白带收紧到 22px/1.35 两行，仍完全落在底部深色带内、不压画面 */
+.wcg.is-safe-frame .wcg-lines {
+  bottom: 4px;
+  gap: 6px;
+}
+
+.wcg.is-safe-frame .wcg-line {
+  font-size: 22px;
+  line-height: 1.35;
+}
+
 .wcg.is-safe-frame.is-dialog .wcg-lines {
-  bottom: 24px;
+  bottom: 4px;
 }
 
 .wcg-img.is-broken {

@@ -70,15 +70,17 @@ const F2_FRONT = normalize({ x: 0.9959, y: -0.0905 });
 const F4_FRONT = normalize({ x: -0.9271, y: -0.3747 });
 const F5_FRONT = normalize({ x: -0.9923, y: 0.124 });
 
-// 转场落点（r1 实测）：F1_INNER / F4_LOBBY_LANDING 为当前转场落点；
-// F2_DETOUR_LANDING 位于 f2DetourOpen 门控段内（仅门控开启后可站，当前 F2 为 advance 未引用）；
-// F5_CLASS_LANDING 位于终点 triggerRect 中心（当前 F5 为 finish 未引用）。
+// 本期实际被转场引用的落点（r1 实测）：F1-A 落到 F1_INNER，F4-A 落到 F4_LOBBY_LANDING。
 const LANDINGS = {
   F1_INNER: { x: 685, y: 805 },
-  F2_DETOUR_LANDING: { x: 935, y: 525 },
   F4_LOBBY_LANDING: { x: 1314, y: 498 },
-  F5_CLASS_LANDING: { x: 1930, y: 724 },
 } as const;
+
+// Phase 2 预留（本期未接线，勿当作已生效）：
+// - F2 绕行落点 (935,525)：位于 f2DetourOpen 门控段内，仅在门控开启后可站；本期 F2 为 advance 原地沿
+//   GUIDE_TO_F4 继续走，不落点。二期若把 F2 改成 fade 转场，先开 f2DetourOpen 再落到该点。
+// - 终点落点 (1930,724) 与 world.triggerRect (1882,692,96,64)：本期 F5 以 finish 过场直接进入到达页，
+//   不使用触发框；二期若改为走到教室门口触发，再接入该落点与触发框。
 
 // 引导路径（美术按真实 canStand 图 BFS 生成并以 0.5px 步长复核）
 const GUIDE_TO_F1: readonly Point[] = [
@@ -629,7 +631,8 @@ export const level2: LevelConfig = {
     width: 2560,
     height: 1440,
     spawn: SPAWN,
-    // 左侧留出 HUD 安全区：镜头可左移到世界外，让出生点/F1 的角色落在左上 HUD 右侧（F1 锚点镜头居中时在屏幕中心）
+    // 左侧留出 HUD 安全区：镜头可左移到世界外，让出生点/F1 的角色落在左上 HUD 右侧（与 HUD 0 重叠）；
+    // 左侧留边由 scene.backgroundColor 对齐背景纸色后呈自然纸面留白
     cameraPadding: { left: 480 },
     // 基础可走多边形：沿用第一关四个基础段位承载主区域，其余用 extraWalkPolys 追加
     platformPoly: LOBBY,
@@ -673,6 +676,7 @@ export const level2: LevelConfig = {
       F2_TRENCH_BLOCK,
     ],
     rampBlocker: [],
+    // Phase 2 预留：本期 F5 以 finish 过场进入到达页，不消费该触发框（见文件头「Phase 2 预留」）
     triggerRect: { x: 1882, y: 692, w: 96, h: 64 },
     guidePaths: {
       GUIDE_TO_F1,
@@ -777,8 +781,11 @@ export const level2: LevelConfig = {
     // 背景门扇净高约 116–130px（0.08–0.09H），角色按门高收小到有效高约 78.7px（比值约 0.61–0.68）；
     // 脚底碰撞盒仍为 24×16，不随视觉缩放变化。
     characterScale: 0.08,
-    // CG 顶部 8% / 底部 20% 为 UI 安全区：裁掉后以深色带承载跳过条与独白，不拉伸、不切掉人物整体
-    cgSafeArea: { top: 0.08, bottom: 0.2 },
+    // 背景图边缘纸色（实测 #FEF4E8）：镜头为左侧 HUD 留出安全区时，画布留边与背景纸色一致，避免突兀空白
+    backgroundColor: '#FEF4E8',
+    // CG 顶部 8% / 底部 10% 为 UI 安全区：顶部承载跳过条，底部以紧凑独白带承载两行独白，不拉伸；
+    // 底部裁切已压到独白可容纳的最小值（10%），人物上身/主障碍保留，轮椅下轮与底区前景仍会部分被裁
+    cgSafeArea: { top: 0.08, bottom: 0.1 },
   },
   initialVisualState: {
     gateState: 'narrow',

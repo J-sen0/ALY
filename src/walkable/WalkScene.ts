@@ -42,6 +42,10 @@ const CHAR_ANCHOR_Y = 1000;
 const BASE_CHAR_SCALE = 0.154; // 默认缩放：约 960px 角色高 → 场景内约 152px（四方向统一，第一关）
 const CHAR_ART_HEIGHT = 984; // 精灵 A 帧 alpha 有效高（y 16→1000），随关卡缩放用于头顶箭头高度
 const CHAR_WALK_FPS = 9; // 行走 A/B 帧交替（约 8–10fps）
+// 场景配套元素（标记环 / 标签 / NPC / 轮辐 / 阴影）与角色共用 visualScale（第一关=1，第二关≈0.519）；
+// 文字与胶囊标签受可读下限约束，避免 1024×768 下缩到无法辨认
+const MIN_LABEL_SCALE = 0.88;
+const MIN_LABEL_FONT_PX = 12.5;
 
 // 移动手感
 const ACCEL_TIME = 0.12; // 起步加速 0.12s（要求 0.1–0.15s）
@@ -179,6 +183,9 @@ interface MarkerView {
   /** 标签未夹取前的世界坐标（每帧从基准位置重新夹到视口内，避免漂移） */
   baseX: number;
   baseY: number;
+  /** 当前标签胶囊尺寸（随关卡缩放，供 reshape 与视口夹取共用） */
+  chipW: number;
+  chipH: number;
   shown: boolean;
 }
 
@@ -187,6 +194,10 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   private readonly level: LevelConfig;
   /** 角色精灵视觉缩放（关卡可覆盖；碰撞盒仍固定 24×16） */
   private readonly charScale: number;
+  /** 场景配套元素的统一缩放基准 = 角色缩放 / 第一关基准（第一关 1，第二关 0.08/0.154≈0.519） */
+  private readonly visualScale: number;
+  /** 标签/文字版式缩放（不低于可读下限 MIN_LABEL_SCALE） */
+  private readonly labelScale: number;
   /** 角色在场景内的视觉有效高度（px） */
   private readonly charHeight: number;
 
@@ -232,6 +243,8 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     this.host = host;
     this.level = level;
     this.charScale = level.scene.characterScale ?? BASE_CHAR_SCALE;
+    this.visualScale = this.charScale / BASE_CHAR_SCALE;
+    this.labelScale = Math.max(this.visualScale, MIN_LABEL_SCALE);
     this.charHeight = CHAR_ART_HEIGHT * this.charScale;
     this.player = { x: level.world.spawn.x, y: level.world.spawn.y };
     this.camCenter = { x: level.world.spawn.x, y: level.world.spawn.y };
@@ -280,7 +293,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       world.width + padLeft + padRight,
       world.height + padTop + padBottom,
     );
-    this.cameras.main.setBackgroundColor('#FAF5E3');
+    this.cameras.main.setBackgroundColor(this.level.scene.backgroundColor ?? '#FAF5E3');
 
     // 背景整图（按配置尺寸 1:1 世界像素铺开）
     this.add
@@ -464,23 +477,27 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   }
 
   private createMarkers(): void {
+    const k = this.visualScale;
+    const ls = this.labelScale;
+    const ringStroke = Math.max(1.5, 3 * k);
+    const labelFont = `${Math.max(MIN_LABEL_FONT_PX, 14 * ls)}px`;
     for (const id of this.level.pointOrder) {
       const point = this.level.points[id];
       const anchor = point.anchor;
       const ringRoot = this.add.container(anchor.x, anchor.y).setDepth(3);
-      const ring = this.add.ellipse(0, 6, 80, 44, GUIDE_ORANGE, 0.2);
-      ring.setStrokeStyle(3, GUIDE_ORANGE, 0.95);
+      const ring = this.add.ellipse(0, 6 * k, 80 * k, 44 * k, GUIDE_ORANGE, 0.2);
+      ring.setStrokeStyle(ringStroke, GUIDE_ORANGE, 0.95);
       ringRoot.add(ring);
 
       const off = point.markerLabelOffset;
-      const baseX = anchor.x + off.x;
-      const baseY = anchor.y + off.y;
+      const baseX = anchor.x + off.x * ls;
+      const baseY = anchor.y + off.y * ls;
       const chipRoot = this.add.container(baseX, baseY).setDepth(1400);
       const chip = this.add.graphics();
       const label = this.add
         .text(0, 0, '', {
           fontFamily: FONT_FAMILY,
-          fontSize: '14px',
+          fontSize: labelFont,
           fontStyle: 'bold',
           color: '#182c47',
         })
@@ -489,18 +506,36 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
 
       ringRoot.setVisible(false);
       chipRoot.setVisible(false);
-      this.markers.set(id, { ringRoot, ring, chipRoot, chip, label, state: 'hidden', baseX, baseY, shown: false });
+      this.markers.set(id, {
+        ringRoot,
+        ring,
+        chipRoot,
+        chip,
+        label,
+        state: 'hidden',
+        baseX,
+        baseY,
+        chipW: 0,
+        chipH: Math.max(22, 30 * ls),
+        shown: false,
+      });
     }
   }
 
   private reshapeMarkerChip(view: MarkerView, active: boolean): void {
-    const w = Math.max(84, Math.ceil(view.label.width) + 24);
-    const h = 30;
+    const ls = this.labelScale;
+    const padX = Math.max(16, 24 * ls);
+    const h = Math.max(22, 30 * ls);
+    const w = Math.max(Math.max(56, 84 * ls), Math.ceil(view.label.width) + padX);
+    const radius = Math.max(5, 9 * ls);
+    const stroke = Math.max(1.8, 2.5 * ls);
+    view.chipW = w;
+    view.chipH = h;
     view.chip.clear();
     view.chip.fillStyle(active ? AMBER : PAPER, active ? 1 : 0.97);
-    view.chip.fillRoundedRect(-w / 2, -h / 2, w, h, 9);
-    view.chip.lineStyle(2.5, active ? INK : DEST_TEAL, 1);
-    view.chip.strokeRoundedRect(-w / 2, -h / 2, w, h, 9);
+    view.chip.fillRoundedRect(-w / 2, -h / 2, w, h, radius);
+    view.chip.lineStyle(stroke, active ? INK : DEST_TEAL, 1);
+    view.chip.strokeRoundedRect(-w / 2, -h / 2, w, h, radius);
     view.label.setColor(active ? '#182c47' : '#1d4455');
   }
 
@@ -522,14 +557,25 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
 
       let label: Phaser.GameObjects.Text | undefined;
       if (config.label) {
+        const baseFontPx = parseFloat(config.label.fontSize);
+        const scaledFont = Number.isFinite(baseFontPx)
+          ? `${
+              this.labelScale < 1
+                ? Math.max(MIN_LABEL_FONT_PX, baseFontPx * this.labelScale)
+                : baseFontPx * this.labelScale
+            }px`
+          : config.label.fontSize;
         label = this.add
           .text(config.label.x, config.label.y, config.label.text, {
             fontFamily: FONT_FAMILY,
-            fontSize: config.label.fontSize,
+            fontSize: scaledFont,
             fontStyle: config.label.fontStyle,
             color: config.label.color,
             backgroundColor: config.label.backgroundColor,
-            padding: { x: config.label.paddingX ?? 0, y: config.label.paddingY ?? 0 },
+            padding: {
+              x: (config.label.paddingX ?? 0) * this.labelScale,
+              y: (config.label.paddingY ?? 0) * this.labelScale,
+            },
           })
           .setOrigin(0.5, 0.5);
         container.add(label);
@@ -605,7 +651,7 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
 
   private createCharacter(): void {
     this.charRoot = this.add.container(this.player.x, this.player.y);
-    const k = this.charScale / BASE_CHAR_SCALE;
+    const k = this.visualScale;
     // 脚底接触阴影：硬边椭圆 + 更深一档的接触核心，落在轮椅中心正下方略偏右下（左上主光）；随角色缩放
     const shadowOuter = this.add.ellipse(3 * k, 1 * k, 84 * k, 21 * k, INK, 0.2);
     const shadowCore = this.add.ellipse(2 * k, 2 * k, 50 * k, 13 * k, INK, 0.28);
@@ -667,27 +713,34 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
   /** 短暂出现的协助 NPC（路人 / 保安店员 / 工作人员），1.6s 后淡出离开 */
   private showNpcCue(label: string, x: number, y: number, color = 0x759ebb): void {
     this.npcCue?.destroy();
+    const k = this.visualScale;
+    const ls = this.labelScale;
+    const stroke = Math.max(1.5, 2.5 * k);
     const root = this.add.container(x, y).setDepth(y + 60);
-    const shadow = this.add.ellipse(0, 2, 40, 12, INK, 0.2);
-    const body = this.add.ellipse(0, -22, 26, 40, color, 1);
-    body.setStrokeStyle(2.5, INK, 1);
-    const head = this.add.ellipse(0, -52, 22, 22, 0xfdd7c2, 1);
-    head.setStrokeStyle(2.5, INK, 1);
+    const shadow = this.add.ellipse(0, 2 * k, 40 * k, 12 * k, INK, 0.2);
+    const body = this.add.ellipse(0, -22 * k, 26 * k, 40 * k, color, 1);
+    body.setStrokeStyle(stroke, INK, 1);
+    const head = this.add.ellipse(0, -52 * k, 22 * k, 22 * k, 0xfdd7c2, 1);
+    head.setStrokeStyle(stroke, INK, 1);
     const text = this.add
-      .text(0, -78, label, {
+      .text(0, 0, label, {
         fontFamily: FONT_FAMILY,
-        fontSize: '13px',
+        fontSize: `${Math.max(MIN_LABEL_FONT_PX, 13 * ls)}px`,
         fontStyle: 'bold',
         color: '#182c47',
         backgroundColor: '#FFF8EA',
-        padding: { x: 6, y: 3 },
+        padding: { x: Math.max(4, 6 * ls), y: Math.max(2, 3 * ls) },
       })
       .setOrigin(0.5, 0.5);
+    // 标签贴在头顶上方，随缩小的 NPC 同步下移，避免与头顶脱节
+    const headTop = (-52 - 11) * k;
+    const textY = headTop - 3 - text.height / 2;
+    text.setPosition(0, textY);
     root.add([shadow, body, head, text]);
     root.setAlpha(0);
     this.npcCue = root;
     this.npcLabel = text;
-    this.labelBases.set(text, { x: 0, y: -78 });
+    this.labelBases.set(text, { x: 0, y: textY });
     const dur = this.host.isReducedMotion() ? 900 : 1500;
     this.tweens.add({
       targets: root,
@@ -769,7 +822,11 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
     view.label.setText(active ? label : `✓ ${label}`);
     this.reshapeMarkerChip(view, active);
     view.ring.setFillStyle(active ? GUIDE_ORANGE : DEST_TEAL, active ? 0.2 : 0.12);
-    view.ring.setStrokeStyle(3, active ? GUIDE_ORANGE : DEST_TEAL, active ? 0.95 : 0.85);
+    view.ring.setStrokeStyle(
+      Math.max(1.5, 3 * this.visualScale),
+      active ? GUIDE_ORANGE : DEST_TEAL,
+      active ? 0.95 : 0.85,
+    );
     view.ring.setScale(1);
     view.ring.setAlpha(active ? 0.95 : 0.85);
     if (active && !this.host.isReducedMotion()) {
@@ -1177,8 +1234,9 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
       const nearView = sx >= -20 && sx <= VIEW_W + 20 && sy >= -20 && sy <= VIEW_H + 20;
       view.chipRoot.setVisible(nearView);
       if (!nearView) continue;
-      const w = Math.max(84, Math.ceil(view.label.width) + 24);
-      const p = this.clampCenterToView(view.baseX, view.baseY, w, 30);
+      const w = view.chipW || Math.max(56, Math.ceil(view.label.width) + 16);
+      const h = view.chipH || 22;
+      const p = this.clampCenterToView(view.baseX, view.baseY, w, h);
       view.chipRoot.setPosition(p.x, p.y);
     }
 
@@ -1249,8 +1307,8 @@ export class WalkScene extends Phaser.Scene implements WalkSceneApi {
 
     // 轮辐旋转保留，但降低透明度/线宽，避免抢角色与背景
     const alpha = 0.1 + 0.14 * ratio;
-    this.spokes.lineStyle(1, 0x212f3b, alpha);
-    const spokeScale = this.charScale / BASE_CHAR_SCALE;
+    this.spokes.lineStyle(Math.max(0.8, 1 * this.visualScale), 0x212f3b, alpha);
+    const spokeScale = this.visualScale;
     for (const hub of SPOKE_HUBS[this.facing]) {
       const hx = hub.x * spokeScale;
       const hy = hub.y * spokeScale;
