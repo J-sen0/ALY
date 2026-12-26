@@ -1,5 +1,5 @@
 // 关卡选择面板与关卡跳转：切关统一走整页跳转，保证新关卡从干净状态启动。
-import { LEVEL_META, LEVEL_ORDER } from './levels';
+import { LEVEL_META, LEVEL_ORDER } from './levels/meta';
 import { isLevelCleared } from './progress';
 
 export function levelSelectUrl(): string {

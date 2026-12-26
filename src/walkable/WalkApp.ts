@@ -32,7 +32,7 @@ import type {
   RouteKey,
   TransitionConfig,
 } from './levels/types';
-import { getLevelMeta } from './levels';
+import { getLevelMeta } from './levels/meta';
 import { goToLevel, goToLevelSelect } from './levelSelect';
 import { markLevelCleared } from './progress';
 
@@ -1072,6 +1072,27 @@ export class WalkApp implements WalkHost {
     }
 
     if (this.phase === 'settlement') {
+      // 焦点陷阱：Tab / Shift+Tab 只在结算页按钮间循环，不落到弹窗外的 BODY
+      if (code === 'Tab') {
+        const actions = this.el.settle.querySelector<HTMLElement>('.wsettle-actions');
+        const buttons = actions
+          ? [...actions.querySelectorAll<HTMLButtonElement>('button')].filter((btn) => !btn.hidden)
+          : [];
+        if (buttons.length > 0) {
+          e.preventDefault();
+          const current = document.activeElement as HTMLButtonElement | null;
+          const index = current ? buttons.indexOf(current) : -1;
+          const step = e.shiftKey ? -1 : 1;
+          const next =
+            index < 0
+              ? e.shiftKey
+                ? buttons.length - 1
+                : 0
+              : (index + step + buttons.length) % buttons.length;
+          buttons[next].focus({ preventScroll: true });
+        }
+        return;
+      }
       // 只有焦点在结算页按钮上时，空格 / 回车才触发对应动作；忽略长按自动重复
       if (code === 'Enter' || code === 'Space') {
         const active = document.activeElement;
