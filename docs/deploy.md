@@ -1,6 +1,6 @@
 # 部署说明（线上站点与重新发布步骤）
 
-> 更新：2026-12-26。当前线上站点已发布最新 `main` @ `a5322b4`。仅改文档不需要重新部署；改代码、美术资源或 `vite.config.ts` 后按本文重新发布。
+> 更新：2026-12-27。当前线上站点已发布最新 `main` @ `9a13628`。仅改文档不需要重新部署；改代码、美术资源或 `vite.config.ts` 后按本文重新发布。
 
 ## 1. 当前线上状态
 
@@ -11,11 +11,11 @@
 | 站点名称 | `ALY - Home to Subway Station` |
 | 站点 ID | `37rpku2lg9g7na74sut` |
 | 访问权限 | 所有人可见（public） |
-| 最新部署 ID | `dep_6b2fe0a0f77aef4776925016`（2026-12-26，终端成功 `status=9`） |
-| 本次部署内容 | `main` @ `a5322b4` 的完整 `dist/`：两关定稿、`/` 关卡选择与接续、第二关 A/B/F4-B、F3 净版补丁 v2、穿模修复 |
-| 上传体积 | 静态资源 `22,791,684 B`（约 21.74 MB，按 1024 进制；限额 `1,073,741,824 B` = 1 GB） |
-| 线上入口 | `/` 关卡选择（`?level=2` 直达第二关、`?mode=walkable` 或 `?level=1` 直达第一关） |
-| 历史部署 | 上一次 `dep_6b2d193c2a0daa3a57ea0d55`（第一关旧构建，`/` 仍直接进第一关）；同站点历史版本可在部署平台查看/回滚 |
+| 最新部署 ID | `dep_6b2feb244bc665d7f3a44e55`（2026-12-27，终端成功 `status=9`） |
+| 本次部署内容 | `main` @ `9a13628` 的完整 `dist/`：评审期保守优化——关卡选择页首屏按需加载（入口 JS 6.84 kB，进入关卡才加载 `levels`/`WalkApp` 分包）、结算页 Tab 焦点陷阱；两关玩法、数值、文案、视觉不变 |
+| 上传体积 | 静态资源 `22,794,660 B`（约 21.74 MB，按 1024 进制；限额 `1,073,741,824 B` = 1 GB） |
+| 线上入口 | `/` 关卡选择（`?level=2` 直达第二关、`?mode=walkable` 或 `?level=1` 直达第一关）；线上 `index.html` 引用 `assets/index-BLQw1Qxj.js` |
+| 历史部署 | 上一次 `dep_6b2fe0a0f77aef4776925016`（`main @ a5322b4`，两关定稿 + 关卡选择与接续 + 穿模修复）；更早 `dep_6b2d193c2a0daa3a57ea0d55`（第一关旧构建）；同站点历史版本可在部署平台查看/回滚 |
 
 ## 2. 仓库排查结论
 
@@ -36,12 +36,12 @@ npm run build           # 类型检查 + vite build，产物在 dist/
 
 - 产物目录：`dist/`（纯静态，无后端）。
 - `vite.config.ts` 已设置 `base: './'`，根路径或子路径均可部署；路由是查询参数分流（`/`、`?level=2`、`?mode=walkable`），**不需要** SPA history 重写规则。
-- 当前构建产物：26 个文件、约 22.79 MB（`dist/index.html`、`dist/assets/index-*.css`、`dist/assets/index-*.js` 与 `dist/art/*`）；JS 约 1.63 MB，构建会出现 `Some chunks are larger than 1600 kB` 告警，属已知非阻塞项。
+- 当前构建产物（`9a13628`）：28 个文件、`22,794,660 B`（约 22.79 MB，按 1024 进制）：`dist/index.html`、`dist/assets/`（`index-YGHbHbyZ.css` 27.75 kB / gzip 5.43 kB、入口 `index-BLQw1Qxj.js` 6.84 kB / gzip 3.10 kB、`levels-BzoL77LR.js` 73.69 kB / gzip 21.52 kB、`WalkApp-C6HV9weh.js` 1,556.99 kB / gzip 361.56 kB）与 `dist/art/*`；各 chunk 均低于 1600 kB，无 `chunks larger than 1600 kB` 告警。关卡选择页首屏只加载入口 JS + CSS，进入关卡后才加载 `levels`/`WalkApp` 分包。
 - 构建前确保工作区在 `main` 且干净；`dist/` 已在 `.gitignore` 中，不提交。
 
 ## 4. 用 TRAE 一键部署重新发布（推荐）
 
-1. 在支持 deployment 插件的会话里加载技能 `trae-remote-official:deployment:deployment`（插件路径示例：`/data/user/plugins/trae-remote-official/deployment/0.0.59/skills/deployment`；实际以当前加载到的 Skill 目录为准）。CLI 统一用 `sh "<skill-dir>/scripts/trae-deploy" …`。
+1. 在支持 deployment 插件的会话里加载技能 `trae-remote-official:deployment:deployment`（插件路径示例：`/data/user/plugins/trae-remote-official/deployment/0.0.59/skills/deployment`；实际以当前加载到的 Skill 目录为准）。CLI 统一用 `sh "<skill-dir>/scripts/trae-deploy" …`；Windows 会话使用 `cmd.exe /d /s /c ""<skill-dir>\bin\win32-x64\trae-deploy.exe" …"`。
 2. 构建并核验产物：`npm run build`，确认 `dist/index.html` 非空，文件数 ≤ 99 且总大小 ≤ 50 MiB（超出时按 skill 自动转 FunctionWeb 静态托管适配，不要手工改项目来绕过）。
 3. 校验站点（不要直接盲发）：
 

@@ -7,7 +7,7 @@
 - 技术栈：TypeScript + Vite + Phaser 3（Phaser 使用 Canvas 渲染器绘制等距切片场景）
 - 纯前端静态站点，无后端依赖
 - 目标平台：桌面 Chrome / Safari（Chrome 自动化实测通过，Safari 未真机实测）
-- 旧 DOM 原型 / 旧 Phaser 场景已移除，项目仅保留可走切片；入口路由：无参数 `/` 进入关卡选择面板，`/?mode=walkable`（或 `/?level=1`）直达第一关，`/?level=2`（或 `/?level=level2`）直达第二关
+- 旧 DOM 原型 / 旧 Phaser 场景已移除，项目仅保留可走切片；入口路由：无参数 `/` 进入关卡选择面板，`/?mode=walkable`（或 `/?level=1`）直达第一关，`/?level=2`（或 `/?level=level2`）直达第二关；关卡选择页首屏只加载轻量入口（约 6.8 KB JS），进入关卡后才按需加载 Phaser 与关卡配置（`9a13628`）
 
 ## 安装与运行
 
@@ -137,25 +137,26 @@ npm run preview      # 本地预览构建产物（默认 http://localhost:4173/�
 
 ## 状态与待办
 
-- **当前状态**：**`main` @ `a5322b4`**，第一关与第二关均已定稿并合入；关卡选择与接续（`/`、第一关结算「继续，去学校」→ 第二关、第二关「回到关卡选择 / 重新开始」）已上线；第二关 Phase 2（`94911b6`）与穿模修复（`a5322b4`）均已合入；线上公开站点已发布最新 `main`（部署 ID `dep_6b2fe0a0f77aef4776925016`）。当前测试报告见 `docs/test-report-level2-phase2.md`、`docs/test-report-level-select.md`、`docs/test-report-level2-blockers.md`；发布步骤见 `docs/deploy.md`。
+- **当前状态**：**`main` @ `9a13628`**，第一关与第二关均已定稿并合入；关卡选择与接续（`/`、第一关结算「继续，去学校」→ 第二关、第二关「回到关卡选择 / 重新开始」）已上线；第二关 Phase 2（`94911b6`）与穿模修复（`a5322b4`）均已合入；评审期保守优化 `9a13628`（选择页首屏拆包按需加载 + 结算页焦点陷阱）已合入并发布；线上公开站点已发布最新 `main`（部署 ID `dep_6b2feb244bc665d7f3a44e55`）。当前测试报告见 `docs/test-report-level2-phase2.md`、`docs/test-report-level-select.md`、`docs/test-report-level2-blockers.md`；发布步骤见 `docs/deploy.md`。
 - 已实现：
   - 关卡选择与接续：`/` 关卡选择面板（两关卡片、已通关 / 未通关 localStorage 标记、Tab + Enter 键盘可达）；第一关结算「继续，去学校」→ `?level=2`；第二关结算「回到关卡选择」「重新开始」；`?mode=walkable` 直达第一关、`?level=2` 直达第二关的旧入口保持兼容；切关整页跳转彻底重置计数器、故事顺序、已解决标记、等待卡 / CG 记录与面板状态。
+  - 首屏按需加载与结算焦点（`9a13628`）：关卡选择页首屏只加载轻量入口 `index-*.js`（6.84 kB / gzip 3.10 kB）与 CSS，点击进入关卡后才动态 `import()` `levels-*.js`（73.69 kB / gzip 21.52 kB）与 `WalkApp-*.js`（1,556.99 kB / gzip 361.56 kB），加载期间显示轻量占位、失败可重新加载；结算阶段拦截 `Tab` / `Shift+Tab`，焦点只在结算按钮间循环（P3-2、P3-4 关闭）。
   - 第一关完整可走切片（开场任务说明、F1–F6、A/B 路线与 F4-B 换路、A/B 各选项、等待卡与 CG、碰撞与滑动、任务指引与路线步骤条、方向箭头、到达目的地页、简洁结算、素材降级与重试、减少动态效果、键盘可达）。
   - 第二关（`?level=2`，已合入 `main` 定稿）：A 路线 F1/F2/F4/F5、B 路线 F1/F3/F6/F5（F3→F6→F5 真实空间顺序）与 F4-B 换路；v1.2 现实口径、六点 2–2 非支配与闭合表、等待「区间 + 按基线计」展示、F3/F6 替换故事与全套文案、真实背景 `level2-bg-2x1.jpg` 与 F1–F6 真实 CG（F2 沿用原图）、r1 重测几何 + B 路线坡道/连廊可走多边形与三条新引导线、F3 清障 `rampBlocker` + `setRampOpen` 与 `prop-f3-ramp-clear` v2 正式补丁/失败回退、F6 后 fade 落位 `F4_LOBBY_LANDING`、`defaultWaitCard` 补 `extraMin` 并覆盖 F1-B/F3-B/F6-B 卡片、第二关角色缩放 0.08（碰撞盒 24×16 不变）、标记环/标签/NPC/轮辐/阴影同步缩放、CG 顶部 8%/底部 10% 安全区裁切、画布底色 `#FEF4E8`、关卡标题/meta 切换、320ms 防误触；B 路线结算页 `.is-compact` 修复 1280×720/1024×768/640×360 按钮首屏裁切（A/F4-B 保持原布局）。**穿模修复已合入 `main`（`a5322b4`，基于 `1211611`）**：F2 围挡本体+3 锥桶+坑洞按背景重画碰撞；F2→F4 引导线改绕围挡左端后沿围挡后方道路东行、从坡道下口进入；F4 坡道两侧下半段扶手补阻挡、锚点由 `(1238,602)` 内移到踏面 `(1160,600)`；F6 雨棚三立柱、F3 车堆与坡道右缘收边；F1–F4 未解锁门控仍拦死，未改路线顺序与数值。F2 绕行落点、F5 教室落点与终点 `triggerRect` 仍未接线（见下）。
 - 占位 / 非阻塞待办（两关已定稿上线，以下不阻塞发布）：
   - F2 落点保护：F2 绕行落点（`f2DetourOpen` 内 935,525，仅门控开启后可站）当前仍为 `advance` 未接线；F5 教室落点（1930,724）与终点 `triggerRect`（1882,692,96,64）仍未接线，F5 仍直接 `finish`。
   - F3 清障后「路侧仍留 1–2 辆电动车」的小道具按规格另议，尚未绘制；F6 后进入 F5 采用 fade 落位而非直接走通侧门。
   - 资料来源页未建，S 编号未分配；第二关 F1–F6 来源仍「待核实」（F3/F6 总体部分核实，不写成已核实）。
-  - 结算弹层无焦点陷阱（Tab 可从末按钮落到 `BODY`）；选择页仍加载含 Phaser 整包（gzip 约 371KB，选择报告 P3-2/P3-4）；当前构建 JS 约 1.63MB，有 `chunks larger than 1600 kB` 告警。
-  - 无正式音频、无暂停/存档/静音；Safari、Firefox、Edge、iOS Safari、Android Chrome 与移动端触屏/帧率未覆盖；无自定义域名 / 自动 CI 部署。
+  - 无正式音频、无暂停/存档/静音；Safari、Firefox、Edge、iOS Safari、Android Chrome 与移动端触屏/帧率未覆盖；无自定义域名 / 自动 CI 部署；站点显示名 `ALY - Home to Subway Station` 仍为第一关时期名称（未改名）。
   - 第二关已知偏差按负责人决定接受、不阻塞（见「第二关美术已知偏差」）；其余 r1 验收未通过项待后续正式美术轮次再评估。
 - **当前测试报告与结论**（全文已归档进 `docs/`，完整证据 JSON/截图在对应 `test/*` 分支）：
   - `docs/test-report-level2-phase2.md`（`feat/level2-phase2 @ 94911b6`）：**可发布**；P0=0、P1=0（F3 净版补丁 v2 P1-1 已关闭）、B 结算页 P2-1 已关闭（1280×720/1024×768/640×360 均 `clientHeight=scrollHeight=616`、按钮首屏完整不滚动），A/F4-B 原布局无退化；B `62′/1460m/19′/1`、A `75′/1000m/43′/2`、F4-B `76′/1660m/31′/1`，控制台 0 报错；遗留原 r1 的 F2 落点/终点触发框未接线（非阻塞）与 1 项 P3 观察（F1/F2 从侧面贴近需按 E）。
-  - `docs/test-report-level-select.md`（`feat/level-select @ 81b07f1`）：**可发布**；P0=0、P1=0；路由矩阵、第一关→第二关干净接续、第二关双按钮、通关标记/bfcache/往返、A/B 数值、选择页键盘与对比度、生产预览冒烟通过；报告内 P2-1（bfcache）、P3-1（减少动态效果）、P3-3（文档口径）已由 `1211611`/后续文档处理，当前余 P3-2 结算焦点陷阱、P3-4 选择页整包约 371KB（gzip）。
+  - `docs/test-report-level-select.md`（`feat/level-select @ 81b07f1`）：**可发布**；P0=0、P1=0；路由矩阵、第一关→第二关干净接续、第二关双按钮、通关标记/bfcache/往返、A/B 数值、选择页键盘与对比度、生产预览冒烟通过；报告内 P2-1（bfcache）、P3-1（减少动态效果）、P3-3（文档口径）已由 `1211611`/后续文档处理；P3-2 结算焦点陷阱、P3-4 选择页整包约 371KB（gzip）已在 `9a13628` 关闭。
   - `docs/test-report-level2-blockers.md`（`fix/level2-route-blockers @ a5322b4`）：**通过，可合入；P0–P3 全 0**；F2 围挡/锥桶/坑洞、F2→F4 墙面/扶手、F4 新锚点/扶手、F6 三立柱、F3 车堆/坡道右缘均站不进、穿不过；门控保持；A/B/F4-B 数值正确；8 条引导线逐 2px 共 1091 采样点全部可站；1x/0.5x 截图无穿帮；控制台 0 报错。
   - 历史口径报告：`docs/test-report-level2-phase1.md`、`docs/test-report-f5-f6-props*.md`。
 - 自动化实测摘要：第一关 5 组闭合回归全部通过（`62/350/47/3`、`41/1500/0/0`、`54/700/32/2`、`41/750/15/2`、`47/600/28/3`）；第二关 5 组通过（A `75/1000/43/2`、B `62/1460/19/1` 额外点击 1、F4-B `76/1660/31/1`、求助组合 `72/1830/22/1` 与 `52/0/43/4`）；F3/F6 两条选项、清障门控、回头不重复计费、等待卡数字、F1–F6 CG 2560×1440 加载、关卡选择与接续/bcache 均通过；控制台 0 报错、0 请求失败。
 - 合入后 `main @ a5322b4` 冒烟（2026-12-26）：`npm run typecheck`、`npm run build` 通过；真实键盘第二关 A `75′/1000m/43′/2`、B `62′/1460m/19′/1`（额外点击 1）；围挡前向上推挤停在 `(805.6,715.7)`、绕行后方向旧穿模点推挤停在 `(1004.6,556.1)`，均未穿入；第一关 `?mode=walkable` 可进可走；`/` 两卡片正常、点击第二关进入 `?level=2`；控制台 0 报错。
+- 评审期保守优化冒烟（`9a13628`，2026-12-27，本地预览 + 线上 CDP 无头 Chrome）：`npm run typecheck`、`npm run build` 通过且无体积告警；`/` 两卡片、首屏仅加载 `assets/index-BLQw1Qxj.js`（6,346 B 实测）与 CSS，未加载 Phaser/关卡分包；点击第一/第二关与 `?mode=walkable` 均进入开场任务说明；结算焦点陷阱两关 Tab/Shift+Tab 循环序列 PASS；控制台 0 报错；游戏逻辑、数值、文案与视觉未改。
 - 穿模修复前后 1x/0.5x 对比截图：`docs/test-evidence/level2-blockers-fix/`；其它阶段证据见 `docs/test-evidence/`。
 
 ## 资料来源（条目级出处）
@@ -169,7 +170,7 @@ npm run preview      # 本地预览构建产物（默认 http://localhost:4173/�
 
 ## 分支与部署
 
-- **当前 `main`**：`a5322b4`（穿模修复，父 `1211611`）；已合入 `feat/level2-phase1`、`feat/level2-phase2`、`feat/level-select`、`fix/level2-route-blockers`；测试分支 `test/level2-phase2`、`test/level-select`、`test/level2-blockers`、`test/level2-r1` 为只读复验产物（完整证据在各自分支），不要直接合并或改写。
-- 线上公开体验：https://37rpku2lg9g7na74sut.traesite.cn/ （站点 `ALY - Home to Subway Station`，站点 ID `37rpku2lg9g7na74sut`，所有人可见；最新部署 ID `dep_6b2fe0a0f77aef4776925016`，2026-12-26 发布 `main @ a5322b4`，静态资源 22,791,684 B ≈ 21.74 MB / 限额 1 GB；`/` 为关卡选择、`/?level=2` 第二关、`/?mode=walkable` 第一关）。
+- **当前 `main`**：`9a13628`（评审期保守优化：选择页首屏拆包按需加载 + 结算页焦点陷阱，父 `a5322b4`；直接提交 main）；已合入 `feat/level2-phase1`、`feat/level2-phase2`、`feat/level-select`、`fix/level2-route-blockers`；测试分支 `test/level2-phase2`、`test/level-select`、`test/level2-blockers`、`test/level2-r1` 为只读复验产物（完整证据在各自分支），不要直接合并或改写。
+- 线上公开体验：https://37rpku2lg9g7na74sut.traesite.cn/ （站点 `ALY - Home to Subway Station`，站点 ID `37rpku2lg9g7na74sut`，所有人可见；最新部署 ID `dep_6b2feb244bc665d7f3a44e55`，2026-12-27 发布 `main @ 9a13628`，静态资源 22,794,660 B ≈ 21.74 MB / 限额 1 GB；线上 `index.html` 引用最新 `assets/index-BLQw1Qxj.js`，`/` 为关卡选择、`/?level=2` 第二关、`/?mode=walkable` 第一关）。
 - 平台为 TRAE 一键部署（deployment 插件，`static-web`）；仓库内无 Vercel/Netlify/Cloudflare 配置与 CI。重新发布步骤、环境凭据与备选托管见 [docs/deploy.md](docs/deploy.md)；仅改文档无需重部署，代码/资源改动后必须重新发布。
-- `npm run build` 生成的 `dist/` 为纯静态产物（26 个文件、约 22.79 MB），`vite.config.ts` 已设置 `base: './'`，可直接部署到静态托管的根路径或子路径（查询参数路由，无需重写规则）。
+- `npm run build` 生成的 `dist/` 为纯静态产物（28 个文件、约 22.79 MB），JS 拆为入口 `index-*.js`（6.84 kB）、关卡配置 `levels-*.js`（73.69 kB）与 `WalkApp-*.js`（1,556.99 kB）三块；`vite.config.ts` 已设置 `base: './'`，可直接部署到静态托管的根路径或子路径（查询参数路由，无需重写规则）。

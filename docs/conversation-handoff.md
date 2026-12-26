@@ -1,6 +1,6 @@
 # 《一平方米》对话交接纪要
 
-> 用途：把需求、决策、负责人反馈与卡点交给下一个接手的 agent。配合 [handoff.md](handoff.md) 读：handoff 讲项目现在是什么样，本文讲为什么是这样、还差什么。当前基线：`main @ a5322b4`，线上已发布最新 `main`（`dep_6b2fe0a0f77aef4776925016`）。
+> 用途：把需求、决策、负责人反馈与卡点交给下一个接手的 agent。配合 [handoff.md](handoff.md) 读：handoff 讲项目现在是什么样，本文讲为什么是这样、还差什么。当前基线：`main @ 9a13628`，线上已发布最新 `main`（`dep_6b2feb244bc665d7f3a44e55`）。
 
 ## 1. 用户与目标
 
@@ -46,12 +46,13 @@
 ## 3. 关键工作与理由（按时间线）
 
 1. **第一关可走切片与体验修复（12-24/25）**：防误触（320ms guard、过滤 repeat、`openedOnce`、等待卡整卡可点、resize 绑定）、任务指引卡/步骤条/方向箭头、开场说明、到达页、简洁结算重构；删除旧 DOM/Phaser 原型并重新部署。
-2. **参赛帖提交（12-25）**：按社会公益赛道撰写并提交，1 分 26 秒原声演示视频 + 6 图 + 体验地址 + 5 个 Session ID；截至交接仍**待版主审批**；审批期间不重复发帖。
+2. **参赛帖提交（12-25）**：按社会公益赛道撰写并提交，1 分 26 秒原声演示视频 + 6 图 + 体验地址 + 5 个 Session ID；**现已公开可见**（`forum.trae.cn/t/topic/618140`，分类 45）；不重复发帖、评审期不改帖子内容。
 3. **关卡选择与接续（`feat/level-select @ 81b07f1`）**：`/` 轻量选择页、通关标记 localStorage、第一关结算「继续，去学校」→ 第二关、第二关「回到关卡选择 / 重新开始」；切关整页跳转保证状态彻底重置；`?mode=walkable`、`?level=2` 旧入口兼容。随后 `1211611` 修复 bfcache 后退旧标记（`pageshow.persisted` / `visibilitychange`）、`prefers-reduced-motion` 关闭选择卡片动画并同步文档；测试报告 `docs/test-report-level-select.md`：可发布，余 P3 两项（结算焦点陷阱、选择页整包约 371KB gzip）。
 4. **第二关 Phase 1/2（`feat/level2-phase1/2`，合入 `adb04e3`/`94911b6`）**：A 路线 F1/F2/F4/F5；负责人拍板 B 路线按真实空间顺序 `校门 → F3 侧门坡道 → F6 侧门连廊 → F5`（不用设计里的 F6→F3），F1-B/F4-B 开放；`defaultWaitCard()` 补 `extraMin`；F3 清障用 `rampBlocker` + `setRampOpen`；净版补丁 `prop-f3-ramp-clear.png` v2（400×348，直通 alpha 羽化 28px，锚点 (200,174) ↔ 世界 (1760,954)，左上 (1560,780)，懒加载半径 360，失败回退车堆底图）交付接入；F6 后 fade 落位 `F4_LOBBY_LANDING`；B 结算页 1280×720 按钮裁切 P2-1 通过在 `WalkApp.ts` 加 `.is-compact` + CSS 收紧约 95px 修复（三视口 `clientHeight=scrollHeight=616`，A/F4-B 保持原布局）。测试报告 `docs/test-report-level2-phase2.md`：可发布，P0/P1=0，P2-1 关闭；遗留原 r1 的 F2 落点/终点触发框未接线（非阻塞）。
 5. **穿模修复（`fix/level2-route-blockers @ a5322b4`，基于 `1211611`）**：负责人反馈角色穿过橙色围挡、引导线压围挡/墙。复现发现：F2 围挡碰撞偏窄且上移、锥桶/坑洞漏挡、旧引导线沿建筑立面玻璃门/墙基走并跨坡道扶手、F4 锚点在坡道外、但 F4 两侧扶手/F6 立柱/F3 车堆与坡道右缘等也有漏洞。仅改几何/阻挡/引导线，不改路线顺序与数值：重画 F2 围挡 + 3 锥桶 + 坑洞；F2→F4 引导线改绕围挡左端后沿围挡后方道路东行、从坡道下口进入；补 F4 两侧下半段扶手阻挡、F4 锚点内移到 `(1160,600)`；补 F6 三根立柱、扩展 F3 车堆 blocker、收紧 F3 坡道铺装边界与入口引导；门控 F1–F4 仍拦死。测试报告 `docs/test-report-level2-blockers.md`：**通过可合入，P0–P3 全 0**，8 条引导线逐 2px 共 1091 采样点全部可站。`a5322b4` 已 fast-forward 合入 main。
 6. **main 冒烟与上线（12-26）**：在 `main @ a5322b4` 上 `typecheck`/`build` 通过；真实键盘 A `75′/1000m/43′/2`、B `62′/1460m/19′/1`（额外点击 1）、围挡点推挤不穿、第一关 `?mode=walkable` 与 `/` 选择页正常；用 TRAE 一键部署（deployment 插件）把最新 `dist/` 发到原公开站点 `https://37rpku2lg9g7na74sut.traesite.cn/`，部署 ID `dep_6b2fe0a0f77aef4776925016`（公开，静态资源 22,791,684 B ≈ 21.74 MB / 1 GB）。线上已不再是旧构建（`/` 现在是关卡选择）。
 7. **交接文档归档**：三份当前测试报告（`docs/test-report-level2-phase2.md`、`docs/test-report-level-select.md`、`docs/test-report-level2-blockers.md`）复制进 main；`docs/deploy.md` 记录部署平台/构建/产物/环境凭据/重发步骤；README、handoff、project-state、conversation-handoff 更新到 `a5322b4` 口径。
+8. **评审期保守优化（`9a13628`，12-27）**：作品提交截止后进入评审期（12-25 至 2027-01-08），作品帖已公开可见（topic 618140）；负责人确认只做低风险站点优化并重发：关卡选择页首屏只加载入口 JS 6.84 kB，进入关卡后才动态 import `levels`/`WalkApp`（新增 `levels/meta.ts` 轻量元信息；加载占位与失败重试）；结算阶段 Tab/Shift+Tab 焦点循环（P3-2、P3-4 关闭）；本地预览 + 线上 CDP 实测通过后，用一键部署发布 `dep_6b2feb244bc665d7f3a44e55`（22,794,660 B）；玩法、数值、视觉未改。
 
 ## 4. 当前卡点与非阻塞待办
 
@@ -59,25 +60,25 @@
 2. **终点触发框 / F5 教室落点**：`triggerRect (1882,692,96,64)` 与 `F5_CLASS_LANDING (1930,724)` 未接线、当前孤岛；F5 仍直接 `finish`。
 3. **F3 路侧电动车小道具**：清障后路侧留 1–2 辆电动车未绘制（按规格另议）。
 4. **资料来源页与 sourceIds**：游戏内来源页未建、S 编号未分配；第二关 F1–F6 `sourceIds` 仍 `['待核实']`，F3/F6 总体部分核实，不写成已核实。
-5. **选择页/结算 P3**：结算弹层无焦点陷阱（Tab 可落到 BODY）；选择页仍加载含 Phaser 主包（gzip 约 371KB）；当前构建 JS 约 1.63MB，有 chunk >1600kB 告警。
+5. **选择页/结算 P3（已关闭）**：结算弹层焦点陷阱与选择页整包约 371KB 已在 `9a13628` 修复（首屏入口 JS 6.84 kB，进入关卡才加载 Phaser/关卡分包；结算 Tab 焦点循环），构建无体积告警。
 6. **平台/体验缺口**：Safari、Firefox、Edge、iOS/Android 真机触屏与帧率未覆盖；无正式音频、无静音/暂停/存档；F6→F5 为 fade 落位；无自动 CI 部署、无自定义域名。
 7. **部署能力**：线上靠 TRAE 一键部署插件，需在支持 deployment 运行环境的会话中操作；仓库无 Vercel/Netlify/Cloudflare 配置与 token。缺失/换会话时见 `docs/deploy.md`（可回退任意静态托管，产物 `dist/`）。
-8. **美术与赛事**：seedream 商用条款待确认；美术已知偏差已接受；参赛帖仍待版主审批（截止 12-25 已过，审批结果需负责人确认；不要重复发帖）。
+8. **美术与赛事**：seedream 商用条款待确认；美术已知偏差已接受；作品帖已公开可见（`forum.trae.cn/t/topic/618140`）；作品评审 2026-12-25 至 2027-01-08 进行中，评审期不重复发帖、不改作品帖内容。
 9. **测试自动化**：测试脚本在临时目录，未入库；三份报告全文已归档，完整证据目录在各 `test/*` 分支。
 
 ## 5. 给接手 agent 的启动顺序
 
 1. 读 `docs/handoff.md`、`docs/project-state.md`、`README.md`；需要线上操作时读 `docs/deploy.md`。
 2. `npm ci && npm run typecheck && npm run build && npm run dev`，打开 `/`（选择页）、`?mode=walkable`（第一关）、`?level=2`（第二关），走第一关 A →「继续，去学校」→ 第二关 A/B/F4-B，与线上 `https://37rpku2lg9g7na74sut.traesite.cn/` 对照一致。
-3. 按文档「已知非阻塞待办」优先级处理：① 选择页拆包 / 结算焦点陷阱；② F2 落点保护与终点触发框/F5 教室落点接线（改后重跑 A/B/F4-B、BFS 与门控）；③ 来源页/S 编号；④ F3 路侧电动车；⑤ 真机/移动端；⑥ 正式音频与暂停/存档/静音（如团队决定需要）。
-4. 代码/资源改动后按 `docs/deploy.md` 用 TRAE 一键部署重新发布并核验线上资源 hash；仅文档改动不必重部署；每次更新 `docs/deploy.md` 与各文档的最新部署 ID / main 提交。
-5. 跟进参赛帖审批；不要重复发帖或用旧账号。若改文案，继续遵守「坐轮椅的人 / 轮椅使用者、环境归因、不卖惨」。
+3. 按文档「已知非阻塞待办」优先级处理：① F2 落点保护与终点触发框/F5 教室落点接线（改后重跑 A/B/F4-B、BFS 与门控）；② 来源页/S 编号；③ F3 路侧电动车；④ 真机/移动端；⑤ 正式音频与暂停/存档/静音（如团队决定需要）。选择页拆包与结算焦点陷阱已在 `9a13628` 完成。
+4. 代码/资源改动后按 `docs/deploy.md` 用 TRAE 一键部署重新发布并核验线上资源 hash；仅文档改动不必重部署；每次更新 `docs/deploy.md` 与各文档的最新部署 ID / main 提交。**评审期（至 2027-01-08）除阻塞问题外不改动站点与作品帖。**
+5. 跟进评审进程（至 2027-01-08）；作品帖已公开可见（topic 618140），不要重复发帖或用旧账号。若改文案，继续遵守「坐轮椅的人 / 轮椅使用者、环境归因、不卖惨」。
 
 ## 6. 环境与仓库
 
-- 仓库：`https://github.com/J-sen0/ALY.git`；**当前 `main` = `a5322b4`**；本地推送需会话注入的 `GH_TOKEN`（不写入仓库）。
+- 仓库：`https://github.com/J-sen0/ALY.git`；**当前 `main` = `9a13628`**；本地推送需会话注入的 `GH_TOKEN`（不写入仓库）。
 - 分支：已合入 main 的 `feat/level2-phase1`、`feat/level2-phase2`、`feat/level-select`、`fix/level2-route-blockers`；只读测试分支 `test/level2-phase2`、`test/level-select`、`test/level2-blockers`、`test/level2-r1`（完整证据在各自分支）；远程 `fix/level2-route-blockers` 头 `fed2623` 仅多一个 `.attachments/` 快照提交，未带入 main。
-- 线上站点：`https://37rpku2lg9g7na74sut.traesite.cn/`（公开访问，站点 ID `37rpku2lg9g7na74sut`，最新部署 ID `dep_6b2fe0a0f77aef4776925016`，2026-12-26，部署 `main @ a5322b4` 完整 `dist/`，静态资源 22,791,684 B / 限额 1 GB）。平台为 TRAE 一键部署（deployment 插件，`static-web`），详细步骤/environment 说明见 `docs/deploy.md`。
+- 线上站点：`https://37rpku2lg9g7na74sut.traesite.cn/`（公开访问，站点 ID `37rpku2lg9g7na74sut`，最新部署 ID `dep_6b2feb244bc665d7f3a44e55`，2026-12-27，部署 `main @ 9a13628` 完整 `dist/`，静态资源 22,794,660 B / 限额 1 GB；线上 `index.html` 引用 `assets/index-BLQw1Qxj.js`）。平台为 TRAE 一键部署（deployment 插件，`static-web`），详细步骤/environment 说明见 `docs/deploy.md`。
 - 原团队共享目录 `/trae/shared/...` 仅原账号可见；关键设计/美术文档已复制进仓库 `docs/`，接手方不依赖共享目录。
 - 本地常驻预览：`nohup setsid npm run dev -- --host 0.0.0.0 --port 5173 > /tmp/aly-dev/vite.log 2>&1 &`；确认 `http://localhost:5173/`、`/?level=2`、`/?mode=walkable`。
 - 社区编辑器提示（如需改参赛帖）：TRAE 官方社区为 ProseMirror 富文本编辑器，自动化前先切标准 Markdown 编辑器（`Ctrl+M` / 工具栏按钮），再设置 `.d-editor-input` 与上传附件。

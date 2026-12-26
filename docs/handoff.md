@@ -1,7 +1,7 @@
 # 《一平方米》交接文档
 
 > 用途：下一个接手的 agent 只靠本仓库即可继续。  
-> 当前基线：**`main` @ `a5322b4`**（2026-12-26），两关均已定稿并合入 `main`，最新构建已发布到现有公开站点。  
+> 当前基线：**`main` @ `9a13628`**（2026-12-27），两关均已定稿并合入 `main`，最新构建已发布到现有公开站点。  
 > 状态口径：只写已落地或仓库/测试分支中有记录的事实；未验证项单独标注，不替负责人做决定。  
 > 配套阅读：[docs/conversation-handoff.md](conversation-handoff.md)（需求、决策、反馈与卡点）、[docs/project-state.md](project-state.md)（状态摘要）、[docs/deploy.md](deploy.md)（线上发布步骤与部署平台）、[README.md](../README.md)（运行、玩法与数值表）。
 
@@ -30,14 +30,15 @@
   - 第二关「校门 → 教学楼」：A 路线 `F1→F2→F4→F5`、B 路线 `F1→F3→F6→F5`（按真实空间顺序：校门 → 侧门坡道 F3 → 侧门连廊 F6 → F5）、F4-B 换路；背景与 F1–F6 六张 CG、F3 清障净版补丁 v2 均已接入。
 - **关卡选择与接续**：无参数 `/` 进关卡选择面板；第一关结算「继续，去学校」直达第二关；第二关结算「回到关卡选择 / 重新开始」；通关标记存 localStorage。
 - **穿模修复**已合入 `main`（`a5322b4`，基于 `1211611`）：F2 围挡/锥桶/坑洞、F4 坡道扶手与新锚点、F6 立柱、F3 车堆/坡道边界、F2→F4 新引导线；门控未解锁仍拦路，P0–P3 全 0。
+- **评审期保守优化**已合入 `main`（`9a13628`，父 `a5322b4`）：关卡选择页首屏按需加载（首屏只加载 `index-*.js` 6.84 kB / gzip 3.10 kB；进入关卡后才动态加载 `levels-*.js` + `WalkApp-*.js`，加载期显示轻量占位、失败可重新加载）+ 结算页 Tab 焦点陷阱；两关玩法、数值、文案、视觉未改。
 - **线上站点已更新到最新 `main`**：https://37rpku2lg9g7na74sut.traesite.cn/ （`/` 为关卡选择，`?level=2` 第二关，`?mode=walkable` 第一关；详见第 8 节与 `docs/deploy.md`）。
 - **技术栈**：TypeScript + Vite 6 + Phaser 3（Canvas 渲染器）；无后端、无路由库、无状态管理库；构建为纯静态 `dist/`。
 - **目标平台**：桌面 Chrome 优先；Chrome Headless 自动化实测通过；Safari / Firefox / Edge 与 iOS/Android 真机触屏、帧率**未覆盖**。
 
 ### 参赛背景（负责人信息，不在仓库记录账号）
 
-- TRAE AI 全国大学生创造力大赛 · 社会公益赛道（论坛标签「社会公益2」）；作品帖已于 2026-12-25 提交，状态**待版主审批**；标题 `【社会公益】《一平方米》：9 分钟的路，坐轮椅的人为什么要走 62 分钟？`；审批期间不重复发帖、不随意修改。
-- 赛事评审 2026-12-25 至 2027-01-08，决赛路演 2027-01 中旬；账号与待审批页链接由负责人掌握。
+- TRAE AI 全国大学生创造力大赛 · 社会公益赛道（论坛标签「社会公益2」）；作品帖已于 2026-12-25 提交，**现已公开可见**（`forum.trae.cn/t/topic/618140`，分类 45）；标题 `【社会公益】《一平方米》：9 分钟的路，坐轮椅的人为什么要走 62 分钟？`；不重复发帖、评审期不修改作品帖内容。
+- 赛事进程：作品提交 2026-11-18 至 12-25 已截止；**作品评审 2026-12-25 至 2027-01-08 进行中**（评委访问体验地址）；决赛路演 2027-01 中旬；账号由负责人掌握。
 
 ---
 
@@ -110,8 +111,9 @@ npm run preview        # 本地预览生产构建，默认 4173
 
 ### 4.4 关卡选择、结算接续与进度
 
-- `src/walkable/levelSelect.ts`：`/` 轻量选择页，两张原生 `<button>` 卡片（第一关 家→地铁站 / 第二关 校门→教学楼），显示「已通关 / 未通关」；`Tab`/`Shift+Tab` 切卡、`Enter` 进入、鼠标点击可用、`:focus-visible` 焦点环可见；不启动 Phaser；`prefers-reduced-motion` 下关闭选择卡片入场动画。
+- `src/walkable/levelSelect.ts`：`/` 轻量选择页，两张原生 `<button>` 卡片（第一关 家→地铁站 / 第二关 校门→教学楼），显示「已通关 / 未通关」；`Tab`/`Shift+Tab` 切卡、`Enter` 进入、鼠标点击可用、`:focus-visible` 焦点环可见；首屏只加载入口 JS（`9a13628` 起按需加载，不加载 Phaser/关卡分包，进入关卡后才动态 `import()`）；`prefers-reduced-motion` 下关闭选择卡片入场动画。
 - 结算按钮：第一关「继续，去学校」（`wsettle-next-btn`，主按钮）→ `/?level=2`；「回到关卡选择」（`wsettle-select-btn`）→ `/`。第二关「回到关卡选择」（主按钮）→ `/`；「重新开始」（`wsettle-restart-btn`）→ 重载 `/?level=2` 并清空本局状态、保留通关标记。
+- 结算焦点陷阱（`9a13628`）：结算阶段拦截 `Tab` / `Shift+Tab`，焦点只在 `.wsettle-actions` 内按钮间循环；初始焦点为第一关「继续，去学校」、第二关「回到关卡选择」（`wsettle-next-btn ?? wsettle-select-btn`）。
 - 切关统一整页跳转，计数器、故事顺序、已解决标记、等待卡/CG 记录、面板状态全部重置。
 
 ### 4.5 目录与关键文件
@@ -132,13 +134,14 @@ npm run preview        # 本地预览生产构建，默认 4173
 └── src/
     ├── main.ts → walkable/main.ts
     └── walkable/
-        ├── main.ts               # 入口路由：/ 选择页；?level=? / ?mode=walkable 直达关卡
+        ├── main.ts               # 入口路由：/ 选择页；?level=? / ?mode=walkable 动态 import WalkApp + 关卡配置（含占位/失败重试）
         ├── levelSelect.ts        # 关卡选择面板、bfcache/visibilitychange 刷新旧标记、整页跳转
         ├── progress.ts           # 通关标记 localStorage（yipingfangmi.level-progress.v1）
-        ├── WalkApp.ts            # DOM 控制层：开场/任务指引/HUD/面板/等待卡/CG 安全区/转场/到达/结算（含紧凑 B 布局）/键盘焦点防误触
+        ├── WalkApp.ts            # DOM 控制层：开场/任务指引/HUD/面板/等待卡/CG 安全区/转场/到达/结算（含紧凑 B 布局）/键盘焦点防误触/结算焦点陷阱
         ├── WalkScene.ts          # Phaser 场景：背景、角色与缩放、y 遮挡、滑动碰撞、镜头、路径/箭头、道具/补丁懒加载与失败回退
         ├── levels/
-        │   ├── index.ts          # 关卡注册表与元信息（LEVEL_ORDER / LEVEL_META）、入口解析
+        │   ├── meta.ts           # 关卡元信息（LEVEL_ORDER / LEVEL_META）与轻量入口路由，不依赖关卡配置与引擎
+        │   ├── index.ts          # 关卡注册表与旧入口解析（转出 meta 符号）
         │   ├── types.ts          # 关卡配置类型
         │   ├── level1.ts / level2.ts  # 两关全部数据：世界几何、点位、选项、文案、资产
         ├── frictions.ts          # 权重/排序/汇总（数据来自关卡配置）
@@ -199,7 +202,7 @@ npm run preview        # 本地预览生产构建，默认 4173
    - 遗留（非阻塞）：原 r1 的 F2 绕行落点未接线、终点 `triggerRect`/F5 教室落点未接线；1 项 P3 观察（F1/F2 从侧下方贴近需按 `E` 或再前进一步自动弹面板）；F3/F6 来源待核实、路侧电动车小道具未绘制、无暂停/存档/静音/来源页、移动端/Safari 未验。
 2. **`docs/test-report-level-select.md`**（对象 `feat/level-select @ 81b07f1`，完整证据 `test/level-select` 分支 `docs/test-evidence/level-select/`）
    - 结论：**可发布**，P0=0、P1=0；路由矩阵 12 入口、第一关→第二关干净接续、第二关双按钮、通关标记读写/刷新/往返、A/B 数值、选择页键盘可达与对比度、生产预览冒烟均通过。
-   - 报告内 P2-1（bfcache 后退旧快照）、P3-1（减少动态效果选择卡片仍有动画）、P3-3（交接文档漂移）已在 `1211611` 与后续文档更新处理；**当前余 P3-2 结算弹层无焦点陷阱、P3-4 选择页仍加载含 Phaser 整包（gzip 约 371KB）**。
+   - 报告内 P2-1（bfcache 后退旧快照）、P3-1（减少动态效果选择卡片仍有动画）、P3-3（交接文档漂移）已在 `1211611` 与后续文档更新处理；**P3-2 结算弹层焦点陷阱、P3-4 选择页整包约 371KB（gzip）已在 `9a13628` 关闭**。
 3. **`docs/test-report-level2-blockers.md`**（对象 `fix/level2-route-blockers @ a5322b4`，完整证据 `test/level2-blockers` 分支 `docs/test-evidence/level2-blockers/`）
    - 结论：**通过，可合入；P0=P1=P2=P3=0**。F2 围挡/锥桶/坑洞、F2→F4 墙面/扶手、F4 新锚点与扶手、F6 三根立柱、F3 车堆/坡道右缘均「站不进去、穿不过去」；F1/F2/F3/F4 门控保持；A `75′/1000m/43′/2`、B `62′/1460m/19′/1`（额外点击 1）、F4-B `76′/1660m/31′/1` 真实键盘跑通；8 条引导线逐 2px 共 **1091 采样点全部可站**；1x/0.5x 截图无穿帮；控制台 0 报错。
    - 非缺陷观察：O1 锥桶 2/3 与坑洞前沿本来无可走多边形（双保险）；O2 F4 自动弹面板需从坡道下口正面进入（沿用交互规则）。
@@ -209,6 +212,7 @@ npm run preview        # 本地预览生产构建，默认 4173
 - `main @ a5322b4`：`npm run typecheck`、`npm run build` 通过（仅有 chunk >1600kB 告警）。
 - 真实键盘：第二关 A `75′/1000m/43′/2`（故事 F1→F2→F4→F5）；第二关 B `62′/1460m/19′/1`（额外点击 1，故事 F1→F3→F6→F5）；围挡前从 F2 锚点向上推挤停在 `(805.6,715.7)`，绕行后方向旧穿模点推挤停在 `(1004.6,556.1)`，均未穿入围挡/墙面；第一关 `?mode=walkable` 可进可走；关卡选择 `/` 两卡片正常、点击第二关进入 `?level=2`；控制台 0 报错。
 - 线上：已部署 `main @ a5322b4`（部署 ID `dep_6b2fe0a0f77aef4776925016`），`https://37rpku2lg9g7na74sut.traesite.cn/` 返回的 `index.html` 引用最新 `assets/index-C3PcWMJf.js`，`?level=2` 与 JS/CSS 资源均 200。
+- 评审期保守优化冒烟（`9a13628`，2026-12-27）：`npm run typecheck`、`npm run build` 通过（`index-*.js` 6.84 kB + `levels-*.js` 73.69 kB + `WalkApp-*.js` 1,556.99 kB + CSS 27.75 kB，无体积告警）；本地预览与线上 CDP 无头 Chrome 均验证 `/` 两卡片、首屏只加载 `assets/index-BLQw1Qxj.js`（6,838 B）与 CSS、点击第一/第二关与 `?mode=walkable` 进入开场任务说明、控制台 0 报错；结算焦点陷阱两关 Tab/Shift+Tab 循环序列 PASS；线上 `index.html` 引用 `assets/index-BLQw1Qxj.js`，`levels-BzoL77LR.js` / `WalkApp-C6HV9weh.js` 均 200 且字节数与本地 `dist/` 一致。游戏逻辑、数值、文案与视觉未改。
 - 测试脚本目前在临时目录运行，未入库；`docs/test-evidence/level2-blockers-fix/` 存有 1x/0.5x 穿模修复前后对比截图；`test/*` 分支保留完整 JSON/截图证据。
 
 ### 7.3 未验证 / 未覆盖（如实）
@@ -224,7 +228,7 @@ npm run preview        # 本地预览生产构建，默认 4173
 - **平台**：TRAE 一键部署（deployment 插件，`traesite.cn` 静态站点 `static-web`）。仓库内**无** Vercel / Netlify / Cloudflare 配置、无 CI workflow、无部署脚本；`origin` 为 GitHub `https://github.com/J-sen0/ALY.git`（仅代码托管，推送用会话 `GH_TOKEN`）。详细排查与步骤见 [docs/deploy.md](deploy.md)。
 - **线上地址（公开）**：https://37rpku2lg9g7na74sut.traesite.cn/
   - 站点名：`ALY - Home to Subway Station`（第一关时期名称，未改名）；站点 ID `37rpku2lg9g7na74sut`；访问权限 public。
-  - **最新部署 ID**：`dep_6b2fe0a0f77aef4776925016`（2026-12-26，成功，部署 `main @ a5322b4` 的完整 `dist/`；静态资源 22,791,684 B ≈ 21.74 MB，限额 1 GB）。
+  - **最新部署 ID**：`dep_6b2feb244bc665d7f3a44e55`（2026-12-27，成功，部署 `main @ 9a13628` 的完整 `dist/`；静态资源 22,794,660 B ≈ 21.74 MB，限额 1 GB；线上 `index.html` 引用 `assets/index-BLQw1Qxj.js`）；上一次 `dep_6b2fe0a0f77aef4776925016`（`main @ a5322b4`）。
   - 线上入口：`/` 关卡选择、`/?level=2` 第二关、`/?mode=walkable` 或 `/?level=1` 第一关；历史部署（如 `dep_6b2d193c2a0daa3a57ea0d55` 第一关旧构建）仍保留在平台历史中。
 - **重新发布**：`npm run build` → 用 deployment skill 的 `trae-deploy` 向原站点 ID 创建 `static-web` 部署（临时目录准备 `public/`，`execution-config` 为 `{}`）→ `deployments wait` → 调 `show_deployment_card` → 核验线上资源 hash → 更新 `docs/deploy.md` 与各文档。需要当前会话支持 TRAE 部署运行环境（`TRAE_*`/`ICUBE_*` 由运行时注入，不要自行设置）；若返回 `INVALID_RUNTIME_CONTEXT`/`MISSING_RUNTIME_CONTEXT`，换支持部署的新会话或由负责人在 TRAE 手动一键部署 `dist/`。**仅文档改动不需要重新部署；代码/资源改动后必须重新发布。**
 - **备选**：`dist/` 为纯静态（`base: './'`、查询参数路由、无需重写），可直接部署到任意静态托管。
@@ -237,18 +241,17 @@ npm run preview        # 本地预览生产构建，默认 4173
 2. **终点触发框与 F5 教室落点**：`triggerRect (1882,692,96,64)` 与 `F5_CLASS_LANDING (1930,724)` 未接线、当前为孤岛；F5 仍直接 `finish`（原 r1 P2-5 / phase2 P2-3）。
 3. **F3 路侧电动车小道具**：F3 清障后「路侧仍留 1–2 辆电动车」未绘制（按规格另议）。
 4. **资料来源页与 sourceIds**：游戏内来源页未建、S 编号未分配；第一关 `frictions.ts` 的 S1–S6 仅数据层；第二关 F1–F6 `sourceIds` 仍 `['待核实']`（F3/F6 总体部分核实，不写成已核实）。
-5. **结算弹层焦点陷阱**：`role="dialog" aria-modal="true"` 但 Tab 可从末按钮落到 `BODY`（选择报告 P3-2）。
-6. **选择页整包约 371KB（gzip）**：`main.ts` 静态引入 `WalkApp` → Phaser，选择页不启动 Phaser 但仍下载整包（选择报告 P3-4）；当前生产 JS 1.63 MB（gzip 约 384KB），构建出现 `chunks larger than 1600 kB` 告警（已知非阻塞；已调 `chunkSizeWarningLimit: 1600`）。如需优化可做动态 `import()` 拆包并回归生产冒烟。
-7. **Safari / Firefox / Edge 与移动端未覆盖**：真机、触屏、iOS/Android 帧率未测。
-8. **体验缺口（非阻塞当前发布）**：无正式音频、无静音、无暂停、无存档/继续；F6 后进 F5 为 fade 落位而非直接走通侧门；无自定义域名/自动 CI 部署。
-9. **验收观察**：F1/F2 从侧下方贴近需按 `E` 或再前进一步才自动弹面板；F4 从正面扇区沿引导才自动弹，侧面需按 `E`（沿用规则）。
-10. **素材与赛事**：seedream 商用条款待确认；参赛帖仍待版主审批；美术已知偏差已接受，若重出需同步 manifest、几何与角色比例。
+5. **Safari / Firefox / Edge 与移动端未覆盖**：真机、触屏、iOS/Android 帧率未测。
+6. **体验缺口（非阻塞当前发布）**：无正式音频、无静音、无暂停、无存档/继续；F6 后进 F5 为 fade 落位而非直接走通侧门；无自定义域名/自动 CI 部署；站点显示名 `ALY - Home to Subway Station` 仍为第一关时期名称（未改名）。
+7. **验收观察**：F1/F2 从侧下方贴近需按 `E` 或再前进一步才自动弹面板；F4 从正面扇区沿引导才自动弹，侧面需按 `E`（沿用规则）。
+8. **素材与赛事**：seedream 商用条款待确认；美术已知偏差已接受，若重出需同步 manifest、几何与角色比例；作品帖已公开可见（topic 618140），评审进行至 2027-01-08。
+- （已关闭）结算焦点陷阱（P3-2）与选择页整包（P3-4）已在 `9a13628` 修复：结算 Tab/Shift+Tab 在按钮间循环；选择页首屏只加载 6.84 kB 入口 JS，进入关卡才加载 `levels`/`WalkApp` 分包，构建无体积告警。
 
 ---
 
 ## 10. 分支清单与 main 提交
 
-- **当前 `main`**：`a5322b4`（`fix: 校准第二关围挡/扶手/立柱阻挡与引导线`），其父 `1211611`（bfcache/减少动态效果修复），再往前 `81b07f1`（关卡选择与接续）、`514bf54`（第二关定稿文档）等。
+- **当前 `main`**：`9a13628`（`perf: 选择页首屏拆分按需加载 + 修复结算页焦点陷阱`，直接提交 main），其父 `a5322b4`（`fix: 校准第二关围挡/扶手/立柱阻挡与引导线`），再往前 `1211611`（bfcache/减少动态效果修复）、`81b07f1`（关卡选择与接续）、`514bf54`（第二关定稿文档）等。
 - **已合入 main 的主要分支（可保留作历史，不要回滚）**：
   - `feat/level2-phase1` @ `adb04e3`（第二关 A 路线可走切片）
   - `feat/level2-phase2` @ `94911b6`（B 路线 F3/F6、F4-B、F3 补丁 v2、B 结算紧凑布局）
@@ -268,17 +271,17 @@ npm run preview        # 本地预览生产构建，默认 4173
 ## 11. 下一步建议顺序
 
 1. **接手先验证**：`npm ci` → `npm run typecheck` → `npm run build` → `npm run dev`，打开 `/` 走第一关 A →「继续，去学校」→ 第二关 A/B/F4-B，确认与线上一致；用 `docs/test-report-level2-blockers.md` 的检查点抽查围挡/坡道/立柱/车堆。
-2. **按优先级清非阻塞待办**：① 选择页拆包 / 结算焦点陷阱（P3）；② F2 落点保护与终点触发框/F5 教室落点接线（改后需重跑 A/B/F4-B 与 BFS 门控）；③ 资料来源页与 `sourceIds` 核实/S 编号（不得写成已核实）；④ F3 路侧电动车小道具；⑤ 正式音频/暂停/存档/静音（如团队决定需要）。
+2. **按优先级清非阻塞待办**：① F2 落点保护与终点触发框/F5 教室落点接线（改后需重跑 A/B/F4-B 与 BFS 门控）；② 资料来源页与 `sourceIds` 核实/S 编号（不得写成已核实）；③ F3 路侧电动车小道具；④ 真机/移动端走查；⑤ 正式音频/暂停/存档/静音（如团队决定需要）。选择页拆包与结算焦点陷阱已在 `9a13628` 完成。
 3. **真机与兼容**：Safari/Firefox/Edge、iOS/Android 触屏与性能走查；新增自动化尽量入库或记录可复跑脚本。
-4. **部署同步**：代码/资源改动后按 `docs/deploy.md` 重新发布到原站点并核验资源 hash；仅改文档不重部署；每次更新 `docs/deploy.md` 的最新部署 ID 与 `main` 提交。
-5. **赛事跟进**：向负责人确认参赛帖审批状态；不要重复发帖或用旧账号操作；若改文案继续遵守「坐轮椅的人 / 轮椅使用者、环境归因、不卖惨」。
+4. **部署同步**：代码/资源改动后按 `docs/deploy.md` 重新发布到原站点并核验资源 hash；仅改文档不重部署；每次更新 `docs/deploy.md` 的最新部署 ID 与 `main` 提交。**评审期（至 2027-01-08）除阻塞问题外不再改动站点与作品帖。**
+5. **赛事跟进**：作品帖 `forum.trae.cn/t/topic/618140` 已公开可见，评审 12-25 至 2027-01-08；不要重复发帖、不修改作品帖内容；若改文案继续遵守「坐轮椅的人 / 轮椅使用者、环境归因、不卖惨」。
 
 ---
 
 ## 12. 快速定位（常用改动点）
 
 - 文案 / HUD / 面板 / 到达 / 结算 / 紧凑 B 布局：`src/walkable/WalkApp.ts`（`SETTLEMENT_STORY`、`MISSION_*`、`showSettlement`、`showArrival`、`showBriefing`、`compactSettlement`）。
-- 键盘、防误触、bfcache 刷标记：`WalkApp.ts`（`onKeyDown`、`PANEL_INPUT_GUARD_MS`、`openedOnce`、`briefOpenedAt`、`panelOpenedAt`）；`levelSelect.ts`（`syncClearedMarks`、`pageshow`、`visibilitychange`）；`progress.ts`。
+- 键盘、防误触、bfcache 刷标记：`WalkApp.ts`（`onKeyDown` 含结算 Tab 焦点陷阱、`PANEL_INPUT_GUARD_MS`、`openedOnce`、`briefOpenedAt`、`panelOpenedAt`）；`levelSelect.ts`（`syncClearedMarks`、`pageshow`、`visibilitychange`）；`progress.ts`；入口按需加载与占位/失败重试在 `src/walkable/main.ts`，关卡元信息与轻量路由在 `levels/meta.ts`。
 - 两关数值 / 选项 / 文案 / 几何 / 引导线：`src/walkable/levels/level1.ts`、`level2.ts`；入口与元信息：`levels/index.ts`。
 - 权重、排序、汇总：`src/walkable/frictions.ts`；计数器基础值：`state.ts`（`BASE_MINUTES = 9`）。
 - 碰撞/触发/脚底盒：`src/walkable/world.ts`；角色移动、y 遮挡、镜头、路径箭头、道具/补丁懒加载：`src/walkable/WalkScene.ts`。
