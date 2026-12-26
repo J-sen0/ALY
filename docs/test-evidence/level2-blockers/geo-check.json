@@ -1,0 +1,442 @@
+{
+  "world": {
+    "F4Anchor": {
+      "x": 1160,
+      "y": 600
+    },
+    "F4Front": {
+      "x": -0.9271396360666809,
+      "y": -0.3747160194522547
+    },
+    "guideKeys": [
+      "GUIDE_TO_F1",
+      "GUIDE_TO_F2",
+      "GUIDE_TO_F3_FROM_F1B",
+      "GUIDE_TO_F4",
+      "GUIDE_TO_F5_FROM_F4",
+      "GUIDE_TO_F5_FROM_F4B",
+      "GUIDE_TO_F6_FROM_F3",
+      "GUIDE_TO_F5_FROM_F6"
+    ]
+  },
+  "guideResults": {
+    "GUIDE_TO_F1": {
+      "points": 2,
+      "samples": 88,
+      "badCount": 0,
+      "firstBad": [],
+      "state": {
+        "rampOpen": false,
+        "gates": []
+      },
+      "ok": true
+    },
+    "GUIDE_TO_F2": {
+      "points": 2,
+      "samples": 92,
+      "badCount": 0,
+      "firstBad": [],
+      "state": {
+        "rampOpen": false,
+        "gates": []
+      },
+      "ok": true
+    },
+    "GUIDE_TO_F3_FROM_F1B": {
+      "points": 6,
+      "samples": 146,
+      "badCount": 0,
+      "firstBad": [],
+      "state": {
+        "rampOpen": false,
+        "gates": []
+      },
+      "ok": true
+    },
+    "GUIDE_TO_F4": {
+      "points": 13,
+      "samples": 350,
+      "badCount": 0,
+      "firstBad": [],
+      "state": {
+        "rampOpen": false,
+        "gates": [
+          "f2DetourOpen"
+        ]
+      },
+      "ok": true
+    },
+    "GUIDE_TO_F5_FROM_F4": {
+      "points": 2,
+      "samples": 35,
+      "badCount": 0,
+      "firstBad": [],
+      "state": {
+        "rampOpen": false,
+        "gates": []
+      },
+      "ok": true
+    },
+    "GUIDE_TO_F5_FROM_F4B": {
+      "points": 2,
+      "samples": 35,
+      "badCount": 0,
+      "firstBad": [],
+      "state": {
+        "rampOpen": false,
+        "gates": []
+      },
+      "ok": true
+    },
+    "GUIDE_TO_F6_FROM_F3": {
+      "points": 8,
+      "samples": 310,
+      "badCount": 0,
+      "firstBad": [],
+      "state": {
+        "rampOpen": true,
+        "gates": []
+      },
+      "ok": true
+    },
+    "GUIDE_TO_F5_FROM_F6": {
+      "points": 2,
+      "samples": 35,
+      "badCount": 0,
+      "firstBad": [],
+      "state": {
+        "rampOpen": true,
+        "gates": []
+      },
+      "ok": true
+    }
+  },
+  "gateResults": {
+    "spawn_to_F1": {
+      "startStand": true,
+      "reachable": true,
+      "expanded": 1752,
+      "closest": [
+        364,
+        906
+      ]
+    },
+    "spawn_to_F2_beforeF1": {
+      "startStand": true,
+      "reachable": false,
+      "expanded": 4581,
+      "minGoal": 338.5,
+      "closest": [
+        726,
+        1058
+      ]
+    },
+    "F2_to_F4_gateClosed": {
+      "startStand": true,
+      "reachable": false,
+      "expanded": 3641,
+      "minGoal": 306.6,
+      "closest": [
+        896,
+        756
+      ]
+    },
+    "F2_to_F4_gateOpen": {
+      "startStand": true,
+      "reachable": true,
+      "expanded": 11662,
+      "closest": [
+        1158,
+        602
+      ]
+    },
+    "F3_to_F6_preClear": {
+      "startStand": true,
+      "reachable": false,
+      "expanded": 5153,
+      "minGoal": 243.1,
+      "closest": [
+        1602,
+        1038
+      ]
+    },
+    "F3_to_F6_postClear": {
+      "startStand": true,
+      "reachable": true,
+      "expanded": 14881,
+      "closest": [
+        1596,
+        796
+      ]
+    },
+    "F4_to_F5_gateOpen": {
+      "startStand": true,
+      "reachable": false,
+      "expanded": 2445,
+      "minGoal": 185,
+      "closest": [
+        1208,
+        572
+      ]
+    },
+    "F4_to_lobbyGateOpen": {
+      "startStand": true,
+      "reachable": false,
+      "expanded": 2445,
+      "minGoal": 129.3,
+      "closest": [
+        1208,
+        572
+      ]
+    },
+    "lobby_to_F5": {
+      "startStand": true,
+      "reachable": true,
+      "expanded": 469,
+      "closest": [
+        1378,
+        504
+      ]
+    }
+  },
+  "probeResults": {
+    "F2_hoard_body_left": {
+      "x": 820,
+      "y": 660,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F2_hoard_body_mid": {
+      "x": 1000,
+      "y": 740,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F2_hoard_body_right": {
+      "x": 1150,
+      "y": 830,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F2_hoard_lower_foot": {
+      "x": 1180,
+      "y": 870,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F2_cone_1_center": {
+      "x": 924,
+      "y": 746,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F2_cone_2_center": {
+      "x": 998,
+      "y": 780,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F2_cone_3_center": {
+      "x": 1043,
+      "y": 816,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F2_trench_center": {
+      "x": 1290,
+      "y": 900,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F2_trench_left": {
+      "x": 1205,
+      "y": 860,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F2_trench_right": {
+      "x": 1375,
+      "y": 920,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F4_ramp_anchor": {
+      "x": 1160,
+      "y": 600,
+      "standClosed": true,
+      "standGateOpen": true,
+      "standPostF3Clear": true
+    },
+    "F4_ramp_mouth": {
+      "x": 1045,
+      "y": 662,
+      "standClosed": false,
+      "standGateOpen": true,
+      "standPostF3Clear": true
+    },
+    "F4_ramp_tread_mid": {
+      "x": 1105,
+      "y": 632,
+      "standClosed": true,
+      "standGateOpen": true,
+      "standPostF3Clear": true
+    },
+    "F4_rail_far_mid": {
+      "x": 1112,
+      "y": 548,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F4_rail_far_low": {
+      "x": 1040,
+      "y": 610,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F4_rail_near_mid": {
+      "x": 1188,
+      "y": 623,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F4_rail_near_low": {
+      "x": 1140,
+      "y": 670,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F4_right_wall_lobby_rail": {
+      "x": 1280,
+      "y": 550,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F4_door_center": {
+      "x": 1000,
+      "y": 460,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F6_column_1": {
+      "x": 1444,
+      "y": 829,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F6_column_2": {
+      "x": 1526,
+      "y": 859,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F6_column_3": {
+      "x": 1790,
+      "y": 709,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F3_bikes_center": {
+      "x": 1700,
+      "y": 950,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": true
+    },
+    "F3_bikes_top": {
+      "x": 1750,
+      "y": 900,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": true
+    },
+    "F3_bikes_low": {
+      "x": 1650,
+      "y": 1040,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": true
+    },
+    "F3_ramp_right_outside_1": {
+      "x": 1780,
+      "y": 1030,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F3_ramp_right_outside_2": {
+      "x": 1820,
+      "y": 980,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": false
+    },
+    "F3_ramp_right_outside_3": {
+      "x": 1760,
+      "y": 950,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": true
+    },
+    "F3_ramp_inside_1": {
+      "x": 1680,
+      "y": 1030,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": true
+    },
+    "F3_ramp_inside_2": {
+      "x": 1735,
+      "y": 950,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": true
+    },
+    "F3_ramp_inside_3": {
+      "x": 1780,
+      "y": 880,
+      "standClosed": false,
+      "standGateOpen": false,
+      "standPostF3Clear": true
+    },
+    "F2_detour_left_gap": {
+      "x": 760,
+      "y": 720,
+      "standClosed": false,
+      "standGateOpen": true,
+      "standPostF3Clear": true
+    },
+    "F2_detour_back_road": {
+      "x": 850,
+      "y": 600,
+      "standClosed": false,
+      "standGateOpen": true,
+      "standPostF3Clear": true
+    },
+    "F2_detour_east_road": {
+      "x": 960,
+      "y": 620,
+      "standClosed": false,
+      "standGateOpen": true,
+      "standPostF3Clear": true
+    }
+  }
+}

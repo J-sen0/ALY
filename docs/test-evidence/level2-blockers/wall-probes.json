@@ -1,0 +1,61 @@
+{
+  "g4_minYRegion": {
+    "minY": 592,
+    "minAt": [
+      810,
+      592
+    ]
+  },
+  "wallPts": {
+    "wall_base_1": {
+      "x": 850,
+      "y": 560,
+      "stand": false
+    },
+    "wall_base_2": {
+      "x": 900,
+      "y": 540,
+      "stand": false
+    },
+    "wall_base_3": {
+      "x": 950,
+      "y": 520,
+      "stand": false
+    },
+    "wall_base_4": {
+      "x": 1000,
+      "y": 500,
+      "stand": false
+    },
+    "glass_door_1": {
+      "x": 1040,
+      "y": 480,
+      "stand": false
+    },
+    "glass_door_2": {
+      "x": 1000,
+      "y": 460,
+      "stand": false
+    },
+    "glass_door_3": {
+      "x": 970,
+      "y": 470,
+      "stand": false
+    },
+    "f4_door_1": {
+      "x": 1000,
+      "y": 460,
+      "stand": false
+    },
+    "f4_door_2": {
+      "x": 1020,
+      "y": 445,
+      "stand": false
+    },
+    "f4_door_3": {
+      "x": 960,
+      "y": 485,
+      "stand": false
+    }
+  }
+}

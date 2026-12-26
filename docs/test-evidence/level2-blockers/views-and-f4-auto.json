@@ -1,0 +1,134 @@
+{
+  "f4Auto": {
+    "phase": "cg",
+    "player": {
+      "x": 1111.405896855235,
+      "y": 625.4014429478939
+    },
+    "prox": {
+      "pointId": "F4",
+      "dist": 54.83265600241498,
+      "near80": true,
+      "front56": true
+    },
+    "activePoint": "F4",
+    "walkResult": {
+      "reached": true,
+      "interrupted": true,
+      "phase": "cg",
+      "pos": {
+        "x": 1111.405896855235,
+        "y": 625.4014429478939
+      },
+      "prox": {
+        "pointId": "F4",
+        "dist": 54.83265600241498,
+        "near80": true,
+        "front56": true
+      }
+    },
+    "anchorCanStand": true
+  },
+  "A_1x": {
+    "trig": {
+      "phase": "cg",
+      "player": {
+        "x": 1111.405896855235,
+        "y": 625.4014429478939
+      },
+      "prox": {
+        "pointId": "F4",
+        "dist": 54.83265600241498,
+        "near80": true,
+        "front56": true
+      },
+      "activePoint": "F4",
+      "walkResult": {
+        "reached": true,
+        "interrupted": true,
+        "phase": "cg",
+        "pos": {
+          "x": 1111.405896855235,
+          "y": 625.4014429478939
+        },
+        "prox": {
+          "pointId": "F4",
+          "dist": 54.83265600241498,
+          "near80": true,
+          "front56": true
+        }
+      }
+    },
+    "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": [],
+      "httpErrors": [],
+      "consoleWarnings": [
+        "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+      ]
+    }
+  },
+  "A_0.5x": {
+    "trig": {
+      "phase": "cg",
+      "player": {
+        "x": 1110.6508111780354,
+        "y": 626.0047041018644
+      },
+      "prox": {
+        "pointId": "F4",
+        "dist": 55.78160156190784,
+        "near80": true,
+        "front56": true
+      },
+      "activePoint": "F4",
+      "walkResult": {
+        "reached": true,
+        "interrupted": true,
+        "phase": "cg",
+        "pos": {
+          "x": 1110.6508111780354,
+          "y": 626.0047041018644
+        },
+        "prox": {
+          "pointId": "F4",
+          "dist": 55.78160156190784,
+          "near80": true,
+          "front56": true
+        }
+      }
+    },
+    "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": [],
+      "httpErrors": [],
+      "consoleWarnings": [
+        "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+      ]
+    }
+  },
+  "B_1x": {
+    "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": [],
+      "httpErrors": [],
+      "consoleWarnings": [
+        "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+      ]
+    }
+  },
+  "B_0.5x": {
+    "logs": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "requestFailed": [],
+      "httpErrors": [],
+      "consoleWarnings": [
+        "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+      ]
+    }
+  }
+}

@@ -1,0 +1,371 @@
+{
+  "probes": [
+    {
+      "name": "F1_gate_closed_push",
+      "at": "7.09s",
+      "start": {
+        "x": 360.26013332831667,
+        "y": 908.2240039288528
+      },
+      "end": {
+        "x": 402.41522798616955,
+        "y": 907.2543952561774
+      },
+      "endCanStand": true,
+      "crossedGate": false,
+      "shot": "probe-f1-gate-blocked.png"
+    },
+    {
+      "name": "F2_closed_push_right",
+      "at": "16.41s",
+      "start": {
+        "x": 850.4287540014194,
+        "y": 744.5322476758988
+      },
+      "end": {
+        "x": 899.6531908272075,
+        "y": 765.3021406745127
+      },
+      "endCanStandGateOpen": true,
+      "shot": "probe-f2-closed-push-hoard.png"
+    },
+    {
+      "name": "F2_closed_push_up",
+      "at": "17.78s",
+      "start": {
+        "x": 899.6531908272075,
+        "y": 765.3021406745127
+      },
+      "end": {
+        "x": 844.1107925483551,
+        "y": 732.4979519531777
+      },
+      "endCanStand": true
+    },
+    {
+      "name": "F2_detour_backroad_push_down",
+      "at": "34.42s",
+      "start": {
+        "x": 844.2005942377326,
+        "y": 600.278588429757
+      },
+      "end": {
+        "x": 900.2475086575898,
+        "y": 639.6670046801106
+      },
+      "endCanStandGateOpen": true,
+      "shotBefore": "probe-f2-detour-backroad.png",
+      "shotAfter": "probe-f2-detour-push-hoard-back.png"
+    },
+    {
+      "name": "F2_detour_east_push_down",
+      "at": "41.78s",
+      "start": {
+        "x": 994.2090873769102,
+        "y": 661.5570250792667
+      },
+      "end": {
+        "x": 1015.7460673137807,
+        "y": 694.0708712330983
+      },
+      "endCanStandGateOpen": true,
+      "shot": "probe-f2-detour-east-push.png"
+    },
+    {
+      "name": "F4_ramp_rail_far_push",
+      "at": "46.91s",
+      "start": {
+        "x": 1099.3699369941112,
+        "y": 631.660039164518
+      },
+      "end": {
+        "x": 1055.8331302348631,
+        "y": 621.876391061157
+      },
+      "endCanStand": true,
+      "shot": "probe-f4-rail-far.png"
+    },
+    {
+      "name": "F4_ramp_rail_near_push",
+      "at": "50.53s",
+      "start": {
+        "x": 1099.841334091927,
+        "y": 631.5609371944902
+      },
+      "end": {
+        "x": 1127.0420836432622,
+        "y": 663.3175476905012
+      },
+      "endCanStand": true,
+      "shot": "probe-f4-rail-near.png"
+    },
+    {
+      "name": "F4_door_wall_push",
+      "at": "55.48s",
+      "start": {
+        "x": 1159.824735713691,
+        "y": 604.4481325517459
+      },
+      "end": {
+        "x": 1133.390966958049,
+        "y": 596.8718302958765
+      },
+      "endCanStand": true,
+      "shot": "probe-f4-door-wall-push.png"
+    },
+    {
+      "name": "F4_locked_try_walk_lobby",
+      "at": "58.30s",
+      "start": {
+        "x": 1133.390966958049,
+        "y": 596.8718302958765
+      },
+      "end": {
+        "x": 1210.2383808293248,
+        "y": 569.6717617442742
+      },
+      "reached": false,
+      "endCanStand": true,
+      "distToLobby": 126.1,
+      "shot": "probe-f4-locked-lobby-blocked.png"
+    }
+  ],
+  "screens": [
+    "probe-f1-gate-blocked.png",
+    "probe-f2-closed-push-hoard.png",
+    "probe-f2-detour-backroad.png",
+    "probe-f2-detour-push-hoard-back.png",
+    "probe-f2-detour-east-road.png",
+    "probe-f2-detour-east-push.png",
+    "probe-f4-rail-far.png",
+    "probe-f4-rail-near.png",
+    "probe-f4-panel-anchor.png",
+    "probe-f4-door-wall-push.png",
+    "probe-f4-locked-lobby-blocked.png"
+  ],
+  "errors": [],
+  "guides": {
+    "GUIDE_TO_F1": [
+      {
+        "x": 210,
+        "y": 834
+      },
+      {
+        "x": 366,
+        "y": 908
+      }
+    ],
+    "GUIDE_TO_F2": [
+      {
+        "x": 685,
+        "y": 805
+      },
+      {
+        "x": 855,
+        "y": 745
+      }
+    ],
+    "GUIDE_TO_F3_FROM_F1B": [
+      {
+        "x": 1400,
+        "y": 1230
+      },
+      {
+        "x": 1470,
+        "y": 1180
+      },
+      {
+        "x": 1510,
+        "y": 1200
+      },
+      {
+        "x": 1545,
+        "y": 1205
+      },
+      {
+        "x": 1575,
+        "y": 1150
+      },
+      {
+        "x": 1540,
+        "y": 1182
+      }
+    ],
+    "GUIDE_TO_F4": [
+      {
+        "x": 855,
+        "y": 745
+      },
+      {
+        "x": 760,
+        "y": 753
+      },
+      {
+        "x": 758,
+        "y": 720
+      },
+      {
+        "x": 765,
+        "y": 650
+      },
+      {
+        "x": 785,
+        "y": 600
+      },
+      {
+        "x": 810,
+        "y": 592
+      },
+      {
+        "x": 850,
+        "y": 600
+      },
+      {
+        "x": 900,
+        "y": 612
+      },
+      {
+        "x": 960,
+        "y": 620
+      },
+      {
+        "x": 1000,
+        "y": 662
+      },
+      {
+        "x": 1045,
+        "y": 662
+      },
+      {
+        "x": 1105,
+        "y": 632
+      },
+      {
+        "x": 1160,
+        "y": 600
+      }
+    ],
+    "GUIDE_TO_F5_FROM_F4": [
+      {
+        "x": 1314,
+        "y": 498
+      },
+      {
+        "x": 1380,
+        "y": 504
+      }
+    ],
+    "GUIDE_TO_F5_FROM_F4B": [
+      {
+        "x": 1314,
+        "y": 498
+      },
+      {
+        "x": 1380,
+        "y": 504
+      }
+    ],
+    "GUIDE_TO_F6_FROM_F3": [
+      {
+        "x": 1540,
+        "y": 1182
+      },
+      {
+        "x": 1610,
+        "y": 1148
+      },
+      {
+        "x": 1668,
+        "y": 1085
+      },
+      {
+        "x": 1705,
+        "y": 975
+      },
+      {
+        "x": 1760,
+        "y": 850
+      },
+      {
+        "x": 1730,
+        "y": 815
+      },
+      {
+        "x": 1650,
+        "y": 802
+      },
+      {
+        "x": 1595,
+        "y": 795
+      }
+    ],
+    "GUIDE_TO_F5_FROM_F6": [
+      {
+        "x": 1314,
+        "y": 498
+      },
+      {
+        "x": 1380,
+        "y": 504
+      }
+    ]
+  },
+  "f4_manualE": true,
+  "f4PanelInfo": {
+    "trigger": {
+      "phase": "playing",
+      "player": {
+        "x": 1159.824735713691,
+        "y": 604.4481325517459
+      },
+      "prox": {
+        "pointId": "F4",
+        "dist": 4.4515840740074175,
+        "near80": true,
+        "front56": false
+      }
+    },
+    "panelPlayer": {
+      "x": 1159.824735713691,
+      "y": 604.4481325517459
+    },
+    "panelProx": {
+      "pointId": "F4",
+      "dist": 4.4515840740074175,
+      "near80": true,
+      "front56": false
+    },
+    "autoTriggered": false,
+    "anchorCanStand": true,
+    "panelTitle": "F4 · 教学楼主入口坡道门被锁"
+  },
+  "canStandChecks": {
+    "hoard_left": false,
+    "hoard_mid": false,
+    "hoard_right": false,
+    "hoard_lower": false,
+    "cone1": false,
+    "cone2": false,
+    "cone3": false,
+    "trench_center": false,
+    "trench_left": false,
+    "trench_right": false,
+    "rail_far": false,
+    "rail_near": false,
+    "right_wall_rail": false,
+    "door": false,
+    "anchor": true,
+    "mouth": true,
+    "tread_mid": true
+  },
+  "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": [],
+    "consoleWarnings": [
+      "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+    ]
+  },
+  "durationMs": 58302
+}

@@ -1,0 +1,87 @@
+{
+  "anchor": {
+    "stand": true,
+    "reachableFromAnchor": true,
+    "cellsTotal": 5129
+  },
+  "mouth": {
+    "stand": true,
+    "reachableFromAnchor": true,
+    "cellsTotal": 5129
+  },
+  "tread_mid": {
+    "stand": true,
+    "reachableFromAnchor": true,
+    "cellsTotal": 5129
+  },
+  "right_wall_1": {
+    "stand": false,
+    "reachableFromAnchor": false,
+    "cellsTotal": 5129
+  },
+  "right_wall_2": {
+    "stand": false,
+    "reachableFromAnchor": false,
+    "cellsTotal": 5129
+  },
+  "right_wall_3": {
+    "stand": true,
+    "reachableFromAnchor": false,
+    "cellsTotal": 5129
+  },
+  "right_wall_4": {
+    "stand": false,
+    "reachableFromAnchor": false,
+    "cellsTotal": 5129
+  },
+  "right_wall_5": {
+    "stand": true,
+    "reachableFromAnchor": false,
+    "cellsTotal": 5129
+  },
+  "rail_near": {
+    "stand": false,
+    "reachableFromAnchor": false,
+    "cellsTotal": 5129
+  },
+  "rail_far": {
+    "stand": false,
+    "reachableFromAnchor": false,
+    "cellsTotal": 5129
+  },
+  "door": {
+    "stand": false,
+    "reachableFromAnchor": false,
+    "cellsTotal": 5129
+  },
+  "right_apron": {
+    "stand": true,
+    "reachableFromAnchor": false,
+    "cellsTotal": 5129
+  },
+  "right_apron2": {
+    "stand": false,
+    "reachableFromAnchor": false,
+    "cellsTotal": 5129
+  },
+  "lobby_landing": {
+    "stand": true,
+    "reachableFromAnchor": false,
+    "cellsTotal": 5129
+  },
+  "f5": {
+    "stand": true,
+    "reachableFromAnchor": false,
+    "cellsTotal": 5129
+  },
+  "left_side_entry": {
+    "stand": true,
+    "reachableFromAnchor": true,
+    "cellsTotal": 5129
+  },
+  "left_side_entry2": {
+    "stand": true,
+    "reachableFromAnchor": true,
+    "cellsTotal": 5129
+  }
+}

@@ -1,0 +1,426 @@
+{
+  "label": "A-default",
+  "choices": {
+    "F1": "A",
+    "F2": "A",
+    "F4": "A",
+    "F5": "A"
+  },
+  "expect": "75/1000/43/2",
+  "head": "a5322b4",
+  "got": "75/1000/43/2",
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "durationMs": 38998,
+  "settlement": {
+    "title": "这一趟，你用了 75 分钟",
+    "stats": [
+      {
+        "label": "行程时间",
+        "value": "75 分钟"
+      },
+      {
+        "label": "绕路里程",
+        "value": "1000 米"
+      },
+      {
+        "label": "等待时间",
+        "value": "43 分钟"
+      },
+      {
+        "label": "求助次数",
+        "value": "2 次"
+      }
+    ],
+    "stories": [
+      {
+        "code": "F1",
+        "name": "校门入口闸机与石墩",
+        "text": "校门入口被石墩和窄闸机挡住：绕到正门侧的无障碍坡道，沿校外人行道折返、过一次斑马线并刷卡进侧坡道，多走 450 米、多花 12 分钟（含过街和门禁等待约 1–3 分钟，按 2 分钟计）。"
+      },
+      {
+        "code": "F2",
+        "name": "主校道施工围挡",
+        "text": "主校道施工围挡占去人行道和坡口：退回下一个路口、往返两次走斑马线，多走 550 米、多花 16 分钟（含两次等灯约 2–6 分钟，按 4 分钟计）。"
+      },
+      {
+        "code": "F4",
+        "name": "教学楼主入口坡道门被锁",
+        "text": "教学楼主入口的坡道门锁着：等楼管打开侧面临时通道，等约 10–25 分钟（按 15 分钟计）、求助 1 次；临时坡道需慢行 2 分钟，坡道门仍锁着。"
+      },
+      {
+        "code": "F5",
+        "name": "教学楼电梯停运",
+        "text": "教学楼电梯停运：等工作人员启动备用电梯，等约 15–35 分钟（按 22 分钟计）、求助 1 次。"
+      }
+    ],
+    "hud": {
+      "time": "75′",
+      "detour": "1000m",
+      "wait": "43′",
+      "help": "2 次"
+    },
+    "layout": {
+      "cardClientHeight": 674,
+      "cardScrollHeight": 695,
+      "card": {
+        "x": 270,
+        "y": 20,
+        "w": 740,
+        "h": 680
+      },
+      "endBtn": null
+    },
+    "counters": {
+      "timeMin": 75,
+      "detourM": 1000,
+      "waitMin": 43,
+      "helpCount": 2
+    },
+    "extraClicks": 0,
+    "debugChosen": {
+      "F1": "A",
+      "F2": "A",
+      "F4": "A",
+      "F5": "A"
+    },
+    "route": "A",
+    "visual": {
+      "gateState": "narrow",
+      "roadworkState": "blocked",
+      "rampDoorState": "locked",
+      "elevatorState": "out_of_service",
+      "corridorState": "stairs_only",
+      "bikesState": "blocked",
+      "bikesMovedBy": null
+    },
+    "cgPlayed": [
+      "F1",
+      "F2",
+      "F4",
+      "F5"
+    ],
+    "pointPhase": {
+      "F1": "resolved",
+      "F2": "resolved",
+      "F3": "pending",
+      "F4": "resolved",
+      "F5": "resolved",
+      "F6": "pending"
+    }
+  },
+  "snapshots": [
+    {
+      "at": "6.71s",
+      "activePoint": "F2",
+      "counters": {
+        "timeMin": 20,
+        "detourM": 450,
+        "waitMin": 2,
+        "helpCount": 0
+      },
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "blocked",
+        "bikesMovedBy": null
+      },
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "pending",
+        "F3": "pending",
+        "F4": "pending",
+        "F5": "pending",
+        "F6": "pending"
+      },
+      "extraClicks": 0,
+      "player": {
+        "x": 685,
+        "y": 805
+      },
+      "prox": {
+        "pointId": "F2",
+        "dist": 180.2775637731995,
+        "near80": false,
+        "front56": false
+      }
+    },
+    {
+      "at": "11.02s",
+      "activePoint": "F4",
+      "counters": {
+        "timeMin": 36,
+        "detourM": 1000,
+        "waitMin": 6,
+        "helpCount": 0
+      },
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "blocked",
+        "bikesMovedBy": null
+      },
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "resolved",
+        "F3": "pending",
+        "F4": "pending",
+        "F5": "pending",
+        "F6": "pending"
+      },
+      "extraClicks": 0,
+      "player": {
+        "x": 849.4566666843618,
+        "y": 745.561979062811
+      },
+      "prox": {
+        "pointId": "F4",
+        "dist": 342.96567119096596,
+        "near80": false,
+        "front56": false
+      }
+    },
+    {
+      "at": "34.92s",
+      "activePoint": "F5",
+      "counters": {
+        "timeMin": 53,
+        "detourM": 1000,
+        "waitMin": 21,
+        "helpCount": 1
+      },
+      "visual": {
+        "gateState": "narrow",
+        "roadworkState": "blocked",
+        "rampDoorState": "locked",
+        "elevatorState": "out_of_service",
+        "corridorState": "stairs_only",
+        "bikesState": "blocked",
+        "bikesMovedBy": null
+      },
+      "pointPhase": {
+        "F1": "resolved",
+        "F2": "resolved",
+        "F3": "pending",
+        "F4": "resolved",
+        "F5": "pending",
+        "F6": "pending"
+      },
+      "extraClicks": 0,
+      "player": {
+        "x": 1314,
+        "y": 498
+      },
+      "prox": {
+        "pointId": "F5",
+        "dist": 66.27216610312357,
+        "near80": true,
+        "front56": false
+      }
+    }
+  ],
+  "waitCards": [
+    {
+      "point": "F1",
+      "at": "5.61s",
+      "counterBefore": {
+        "timeMin": 8,
+        "detourM": 0,
+        "waitMin": 0,
+        "helpCount": 0
+      },
+      "kicker": "时间跳切 · 不用真的等",
+      "title": "等待约 1–3 分钟（本趟按 2 分钟计）",
+      "sub": "行程 +12 分钟（含额外步行 10 分钟） · 绕到正门侧无障碍坡道",
+      "button": "跳过（空格 / 点击）",
+      "foot": "约 1.5 秒后自动继续 · 期间计数器暂停",
+      "barHidden": false,
+      "mission": "正在等待「绕到正门侧无障碍坡道」：等待约 1–3 分钟（本趟按 2 分钟计）、额外步行 10 分钟。等待卡结束后会把代价（行程共 +12 分钟）计入计数器并继续下一步；可点击或按空格 / Esc 跳过，期间计数器暂停。",
+      "announce": "等待约 1–3 分钟（本趟按 2 分钟计），行程加 12 分钟，其中额外步行 10 分钟。可以按空格跳过。"
+    },
+    {
+      "point": "F2",
+      "at": "10.49s",
+      "counterBefore": {
+        "timeMin": 20,
+        "detourM": 450,
+        "waitMin": 2,
+        "helpCount": 0
+      },
+      "kicker": "时间跳切 · 不用真的等",
+      "title": "等待约 2–6 分钟（本趟按 4 分钟计）",
+      "sub": "行程 +16 分钟（含额外步行 12 分钟） · 绕到下一个路口斑马线",
+      "button": "跳过（空格 / 点击）",
+      "foot": "约 1.5 秒后自动继续 · 期间计数器暂停",
+      "barHidden": false,
+      "mission": "正在等待「绕到下一个路口斑马线」：等待约 2–6 分钟（本趟按 4 分钟计）、额外步行 12 分钟。等待卡结束后会把代价（行程共 +16 分钟）计入计数器并继续下一步；可点击或按空格 / Esc 跳过，期间计数器暂停。",
+      "announce": "等待约 2–6 分钟（本趟按 4 分钟计），行程加 16 分钟，其中额外步行 12 分钟。可以按空格跳过。"
+    },
+    {
+      "point": "F4",
+      "at": "33.74s",
+      "counterBefore": {
+        "timeMin": 36,
+        "detourM": 1000,
+        "waitMin": 6,
+        "helpCount": 0
+      },
+      "kicker": "时间跳切 · 不用真的等",
+      "title": "等待楼管约 10–25 分钟（本趟按 15 分钟计）",
+      "sub": "本趟按 15 分钟计（临时坡道慢行 2 分钟）/ 求助 +1 · 等楼管开侧面临时通道",
+      "button": "跳过（空格 / 点击）",
+      "foot": "约 1.5 秒后自动继续 · 期间计数器暂停",
+      "barHidden": false,
+      "mission": "正在等待楼管打开侧面临时通道：等待约 10–25 分钟（本趟按 15 分钟计），临时坡道慢行 2 分钟、求助 +1。等待卡结束后会进入电梯厅；可点击或按空格 / Esc 跳过，期间计数器暂停。",
+      "announce": "等待楼管约 10–25 分钟，本趟按 15 分钟计，行程加 17 分钟，求助加 1 次。可以按空格跳过。"
+    },
+    {
+      "point": "F5",
+      "at": "36.45s",
+      "counterBefore": {
+        "timeMin": 53,
+        "detourM": 1000,
+        "waitMin": 21,
+        "helpCount": 1
+      },
+      "kicker": "时间跳切 · 不用真的等",
+      "title": "等待工作人员约 15–35 分钟（本趟按 22 分钟计）",
+      "sub": "本趟按 22 分钟计 / 求助 +1 · 等工作人员启动备用电梯",
+      "button": "跳过（空格 / 点击）",
+      "foot": "约 1.5 秒后自动继续 · 期间计数器暂停",
+      "barHidden": false,
+      "mission": "正在等待工作人员启动备用电梯：等待约 15–35 分钟（本趟按 22 分钟计）、求助 +1。等待卡结束后会前往教室门口；可点击或按空格 / Esc 跳过，期间计数器暂停。",
+      "announce": "等待工作人员约 15–35 分钟，本趟按 22 分钟计，行程加 22 分钟，求助加 1 次。可以按空格跳过。"
+    }
+  ],
+  "actionCards": [],
+  "cgs": [
+    {
+      "point": "F1",
+      "aria": "校门入口闸机与石墩",
+      "img": "/art/cg-f1-gate-turnstiles.jpg",
+      "w": 2560,
+      "h": 1440,
+      "clip": "inset(8% 0px 10%)"
+    },
+    {
+      "point": "F2",
+      "aria": "主校道施工围挡",
+      "img": "/art/cg-f2-campus-construction.jpg",
+      "w": 2560,
+      "h": 1440,
+      "clip": "inset(8% 0px 10%)"
+    },
+    {
+      "point": "F4",
+      "aria": "教学楼主入口坡道门被锁",
+      "img": "/art/cg-f4-locked-ramp-door.jpg",
+      "w": 2560,
+      "h": 1440,
+      "clip": "inset(8% 0px 10%)"
+    },
+    {
+      "point": "F5",
+      "aria": "教学楼电梯停运",
+      "img": "/art/cg-f5-elevator-stopped.jpg",
+      "w": 2560,
+      "h": 1440,
+      "clip": "inset(8% 0px 10%)"
+    }
+  ],
+  "arrivals": [
+    {
+      "route": "本次路线：F1 校门 → F2 施工围挡 → F4 主入口坡道 → F5 教学楼电梯 → 教室门口",
+      "stats": "行程 75 分钟 · 绕路 1000 米 · 等待 43 分钟 · 求助 2 次"
+    }
+  ],
+  "panels": [
+    {
+      "point": "F1",
+      "at": "5.41s",
+      "title": "F1 · 校门入口闸机与石墩"
+    },
+    {
+      "point": "F2",
+      "at": "10.29s",
+      "title": "F2 · 主校道施工围挡"
+    },
+    {
+      "point": "F4",
+      "at": "33.54s",
+      "title": "F4 · 教学楼主入口坡道门被锁"
+    },
+    {
+      "point": "F5",
+      "at": "36.25s",
+      "title": "F5 · 教学楼电梯停运"
+    }
+  ],
+  "timeline": [
+    "1.50s phase init -> playing (active=F1)",
+    "4.26s reached guide end, KeyE F1 pos={\"x\":361.06879926753646,\"y\":908.7645001948746}",
+    "4.43s phase playing -> cg (active=F1)",
+    "5.03s phase cg -> panel (active=F1)",
+    "5.54s chose F1-A",
+    "5.54s phase panel -> wait (active=F1)",
+    "6.06s phase wait -> transition (active=F2)",
+    "6.71s phase transition -> playing (active=F2)",
+    "9.15s reached guide end, KeyE F2 pos={\"x\":849.4566666843618,\"y\":745.561979062811}",
+    "9.31s phase playing -> cg (active=F2)",
+    "9.91s phase cg -> panel (active=F2)",
+    "10.42s chose F2-A",
+    "10.42s phase panel -> wait (active=F2)",
+    "11.02s phase wait -> playing (active=F4)",
+    "32.53s phase playing -> cg (active=F4)",
+    "33.16s phase cg -> panel (active=F4)",
+    "33.67s chose F4-A",
+    "33.67s phase panel -> wait (active=F4)",
+    "34.27s phase wait -> transition (active=F5)",
+    "34.92s phase transition -> playing (active=F5)",
+    "35.25s phase playing -> cg (active=F5)",
+    "35.87s phase cg -> panel (active=F5)",
+    "36.38s chose F5-A",
+    "36.38s phase panel -> wait (active=F5)",
+    "36.95s phase wait -> finishing (active=null)",
+    "37.90s phase finishing -> arrival (active=null)",
+    "38.44s phase arrival -> settlement (active=null)"
+  ],
+  "guideMeta": {
+    "F4Anchor": {
+      "anchor": {
+        "x": 1160,
+        "y": 600
+      },
+      "front": {
+        "x": -0.9271396360666809,
+        "y": -0.3747160194522547
+      }
+    },
+    "guides": {
+      "GUIDE_TO_F1": 2,
+      "GUIDE_TO_F2": 2,
+      "GUIDE_TO_F3_FROM_F1B": 6,
+      "GUIDE_TO_F4": 13,
+      "GUIDE_TO_F5_FROM_F4": 2,
+      "GUIDE_TO_F5_FROM_F4B": 2,
+      "GUIDE_TO_F6_FROM_F3": 8,
+      "GUIDE_TO_F5_FROM_F6": 2
+    }
+  },
+  "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": [],
+    "consoleWarnings": [
+      "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+    ]
+  }
+}

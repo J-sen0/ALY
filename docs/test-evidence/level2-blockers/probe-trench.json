@@ -1,0 +1,46 @@
+{
+  "probes": [
+    {
+      "name": "backroad_east_push_down",
+      "start": {
+        "x": 994.8078572396125,
+        "y": 660.3952000002828
+      },
+      "end": {
+        "x": 1015.8006065598572,
+        "y": 694.0890272735475
+      },
+      "endCanStand": true,
+      "distCone2": 87.7,
+      "distCone3": 124.9
+    },
+    {
+      "name": "trench_push_from_nearest",
+      "nearReach": true,
+      "nearPoint": {
+        "x": 1098.861228870962,
+        "y": 699.1405046632713
+      },
+      "start": {
+        "x": 1098.861228870962,
+        "y": 699.1405046632713
+      },
+      "end": {
+        "x": 1106.1091240317833,
+        "y": 702.8558624181195
+      },
+      "endCanStand": true,
+      "distToTrenchCenter": 269.6,
+      "trenchCenterStand": false
+    }
+  ],
+  "logs": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestFailed": [],
+    "httpErrors": [],
+    "consoleWarnings": [
+      "[]Automatic fallback to software WebGL has been deprecated. Please use the --enable-unsafe-swiftshader flag to opt in to lower security guarantees for trusted content."
+    ]
+  }
+}
