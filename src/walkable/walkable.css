@@ -1972,6 +1972,7 @@ button {
   .wopt,
   .wbtn,
   .wlevel-card,
+  .wselect-card,
   .wcg-line,
   .wlegend-toggle,
   .wdegrade-btn,
@@ -1981,6 +1982,9 @@ button {
   }
   .wcg-line {
     transform: none;
+  }
+  .wselect-card {
+    animation: none;
   }
   .wfade {
     transition-duration: 0.1s;

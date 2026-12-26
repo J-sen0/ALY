@@ -53,9 +53,9 @@
 
 ## 3. 当前实现
 
-### 3.1 单一入口与已移除的旧原型
+### 3.1 入口路由与已移除的旧原型
 
-- **当前只有可走切片一个入口**：`/` 与 `/?mode=walkable` 均直接进入可走切片（`?mode=walkable` 保留兼容旧链接，无分流逻辑）。
+- **当前只有可走切片一个入口，按 URL 分流**：无参数 `/` 进入关卡选择面板；`/?mode=walkable`（或 `/?level=1`）直达第一关（`?mode=walkable` 保留兼容旧链接）；`/?level=2`（或 `/?level=level2`）直达第二关；未知 `level` 值按旧行为回落第一关。`src/walkable/main.ts` 通过 `resolveEntryFromSearch()` 返回 `select` / `level` 两种入口，`select` 调用 `mountLevelSelect()`，`level` 启动 `WalkApp`。
 - **旧 DOM 原型与旧 Phaser 场景已删除**：`src/app/`、`src/game/`、`src/scenes/`、`src/config.ts`、`src/style.css` 已移除；`index.html` 精简为仅含元信息与 `/src/main.ts` 脚本挂载；`src/main.ts` 直接调用 `startWalkable()`。
 - 因此旧原型里的暂停、存档/继续、静音开关、资料来源页、模板化建议卡、PNG 导出也一并移除；这些属于当前可走切片的缺口（见第 8/10 节），不要误以为仓库里还有旧实现可参考。
 - `src/walkable/walkable.css` 顶部已补齐全局 reset（`box-sizing: border-box`、`html/body` 边距与溢出、`button` 字体继承），不再依赖已删除的 `src/style.css`。
@@ -72,7 +72,7 @@ npm run build      # 类型检查 + 打包，产物在 dist/
 npm run preview    # 预览生产构建，默认 http://localhost:4173/
 ```
 
-- 本地体验：`http://localhost:5173/` 或 `http://localhost:5173/?mode=walkable`。
+- 本地体验：`http://localhost:5173/`（关卡选择）、`http://localhost:5173/?mode=walkable`（直达第一关）、`http://localhost:5173/?level=2`（直达第二关）。
 - 当前仓库验证记录：`npm run typecheck`、`npm run build` 均通过（构建产物 `dist/index.html`、`dist/assets/index-*.css`、`dist/assets/index-*.js`，JS 约 1.57MB / gzip 约 369KB + `dist/art/` 静态资源）。
 - 生产构建为单入口；部署方式见第 8 节。
 
@@ -90,7 +90,7 @@ npm run preview    # 预览生产构建，默认 http://localhost:4173/
 - **输入与防误触（本次修复重点）**：
   - 面板刚打开后 `PANEL_INPUT_GUARD_MS = 320ms` 内忽略确认键，且所有面板确认统一在 `keydown` 处理并 `preventDefault`，过滤 `e.repeat`：避免跳过 CG / 连按空格 / 长按回车误选默认选项或刚打开面板就选 A。
   - 方向键 / Tab 切换选项忽略 `e.repeat`。
-  - 等待卡、CG、到达页、结算页均忽略 `e.repeat`；等待卡点击卡面任意处也可跳过；结算页仅在按钮聚焦时由 Enter/空格触发返回（且忽略 repeat），避免长按跳过键穿透到结算按钮。
+  - 等待卡、CG、到达页、结算页均忽略 `e.repeat`；等待卡点击卡面任意处也可跳过；结算页仅在按钮聚焦时由 Enter/空格触发对应按钮动作（且忽略 repeat），避免长按跳过键穿透到结算按钮。
   - 修正 `resize` 监听未绑定 `this` 的问题。
 - **等待卡**：F1-A 等待卡 1.5s；可点击任意处 / 空格 / `Esc` 跳过；期间 HUD 压暗并标注「计数器暂停」，不真实等待。
 - **CG**：F2–F6 首次打开面板前先播对应 CG（4–6s，可跳过，期间移动锁定、计数器暂停），每点每轮只触发一次，关闭重开不重播；F1-A 为等待卡后播单元门 CG（5.2s，底部对话框独白，可跳过、计数器暂停）。
@@ -107,7 +107,8 @@ npm run preview    # 预览生产构建，默认 http://localhost:4173/
   - 四项精简计数卡（只显示数值，不再显示每项拆解小字）：行程时间 / 绕路里程 / 等待时间 / 求助次数。
   - 「这一路，卡在哪」：不再显示权重公式与主要摩擦点排名，也不显示 F3-A 的权重口径说明；改为按**实际经过顺序**（`missionRouteIds()`：B 路线为 F1 → F6 → F3 → F5）逐点展示 `SETTLEMENT_STORY` 一句话故事（障碍 + 这次付出的代价），共 12 条对应 6 点 × 2 选项。
   - 收束句：`不是轮椅走得慢，是这一路上的台阶、坡口、坡道和停运设备，把同一段路拉长了 Y 分钟。对轮椅使用者来说，这不是偶然，而是每天出门都要面对的一段路。`
-  - 备注保留 `站台之后的路，这里还没做到。`；按钮为「完成 · 返回标题」（`wsettle-end-btn`，返回开场任务说明）。
+  - 备注保留 `站台之后的路，这里还没做到。`；第一关结算主按钮「继续，去学校」直达 `/?level=2`，次按钮「回到关卡选择」返回 `/`；第二关结算主按钮「回到关卡选择」返回 `/`，次按钮「重新开始」重载当前关并清空本局状态（`wsettle-next-btn` / `wsettle-select-btn` / `wsettle-restart-btn`）。
+  - 结算页展示时把本关通关标记写入 `localStorage`（key `yipingfangmi.level-progress.v1`，结构 `{ cleared: { level1: true, level2: true } }`）；无参数 `/` 的关卡选择面板读取该标记显示「已通关 / 未通关」，并在 `pageshow`（`event.persisted`，bfcache 后退/前进）与 `visibilitychange`（页面回到可见）时从 localStorage 重算卡片标记，避免显示旧状态。
   - 权重仍由 `computeSettlement()` 内部计算并保留在调试数据中，但**结算 UI 不展示**；HUD 也不显示权重。
 - **无障碍与降级**：全键盘可达、`:focus-visible` 焦点样式、状态不依赖颜色；加载进度条；背景/角色素材失败时切简化画面并可「重试」；CG 加载失败纯色底 + 文字占位；`prefers-reduced-motion` 适配；1024×768 与 1920×1080 布局无溢出（本次改动后 1024×768 / 1280×720 结算卡均完整显示无滚动溢出）。
 - **F5/F6 道具**：`prop-f5-lift-platform.png` / `prop-f6-overpass-stairs.png` 在接近道具 300px 内按需懒加载（不占首屏预加载）；加载前或失败显示矢量占位，未处理态叠加引擎矢量围栏/维护带/琥珀灯，处理后隐藏叠加露出底图。F6 已知偏差（扶手在左侧侧墙、主体偏大）已接受；F5/F6 专用 CG 已接入（`cg-f7-lift-stopped.jpg` / `cg-f8-overpass-stairs.jpg`），F6 CG 三条已知偏差按已接受处理、不阻塞（详见第 5 节）。
@@ -134,8 +135,10 @@ npm run preview    # 预览生产构建，默认 http://localhost:4173/
     ├── main.ts                   # 入口：直接调用 startWalkable()
     ├── vite-env.d.ts             # Vite 类型声明
     └── walkable/
-        ├── main.ts               # 切片入口：引入 walkable.css 并启动 WalkApp
-        ├── WalkApp.ts            # DOM 控制层：开场说明、HUD/任务指引、F1–F6 面板、等待卡、CG、转场、到达页、简洁结算、键盘/焦点/防误触
+        ├── main.ts               # 入口路由：无参数进关卡选择，?level=… / ?mode=walkable 直达关卡
+        ├── levelSelect.ts        # 关卡选择面板与关卡跳转（整页切换；bfcache / visibilitychange 重算通关标记）
+        ├── progress.ts           # 通关标记读写（localStorage key: yipingfangmi.level-progress.v1）
+        ├── WalkApp.ts            # DOM 控制层：开场说明、HUD/任务指引、F1–F6 面板、等待卡、CG、转场、到达页、简洁结算（继续，去学校 / 回到关卡选择 / 重新开始）、键盘/焦点/防误触
         ├── WalkScene.ts          # Phaser 场景：整图背景、角色 2 帧精灵与 y 遮挡、滑动碰撞、镜头、锚点/路径/箭头/道具状态
         ├── frictions.ts          # F2–F6 规格：选项代价、权重、CG 资产、视觉状态、来源编号
         ├── world.ts              # 2560×1440 世界：可行走多边形、阻挡（含 F3 坡口封锁）、锚点、引导路径
@@ -239,7 +242,8 @@ npm run preview    # 预览生产构建，默认 http://localhost:4173/
   - `npm run typecheck`、`npm run build` 通过；生产构建冒烟通过；线上目标版本已核验加载最新资源。
   - 路线回归：A 默认（62′/350m/47′/3）、B 默认（41′/1500m/0′/0，故事顺序 F1→F6→F3→F5）、F4-B 换路、F2-B 混合分支、F6-B/F3-B/F5-A 组合、纯键盘 A 路线均通过；计数器、HUD、到达页与结算逐项一致；F3 清障前后碰撞封锁/放行；F4-B 不补算 F3；回头不重复计费。
   - 交互防误触专项：跳过 CG 后连按 Enter/空格不再误选 A；面板刚打开 320ms 内连按被忽略；F1 出生点连按空格不会直接选 A；F5 长按空格不会穿透到结算按钮退出；方向键连按不会在 A/B 间抖动；手动开合面板后走近不再自动重开；等待卡点击任意处可跳过；resize 不报错。
-  - 开场 / 到达 / 简洁结算：开场说明 → 全程 → 到达页 → 结算 → 返回标题流程通过；A/B 路线结算标题、导语、四项计数、故事文本、收束句、顺序均正确；结算页无「权重 / 主要摩擦点」残留；1280×720 与 1024×768 布局完整无溢出；控制台 0 报错。
+  - 开场 / 到达 / 简洁结算：开场说明 → 全程 → 到达页 → 结算 → 关卡选择 / 继续下一关 / 重新开始流程通过；A/B 路线结算标题、导语、四项计数、故事文本、收束句、顺序均正确；结算页无「权重 / 主要摩擦点」残留；1280×720 与 1024×768 布局完整无溢出；控制台 0 报错。
+  - 关卡选择与接续（`feat/level-select`，Chrome Headless 真实键盘 + Playwright bfcache）：`/` 两关卡片初始未通关、Tab / Shift+Tab 焦点可见、不启动 Phaser；`?mode=walkable` 直达第一关、`?level=2` 直达第二关；第一关 A 路线结算 `62′/350m/47′/3` → Enter「继续，去学校」→ `/?level=2` 干净基准 `8′/0m/0′/0`；第二关 A 路线 `75′/1000m/43′/2` →「回到关卡选择」→ `/` 两关显示已通关（`pageshow.persisted` 真实 bfcache 恢复时也刷新标记）→「重新开始」重载 `/?level=2` 清空状态；控制台 0 报错。
   - 任务指引与引导：任务指引卡随阶段更新（含选项代价与后果、最终目的地）；路线步骤条状态正确；F4 换路步骤标签正确；橙黄虚线移动后保持低透明度；角色头顶方向箭头指向路径前方、距目标 66px 内隐藏。
   - 既有回归（继承自前序记录）：F5/F6 道具懒加载与失败回退、F5/F6 专用 CG、加载降级、减少动态效果、角色 y 遮挡与碰撞、F3/F5/F6 状态不伪装修好等。
 - **测试脚本与证据**：本轮自动化脚本在临时目录运行，未提交仓库；`docs/test-evidence/` 保留部分阶段截图；历史详细报告见 `docs/test-report-f5-f6-props*.md`（口径为当时版本）。
@@ -253,7 +257,7 @@ npm run preview    # 预览生产构建，默认 http://localhost:4173/
   - 站点名称：`ALY - Home to Subway Station`
   - 站点 ID：`37rpku2lg9g7na74sut`
   - 最新部署 ID（截至 2026-12-24）：`dep_6b2d193c2a0daa3a57ea0d55`
-  - 访问权限：所有人可见（public），`/` 与 `/?mode=walkable` 均直接进入可走切片。
+  - 访问权限：所有人可见（public）；新构建入口为 `/` 关卡选择、`/?mode=walkable` 直达第一关、`/?level=2` 直达第二关。线上站点尚未随 `feat/level-select` 重新部署（仍为旧构建，`/` 仍直接进第一关）。
   - 部署内容：该提交前的最新 `dist/`（含旧原型移除、开场任务说明、任务指引、简洁结算）；上传静态资源约 16.99 MB（限额 1 GB）。
   - 部署方式：TRAE 插件市场一键部署（deployment 插件）；重新构建后如代码有变更，需重新部署才会同步线上。**仅改文档不必重新部署**。
 - **本地预览**：`npm run dev`（5173）/ `npm run preview`（4173）。

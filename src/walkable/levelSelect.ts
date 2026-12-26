@@ -71,10 +71,37 @@ export function mountLevelSelect(): void {
   `;
   document.body.appendChild(root);
 
-  root.querySelectorAll<HTMLButtonElement>('.wlevel-card').forEach((card) => {
+  const cardsEls = [...root.querySelectorAll<HTMLButtonElement>('.wlevel-card')];
+
+  const syncClearedMarks = (): void => {
+    for (const card of cardsEls) {
+      const id = card.dataset.level;
+      const meta = id ? LEVEL_META[id] : undefined;
+      if (!id || !meta) continue;
+      const cleared = isLevelCleared(id);
+      const status = cleared ? '已通关' : '未通关';
+      card.classList.toggle('is-cleared', cleared);
+      card.setAttribute('aria-label', `${meta.label} ${meta.title}，${status}，进入关卡`);
+      const badge = card.querySelector<HTMLElement>('.wlevel-status');
+      if (badge) {
+        badge.className = `wlevel-status ${cleared ? 'is-cleared' : 'is-uncleared'}`;
+        badge.textContent = `${cleared ? '✓ ' : ''}${status}`;
+      }
+    }
+  };
+
+  // 从关卡返回或浏览器 bfcache 恢复时，按 localStorage 重算通关标记，避免显示旧状态
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) syncClearedMarks();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') syncClearedMarks();
+  });
+
+  for (const card of cardsEls) {
     card.addEventListener('click', () => {
       const id = card.dataset.level;
       if (id) goToLevel(id);
     });
-  });
+  }
 }

@@ -6,18 +6,20 @@
 
 - 浏览器 2D 等距叙事解谜，纯单机、无后端；TypeScript + Vite + Phaser 3（Canvas 渲染器），构建为纯静态站点。
 - 两关规划：第一关「家 → 地铁站」**已完成可走切片并公开部署**；第二关「校门 → 教学楼」**已合入 `main` 定稿**（来自 `feat/level2-phase2` @ `94911b6`，`?level=2`）：A 路线 F1/F2/F4/F5、B 路线 F1/F3/F6/F5（按真实空间顺序 F3 侧门坡道 → F6 侧门连廊）与 F4-B 换路，接入真实背景、F1–F6 六张 CG 与 B 路线坡道/连廊几何。
-- 当前范围：第一关 F1–F6 可走切片、A/B 路线与 F4-B 换路；第二关六点 A/B 路线、F4-B 换路、v1.2 现实口径与 F3 清障净版补丁；开场任务说明、任务指引与路线步骤条、方向箭头、抵达页、简洁结算；不做旧 DOM 原型。
+- 当前范围：第一关 F1–F6 可走切片、A/B 路线与 F4-B 换路；第二关六点 A/B 路线、F4-B 换路、v1.2 现实口径与 F3 清障净版补丁；开场任务说明、任务指引与路线步骤条、方向箭头、抵达页、简洁结算；关卡选择面板、第一关结算接续第二关、第二关结算「回到关卡选择 / 重新开始」与 localStorage 通关标记；不做旧 DOM 原型。
 
 ## 入口与代码结构
 
-- **单入口**：`/` 与 `/?mode=walkable` 均直接进入可走切片（后者仅为旧链接兼容）。
-- `index.html` 仅保留元信息与 `/src/main.ts`；`src/main.ts` 直接 `startWalkable()`。
+- **入口路由**：无参数 `/` 进入关卡选择面板；`/?mode=walkable`（或 `/?level=1`）直达第一关（`?mode=walkable` 为旧链接兼容）；`/?level=2`（或 `/?level=level2`）直达第二关；未知 `level` 值按旧行为回落第一关。
+- `index.html` 仅保留元信息与 `/src/main.ts`；`src/main.ts` 调用 `startWalkable()`，由 `src/walkable/main.ts` 的 `resolveEntryFromSearch()` 分流到 `mountLevelSelect()` 或 `WalkApp`。
 - **旧 DOM 原型 / 旧 Phaser 场景已删除**：`src/app/`、`src/game/`、`src/scenes/`、`src/config.ts`、`src/style.css` 不再存在。
 - 运行/构建：`npm install`、`npm run dev`（5173）、`npm run typecheck`、`npm run build`、`npm run preview`（4173）。当前 typecheck / build 通过。
 - 关键目录：
-  - `src/walkable/WalkApp.ts`：DOM 控制层（开场说明、HUD/任务指引、面板、等待卡、CG 安全区裁切、转场、到达页、结算、键盘/焦点/防误触）。
+  - `src/walkable/WalkApp.ts`：DOM 控制层（开场说明、HUD/任务指引、面板、等待卡、CG 安全区裁切、转场、到达页、结算与「继续，去学校 / 回到关卡选择 / 重新开始」、键盘/焦点/防误触）。
   - `src/walkable/WalkScene.ts`：Phaser 场景（背景、角色、按关卡角色缩放、y 遮挡、滑动碰撞、落点可站保护、镜头、路径/箭头、道具状态）。
-  - `src/walkable/levels/`：`index.ts` 关卡注册表、`types.ts` 关卡配置类型、`level1.ts` 第一关、`level2.ts` 第二关定稿（六点 A/B 路线、v1.2 现实口径 + 美术 r1 几何 + B 路线坡道/连廊几何）。
+  - `src/walkable/levelSelect.ts`：关卡选择面板（两张关卡卡片、已通关 / 未通关标记、Tab + Enter 键盘可达；`pageshow(event.persisted)` 与 `visibilitychange` 从 localStorage 重算标记）与整页跳转。
+  - `src/walkable/progress.ts`：通关标记读写（localStorage key `yipingfangmi.level-progress.v1`，结构 `{ cleared: { level1: true, level2: true } }`）。
+  - `src/walkable/levels/`：`index.ts` 关卡注册表、关卡元信息（`LEVEL_META` / `LEVEL_ORDER`）与入口路由解析、`types.ts` 关卡配置类型、`level1.ts` 第一关、`level2.ts` 第二关定稿（六点 A/B 路线、v1.2 现实口径 + 美术 r1 几何 + B 路线坡道/连廊几何）。
   - `src/walkable/frictions.ts` / `world.ts` / `state.ts` / `types.ts` / `walkable.css` / `main.ts`。
   - `public/art/`：美术素材、`manifest.csv`、`style-guide.md`。
   - `docs/`：交接文档、设计/美术归档、`test-evidence/`、历史测试报告。
@@ -52,7 +54,8 @@
 - **触发与输入修复**：80px 提示、56px 正面自动打开；`openedOnce` 使手动/自动打开关闭后不再自动重开（仍可按 E/空格/Enter 重开）；`PANEL_INPUT_GUARD_MS = 320ms` + 过滤 `e.repeat` + 统一在 keydown 处理确认，修复连按/长按误选与长按跳过穿透到结算按钮；方向键/Tab 切换忽略 repeat；等待卡点击任意处可跳过；resize 监听绑定修正。
 - **等待与 CG**：等待卡 1.5s 可跳过；F1-A 单元门 CG 5.2s；F2–F6 CG 4–6s（F5/F6 专用 CG 已接入），首次开面板前播放，可跳过，期间锁定移动、计数器暂停，每点每轮一次。
 - **到达页**：F5 处理完成 → 短暂过场 → 0.4s 淡出 → 「抵达目的地 · 地铁站台」页（路线回顾 + 计数速览 + 查看本趟结算）；确认后才进结算。
-- **简洁结算**：标题「这一趟，你用了 X 分钟」；导语「如果一路无障碍，这段路只要 9 分钟；这一趟，你多花了 Y 分钟」；四张精简计数卡；「这一路，卡在哪」按实际经过顺序（B 路线 F1→F6→F3→F5）逐点展示 `SETTLEMENT_STORY`（6 点 × 2 选项 = 12 条）；收束句 + 「站台之后的路，这里还没做到」；按钮「完成 · 返回标题」。不再展示权重公式/F3-A 权重说明/排名。
+- **简洁结算**：标题「这一趟，你用了 X 分钟」；导语「如果一路无障碍，这段路只要 9 分钟；这一趟，你多花了 Y 分钟」；四张精简计数卡；「这一路，卡在哪」按实际经过顺序（B 路线 F1→F6→F3→F5）逐点展示 `SETTLEMENT_STORY`（6 点 × 2 选项 = 12 条）；收束句 + 「站台之后的路，这里还没做到」。第一关结算主按钮「继续，去学校」直达 `/?level=2`、次按钮「回到关卡选择」返回 `/`；第二关结算主按钮「回到关卡选择」返回 `/`、次按钮「重新开始」重载当前关并清空本局；结算展示时把通关标记写入 `localStorage`（key `yipingfangmi.level-progress.v1`）。不再展示权重公式/F3-A 权重说明/排名。
+- **关卡选择与切关**：无参数 `/` 显示两张关卡卡片（第一关 家 → 地铁站、第二关 校门 → 教学楼）与「已通关 / 未通关」标记，`Tab` / `Shift+Tab` 切换、`Enter` 进入、焦点环可见；`pageshow`（`event.persisted`）与 `visibilitychange` 时从 localStorage 重算标记，保证浏览器后退/前进（bfcache）与往返显示最新状态；`prefers-reduced-motion` 下关闭选择卡片 0.22s 入场动画。切关统一整页跳转，计数器、故事顺序、已解决标记、等待卡 / CG 记录与面板状态全部重新初始化。
 - **画面与适配**：1280×720 虚拟视口、2560×1440 整图背景；角色四方向 2 帧精灵（第一关缩放 0.154 / 第二关 0.08），标记环、标签胶囊、NPC、轮辐与脚下阴影与角色共用同一缩放基准（第二关约 0.519，文字/标签 12.5px 可读下限），y 遮挡，脚底碰撞 24×16 + ≤4px 子步 + 沿墙滑动；第二关 CG 顶部 8%/底部 10% 安全区裁切（独白带收紧为 22px/1.35 两行，仍与可见画面 0 重叠）；第二关画布底色取背景边缘纸色 `#FEF4E8`（`scene.backgroundColor`），镜头为左侧 HUD 留出的安全区与背景纸面自然衔接；镜头死区 35% 平滑跟随；F5/F6 道具 300px 内按需懒加载（失败回退矢量）；F6 道具 depth 828（落点/进近可见，走到后方被遮挡）；全键盘可达、`:focus-visible`、`prefers-reduced-motion`；加载进度条与背景/角色/CG 失败降级。
 - **全局样式**：reset 已迁入 `src/walkable/walkable.css`（box-sizing、html/body、button 字体继承），不再依赖已删除的 `src/style.css`。
 
@@ -80,7 +83,8 @@
 
 - P0 = 0、P1 = 0（Chrome Headless 自动化）。
 - 第一关 A 默认 / B 默认 / F4-B / F2-B 混合 / F6-B/F3-B/F5-A 组合 / 纯键盘 A 路线均通过；计数器、HUD、到达页、结算一致；故事顺序与文本正确；结算无权重残留；1280×720 与 1024×768 无溢出；控制台 0 报错。
-- 防误触专项、开场说明 → 全程 → 到达页 → 结算 → 返回标题流程、任务指引与路线步骤条/箭头均通过；生产构建冒烟通过。
+- 防误触专项、开场说明 → 全程 → 到达页 → 结算 → 关卡选择 / 继续下一关 / 重新开始流程、任务指引与路线步骤条/箭头均通过；生产构建冒烟通过。
+- 2026-12-26 `feat/level-select` 验证（Chrome Headless 真实键盘 + Playwright bfcache，1280×720）：`npm run typecheck`、`npm run build` 通过；`/` 关卡选择面板两关卡片初始未通关、Tab 焦点可见、不启动 Phaser；`?mode=walkable` 直达第一关基准 `9′`、`?level=2` 直达第二关基准 `8′`；第一关 A 路线结算 `62′/350m/47′/3` → Enter「继续，去学校」→ `/?level=2` 干净基准 `8′/0m/0′/0`（未解决 / 未选择 / 未播 CG / 视觉状态重置）；第二关 A 路线 `75′/1000m/43′/2` →「回到关卡选择」→ `/` 两关显示已通关（`pageshow.persisted` 真实 bfcache 恢复时标记刷新正确）→ Tab + Enter 再进第二关仍干净；「重新开始」重载 `/?level=2` 清空状态；控制台 0 报错。
 - 2026-12-26 第二关真实资产/几何接入复验（Chrome Headless，1280×720，真实键盘事件）：`npm run typecheck`、`npm run build` 通过；A 路线走完结算 **75′/1000m/43′/2**，故事顺序 F1→F2→F4→F5；F1/F2/F4/F5 CG 均加载真实 2560×1440 图（F2 为原图，文件 SHA-256 与 `art/level2-assets` 一致），安全区裁切 `inset(8% 0 10%)` 生效，独白带收紧后落在底部深色带、与可见画面 0 重叠；第二关画布底色 `#FEF4E8` 与背景边缘纸色衔接，F1 锚点角色屏幕 (640,360)、与 HUD 重叠 0px²；第二关角色缩放 0.08（有效高约 78.7px），标记环/标签/NPC/轮辐/阴影共用缩放基准，1024×768 下角色约 63px 高且标记可读；F2 绕行落点与终点触发框本期未接线；第一关 5 组闭合回归全部通过（62/350/47/3、41/1500/0/0、54/700/32/2、41/750/15/2、47/600/28/3）；全程控制台 0 报错、0 请求失败。
 - 2026-12-26 第二关 Phase 2 验证（合入前，Chrome Headless，1280×720，真实键盘事件）：`npm run typecheck`、`npm run build` 通过；B 默认 **62′/1460m/19′/1**（额外点击 1、权重前 2 F5-B 37.4/F6-A 25.2、故事顺序 F1→F3→F6→F5）、F4-B 换路 **76′/1660m/31′/1**（F3/F6 skipped、不补算）、求助组合 1 **72′/1830m/22′/1**、求助组合 2 **52′/0m/43′/4**、A 默认 **75′/1000m/43′/2**；F3-A 操作卡（额外点击 +1、`bikesMovedBy: self`）与 F3-B 等待卡（`bikesMovedBy: staff`）、F6-A 默认等待卡（行程 +14）与 F6-B 等待卡（行程 +6）均通过；F3 清障前真实键盘无法通过坡口，清障后可沿坡道走到 F6；F3 清障后走回锚点不重播 CG/不重弹面板/不重复计费；F1–F6 CG 均加载 2560×1440；第一关 5 组回归不变（62/350/47/3、41/1500/0/0、54/700/32/2、41/750/15/2、47/600/28/3）；控制台 0 报错、0 请求失败。
 - 2026-12-26 F3 净版补丁 v2 接入自测（Chrome Headless，真实键盘，1280×720 1x 与 640×360 0.5x）：`npm run typecheck`、`npm run build` 通过；`prop-f3-ramp-clear.png` 请求 200（image/png，400×348），清障前不显示补丁（显示车堆）、清障后正常显示净版坡道；角色走上坡道时渲染在补丁之上，接缝无亮边；控制台 0 报错、0 请求失败；截图见 `docs/test-evidence/level2-phase2/f3-before-1x.png`、`f3-before-0.5x.png`、`f3-after-1x.png`、`f3-after-0.5x.png`。
@@ -95,7 +99,8 @@
 ## 已知缺口与下一步
 
 - 上线门槛缺口：无暂停、无存档/继续、无静音、无资料来源页（旧原型已删除，不可复用旧实现）。
-- 第二关已合入 `main` 定稿（来自 `feat/level2-phase2` @ `94911b6`）：六点 A/B 路线、F4-B、F3/F6、B 路线几何与 F3 净版补丁 v2 `prop-f3-ramp-clear.png` 均已接入。非阻塞待办：路侧留 1–2 辆电动车小道具未绘制；F6 后进入 F5 采用 fade 落位而非走通侧门；F2 落点保护（`f2DetourOpen` 内 935,525，仅门控开启后可站，当前未接线）；F5 教室落点（1930,724）与终点 `triggerRect`（1882,692,96,64）仍未接线；第一关结算页暂无「进入第二关 →」入口；资料来源页未建、S 编号未分配，第二关 F1–F6 来源仍「待核实」（F3/F6 总体部分核实，不写成已核实）。
+- 第二关已合入 `main` 定稿（来自 `feat/level2-phase2` @ `94911b6`）：六点 A/B 路线、F4-B、F3/F6、B 路线几何与 F3 净版补丁 v2 `prop-f3-ramp-clear.png` 均已接入。非阻塞待办：路侧留 1–2 辆电动车小道具未绘制；F6 后进入 F5 采用 fade 落位而非走通侧门；F2 落点保护（`f2DetourOpen` 内 935,525，仅门控开启后可站，当前未接线）；F5 教室落点（1930,724）与终点 `triggerRect`（1882,692,96,64）仍未接线；资料来源页未建、S 编号未分配，第二关 F1–F6 来源仍「待核实」（F3/F6 总体部分核实，不写成已核实）。
+- 关卡选择与接续已合入 `main`（来自 `feat/level-select`）：无参数 `/` 关卡选择面板、通关标记 localStorage key `yipingfangmi.level-progress.v1`、第一关结算「继续，去学校」、第二关结算「回到关卡选择 / 重新开始」；`?mode=walkable` 与 `?level=2` 直达兼容；线上站点尚未随本次重新部署。
 - 第二关美术已知偏差（背景门高、F5 金属链、F3/F6 侧门邻近、CG 人物偏大与底区压线、影子朝右上）按负责人决定接受，不阻塞；后续若重出美术需同步 manifest、几何与角色比例。
 - 待补：正式音频、移动端触屏与布局性能、Safari 真机、对比度/遮挡走查；换背景或做 2:1 网格需重校 `world.ts` 锚点/多边形；换美术需同步 manifest 与叠加坐标。
 - 参赛帖审批结果跟进；若需修改，等可编辑或按版主意见处理。
