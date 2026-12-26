@@ -1,109 +1,110 @@
 # 《一平方米》项目状态
 
-> 更新：2026-12-26。详细交接见 [handoff.md](handoff.md) 与 [conversation-handoff.md](conversation-handoff.md)。
+> 更新：2026-12-26。当前 `main` @ `a5322b4`；线上已发布最新 `main`（部署 ID `dep_6b2fe0a0f77aef4776925016`）。详细交接见 [handoff.md](handoff.md)、[conversation-handoff.md](conversation-handoff.md)，发布步骤见 [deploy.md](deploy.md)。
 
 ## 目标与范围
 
-- 浏览器 2D 等距叙事解谜，纯单机、无后端；TypeScript + Vite + Phaser 3（Canvas 渲染器），构建为纯静态站点。
-- 两关规划：第一关「家 → 地铁站」**已完成可走切片并公开部署**；第二关「校门 → 教学楼」**已合入 `main` 定稿**（来自 `feat/level2-phase2` @ `94911b6`，`?level=2`）：A 路线 F1/F2/F4/F5、B 路线 F1/F3/F6/F5（按真实空间顺序 F3 侧门坡道 → F6 侧门连廊）与 F4-B 换路，接入真实背景、F1–F6 六张 CG 与 B 路线坡道/连廊几何。
-- 当前范围：第一关 F1–F6 可走切片、A/B 路线与 F4-B 换路；第二关六点 A/B 路线、F4-B 换路、v1.2 现实口径与 F3 清障净版补丁；开场任务说明、任务指引与路线步骤条、方向箭头、抵达页、简洁结算；关卡选择面板、第一关结算接续第二关、第二关结算「回到关卡选择 / 重新开始」与 localStorage 通关标记；不做旧 DOM 原型。
+- 浏览器 2D 等距叙事解谜，纯单机、无后端；TypeScript + Vite 6 + Phaser 3（Canvas 渲染器），构建为纯静态站点 `dist/`。
+- 两关均已定稿并合入 `main`：
+  - 第一关「家 → 地铁站」：6 个摩擦点、A/B 路线与 F4-B 换路闭合，已公开部署。
+  - 第二关「校门 → 教学楼」：A 路线 `F1→F2→F4→F5`、B 路线 `F1→F3→F6→F5`（按真实空间顺序：校门 → 侧门坡道 F3 → 侧门连廊 F6 → F5）、F4-B 换路；真实背景、F1–F6 六张 CG、F3 清障净版补丁 v2 均已接入。
+- 当前范围：两关完整可玩、关卡选择与接续、通关标记（localStorage）、简洁结算、第二关 v1.2 现实口径、F2/F4/F3/F6 穿模修复；旧 DOM 原型与旧 Phaser 场景已删除。
 
 ## 入口与代码结构
 
-- **入口路由**：无参数 `/` 进入关卡选择面板；`/?mode=walkable`（或 `/?level=1`）直达第一关（`?mode=walkable` 为旧链接兼容）；`/?level=2`（或 `/?level=level2`）直达第二关；未知 `level` 值按旧行为回落第一关。
-- `index.html` 仅保留元信息与 `/src/main.ts`；`src/main.ts` 调用 `startWalkable()`，由 `src/walkable/main.ts` 的 `resolveEntryFromSearch()` 分流到 `mountLevelSelect()` 或 `WalkApp`。
-- **旧 DOM 原型 / 旧 Phaser 场景已删除**：`src/app/`、`src/game/`、`src/scenes/`、`src/config.ts`、`src/style.css` 不再存在。
-- 运行/构建：`npm install`、`npm run dev`（5173）、`npm run typecheck`、`npm run build`、`npm run preview`（4173）。当前 typecheck / build 通过。
-- 关键目录：
-  - `src/walkable/WalkApp.ts`：DOM 控制层（开场说明、HUD/任务指引、面板、等待卡、CG 安全区裁切、转场、到达页、结算与「继续，去学校 / 回到关卡选择 / 重新开始」、键盘/焦点/防误触）。
-  - `src/walkable/WalkScene.ts`：Phaser 场景（背景、角色、按关卡角色缩放、y 遮挡、滑动碰撞、落点可站保护、镜头、路径/箭头、道具状态）。
-  - `src/walkable/levelSelect.ts`：关卡选择面板（两张关卡卡片、已通关 / 未通关标记、Tab + Enter 键盘可达；`pageshow(event.persisted)` 与 `visibilitychange` 从 localStorage 重算标记）与整页跳转。
+- **入口路由**：无参数 `/` → 关卡选择面板；`/?mode=walkable`（或 `/?level=1`）→ 第一关；`/?level=2`（或 `/?level=level2`）→ 第二关；未知 `level` 值按旧行为回落第一关。
+- `index.html` 仅保留元信息与 `/src/main.ts`；`src/walkable/main.ts` 的 `resolveEntryFromSearch()` 分流到 `mountLevelSelect()` 或 `WalkApp`。
+- **运行/构建**（Node 18+，推荐 20/22）：`npm ci`（或 `npm install`）、`npm run dev`（5173）、`npm run typecheck`、`npm run build`（产物 `dist/`）、`npm run preview`（4173）。当前 typecheck / build 通过（仅 chunk >1600kB 告警）。
+- **关键文件**：
+  - `src/walkable/WalkApp.ts`：DOM 控制层（开场说明、HUD/任务指引、面板、等待卡、CG 安全区裁切、转场、到达页、简洁结算与紧凑 B 布局、`继续，去学校 / 回到关卡选择 / 重新开始`、键盘/焦点/防误触）。
+  - `src/walkable/WalkScene.ts`：Phaser 场景（背景、角色与按关卡缩放、y 遮挡、滑动碰撞、镜头、路径/箭头、道具与 F3 补丁懒加载/失败回退）。
+  - `src/walkable/levelSelect.ts`：关卡选择面板（两张卡片、已通关/未通关、Tab + Enter、`pageshow(event.persisted)` 与 `visibilitychange` 重算 bfcache 旧标记、整页跳转）。
   - `src/walkable/progress.ts`：通关标记读写（localStorage key `yipingfangmi.level-progress.v1`，结构 `{ cleared: { level1: true, level2: true } }`）。
-  - `src/walkable/levels/`：`index.ts` 关卡注册表、关卡元信息（`LEVEL_META` / `LEVEL_ORDER`）与入口路由解析、`types.ts` 关卡配置类型、`level1.ts` 第一关、`level2.ts` 第二关定稿（六点 A/B 路线、v1.2 现实口径 + 美术 r1 几何 + B 路线坡道/连廊几何）。
+  - `src/walkable/levels/`：`index.ts`（`LEVEL_ORDER` / `LEVEL_META` / 入口解析）、`types.ts`、`level1.ts`、`level2.ts`（两关世界几何、点位、选项、文案、资产唯一数据源）。
   - `src/walkable/frictions.ts` / `world.ts` / `state.ts` / `types.ts` / `walkable.css` / `main.ts`。
-  - `public/art/`：美术素材、`manifest.csv`、`style-guide.md`。
-  - `docs/`：交接文档、设计/美术归档、`test-evidence/`、历史测试报告。
+  - `public/art/`：运行资源、`manifest.csv`（7 列 UTF-8 BOM+CRLF）、`style-guide.md`。
+  - `docs/`：交接文档、`deploy.md`、三份当前测试报告 + 历史报告、设计/美术归档、`test-evidence/`。
 
 ## 表达基调（重要）
 
-- D 卡通等距主画面 + E 卡通 CG；现实复杂度允许（杂物、磨损、临时修补、矛盾标识），主障碍可读。
+- D 卡通等距主画面 + E 卡通 CG；允许现实复杂度（杂物、磨损、临时修补、矛盾标识），主障碍可读。
 - **环境归因**：障碍来自城市与设施还没做到；不怜悯、不励志、不说教、不元语言；不把没修好的设施伪装成修好。
-- 人物称呼用「坐轮椅的人 / 轮椅使用者」，避免「轮椅群体」把人说成辅具；不把问题归到人身上（「不方便的不是他们，是那些还没修好的路」）。
-- 结算收尾：`不是轮椅走得慢，是这一路上的台阶、坡口、坡道和停运设备，把同一段路拉长了 X 分钟。对轮椅使用者来说，这不是偶然，而是每天出门都要面对的一段路。` 备注保留 `站台之后的路，这里还没做到。`
-- 每点绑定法规/规范来源编号（S1–S6，`frictions.ts.sourceIds`）；不引用未核实统计；可走切片暂无资料来源页。
+- 人物称呼用「坐轮椅的人 / 轮椅使用者」，避免「轮椅群体」；不把问题归到人身上。
+- 第一关收尾保留 `站台之后的路，这里还没做到。`；第二关收尾对应教室门口口径。
+- 第一关每点绑定 S1–S6（`README`「资料来源」）；第二关 F1–F6 `sourceIds` 仍为 `['待核实']`（F3/F6 总体「部分核实」，不写成已核实）；游戏内资料来源页未建。
 
-## 玩法与数值
+## 玩法与数值（实测闭合）
 
-- 无预算、无体力、无失败、无倒计时；四项计数器：行程时间（基础 9 分钟 + 额外步行 + 等待）、绕路里程、等待时间、求助次数。
-- 第一关 F1–F6，每点 A/B 两个选项（共 12 分支）；F3-A 另记额外点击 1 次（不计权重）；每点至少一个不求助出口。
-- 路线：A（F1→F2→F4→F5→站台）；B（F1→F6→F3→F5→站台）；F4-B 换路（F1→F2→F4-B→F5，不经过也不补算 F3）；回头不重复触发/计费；无死路。
-- F1 单元门台阶（A 等待 12′/求助+1，权重 14；B 绕楼 +600m/+10′，权重 22；A 等待卡 1.5s → CG 5.2s，B 0.8s 转场）。
-- F2 缘石（A +350m/+6′，权重 13；B 等待 3′/求助+1，权重 5；`curbState` 始终 `missing`）。
-- F3 单车堵坡道（A +4′/额外点击 1，权重 4；B 等待 3′/求助+1，权重 5；清障前碰撞封锁，清障后 `bikesState: cleared`）。
-- F4 A 口直梯停运（A 等待 15′/求助+1，权重 17；B 换 B 口 +350m/+7′，权重 14；`aElevatorState` 始终 `out_of_service`）。
-- F5 升降平台停运（A 等待 20′/求助+1，权重 22；B +400m/+10′，权重 18；`platformLiftState` 始终 `out_of_service`）。
-- F6 侧门天桥（A +500m/+8′，权重 18；B 等待 5′/求助+1，权重 7；`bridgeState` 始终 `stairs_only`）。
-- 实测闭合：A 默认 **62′/350m/47′/3**；B 默认 **41′/1500m/0′/0**（额外点击 1）；F4-B 换路 **54′/700m/32′/2**；F1-A/F2-B/F4-B/F5-B **41′/750m/15′/2**；F1-B/F6-B/F3-B/F5-A **47′/600m/28′/3**。
-- 第二关（v1.2 现实口径，基准 8 分钟；等待按基线计）：A 默认（F1-A/F2-A/F4-A/F5-A）**75′/1000m/43′/2**（权重前 2：F2-A 27.0、F5-A 24.0）；B 默认（F1-B/F3-A/F6-A/F5-B）**62′/1460m/19′/1**（额外点击 1；权重前 2：F5-B 37.4、F6-A 25.2；故事顺序 F1→F3→F6→F5）；F4-B 换路 **76′/1660m/31′/1**（权重前 2：F4-B 31.2、F2-A 27.0；不补算 F3/F6）；求助组合 1 **72′/1830m/22′/1**；求助组合 2 **52′/0m/43′/4**（权重前 2：F5-A 24.0、F1-B 13.0）。F3/F6 数值：F3-A 6′/180m/额外点击 1、权重 9.6；F3-B 等 3–7′（按 5′）/求助 1、权重 7.0；F6-A 14′/560m（含等灯 1–4′ 按 2′）/权重 25.2；F6-B 等 4–8′（按 6′）/求助 1、权重 8.0。F1-B/F4-B 已开放，不再保留禁用态；F2 门控 `f2DetourOpen` 在 F2 选项落定后开启三组绕行多边形；F3 清障前 `F3_BIKES_BLOCK` 在 `rampBlocker` 封坡口，清障后 `setRampOpen` 放行并显示净版补丁（v2）。
-- 权重公式 `步行额外 + 等待 + 0.02×绕路米数 + 2×求助次数` 仍由 `computeSettlement()` 内部计算并保留在调试数据中，**结算 UI 与 HUD 不再展示权重/排名**。
+- 无预算、无体力、无失败、无倒计时；四计数器：行程时间（基础分钟 + 额外步行 + 等待）、绕路里程、等待时间、求助次数；权重公式 `步行额外 + 等待 + 0.02×绕路米数 + 2×求助次数` 仅内部/调试保留，HUD 与结算 UI 不展示。
+- 回头不重复触发/计费；F4-B 换路不经过也不补算 F3（第二关不补算 F3/F6）；所有分支通向终点，无死路。
+- **第一关（基准 9 分钟）**：
+  - A 默认 **62′/350m/47′/3**（F1→F2→F4→F5）
+  - B 默认 **41′/1500m/0′/0**（额外点击 1；故事 F1→F6→F3→F5）
+  - F4-B 换路 **54′/700m/32′/2**
+  - 求助组合 1 **41′/750m/15′/2**；求助组合 2 **47′/600m/28′/3**
+- **第二关（基准 8 分钟，v1.2 现实口径；等待展示区间、计数用基线）**：
+  - A 默认（F1-A/F2-A/F4-A/F5-A）**75′/1000m/43′/2**（故事 F1→F2→F4→F5；权重前 2：F2-A 27.0、F5-A 24.0）
+  - B 默认（F1-B/F3-A/F6-A/F5-B）**62′/1460m/19′/1**（额外点击 1；故事 F1→F3→F6→F5；权重前 2：F5-B 37.4、F6-A 25.2）
+  - F4-B 换路（F1-A/F2-A/F4-B/F5-A）**76′/1660m/31′/1**（权重前 2：F4-B 31.2、F2-A 27.0；F3/F6 skipped）
+  - 求助组合 1（F1-A/F2-B/F4-B/F5-B）**72′/1830m/22′/1**（权重前 2：F5-B 37.4、F4-B 31.2）
+  - 求助组合 2（F1-B/F3-B/F6-B/F5-A）**52′/0m/43′/4**（权重前 2：F5-A 24.0、F1-B 13.0）
+  - 单项：F1-B 权重 13.0；F2-A 27.0 / F2-B 13.0；F3-A 9.6（+6′/+180m/额外点击 1）/ F3-B 7.0（等 3–7′ 按 5′、求助 1）；F4-A 19.0（慢行 2′+等 15′、求助 1）/ F4-B 31.2（+660m/+18′ 含等 3′）；F5-A 24.0（等 22′、求助 1）/ F5-B 37.4（+720m/+23′ 含等 7′）；F6-A 25.2（+560m/+14′ 含等灯 2′）/ F6-B 8.0（等 6′、求助 1）。
+  - F1-B/F4-B 已开放；`F3_BIKES_BLOCK` 在 `rampBlocker`，清障后 `setRampOpen` 放行；F3 净版补丁 v2 与 F6→F5 fade 落位见下。
 
-## 已实现交互与本次变更
+## 已实现交互与关键变更
 
-- **开场任务说明**：加载后先显示任务说明卡（角色 / 起点终点 / 路线 / 操作 / 无失败无倒计时），点击或 Enter/空格开始；HUD「重看任务」可随时查看不丢进度；带 `briefOpenedAt` 防连按。
-- **任务指引与引导**：HUD 常驻四项计数器 + 当前目标 + 任务指引卡（最终目的地：地铁站台；当前要做什么；选项代价与后果；重看任务）+ 本段路线步骤条（✓ / ● / 未到）；已解决点保留 ✓ 标签；橙黄虚线移动 >120px 后降透明度持续保留；角色头顶方向箭头（距目标 66px 内隐藏）；图例同步说明。第二关 B 路线步骤条与故事顺序为 `F1 校门 → F3 侧门坡道 → F6 侧门连廊 → F5 教学楼电梯 → 教室门口`；F3 清障后上坡道可走到 F6，F6 处理完 fade 落位 `F4_LOBBY_LANDING` 再走到 F5。
-- **触发与输入修复**：80px 提示、56px 正面自动打开；`openedOnce` 使手动/自动打开关闭后不再自动重开（仍可按 E/空格/Enter 重开）；`PANEL_INPUT_GUARD_MS = 320ms` + 过滤 `e.repeat` + 统一在 keydown 处理确认，修复连按/长按误选与长按跳过穿透到结算按钮；方向键/Tab 切换忽略 repeat；等待卡点击任意处可跳过；resize 监听绑定修正。
-- **等待与 CG**：等待卡 1.5s 可跳过；F1-A 单元门 CG 5.2s；F2–F6 CG 4–6s（F5/F6 专用 CG 已接入），首次开面板前播放，可跳过，期间锁定移动、计数器暂停，每点每轮一次。
-- **到达页**：F5 处理完成 → 短暂过场 → 0.4s 淡出 → 「抵达目的地 · 地铁站台」页（路线回顾 + 计数速览 + 查看本趟结算）；确认后才进结算。
-- **简洁结算**：标题「这一趟，你用了 X 分钟」；导语「如果一路无障碍，这段路只要 9 分钟；这一趟，你多花了 Y 分钟」；四张精简计数卡；「这一路，卡在哪」按实际经过顺序（B 路线 F1→F6→F3→F5）逐点展示 `SETTLEMENT_STORY`（6 点 × 2 选项 = 12 条）；收束句 + 「站台之后的路，这里还没做到」。第一关结算主按钮「继续，去学校」直达 `/?level=2`、次按钮「回到关卡选择」返回 `/`；第二关结算主按钮「回到关卡选择」返回 `/`、次按钮「重新开始」重载当前关并清空本局；结算展示时把通关标记写入 `localStorage`（key `yipingfangmi.level-progress.v1`）。不再展示权重公式/F3-A 权重说明/排名。
-- **关卡选择与切关**：无参数 `/` 显示两张关卡卡片（第一关 家 → 地铁站、第二关 校门 → 教学楼）与「已通关 / 未通关」标记，`Tab` / `Shift+Tab` 切换、`Enter` 进入、焦点环可见；`pageshow`（`event.persisted`）与 `visibilitychange` 时从 localStorage 重算标记，保证浏览器后退/前进（bfcache）与往返显示最新状态；`prefers-reduced-motion` 下关闭选择卡片 0.22s 入场动画。切关统一整页跳转，计数器、故事顺序、已解决标记、等待卡 / CG 记录与面板状态全部重新初始化。
-- **画面与适配**：1280×720 虚拟视口、2560×1440 整图背景；角色四方向 2 帧精灵（第一关缩放 0.154 / 第二关 0.08），标记环、标签胶囊、NPC、轮辐与脚下阴影与角色共用同一缩放基准（第二关约 0.519，文字/标签 12.5px 可读下限），y 遮挡，脚底碰撞 24×16 + ≤4px 子步 + 沿墙滑动；第二关 CG 顶部 8%/底部 10% 安全区裁切（独白带收紧为 22px/1.35 两行，仍与可见画面 0 重叠）；第二关画布底色取背景边缘纸色 `#FEF4E8`（`scene.backgroundColor`），镜头为左侧 HUD 留出的安全区与背景纸面自然衔接；镜头死区 35% 平滑跟随；F5/F6 道具 300px 内按需懒加载（失败回退矢量）；F6 道具 depth 828（落点/进近可见，走到后方被遮挡）；全键盘可达、`:focus-visible`、`prefers-reduced-motion`；加载进度条与背景/角色/CG 失败降级。
-- **全局样式**：reset 已迁入 `src/walkable/walkable.css`（box-sizing、html/body、button 字体继承），不再依赖已删除的 `src/style.css`。
+- **开场/指引/到达/结算**：开场任务说明（可重看）、HUD 四项计数 + 当前目标 + 任务指引卡 + 步骤条 + 可折叠图例、橙黄虚线 + 头顶方向箭头、抵达页、简洁结算；第一关结算「继续，去学校」→ `/?level=2`、「回到关卡选择」→ `/`；第二关结算「回到关卡选择」（主按钮）与「重新开始」（重载当前关清空本局）。结算展示时写入通关标记。
+- **关卡选择**：`/` 两卡片、自动通关标记、Tab/Shift+Tab/Enter/鼠标、`:focus-visible`、`prefers-reduced-motion` 关闭卡片入场动画；`pageshow(event.persisted)` 与 `visibilitychange` 刷新 bfcache 旧标记（`1211611` 修复）；不启动 Phaser 但加载主包（已知 P3-4，gzip 约 371KB）。
+- **防误触**：`PANEL_INPUT_GUARD_MS = 320ms`、过滤 `e.repeat`、`openedOnce`、`briefOpenedAt`、等待卡整卡可点、到达/结算忽略 repeat。
+- **等待卡与 CG**：等待卡 1.5s 可跳过；CG 首次开面板前 4–6s 可跳过，期间锁移动、计数器暂停；第二关 `defaultWaitCard()` 已补 `extraMin`。
+- **第二关 Phase 2**：B 路线真实空间顺序 `F1→F3→F6→F5`；F4-B 直接到 F5、不补算 F3/F6；F3 清障 `rampBlocker` + `setRampOpen` + `prop-f3-ramp-clear.png`（v2 素材侧后期返修版，400×348，直通 alpha，羽化 28px，锚点中心 (200,174) ↔ 世界 (1760,954)，左上 (1560,780)，depth 0.5，懒加载半径 360；清障前隐藏，加载/解码失败回退车堆底图并提示降级）；F6 后 0.8s fade 落位 `F4_LOBBY_LANDING (1314,498)` 再到 F5；B 路线结算页加 `.is-compact`，1280×720 / 1024×768 / 640×360 按钮首屏完整无滚动（`94911b6`），A/F4-B 保持原布局。
+- **穿模修复（`a5322b4`，基于 `1211611`）**：只改几何/阻挡/引导线，不改路线顺序与数值。
+  - F2：`F2_HOARD_BLOCK` 按背景像素覆盖围挡面板+警戒带下沿+底脚；新增 `F2_CONE_BLOCKS`（3 锥桶底座）；扩大 `F2_TRENCH_BLOCK` 覆盖坑洞泥土/木板；留围挡左端绕行缺口。
+  - F2→F4 新引导线（13 点）：F2 锚点向左绕围挡左端 → 围挡后方道路东行（经 `(810,592)`）→ 坡道下口 `(1000,662)→(1045,662)` → 踏面 `(1105,632)` → 新锚点，不再压建筑立面墙/门、不跨扶手；`DETOUR_CROSS_WEST`/`DETOUR_WEST`/`DETOUR_CROSS_BACK` 同步重排。
+  - F4：新增 `F4_RAMP_RAIL_FAR`/`F4_RAMP_RAIL_NEAR` 两侧下半段扶手阻挡，与 `F4_LOBBY_RAIL_*` 衔接；**F4 锚点由 `(1238,602)` 内移到坡道踏面 `(1160,600)`**；自动触发在沿引导线上行约 `(1111.4,625.4)`（`dist≈54.8 / front56=true`）。
+  - F6：新增 `F6_COLUMN_BLOCKS`（雨棚三根立柱底座）。F3：扩大 `F3_BIKES_BLOCK` 覆盖整排车堆，收紧 `F3_RAMP_NET`/`F3_RAMP` 右缘到铺装面，`GUIDE_TO_F3_FROM_F1B` 从坡道下口进入。
+  - 门控复核：F1 未解锁不能进校门；F2 未解锁不能到围挡后方/坡道/F4；F3 未解锁不能到 F6；F4 未解锁不能到 F5。F1 石墩/闸机/岗亭/围栏原本已挡，未改。
+- **画面与适配**：1280×720 虚拟视口、2560×1440 整图背景；角色四向 2 帧精灵（第一关 0.154 / 第二关 0.08），标记环/标签/NPC/轮辐/阴影共享缩放基准（第二关 ≈0.519，标签最小 12.5px），y 遮挡，脚底碰撞 24×16 + ≤4px 子步 + 沿墙滑动；第二关 CG `inset(8% 0 10%)` 安全区（独白 22px/1.35）、画布底色 `#FEF4E8`、F5/F6 道具与 F3 补丁懒加载/失败回退；全键盘可达、减少动态效果、加载进度条与背景/角色/CG 降级。
 
-## 美术
+## 美术与几何
 
-- 第一关背景：`level1-bg-2x1.jpg`（2560×1440）。
-- 角色：`hero-front/back/left/right-2f.png`（1680×1040，锚点 A(420,1000)/B(1260,1000)）；第一关缩放 0.154（约 152px），第二关缩放 0.08（有效高约 78.7px，匹配背景门扇净高约 116–130px），脚底碰撞盒保持 24×16。
-- 第一关 CG：F1 `cg-f2-unit-door.jpg`、F2 `cg-f4-curb-closeup.jpg`、F3 `cg-f5-bikes-closeup.jpg`、F4 `cg-f6-subway-stairs.jpg`、F5 `cg-f7-lift-stopped.jpg`、F6 `cg-f8-overpass-stairs.jpg`。
-- 第二关背景与 CG：`level2-bg-2x1.jpg`、F1 `cg-f1-gate-turnstiles.jpg`、F2 `cg-f2-campus-construction.jpg`（第一轮原图，按负责人决定不改动）、F3 `cg-f3-side-ramp-ebikes.jpg`、F4 `cg-f4-locked-ramp-door.jpg`、F5 `cg-f5-elevator-stopped.jpg`、F6 `cg-f6-side-corridor-stairs.jpg`（F3/F6 已接入 B 路线）。六张 r1 重出图由负责人拍板「用，不再重出」，转码 `ffmpeg -q:v 1 -pix_fmt yuvj444p`、不缩放、2560×1440；原图留档 `/home/trae/aly-art-raw/level2-regen-r1/`，验收报告见 `art/level2-assets @ 9002daa`。F3 净版补丁 `prop-f3-ramp-clear.png`（v2 素材侧后期返修版，400×348，直通 alpha，四边 28px 羽化已烘焙，168,984 B，SHA-256 `213d389c…4027`）已交付并接入：锚点中心 (200,174) ↔ 世界 (1760,954)，放置左上角 (1560,780)，depth 0.5，缩放 1.0，懒加载半径 360；清障前隐藏、清障后叠加覆盖车堆，图片加载/解码失败仍隐藏补丁回退堵车底图并触发降级提示。
-- 第二关几何：采用 `art/level2-assets @ 9002daa` 的 `docs/art/level2-geometry.json` 与 `level2-geometry-r1.snippet.ts`（出生点 210,834；F1 366,908 / F2 855,745 / F3 1540,1182 / F4 1160,600（原 1238,602 在校外挡墙/扶手外，已按视觉内移到坡道踏面）/ F5 1380,504 / F6 1595,795 及其 front；可走/阻挡多边形、3 组 `f2DetourOpen` 门控段、引导线、落点、终点触发框 1882,692,96,64），已用真实 24×16 脚底盒复核。`fix/level2-route-blockers` 又按背景像素补齐/对齐：F2 围挡本体+三只锥桶+施工坑洞、F4 坡道两侧下半段扶手、F6 雨棚三根立柱、F3 车堆与坡道铺装边界；F2→F4 引导线改为绕围挡左端后沿围挡后方道路东行、从坡道下口进入，逐段不在围挡/墙/栏杆内；F3 入口引导改走坡道下口铺装。第二关新增 B 路线 `F3_RAMP_NET`、`SIDE_RAMP_LANDING` 可走多边形，`F3_BIKES_BLOCK` 移入 `rampBlocker`，引导线 `GUIDE_TO_F3_FROM_F1B`（落点 `F1B_SIDE_ENTRY 1400,1230`）、`GUIDE_TO_F6_FROM_F3`、`GUIDE_TO_F5_FROM_F6`；`F3/F6` 已加入 `pointOrder`（F1,F2,F3,F4,F5,F6），`routes.alternate` 改为 `F1,F3,F6,F5`。
-- 第二关 CG 安全区：`cgSafeArea { top: 0.08, bottom: 0.1 }`，`clip-path: inset(8% 0 10%)` 裁掉顶部 8% 与底部 10% 并以深色带承载跳过条/独白（独白 22px/1.35 两行，与可见画面 0 重叠），不拉伸；人物上身、手推圈与主障碍保留，轮椅下轮与底区前景（F5 立牌脚/门槛、F1 石墩底座、F4 坡道下沿）会被底部裁切线部分切掉（优先保留人物上身，其次保留底部杂物）。
-- 第一关已接受偏差：F6 道具扶手在左侧侧墙、主体偏大；F6 CG 约 14–15 级与道具 9 级不一致、顶棚上沿裁切、底部元素进入独白区；F5 CG 为直梯轿厢。
-- **第二关已接受偏差（按负责人决定接受，不阻塞）**：
-  - 背景门高：门扇净高约 116–130px（约 8%–9%H），低于原定 0.155–0.17H；第二关角色已收小到 0.08，对门高约 0.61–0.68。
-  - F5 维护带被画成金属链（不是黄黑维护带）。
-  - F3/F6 侧门邻近：中心距约 0.11W，低于 ≥0.14W；两者已接入 B 路线（A 路线不经过），按已接受偏差处理。
-  - 各 CG 人物偏大与底区压线：F1/F3/F4/F5 人物含轮高约 0.45–0.64H 偏大；各 CG（含 F2/F6）轮底/立牌脚/台阶/车胎进入底部安全区，引擎按底部 10% 裁切后人物上身与主障碍可读，但轮椅下轮与底区前景仍部分被裁（已压到独白可容纳的最小裁切量）。
-  - 影子朝右上：五张 CG 影子统一朝右上，与左上主光规范不一致，按负责人决定接受。
-  - 以上及 r1 验收报告中其他未通过项均按负责人拍板「用，不再重出」处理，不阻塞第二关推进。
-- 素材为 seedream AI 生成，商用前确认平台条款；`public/art/manifest.csv` 与 `docs/art/manifest.csv` 记录来源/许可/锚点/缩放。
+- 第一关：`level1-bg-2x1.jpg`、`hero-*-2f.png`（1680×1040，锚点 A(420,1000)/B(1260,1000)）、F1–F6 CG、`prop-f5-lift-platform.png`、`prop-f6-overpass-stairs.png`。
+- 第二关：`level2-bg-2x1.jpg`、CG `cg-f1-gate-turnstiles.jpg`、`cg-f2-campus-construction.jpg`（原图不改）、`cg-f3-side-ramp-ebikes.jpg`、`cg-f4-locked-ramp-door.jpg`、`cg-f5-elevator-stopped.jpg`、`cg-f6-side-corridor-stairs.jpg`、`prop-f3-ramp-clear.png`（v2，168,984 B，SHA-256 `213d389c…4027`）。
+- 第二关几何源：`src/walkable/levels/level2.ts`。锚点：出生点 `(210,834)`、F1 `(366,908)`、F2 `(855,745)`、F3 `(1540,1182)`、F4 `(1160,600)`、F5 `(1380,504)`、F6 `(1595,795)`；F1-B 落点 `(1400,1230)`；F4_LOBBY_LANDING `(1314,498)`。`fix/level2-route-blockers` 之后脚底盒 24×16 与所有引导线逐 2px 复核通过。
+- 第二关已接受偏差（不阻塞）：背景门高 116–130px（角色缩 0.08 适配）；F5 维护带画成金属链；F3/F6 侧门邻近；多张 CG 人物偏大/底区压线（安全区裁掉部分轮椅下轮与前景）；影子朝右上；F6 CG 阶数与 9 级道具不一致、顶棚上沿被裁；F5 CG 为直梯轿厢。
+- 素材为 seedream AI 生成，商用条款待确认；`public/art/manifest.csv` 与 `docs/art/manifest.csv` 均 7 列 UTF-8 BOM+CRLF。
 
-## 测试与验证（2026-12-24/25/26）
+## 测试与验证
 
-- 2026-12-26 合入 `main` 后复验（Chrome Headless，真实键盘）：`npm run typecheck`、`npm run build` 通过；`?level=2` 走 B 默认结算 `62′/1460m/19′/1`（额外点击 1）、故事顺序 `F1→F3→F6→F5`，按钮首屏完整可见（`overflow=0`）；`?mode=walkable` 第一关可进入并走动（`playing` → 自动打开 F1 面板，控制台 0 报错）；`public/art/prop-f3-ramp-clear.png` 存在且 400×348（SHA-256 `213d389c…4027`）。
+- **三份当前报告（已归档进 main 的 `docs/`；完整证据在对应 `test/*` 分支）**：
+  - `docs/test-report-level2-phase2.md`（`feat/level2-phase2 @ 94911b6`）：**可发布**；P0=0、P1=0（F3 补丁 v2 已关闭 P1-1）、B 结算 P2-1 已关闭（三视口 `clientHeight=scrollHeight=616`、按钮首屏完整）；A/F4-B 原布局无退化；B `62′/1460m/19′/1`、A `75′/1000m/43′/2`、F4-B `76′/1660m/31′/1`，控制台 0 报错；遗留原 r1 的 F2 落点/终点触发框未接线（非阻塞）与 1 项 P3 观察（F1/F2 侧面贴近需按 E）。
+  - `docs/test-report-level-select.md`（`feat/level-select @ 81b07f1`）：**可发布**，P0=0、P1=0；路由矩阵、第一关→第二关干净接续、第二关双按钮、通关标记/bfcache/往返、A/B 数值、选择页键盘与对比度、生产预览冒烟通过；报告内 P2-1（bfcache）、P3-1（减少动态效果）、P3-3（交接文档）已由 `1211611` 与后续文档处理，**当前余 P3-2 结算焦点陷阱、P3-4 选择页整包约 371KB（gzip）**。
+  - `docs/test-report-level2-blockers.md`（`fix/level2-route-blockers @ a5322b4`）：**通过可合入，P0=P1=P2=P3=0**；围挡/锥桶/坑洞/墙面/扶手/立柱/车堆/坡道右缘均可站数 0；门控保持；A/B/F4-B 数值正确；8 条引导线逐 2px 共 1091 采样点全部可站；1x/0.5x 截图无穿帮；控制台 0 报错。
+- **合入 main 后冒烟（`a5322b4`，2026-12-26，Chrome Headless 真实键盘）**：`npm run typecheck`、`npm run build` 通过；第二关 A `75′/1000m/43′/2`（F1→F2→F4→F5）、B `62′/1460m/19′/1`（额外点击 1，F1→F3→F6→F5）；围挡前向上推挤停在 `(805.6,715.7)`、绕行后方向旧穿模点推挤停在 `(1004.6,556.1)`，均未穿入；第一关 `?mode=walkable` 可进可走；`/` 两卡片正常、点击第二关进入 `?level=2`；控制台 0 报错。
+- **未验证**：Safari、Firefox、Edge、iOS Safari、Android Chrome 真机/触屏/性能；真实读屏软件；正式音频；全局暂停/存档/静音/来源页。测试脚本在临时目录运行，未入库；`docs/test-evidence/` 存部分阶段截图（`level2-blockers-fix/` 有 1x/0.5x 穿模修复前后对比）。
 
-- P0 = 0、P1 = 0（Chrome Headless 自动化）。
-- 第一关 A 默认 / B 默认 / F4-B / F2-B 混合 / F6-B/F3-B/F5-A 组合 / 纯键盘 A 路线均通过；计数器、HUD、到达页、结算一致；故事顺序与文本正确；结算无权重残留；1280×720 与 1024×768 无溢出；控制台 0 报错。
-- 防误触专项、开场说明 → 全程 → 到达页 → 结算 → 关卡选择 / 继续下一关 / 重新开始流程、任务指引与路线步骤条/箭头均通过；生产构建冒烟通过。
-- 2026-12-26 `feat/level-select` 验证（Chrome Headless 真实键盘 + Playwright bfcache，1280×720）：`npm run typecheck`、`npm run build` 通过；`/` 关卡选择面板两关卡片初始未通关、Tab 焦点可见、不启动 Phaser；`?mode=walkable` 直达第一关基准 `9′`、`?level=2` 直达第二关基准 `8′`；第一关 A 路线结算 `62′/350m/47′/3` → Enter「继续，去学校」→ `/?level=2` 干净基准 `8′/0m/0′/0`（未解决 / 未选择 / 未播 CG / 视觉状态重置）；第二关 A 路线 `75′/1000m/43′/2` →「回到关卡选择」→ `/` 两关显示已通关（`pageshow.persisted` 真实 bfcache 恢复时标记刷新正确）→ Tab + Enter 再进第二关仍干净；「重新开始」重载 `/?level=2` 清空状态；控制台 0 报错。
-- 2026-12-26 第二关真实资产/几何接入复验（Chrome Headless，1280×720，真实键盘事件）：`npm run typecheck`、`npm run build` 通过；A 路线走完结算 **75′/1000m/43′/2**，故事顺序 F1→F2→F4→F5；F1/F2/F4/F5 CG 均加载真实 2560×1440 图（F2 为原图，文件 SHA-256 与 `art/level2-assets` 一致），安全区裁切 `inset(8% 0 10%)` 生效，独白带收紧后落在底部深色带、与可见画面 0 重叠；第二关画布底色 `#FEF4E8` 与背景边缘纸色衔接，F1 锚点角色屏幕 (640,360)、与 HUD 重叠 0px²；第二关角色缩放 0.08（有效高约 78.7px），标记环/标签/NPC/轮辐/阴影共用缩放基准，1024×768 下角色约 63px 高且标记可读；F2 绕行落点与终点触发框本期未接线；第一关 5 组闭合回归全部通过（62/350/47/3、41/1500/0/0、54/700/32/2、41/750/15/2、47/600/28/3）；全程控制台 0 报错、0 请求失败。
-- 2026-12-26 第二关 Phase 2 验证（合入前，Chrome Headless，1280×720，真实键盘事件）：`npm run typecheck`、`npm run build` 通过；B 默认 **62′/1460m/19′/1**（额外点击 1、权重前 2 F5-B 37.4/F6-A 25.2、故事顺序 F1→F3→F6→F5）、F4-B 换路 **76′/1660m/31′/1**（F3/F6 skipped、不补算）、求助组合 1 **72′/1830m/22′/1**、求助组合 2 **52′/0m/43′/4**、A 默认 **75′/1000m/43′/2**；F3-A 操作卡（额外点击 +1、`bikesMovedBy: self`）与 F3-B 等待卡（`bikesMovedBy: staff`）、F6-A 默认等待卡（行程 +14）与 F6-B 等待卡（行程 +6）均通过；F3 清障前真实键盘无法通过坡口，清障后可沿坡道走到 F6；F3 清障后走回锚点不重播 CG/不重弹面板/不重复计费；F1–F6 CG 均加载 2560×1440；第一关 5 组回归不变（62/350/47/3、41/1500/0/0、54/700/32/2、41/750/15/2、47/600/28/3）；控制台 0 报错、0 请求失败。
-- 2026-12-26 F3 净版补丁 v2 接入自测（Chrome Headless，真实键盘，1280×720 1x 与 640×360 0.5x）：`npm run typecheck`、`npm run build` 通过；`prop-f3-ramp-clear.png` 请求 200（image/png，400×348），清障前不显示补丁（显示车堆）、清障后正常显示净版坡道；角色走上坡道时渲染在补丁之上，接缝无亮边；控制台 0 报错、0 请求失败；截图见 `docs/test-evidence/level2-phase2/f3-before-1x.png`、`f3-before-0.5x.png`、`f3-after-1x.png`、`f3-after-0.5x.png`。
-- 未验证：Safari 真机、iOS/Android、移动端触屏与性能、正式音频、对比度终验。测试脚本在临时目录，未入库；`docs/test-evidence/` 保存部分阶段截图。
+## 分支与提交
 
-- 2026-12-26 路线阻挡/引导线校准（`fix/level2-route-blockers`，Chrome Headless 真实键盘 + BFS）：`npm run typecheck`、`npm run build` 通过；A 默认 `75′/1000m/43′/2`、B 默认 `62′/1460m/19′/1`（故事 `F1→F3→F6→F5`）、F4-B 换路 `76′/1660m/31′/1` 全部走通，控制台 0 报错；所有引导线逐 2px `canStand` 复核通过；未解锁门控（F2 围挡、F3 车堆、F4 坡道）BFS 复核仍拦路；修复前后 1x/0.5x 对比截图见 `docs/test-evidence/level2-blockers-fix/`。
+- **main 当前**：`a5322b4`（父 `1211611`，再前 `81b07f1`、`514bf54`、`94911b6`、`eb47bcf`、`c3eb002` 等）。
+- **已合入 main**：`feat/level2-phase1` @ `adb04e3`、`feat/level2-phase2` @ `94911b6`、`feat/level-select` @ `81b07f1`、`fix/level2-route-blockers` @ `a5322b4`（远程分支另有 `fed2623` 仅为 `.attachments/` 快照，未带入 main）；更早 `feat/level-registry`、`feat/f5-lift-platform` 等保留。
+- **测试分支（只读，不要改写/合并）**：`test/level2-phase2`、`test/level-select`、`test/level2-blockers`、`test/level2-r1`（完整证据在各自分支 `docs/test-evidence/...`）。
+- 其它：`docs/*` 设计/来源/生图单归档、`art/level2-assets` 美术几何归档、`trae/agent-*` 历史会话分支。
 
 ## 部署与参赛状态
 
-- 线上公开地址：`https://37rpku2lg9g7na74sut.traesite.cn/`（站点 ID `37rpku2lg9g7na74sut`，最新部署 ID `dep_6b2d193c2a0daa3a57ea0d55`，所有人可见，约 16.99MB 静态资源）。代码变更后需重新 `npm run build` 并重新部署；仅文档变更无需部署。
-- 参赛：TRAE AI 全国大学生创造力大赛（社会公益赛道，标签「社会公益2」），报名与提交截止 2026-12-25；评审 2026-12-25 至 2027-01-08；评审维度 30/30/20/20。
-- 作品帖已于 2026-12-25 提交，状态**待版主审批**；标题 `【社会公益】《一平方米》：9 分钟的路，坐轮椅的人为什么要走 62 分钟？`；含负责人 1 分 26 秒原声演示视频、6 张截图、体验地址、5 个 Session ID。账号与待审批页链接由负责人掌握，不在仓库记录；审批期间不要重复发帖。
+- 线上公开地址：`https://37rpku2lg9g7na74sut.traesite.cn/`（站点名 `ALY - Home to Subway Station`，站点 ID `37rpku2lg9g7na74sut`，**最新部署 ID `dep_6b2fe0a0f77aef4776925016`**，2026-12-26，public，静态资源 22,791,684 B ≈ 21.74 MB，限额 1 GB；已部署 `main @ a5322b4`，线上 `index.html` 引用最新 `assets/index-C3PcWMJf.js`）。
+- 平台：TRAE 一键部署（deployment 插件，`static-web`）；仓库内无 Vercel/Netlify/Cloudflare 配置、无 CI；`origin` 为 GitHub `J-sen0/ALY`（推送用会话 `GH_TOKEN`）。重新发布步骤、凭据与备选托管见 `docs/deploy.md`。仅文档改动无需重部署；代码/资源改动后必须重新发布并更新部署 ID。
+- 参赛：TRAE AI 全国大学生创造力大赛（社会公益赛道，标签「社会公益2」）；作品帖已于 2026-12-25 提交，状态**待版主审批**；标题 `【社会公益】《一平方米》：9 分钟的路，坐轮椅的人为什么要走 62 分钟？`；账号与审批链接由负责人掌握，不在仓库记录；审批期间不要重复发帖。
 
-## 已知缺口与下一步
+## 已知非阻塞待办与下一步
 
-- 上线门槛缺口：无暂停、无存档/继续、无静音、无资料来源页（旧原型已删除，不可复用旧实现）。
-- 第二关已合入 `main` 定稿（来自 `feat/level2-phase2` @ `94911b6`）：六点 A/B 路线、F4-B、F3/F6、B 路线几何与 F3 净版补丁 v2 `prop-f3-ramp-clear.png` 均已接入。非阻塞待办：路侧留 1–2 辆电动车小道具未绘制；F6 后进入 F5 采用 fade 落位而非走通侧门；F2 落点保护（`f2DetourOpen` 内 935,525，仅门控开启后可站，当前未接线）；F5 教室落点（1930,724）与终点 `triggerRect`（1882,692,96,64）仍未接线；资料来源页未建、S 编号未分配，第二关 F1–F6 来源仍「待核实」（F3/F6 总体部分核实，不写成已核实）。
-- 关卡选择与接续已合入 `main`（来自 `feat/level-select`）：无参数 `/` 关卡选择面板、通关标记 localStorage key `yipingfangmi.level-progress.v1`、第一关结算「继续，去学校」、第二关结算「回到关卡选择 / 重新开始」；`?mode=walkable` 与 `?level=2` 直达兼容；线上站点尚未随本次重新部署。
-- 第二关美术已知偏差（背景门高、F5 金属链、F3/F6 侧门邻近、CG 人物偏大与底区压线、影子朝右上）按负责人决定接受，不阻塞；后续若重出美术需同步 manifest、几何与角色比例。
-- 待补：正式音频、移动端触屏与布局性能、Safari 真机、对比度/遮挡走查；换背景或做 2:1 网格需重校 `world.ts` 锚点/多边形；换美术需同步 manifest 与叠加坐标。
-- 参赛帖审批结果跟进；若需修改，等可编辑或按版主意见处理。
-- 接手检查：`npm install` → `npm run typecheck` → `npm run build` → `npm run dev`，走 A/B/F4-B 全流程确认与线上一致后再动工。
+- **F2 落点保护**：绕行落点 `(935,525)`（仅 `f2DetourOpen` 内可站）仍为 `advance` 未接线；`placePlayer` 失败仅 DEV warn。
+- **终点触发框 / F5 教室落点**：`triggerRect (1882,692,96,64)` 与 `F5_CLASS_LANDING (1930,724)` 未接线（孤岛），F5 仍直接 `finish`。
+- **F3 路侧电动车小道具**：清障后路侧留 1–2 辆电动车未绘制。
+- **资料来源页与 sourceIds**：游戏内来源页未建、S 编号未分配；第二关 F1–F6 来源仍「待核实」（F3/F6 总体部分核实，不写成已核实）。
+- **结算焦点陷阱**：`role="dialog" aria-modal="true"` 但 Tab 可从末按钮落到 `BODY`（P3-2）。
+- **选择页整包 / 构建告警**：选择页仍下载含 Phaser 主包，gzip 约 371KB（P3-4）；当前 JS 约 1.63MB，构建出现 chunk >1600kB 告警（非阻塞，可动态拆包优化）。
+- **平台与体验缺口**：Safari/Firefox/Edge、iOS/Android 触屏与帧率未覆盖；无正式音频、无静音/暂停/存档；F6 进 F5 为 fade 落位；无自动 CI 部署、无自定义域名。
+- **美术与赛事**：seedream 商用条款待确认；美术已知偏差已接受；换图/换背景需同步 manifest、几何与角色比例；参赛帖审批结果持续跟进。
+- **下一步建议**：① 选择页拆包 / 结算焦点陷阱；② F2 落点保护 + 终点触发框/F5 教室落点接线（改后重跑 A/B/F4-B、BFS 与门控）；③ 来源页/S 编号；④ F3 路侧电动车；⑤ 真机/移动端走查；⑥ 每次代码改动后按 `docs/deploy.md` 重新发布。
+- **接手检查**：`npm ci` → `npm run typecheck` → `npm run build` → `npm run dev`，打开 `/` 走第一关 A →「继续，去学校」→ 第二关 A/B/F4-B，确认与线上一致后再动工。
